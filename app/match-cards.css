@@ -40,6 +40,31 @@
     linear-gradient(95deg, var(--outcome-wash), var(--outcome-fade) 23%, transparent 58%),
     linear-gradient(110deg, transparent 20%, #9a6b3638 71%, #bd884637);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .match-card[data-mvp="true"] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .match-card[data-mvp="true"]::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(103deg, transparent 39%, #cc882c19 45%, #ffca6244 50%, #dc9d3519 55%, transparent 61%) right center / 270% 100% no-repeat;
+    animation: match-card-mvp-shine 5.6s linear infinite;
+  }
+
+  @keyframes match-card-mvp-shine {
+    0% { background-position: right center; opacity: 0; }
+    7%, 32% { opacity: 1; }
+    40%, 100% { background-position: left center; opacity: 0; }
+  }
+}
+
 .match-card-mvp {
   display: inline-flex;
   align-items: center;
@@ -134,7 +159,7 @@
   font-variant-numeric: tabular-nums;
 }
 .match-card-stats > div { display: flex; flex-direction: column-reverse; gap: 2px; }
-.match-card-stats dt, .match-card-muted, .match-card-skills { color: #bdbfc3; font-size: .75rem; }
+.match-card-stats dt, .match-card-muted { color: #bdbfc3; font-size: .75rem; }
 .match-card-stats abbr { text-decoration: none; }
 .match-card-stats dd { margin: 0; color: #f1f2f4; font-size: .88rem; font-weight: 650; white-space: nowrap; }
 .match-card-stats .match-stat-souls dd { color: #f0d69f; }
@@ -143,15 +168,20 @@
 .match-kda-deaths { color: #e2a6ae; }
 .match-kda-divider { color: #92979a; font-weight: 500; }
 
-.match-card-skills { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
-.match-card-skills > span:first-child { margin-inline-end: 3px; }
+.match-card[data-kind="ranked"] .match-card-info {
+  --tier-icon-size: 25px;
+  --tier-icon-gap: 3px;
+  container: ranked-card-info / inline-size;
+}
+.match-stat-tier { grid-column: 1 / -1; }
+.match-card-skills { display: flex; align-items: center; flex-wrap: wrap; gap: var(--tier-icon-gap); }
 .match-card-skill {
   position: relative;
   display: grid;
   place-items: center;
   flex: none;
-  width: 19px;
-  height: 19px;
+  width: var(--tier-icon-size);
+  height: var(--tier-icon-size);
   overflow: hidden;
   border: 1px solid #5a5b5d;
   border-radius: 4px;
@@ -165,8 +195,19 @@
   border-radius: 2px 0 0 0;
   background: #191a1c;
   color: #edeef0;
-  font-size: .625rem;
+  font-size: .6875rem;
   line-height: 1.2;
+}
+
+@container ranked-card-info (min-width: 154px) {
+  .match-card-stats { grid-template-columns: minmax(max-content, 3fr) minmax(0, 4fr); }
+  .match-stat-tier { grid-column: auto; }
+}
+
+@container ranked-card-info (min-width: 340px) {
+  .match-card-stats {
+    grid-template-columns: repeat(3, minmax(max-content, 1fr)) calc(4 * var(--tier-icon-size) + 3 * var(--tier-icon-gap));
+  }
 }
 
 .match-card-items { grid-area: items; justify-self: start; }
