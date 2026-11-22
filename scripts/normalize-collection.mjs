@@ -1,0 +1,40 @@
+import fs from 'node:fs';
+import {inventoryAt, normalizeMatch} from '../lib/deadlock.mjs';
+
+const read = path => JSON.parse(fs.readFileSync(path));
+const catalog = read('lib/data/catalog.json');
+const profiles = read('lib/data/profiles.json');
+const registry = read('lib/data/registry.json');
+const summaries = [];
+const draftHeroes = {};
+const finalBuilds = {};
+
+fs.mkdirSync('public/data/matches', {recursive: true});
+for (const event of registry) {
+  const raw = read(`lib/data/raw/${event.id}.json`);
+  const winner = raw.match_info.winning_team;
+  const teamNames = {
+    [winner]: event.winnerName,
+    [1 - winner]: event.teams.find(name => name !== event.winnerName),
+  };
+  const match = normalizeMatch(raw, catalog, profiles, {...event, teamNames});
+  fs.writeFileSync(`public/data/matches/${match.id}.json`, JSON.stringify(match));
+  finalBuilds[match.id] = Object.fromEntries(match.players.map(player => [
+    player.slot, {healing: player.healing, items: inventoryAt(player, match.duration).slice(0, 12)},
+  ]));
+  const players = match.players.map(({
+    slot, team, name, hero, heroId, image, kills, deaths, assists, damage, netWorth, accountId, steamId,
+  }) => ({slot, team, name, hero, heroId, image, kills, deaths, assists, damage, netWorth, accountId, steamId}));
+  summaries.push({...match, players, detailUrl: `/data/matches/${match.id}.json`});
+  for (const team of event.draft?.teams ?? []) {
+    for (const id of [...(team.picks ?? []), ...(team.bans ?? [])]) {
+      const {name, image} = catalog.heroes[id];
+      draftHeroes[id] = {name, image};
+    }
+  }
+}
+summaries.sort((a, b) => b.startTime - a.startTime);
+fs.writeFileSync('lib/data/events.json', JSON.stringify(summaries));
+fs.writeFileSync('lib/data/archive-builds.json', JSON.stringify(finalBuilds));
+fs.writeFileSync('lib/data/draft-heroes.json', JSON.stringify(draftHeroes, null, 2) + '\n');
+console.log(`${summaries.length} matches normalized; ${summaries.reduce((sum, match) => sum + match.players.length, 0)} builds.`);

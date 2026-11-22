@@ -1,0 +1,138 @@
+{
+  "2": {
+    "name": "Seven",
+    "image": "/heroes/2.webp"
+  },
+  "4": {
+    "name": "Lady Geist",
+    "image": "/heroes/4.webp"
+  },
+  "6": {
+    "name": "Abrams",
+    "image": "/heroes/6.webp"
+  },
+  "7": {
+    "name": "Wraith",
+    "image": "/heroes/7.webp"
+  },
+  "10": {
+    "name": "Paradox",
+    "image": "/heroes/10.webp"
+  },
+  "11": {
+    "name": "Dynamo",
+    "image": "/heroes/11.webp"
+  },
+  "12": {
+    "name": "Kelvin",
+    "image": "/heroes/12.webp"
+  },
+  "13": {
+    "name": "Haze",
+    "image": "/heroes/13.webp"
+  },
+  "14": {
+    "name": "Holliday",
+    "image": "/heroes/14.webp"
+  },
+  "15": {
+    "name": "Bebop",
+    "image": "/heroes/15.webp"
+  },
+  "16": {
+    "name": "Calico",
+    "image": "/heroes/16.webp"
+  },
+  "17": {
+    "name": "Grey Talon",
+    "image": "/heroes/17.webp"
+  },
+  "19": {
+    "name": "Shiv",
+    "image": "/heroes/19.webp"
+  },
+  "20": {
+    "name": "Ivy",
+    "image": "/heroes/20.webp"
+  },
+  "27": {
+    "name": "Yamato",
+    "image": "/heroes/27.webp"
+  },
+  "31": {
+    "name": "Lash",
+    "image": "/heroes/31.webp"
+  },
+  "35": {
+    "name": "Viscous",
+    "image": "/heroes/35.webp"
+  },
+  "50": {
+    "name": "Pocket",
+    "image": "/heroes/50.webp"
+  },
+  "52": {
+    "name": "Mirage",
+    "image": "/heroes/52.webp"
+  },
+  "63": {
+    "name": "Mina",
+    "image": "/heroes/63.webp"
+  },
+  "64": {
+    "name": "Drifter",
+    "image": "/heroes/64.webp"
+  },
+  "65": {
+    "name": "Venator",
+    "image": "/heroes/65.webp"
+  },
+  "67": {
+    "name": "Paige",
+    "image": "/heroes/67.webp"
+  },
+  "69": {
+    "name": "The Doorman",
+    "image": "/heroes/69.webp"
+  },
+  "72": {
+    "name": "Billy",
+    "image": "/heroes/72.webp"
+  },
+  "77": {
+    "name": "Apollo",
+    "image": "/heroes/77.webp"
+  },
+  "78": {
+    "name": "Deadman Danny",
+    "image": "/heroes/78.webp"
+  },
+  "79": {
+    "name": "Rem",
+    "image": "/heroes/79.webp"
+  },
+  "80": {
+    "name": "Silver",
+    "image": "/heroes/80.webp"
+  },
+  "81": {
+    "name": "Celeste",
+    "image": "/heroes/81.webp"
+  },
+  "85": {
+    "name": "Solomon",
+    "image": "/heroes/85.webp"
+  },
+  "86": {
+    "name": "Violet",
+    "image": "/heroes/86.webp"
+  },
+  "87": {
+    "name": "Nurse Harrow",
+    "image": "/heroes/87.webp"
+  },
+  "88": {
+    "name": "Baba",
+    "image": "/heroes/88.webp"
+  }
+}
