@@ -23,8 +23,8 @@ for (const event of registry) {
     player.slot, {healing: player.healing, items: inventoryAt(player, match.duration).slice(0, 12)},
   ]));
   const players = match.players.map(({
-    slot, team, name, hero, heroId, image, kills, deaths, assists, damage, netWorth, accountId, steamId,
-  }) => ({slot, team, name, hero, heroId, image, kills, deaths, assists, damage, netWorth, accountId, steamId}));
+    slot, team, name, hero, heroId, image, kills, deaths, assists, damage, netWorth, accountId, steamId, mvp,
+  }) => ({slot, team, name, hero, heroId, image, kills, deaths, assists, damage, netWorth, accountId, steamId, mvp}));
   summaries.push({...match, players, detailUrl: `/data/matches/${match.id}.json`});
   for (const team of event.draft?.teams ?? []) {
     for (const id of [...(team.picks ?? []), ...(team.bans ?? [])]) {

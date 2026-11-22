@@ -48,7 +48,7 @@ export function Scoreboard({match, onPlayer}: {match: M; onPlayer: (slot: number
           {match.players.filter((player: P) => player.team === team).map((player: P) =>
             <MatchCard key={player.slot} compact
               hero={{id: player.heroId, name: player.hero, image: player.image}}
-              player={player.name} accountId={player.accountId}
+              player={player.name} accountId={player.accountId} mvp={player.mvp}
               won={winner == null ? null : winner === team} duration={duration} playedAt={playedAt}
               kda={[player.kills, player.deaths, player.assists]} netWorth={player.netWorth} heroDamage={player.damage}
               healing={player.healing ?? null} items={player.purchases && inventoryAt(player, duration)} details={details}

@@ -4,8 +4,8 @@ import outcomePortraitIds from './data/hero-outcome-portraits.json';
 const heroesWithMinimapIcons = new Set(minimapIconIds);
 const heroesWithOutcomePortraits = new Set(outcomePortraitIds);
 
-export function heroMinimapIcon(heroId: number, fallback: string) {
-  return heroesWithMinimapIcons.has(heroId) ? `/heroes/minimap/${heroId}.webp` : fallback;
+export function heroMinimapIcon(heroId: number | undefined, fallback: string) {
+  return heroId !== undefined && heroesWithMinimapIcons.has(heroId) ? `/heroes/minimap/${heroId}.webp` : fallback;
 }
 
 export function heroPortrait(heroId: number | undefined, image: string, won: boolean | null) {

@@ -19,7 +19,7 @@ function BuildFeed({matches}: {matches: RankedMatch[]}) {
 
   return <div className="ranked-game-list match-card-list">
     {matches.map(match => <MatchCard key={match.id}
-      hero={match.hero} player={match.player} accountId={match.accountId} won={match.won}
+      hero={match.hero} player={match.player} accountId={match.accountId} won={match.won} mvp={match.mvp}
       playedAt={match.playedAt} duration={match.build.duration} kda={match.kda} netWorth={match.netWorth}
       heroDamage={match.heroDamage} items={rankedInventoryAt(match)}
       detailSource={{kind: 'ranked', match}}

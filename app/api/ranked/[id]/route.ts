@@ -27,13 +27,10 @@ async function fetchMatchDetails(id: string, accounts: Set<number>): Promise<Ran
     throw new Error('The provider returned invalid ranked match details.');
   }
   const {players, winner, duration} = normalizeMatch(raw, catalog) as {
-    players: (Omit<RankedScoreboardPlayer, 'mvp'> & RankedTelemetry & {purchases: RankedItem[]})[];
+    players: (Omit<RankedScoreboardPlayer, 'mvp'> & RankedTelemetry & {mvp?: boolean; purchases: RankedItem[]})[];
     winner: number | null;
     duration: number;
   };
-  const mvpSlots = new Set<number>(match.players
-    .filter((player: {mvp_rank?: number}) => player.mvp_rank === 1)
-    .map((player: {player_slot: number}) => player.player_slot));
   const timelines: Record<number, RankedTelemetry> = {};
   for (const player of players) {
     if (!accounts.has(player.accountId)) continue;
@@ -44,8 +41,8 @@ async function fetchMatchDetails(id: string, accounts: Set<number>): Promise<Ran
     timelines,
     scoreboard: {
       winner,
-      players: players.map(({accountId, slot, team, name, hero, heroId, image, netWorth, kills, deaths, assists, damage, objectiveDamage, healing, purchases}) => ({
-        accountId, slot, team, name: rosterNames.get(accountId) ?? name, hero, heroId, image, mvp: mvpSlots.has(slot),
+      players: players.map(({accountId, slot, team, name, hero, heroId, image, mvp, netWorth, kills, deaths, assists, damage, objectiveDamage, healing, purchases}) => ({
+        accountId, slot, team, name: rosterNames.get(accountId) ?? name, hero, heroId, image, mvp: mvp ?? false,
         netWorth, kills, deaths, assists, damage, objectiveDamage, healing, items: inventoryAt({purchases}, duration),
       })),
     },

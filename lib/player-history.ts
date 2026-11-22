@@ -25,6 +25,7 @@ export type ProHistoryMatch = HistorySummary & {
   event: ArchivedGame['event'];
   detailUrl: string;
   slot: number;
+  mvp?: boolean;
   team: string;
   opponent: string;
   build?: ArchivedBuild;
@@ -54,7 +55,7 @@ for (const game of events) {
       hero: {id: player.heroId, name: player.hero, image: player.image},
       won: game.winner === null ? null : game.winner === player.team,
       kda: [player.kills, player.deaths, player.assists], netWorth: player.netWorth, heroDamage: player.damage,
-      duration: game.duration, slot: player.slot,
+      duration: game.duration, slot: player.slot, mvp: player.mvp,
       build: builds[game.id]?.[player.slot],
       team: game.event.teamNames[player.team === 0 ? '0' : '1'],
       opponent: game.event.teamNames[player.team === 0 ? '1' : '0'],

@@ -15,6 +15,7 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
   assert.equal(query.get('min_unix_timestamp'), String(end - windowSeconds));
   assert.equal(query.get('game_mode'), 'normal');
   assert.equal(query.get('match_mode'), 'ranked');
+  assert.equal(query.get('extra_player_columns'), 'mvp_rank');
 
   const base = {
     match_id: 123,
@@ -24,7 +25,9 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
     game_mode: 'Normal',
     match_outcome: 'TeamWin',
     winning_team: 'Team0',
-    players: [11, 22, 33].map(account_id => ({account_id, hero_id: 1, team: 'Team0'})),
+    players: [11, 22, 33].map(account_id => ({
+      account_id, hero_id: 1, team: 'Team0', mvp_rank: account_id === 11 ? 1 : null,
+    })),
   };
   const snapshot = makeRankedSnapshot({
     rows: [
@@ -43,6 +46,7 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
   });
   assert.deepEqual(snapshot.matches.map(match => match.id), ['123-11', '123-22']);
   assert.equal(snapshot.matches[0].playedAt, snapshot.start);
+  assert.deepEqual(snapshot.matches.map(match => match.mvp), [true, false]);
   assert(snapshot.matches.every(match => match.won && match.patch === snapshot.patches[0].id));
 
   const patchStart = Date.parse('2026-11-17T23:00:00Z') / 1000;

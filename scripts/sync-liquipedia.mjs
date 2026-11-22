@@ -203,8 +203,8 @@ async function storeNewMatches(matches) {
     const {match_info: match, hero_build_ids} = metadata;
     const {duration_s, match_id, start_time, match_outcome, winning_team, damage_matrix} = match;
     const players = match.players.map(({
-      account_id, player_slot, team, hero_id, items, stats, kills, deaths, assists, net_worth,
-    }) => ({account_id, player_slot, team, hero_id, items, stats, kills, deaths, assists, net_worth}));
+      account_id, player_slot, team, hero_id, items, stats, kills, deaths, assists, net_worth, mvp_rank,
+    }) => ({account_id, player_slot, team, hero_id, items, stats, kills, deaths, assists, net_worth, mvp_rank}));
     await writeJSON(`lib/data/raw/${id}.json`, JSON.stringify({
       match_info: {duration_s, match_id, start_time, match_outcome, winning_team, damage_matrix, players},
       hero_build_ids,

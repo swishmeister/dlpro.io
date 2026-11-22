@@ -84,7 +84,23 @@ jobs:
             echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Actions secrets."
             exit 1
           fi
-          npm run deploy
+          npm run build
+          set -o pipefail
+          upload_log=$(mktemp)
+          trap 'rm -f "$upload_log"' EXIT
+          if ! NO_COLOR=1 npm exec -- wrangler versions upload 2>&1 | tee "$upload_log"; then
+            # Wrangler prints the version ID before looking up the optional preview URL.
+            if ! grep -Fq '/workers/subdomain) failed.' "$upload_log" ||
+               ! grep -Fq 'Authentication error [code: 10000]' "$upload_log"; then
+              exit 1
+            fi
+          fi
+          version_id=$(sed -nE 's/^Worker Version ID: ([a-fA-F0-9-]+)$/\1/p' "$upload_log")
+          if [[ ! "$version_id" =~ ^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$ ]]; then
+            echo "::error::Wrangler did not return an uploaded Worker version ID."
+            exit 1
+          fi
+          npm exec -- wrangler versions deploy "${version_id}@100%" --yes
 
       - name: Save the published data checkpoint
         if: steps.changes.outputs.changed == 'true'

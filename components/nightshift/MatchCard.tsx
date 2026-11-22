@@ -1,7 +1,7 @@
 'use client';
 
 import {useCallback, useEffect, useId, useRef, useState} from 'react';
-import {ChevronDown, ChevronRight} from 'lucide-react';
+import {ChevronDown, ChevronRight, Crown} from 'lucide-react';
 import {heroPortrait} from '@/lib/hero-portraits';
 import type {RankedHero, RankedSkill} from '@/lib/ranked';
 import {ItemTile, type ShopItem} from './ItemTimeline';
@@ -18,6 +18,7 @@ type MatchCardProps = {
   player: string;
   accountId?: number | null;
   won: boolean | null;
+  mvp?: boolean;
   playedAt?: string;
   duration: number;
   kda: [number | null, number | null, number | null];
@@ -56,7 +57,7 @@ function TierThreeOrder({skills}: {skills: RankedSkill[]}) {
 }
 
 export default function MatchCard({
-  hero, player, accountId, won, playedAt, duration, kda, netWorth, heroDamage, healing, items, details, onOpen,
+  hero, player, accountId, won, mvp, playedAt, duration, kda, netWorth, heroDamage, healing, items, details, onOpen,
   detailSource, compact: compactCard = false,
 }: MatchCardProps) {
   const [expanded, setExpanded] = useState(false);
@@ -87,14 +88,17 @@ export default function MatchCard({
 
   return <div className="match-card-group">
     <article className={`match-card${compactCard ? ' compact-match-card' : ''}`} data-kind={details.kind}
-      data-outcome={outcome} data-expanded={expanded} onClick={detailSource ? toggleDetails : onOpen}>
+      data-outcome={outcome} data-mvp={mvp || undefined} data-expanded={expanded} onClick={detailSource ? toggleDetails : onOpen}>
       <div className="match-card-identity">
         <span className="match-card-art" aria-hidden="true">
           {portrait && <img className="match-card-portrait" src={portrait} alt="" loading="lazy" decoding="async"/>}
         </span>
         <div className="match-card-name">
           <strong><PlayerNameLink accountId={accountId} name={player} onClick={event => event.stopPropagation()}/></strong>
-          <span>{hero.name}</span>
+          <span className="match-card-hero-label">
+            {hero.name}
+            {mvp && <span className="match-card-mvp" title="Most valuable player"><Crown size={14} aria-hidden="true"/>MVP</span>}
+          </span>
         </div>
         <div className="match-card-result">
           <MatchOutcome won={won}/>

@@ -62,6 +62,7 @@ export type RankedMatch = {
   player: string;
   hero: RankedHero;
   won: boolean;
+  mvp?: boolean;
   kda: [kills: number | null, deaths: number | null, assists: number | null];
   netWorth: number | null;
   heroDamage: number | null;

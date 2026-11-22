@@ -1,5 +1,5 @@
 import {useEffect, useId, useState} from 'react';
-import {heroPortrait} from '@/lib/hero-portraits';
+import {heroMinimapIcon} from '@/lib/hero-portraits';
 import type {RankedScoreboard, RankedScoreboardPlayer} from '@/lib/ranked';
 import {ItemTile} from './ItemTimeline';
 import PlayerNameLink from './PlayerNameLink';
@@ -75,11 +75,11 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
               <th scope="col">Final items</th>
             </tr></thead>
             <tbody>{team.players.map(player => {
-              const portrait = heroPortrait(player.heroId, player.image, team.won);
+              const icon = heroMinimapIcon(player.heroId, player.image);
               return <tr key={player.slot} data-selected={player.accountId === accountId}>
                 <th scope="row">
                   <div className="team-scoreboard-player">
-                    {portrait && <img className="team-scoreboard-portrait" src={portrait} alt="" loading="lazy"/>}
+                    {icon && <img className="team-scoreboard-icon" src={icon} alt="" loading="lazy"/>}
                     <span><PlayerNameLink accountId={player.accountId} name={names[player.accountId] || player.name}/>
                       <small>{player.hero}{player.mvp ? ' · MVP' : ''}</small>
                     </span>

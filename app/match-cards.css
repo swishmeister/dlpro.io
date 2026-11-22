@@ -34,6 +34,26 @@
 .match-card[data-kind="pro"] { border-inline-start: 3px solid #9d8050; }
 .match-card[data-expanded="true"] { border-end-start-radius: 0; border-end-end-radius: 0; }
 
+.match-card[data-mvp="true"] {
+  border: 1px solid #ab7c3f;
+  background-image:
+    linear-gradient(95deg, var(--outcome-wash), var(--outcome-fade) 23%, transparent 58%),
+    linear-gradient(110deg, transparent 20%, #9a6b3638 71%, #bd884637);
+}
+.match-card-mvp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: linear-gradient(115deg, #ffe4a2, #edb555);
+  color: #28190d;
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.match-card-mvp svg { flex: none; }
+
 .match-card-identity {
   grid-area: identity;
   display: grid;
@@ -57,11 +77,20 @@
   object-fit: contain;
   object-position: center bottom;
 }
+.match-card[data-mvp="true"] .match-card-portrait {
+  filter: drop-shadow(0 0 2px #ffda7ab0) drop-shadow(0 0 8px #f9c95876);
+}
+@media (hover: hover) {
+  .match-card:not([data-mvp="true"]):is(:hover, :focus-within) .match-card-portrait {
+    filter: drop-shadow(0 1px 1px #0009);
+  }
+}
 
 .match-card-name { grid-area: name; align-self: end; display: grid; gap: 2px; line-height: 1.15; }
 .match-card-name strong { font-size: .9rem; color: #f7f7f8; overflow-wrap: anywhere; }
 .match-card-name > span,
 .match-card-result { font-size: .73rem; color: #e3e4e5; }
+.match-card-hero-label { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; }
 .match-card-result { grid-area: result; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; }
 .match-card-result > span:last-child { white-space: nowrap; }
 .match-outcome,
@@ -182,8 +211,8 @@
 .match-inline-scoreboard .detail-tabs { padding-inline: 12px; flex-wrap: wrap; gap: 4px 14px; }
 .match-inline-body { padding: 12px; }
 .match-inline-body .inventory { gap: 5px; padding-bottom: 18px; }
-.match-inline-body .inventory .shop-tile { width: 55px; height: 83px; grid-template-rows: 1fr 30px; }
-.match-inline-body .inventory .shop-name { font-size: .56rem; }
+.match-inline-body .inventory .shop-tile { width: 62px; height: 94px; grid-template-rows: 1fr 32px; }
+.match-inline-body .inventory .shop-name { font-size: .625rem; }
 .match-inline-body .section-heading { margin-bottom: 10px; }
 .match-inline-body .ability-section { padding-top: 14px; }
 .match-inline-status { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; padding: 4px; font-size: .85rem; }
@@ -240,7 +269,7 @@
 .team-scoreboard-player { display: flex; align-items: center; gap: 6px; text-align: left; padding-inline-start: 4px; }
 .team-scoreboard-player > span { min-width: 0; line-height: 1.1; font-size: .79rem; overflow-wrap: anywhere; }
 .team-scoreboard-player small { display: block; color: #bfc1c7; font-size: .69rem; font-weight: 500; padding-top: 3px; }
-.team-scoreboard-portrait { width: 35px; height: 42px; flex: none; object-fit: contain; }
+.team-scoreboard-icon { width: 35px; height: 35px; flex: none; object-fit: contain; }
 .team-scoreboard-items { --item-icon-size: 18px; display: grid; grid-template-columns: repeat(6, 18px); justify-content: center; gap: 2px; }
 .team-scoreboard-items .shop-tile.icon-only { border: 0; }
 .team-scoreboard-items .shop-tier { display: none; }
@@ -250,15 +279,14 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .match-card { transition: background-color 160ms ease-out, border-color 160ms ease-out; }
   .match-card-portrait,
-  .team-scoreboard-portrait,
+  .team-scoreboard-icon,
   .ranked-minimap-icon,
   .profile-hero-list .ranked-portrait {
     transform: rotate(-2deg);
     transition: transform 180ms ease;
   }
-  .match-card-art:hover .match-card-portrait,
-  .match-card-identity:focus-within .match-card-portrait,
-  .team-scoreboard-player:hover .team-scoreboard-portrait,
+  .match-card:is(:hover, :focus-within) .match-card-portrait,
+  .team-scoreboard-player:hover .team-scoreboard-icon,
   .ranked-trend-row:hover .ranked-minimap-icon,
   .profile-hero-list li:hover .ranked-portrait {
     transform: translateY(-3px) rotate(0deg) scale(1.06);
