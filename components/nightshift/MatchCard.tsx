@@ -43,17 +43,19 @@ function TierThreeOrder({skills}: {skills: RankedSkill[]}) {
   for (const skill of upgrades) {
     if (!bySlot.has(skill.slot)) bySlot.set(skill.slot, skill);
   }
-  return <span className="match-card-skills">
-    <span>Tier 3 order</span>
-    {[...bySlot.values()].map((skill, index) => {
-      const label = `${index + 1}. ${skill.name} (ability ${skill.slot}) reached tier 3 at ${clock(skill.time)}`;
-      return <span key={skill.slot} className="match-card-skill" role="img" aria-label={label} title={label}>
-        {skill.image ? <img src={skill.image} alt="" loading="lazy"/> : skill.slot}
-        <span>{index + 1}</span>
-      </span>;
-    })}
-    {!bySlot.size && <span>None</span>}
-  </span>;
+  return <div className="match-stat-tier">
+    <dt>Tier 3 order</dt>
+    <dd className="match-card-skills">
+      {[...bySlot.values()].map((skill, index) => {
+        const label = `${index + 1}. ${skill.name} (ability ${skill.slot}) reached tier 3 at ${clock(skill.time)}`;
+        return <span key={skill.slot} className="match-card-skill" role="img" aria-label={label} title={label}>
+          {skill.image ? <img src={skill.image} alt="" loading="lazy"/> : skill.slot}
+          <span>{index + 1}</span>
+        </span>;
+      })}
+      {!bySlot.size && 'None'}
+    </dd>
+  </div>;
 }
 
 export default function MatchCard({
@@ -120,8 +122,8 @@ export default function MatchCard({
                 : value == null ? '—' : compact.format(value)}
             </dd>
           </div>)}
+          {details.kind === 'ranked' && <TierThreeOrder skills={details.skills}/>}
         </dl>
-        {details.kind === 'ranked' && <TierThreeOrder skills={details.skills}/>}
       </div>
       <div className="match-card-items">
         {items ? <div className="match-card-item-grid" role="group" aria-label="Final items">
