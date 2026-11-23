@@ -15,6 +15,7 @@ export type MatchDetailSource =
   | {kind: 'pro'; matchId: string; url: string; accountId: number; teamNames: [string, string]; duration: number};
 
 type ArchivedPlayer = RankedScoreboardPlayer & RankedTelemetry & {
+  heroId: number;
   purchases: (ShopItem & {type: string})[];
   abilities: Ability[];
   abilityEvents: AbilityStep[];
@@ -96,9 +97,11 @@ export default function InlineMatchScoreboard({source, onReady}: {source: MatchD
         : status)
         : tab === 'Build & abilities' ? (ranked
           ? <BuildExplorer duration={duration} items={ranked.build.items} inventoryAt={time => rankedInventoryAt(ranked, time)}
+            build={{matchId: ranked.matchId, heroId: ranked.hero.id, heroName: ranked.hero.name, playerName: ranked.player}}
             abilities={ranked.build.abilities} steps={ranked.build.skills} at={at} onTimeChange={setAt}/>
-          : archivedPlayer
+          : archivedPlayer && source.kind === 'pro'
             ? <BuildExplorer duration={duration} items={archivedPlayer.purchases.filter(item => item.type === 'upgrade')}
+              build={{matchId: source.matchId, heroId: archivedPlayer.heroId, heroName: archivedPlayer.hero, playerName: archivedPlayer.name}}
               inventoryAt={time => inventoryAt(archivedPlayer, time)} abilities={archivedPlayer.abilities}
               steps={archivedPlayer.abilityEvents} at={at} onTimeChange={setAt}/>
             : status ?? <p className="empty-state">This player's build is unavailable.</p>)

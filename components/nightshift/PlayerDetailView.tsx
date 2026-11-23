@@ -2,8 +2,11 @@
 
 import {useState, type ReactNode} from 'react';
 import {ChevronDown, ExternalLink, X} from 'lucide-react';
+import {Tooltip} from 'radix-ui';
+import type {BuildIdentity} from '@/lib/deadlock-build-code';
 import type {RankedTelemetry} from '@/lib/ranked';
 import AbilityGrid, {type Ability, type AbilityStep} from './AbilityGrid';
+import CopyBuildButton from './CopyBuildButton';
 import ItemTimeline, {ItemTile, type ShopItem} from './ItemTimeline';
 import PlayerDetailTabs, {type RankedDetailTab} from './PlayerDetailTabs';
 import PlayerNameLink from './PlayerNameLink';
@@ -11,6 +14,7 @@ import SourceChart from './SourceChart';
 
 type DetailPlayer = {
   name: string;
+  heroId: number;
   hero: string;
   image: string;
   accountId: number;
@@ -21,6 +25,7 @@ type DetailPlayer = {
 };
 
 type DetailViewProps = {
+  matchId: string;
   player: DetailPlayer;
   eyebrow: string;
   subtitle: ReactNode;
@@ -51,7 +56,8 @@ function Portrait({image, hero}: {image: string; hero: string}) {
     : <span className="image-fallback portrait large" aria-label={hero}>{hero.slice(0, 2)}</span>;
 }
 
-export function BuildExplorer({duration, items, inventoryAt, abilities, steps, at, onTimeChange}: {
+export function BuildExplorer({build, duration, items, inventoryAt, abilities, steps, at, onTimeChange}: {
+  build: BuildIdentity;
   duration: number;
   items: ShopItem[];
   inventoryAt: (time: number) => ShopItem[];
@@ -61,11 +67,12 @@ export function BuildExplorer({duration, items, inventoryAt, abilities, steps, a
   onTimeChange: (time: number) => void;
 }) {
   const inventory = inventoryAt(at);
-  return <>
+  return <Tooltip.Provider delayDuration={120} skipDelayDuration={200}>
     <section>
       <div className="section-heading">
         <div><span className="eyebrow">BUILD EXPLORER</span><h3>Inventory at {clock(at)}</h3></div>
-        <span className="muted">Current shop icons</span>
+        {build.heroId > 0 && items.length > 0 && <CopyBuildButton key={`${build.matchId}-${build.heroId}-${build.playerName}`}
+          identity={build} source={{items, steps}}/>}
       </div>
       <input className="inventory-slider" aria-label="Inventory time" type="range" min={0}
         max={duration} value={at} onChange={event => onTimeChange(Number(event.target.value))}/>
@@ -74,17 +81,17 @@ export function BuildExplorer({duration, items, inventoryAt, abilities, steps, a
         <button type="button" onClick={() => onTimeChange(duration)}>Final build · {clock(duration)}</button>
       </div>
       <div className="inventory">
-        {inventory.map(item => <ItemTile item={item} key={item.index}/>)}
+        {inventory.map(item => <ItemTile item={item} key={item.index} showEffects/>)}
         {!inventory.length && <p className="muted">No items recorded at this time.</p>}
       </div>
     </section>
     <ItemTimeline items={items} at={at} onSelect={onTimeChange}/>
     <AbilityGrid abilities={abilities} steps={steps}/>
-  </>;
+  </Tooltip.Provider>;
 }
 
 export default function PlayerDetailView({
-  player, eyebrow, subtitle, duration, items, inventoryAt, abilities, steps, telemetry, playerSelection, onClose, onBack,
+  matchId, player, eyebrow, subtitle, duration, items, inventoryAt, abilities, steps, telemetry, playerSelection, onClose, onBack,
 }: DetailViewProps) {
   const [tab, setTab] = useState<RankedDetailTab>('Build & abilities');
   const [at, setAt] = useState(duration);
@@ -125,6 +132,7 @@ export default function PlayerDetailView({
     <PlayerDetailTabs tab={tab} onChange={setTab}/>
     <div className="player-body">
       {tab === 'Build & abilities' ? <BuildExplorer duration={duration} at={at} onTimeChange={setAt}
+        build={{matchId, heroId: player.heroId, heroName: player.hero, playerName: player.name}}
         items={items} inventoryAt={inventoryAt} abilities={abilities} steps={steps}/> : telemetry
           ? <SourceChart key={`${player.accountId}-${tab}`} player={telemetry}
             kind={tab === 'Damage by type' ? 'damage' : 'souls'} duration={duration}/>

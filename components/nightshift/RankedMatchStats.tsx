@@ -1,7 +1,9 @@
 import {useEffect, useId, useState} from 'react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import type {RankedScoreboard, RankedScoreboardPlayer} from '@/lib/ranked';
+import {getMatchStatLeaders, leadingStatsFor} from '@/lib/match-leaders.mjs';
 import {ItemTile} from './ItemTimeline';
+import MatchStatNumber from './MatchStatNumber';
 import PlayerNameLink from './PlayerNameLink';
 
 const metrics = [
@@ -18,9 +20,9 @@ const factions = ['Hidden King', 'Archmother'] as const;
 const number = new Intl.NumberFormat('en-US');
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 
-function StatValue({value}: {value: number | null}) {
+function StatValue({value, leading}: {value: number | null; leading?: boolean}) {
   if (value === null) return <span aria-label="Unavailable">—</span>;
-  return <span title={number.format(value)}>{compact.format(value)}</span>;
+  return <MatchStatNumber leading={leading} title={number.format(value)}>{compact.format(value)}</MatchStatNumber>;
 }
 
 function teamTotal(players: RankedScoreboardPlayer[], key: Metric) {
@@ -55,12 +57,11 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
     players: scoreboard.players.filter(player => player.team === index).sort((a, b) => a.slot - b.slot),
   }));
   if (teams.some(team => !team.players.length)) return <p className="empty-state">A team lineup is missing from the match record.</p>;
+  const leaders = getMatchStatLeaders(scoreboard.players);
 
   return <div className="team-scoreboards">
     {teams.sort((a, b) => Number(b.won) - Number(a.won)).map(team => {
       const title = `${id}-${team.index}`;
-      const leaders = metrics.map(({key}) =>
-        key === 'deaths' ? 0 : Math.max(0, ...team.players.map(player => player[key] ?? 0)));
       return <section className="team-scoreboard" key={team.index} data-team={team.index} aria-labelledby={title}>
         <header className="team-scoreboard-header">
           <h3 id={title}>{team.name}</h3>
@@ -76,6 +77,7 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
             </tr></thead>
             <tbody>{team.players.map(player => {
               const icon = heroMinimapIcon(player.heroId, player.image);
+              const leadingStats = leadingStatsFor(player, leaders);
               return <tr key={player.slot} data-selected={player.accountId === accountId}>
                 <th scope="row">
                   <div className="team-scoreboard-player">
@@ -85,12 +87,9 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
                     </span>
                   </div>
                 </th>
-                {metrics.map(({key}, index) => {
-                  const value = player[key];
-                  const leader = value !== null && value > 0 && value === leaders[index];
-                  return <td key={key} data-metric={key} data-leader={leader}><StatValue value={value}/>
-                    {leader && <span className="sr-only"> Team leader</span>}
-                  </td>;
+                {metrics.map(({key}) => {
+                  const leader = key !== 'deaths' && leadingStats.includes(key);
+                  return <td key={key} data-metric={key} data-leader={leader}><StatValue value={player[key]} leading={leader}/></td>;
                 })}
                 <td>{player.items?.length ? <div className="team-scoreboard-items">
                   {player.items.map(item => <ItemTile key={item.index} item={item} iconOnly/>)}

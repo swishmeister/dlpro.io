@@ -1,7 +1,9 @@
 import {useState} from 'react';
+import type {BuildAbilityStep} from '@/lib/deadlock-build-code';
+import AbilityEffectTooltip, {detailsByAbility} from './AbilityEffectTooltip';
 
 export type Ability = {id: number; slot: number; name: string; image: string};
-export type AbilityStep = {id: number; time: number; tier: number | null};
+export type AbilityStep = BuildAbilityStep;
 
 const unlockIcon = '/game/Ability_unlock_icon.png';
 const upgradeIcon = '/game/Ability_point_unlock_icon.png';
@@ -29,24 +31,30 @@ export default function AbilityGrid({abilities = [], steps = []}: {abilities?: A
       <div className="ability-grid" style={{gridTemplateColumns: `180px repeat(${steps.length}, 44px)`}}>
         <div className="grid-label">ABILITY</div>
         {steps.map((step, index) => <div key={index} className="step-number" title={`Recorded event ${index + 1} at ${clock(step.time)}`}>{index + 1}</div>)}
-        {abilities.map(ability => <div className="ability-grid-row" key={ability.id}>
-          <div className="ability-name">
+        {abilities.map(ability => {
+          const effects = detailsByAbility[ability.id];
+          const name = <div className="ability-name" tabIndex={effects ? 0 : undefined}>
             <AbilityIcon key={ability.image} {...ability}/>
             <span><b>{ability.slot}</b>{ability.name}</span>
-          </div>
-          {steps.map((step, index) => {
-            const filled = step.id === ability.id;
-            const unlocked = step.tier === 0;
-            const upgrade = unlocked ? 'Unlock' : step.tier === null ? 'Recorded upgrade' : `Tier ${step.tier}`;
-            return <div key={index} className={`ability-cell ${filled ? 'filled' : ''}`}
-              title={filled ? `${ability.name} · ${upgrade} at ${clock(step.time)}` : undefined}>
-              {filled && <>
-                <img src={unlocked ? unlockIcon : upgradeIcon} alt={`${upgrade} at ${clock(step.time)}`}/>
+          </div>;
+          return <div className="ability-grid-row" key={ability.id}>
+            {effects ? <AbilityEffectTooltip trigger={name} effects={effects} name={ability.name} image={ability.image}/> : name}
+            {steps.map((step, index) => {
+              if (step.id !== ability.id) return <div key={index} className="ability-cell"/>;
+              const unlocked = step.tier === 0;
+              const upgrade = unlocked ? 'Unlock' : step.tier === null ? 'Recorded upgrade' : `Tier ${step.tier}`;
+              const context = `${upgrade} at ${clock(step.time)}`;
+              const cell = <div key={index} className="ability-cell filled" title={effects ? undefined : `${ability.name} · ${context}`}>
+                <img src={unlocked ? unlockIcon : upgradeIcon} alt={context}/>
                 {!unlocked && <small aria-hidden="true">{step.tier ?? '?'}</small>}
-              </>}
-            </div>;
-          })}
-        </div>)}
+              </div>;
+              return effects
+                ? <AbilityEffectTooltip key={index} trigger={cell} effects={effects} name={ability.name} image={ability.image}
+                  context={context} selectedTier={step.tier}/>
+                : cell;
+            })}
+          </div>;
+        })}
         <div className="grid-label time-label">MATCH TIME</div>
         {steps.map((step, index) => <div className="step-time" key={index}>{clock(step.time)}</div>)}
       </div>

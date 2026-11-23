@@ -68,9 +68,11 @@ function HistoryCard({game, player, accountId}: {
     kind: 'pro' as const, event: game.event.name, logo: tournamentLogo(game.event.name),
     context: `${game.team} vs ${game.opponent} · ${game.event.stage} · Game ${game.event.game || 1}`,
   } : {kind: 'ranked' as const, skills: game.match.build.skills};
-  return <MatchCard hero={game.hero} player={player} won={game.won} playedAt={game.playedAt} duration={game.duration}
+  return <MatchCard matchId={game.kind === 'pro' ? game.matchId : game.match.matchId}
+    hero={game.hero} player={player} won={game.won} playedAt={game.playedAt} duration={game.duration}
     mvp={game.kind === 'pro' ? game.mvp : game.match.mvp}
-    kda={game.kda} netWorth={game.netWorth} heroDamage={game.heroDamage} details={details}
+    kda={game.kda} netWorth={game.netWorth} heroDamage={game.heroDamage}
+    objectiveDamage={game.objectiveDamage} topObjectiveDamage={game.topObjectiveDamage} leadingStats={game.leadingStats} details={details}
     detailSource={game.kind === 'pro'
       ? {kind: 'pro', matchId: game.matchId, accountId, url: game.detailUrl, duration: game.duration, teamNames: [game.event.teamNames[0], game.event.teamNames[1]]}
       : {kind: 'ranked', match: game.match}}

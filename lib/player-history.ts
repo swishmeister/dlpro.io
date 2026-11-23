@@ -2,6 +2,8 @@ import events from './data/events.json';
 import archiveBuilds from './data/archive-builds.json';
 import ranked from './data/ranked.json';
 import type {RankedMatch, RankedSnapshot} from './ranked';
+import {getTopObjectiveDamage} from './deadlock.mjs';
+import {getMatchStatLeaders, leadingStatsFor} from './match-leaders.mjs';
 
 type ArchivedGame = typeof events[number];
 type ArchivedBuild = {healing: number | null; items: RankedMatch['build']['items']};
@@ -17,6 +19,9 @@ type HistorySummary = {
   kda: RankedMatch['kda'];
   netWorth: number | null;
   heroDamage: number | null;
+  objectiveDamage: number | null;
+  topObjectiveDamage: number | null;
+  leadingStats?: RankedMatch['leadingStats'];
   duration: number;
 };
 export type ProHistoryMatch = HistorySummary & {
@@ -42,11 +47,16 @@ for (const match of snapshot.matches) {
   histories.get(match.accountId)?.matches.push({
     kind: 'ranked', id: `ranked-${match.id}`, playedAt: match.playedAt, hero: match.hero, won: match.won,
     kda: match.kda, netWorth: match.netWorth, heroDamage: match.heroDamage, duration: match.build.duration,
+    objectiveDamage: match.objectiveDamage ?? null,
+    topObjectiveDamage: match.topObjectiveDamage ?? null,
+    leadingStats: match.leadingStats,
     match, patch: patches.get(match.patch),
   });
 }
 
 for (const game of events) {
+  const topObjectiveDamage = getTopObjectiveDamage(game.players.map(player => player.objectiveDamage));
+  const leaders = getMatchStatLeaders(game.players);
   for (const player of game.players) {
     const profile = histories.get(player.accountId) ?? {id: player.accountId, name: player.name, matches: []};
     profile.matches.push({
@@ -55,6 +65,7 @@ for (const game of events) {
       hero: {id: player.heroId, name: player.hero, image: player.image},
       won: game.winner === null ? null : game.winner === player.team,
       kda: [player.kills, player.deaths, player.assists], netWorth: player.netWorth, heroDamage: player.damage,
+      objectiveDamage: player.objectiveDamage, topObjectiveDamage, leadingStats: leadingStatsFor(player, leaders),
       duration: game.duration, slot: player.slot, mvp: player.mvp,
       build: builds[game.id]?.[player.slot],
       team: game.event.teamNames[player.team === 0 ? '0' : '1'],
