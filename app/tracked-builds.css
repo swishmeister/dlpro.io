@@ -138,8 +138,8 @@
 .ranked-trend-columns,
 .ranked-trend-row {
   display: grid;
-  grid-template-columns: minmax(105px, 1.6fr) minmax(64px, .9fr) minmax(56px, .7fr);
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 3rem 2.5rem 2.75rem;
+  gap: 5px;
   align-items: center;
 }
 .ranked-trend-columns {
@@ -147,7 +147,7 @@
   color: var(--ranked-muted);
   font-size: .72rem;
 }
-.ranked-trend-columns > span:last-child { text-align: right; }
+.ranked-trend-columns > span:nth-child(n + 3) { text-align: right; }
 
 .ranked-trend-list {
   display: grid;
@@ -167,11 +167,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.ranked-trend-hero { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.ranked-trend-hero { display: flex; align-items: center; gap: 5px; min-width: 0; }
 .ranked-trend-hero > span:last-child { min-width: 0; }
 .ranked-trend-rank { font-size: .73rem; color: #b6b7b9; min-width: .7rem; }
 .ranked-minimap-icon { display: block; flex: none; object-fit: contain; }
-.ranked-trend-hero strong { display: block; font-size: .83rem; }
+.ranked-trend-hero strong { display: block; font-size: .83rem; overflow-wrap: anywhere; }
 .ranked-trend-hero small { display: block; color: var(--ranked-muted); font-size: .68rem; margin-top: 2px; }
 .ranked-trend-presence strong { color: #d3d4d6; font-size: .82rem; }
 .ranked-trend-presence > span {
@@ -183,7 +183,9 @@
   border-radius: 4px;
 }
 .ranked-trend-presence i { display: block; height: 100%; border-radius: 4px; background: #a4a5a7; }
-.ranked-trend-win { color: #d5e8d9; font-size: .82rem; text-align: right; }
+.ranked-trend-weekly, .ranked-trend-win { font-size: .82rem; text-align: right; }
+.ranked-trend-weekly { color: #d3d4d6; }
+.ranked-trend-win { color: #d5e8d9; }
 
 .ranked-trend-method {
   margin-top: 11px;
@@ -205,10 +207,10 @@
 .ranked-heading.hero-heading .ranked-portrait { width: 65px; height: 78px; }
 .ranked-hero-stats {
   display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 9px;
   margin: 0 0 17px;
 }
-.ranked-hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ranked-hero-stats > div {
   display: flex;
   flex-direction: column-reverse;
@@ -243,6 +245,7 @@
   .ranked-heading p { font-size: .8125rem; }
   .ranked-heading.hero-heading .ranked-portrait { width: 46px; height: 59px; }
   .ranked-feed-header { align-items: flex-start; flex-direction: column; }
+  .ranked-hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ranked-hero-stats > div { padding: 8px 6px; }
   .ranked-hero-stats dt { font-size: .7rem; }
   .ranked-hero-stats dd { font-size: 1.3rem; }

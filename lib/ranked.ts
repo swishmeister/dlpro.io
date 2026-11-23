@@ -66,6 +66,9 @@ export type RankedMatch = {
   kda: [kills: number | null, deaths: number | null, assists: number | null];
   netWorth: number | null;
   heroDamage: number | null;
+  objectiveDamage?: number | null;
+  topObjectiveDamage?: number | null;
+  leadingStats?: import('./match-leaders.mjs').LeaderStat[];
   build: {
     duration: number;
     items: RankedItem[];
@@ -82,27 +85,49 @@ export type RankedSnapshot = {
   matches: RankedMatch[];
 };
 
-export type HeroTrend = {hero: RankedHero; games: number; wins: number; presence: number; winRate: number; score: number};
+export type HeroTrend = {
+  hero: RankedHero;
+  games: number;
+  wins: number;
+  presence: number;
+  weeklyPresence: number | null;
+  winRate: number;
+  score: number;
+};
 
 export function rankedInventoryAt(match: RankedMatch, time = match.build.duration) {
   return match.build.items.filter(item => item.time <= time && (!item.soldTime || item.soldTime > time));
 }
 
-export function rankHeroes(matches: RankedMatch[]): HeroTrend[] {
-  const totals = new Map<number, {hero: RankedHero; games: number; wins: number}>();
+export function rankHeroes(matches: RankedMatch[], snapshotEnd: string): HeroTrend[] {
+  const end = Date.parse(snapshotEnd);
+  const weekStart = end - 7 * 24 * 60 * 60 * 1000;
+  const totals = new Map<number, {hero: RankedHero; games: number; wins: number; weeklyGames: number}>();
+  let weeklyTotal = 0;
+
   for (const match of matches) {
-    const sample = totals.get(match.hero.id) ?? {hero: match.hero, games: 0, wins: 0};
+    const sample = totals.get(match.hero.id) ?? {hero: match.hero, games: 0, wins: 0, weeklyGames: 0};
     sample.games++;
     sample.wins += Number(match.won);
+    const playedAt = Date.parse(match.playedAt);
+    if (playedAt >= weekStart && playedAt <= end) {
+      sample.weeklyGames++;
+      weeklyTotal++;
+    }
     totals.set(match.hero.id, sample);
   }
 
   if (totals.size === 0) return [];
-  const mostPlayed = Math.max(...Array.from(totals.values(), hero => hero.games));
-  return Array.from(totals.values(), sample => {
-    const winRate = sample.wins / sample.games;
-    const presence = sample.games / matches.length;
-    return {...sample, presence, winRate, score: 80 * (sample.games / mostPlayed) + 20 * winRate};
+  const samples = [...totals.values()];
+  const mostPlayed = Math.max(...samples.map(sample => sample.games));
+  const mostPlayedThisWeek = Math.max(1, ...samples.map(sample => sample.weeklyGames));
+
+  return samples.map(({hero, games, wins, weeklyGames}) => {
+    const winRate = wins / games;
+    const presence = games / matches.length;
+    const weeklyPresence = weeklyTotal ? weeklyGames / weeklyTotal : null;
+    const score = 60 * (games / mostPlayed) + 20 * winRate + 20 * (weeklyGames / mostPlayedThisWeek);
+    return {hero, games, wins, presence, weeklyPresence, winRate, score};
   }).sort((a, b) =>
     b.score - a.score || b.games - a.games || b.winRate - a.winRate || a.hero.name.localeCompare(b.hero.name)
   );

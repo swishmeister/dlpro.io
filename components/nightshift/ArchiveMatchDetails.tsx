@@ -1,7 +1,8 @@
 'use client';
 import {useState} from 'react';
 import {ExternalLink} from 'lucide-react';
-import {inventoryAt} from '@/lib/deadlock.mjs';
+import {getTopObjectiveDamage, inventoryAt} from '@/lib/deadlock.mjs';
+import {getMatchStatLeaders, leadingStatsFor} from '@/lib/match-leaders.mjs';
 import MatchCard from './MatchCard';
 import PlayerDetailView from './PlayerDetailView';
 type M=any;type P=any;
@@ -15,6 +16,7 @@ export function PlayerDetails({match, initialSlot, onClose, onBack}: {
   const {event, duration} = match;
 
   return <PlayerDetailView
+    matchId={match.id}
     player={{...player, kda: [player.kills, player.deaths, player.assists]}}
     eyebrow={`${teamName(match, player.team)} · ${event.name} · ${event.region}`}
     subtitle={`${event.stage} · Game ${event.game || 1} · Match #${match.id}`}
@@ -26,6 +28,8 @@ export function PlayerDetails({match, initialSlot, onClose, onBack}: {
 
 export function Scoreboard({match, onPlayer}: {match: M; onPlayer: (slot: number) => void}) {
   const {event, winner, duration} = match;
+  const topObjectiveDamage = getTopObjectiveDamage(match.players.map((player: P) => player.objectiveDamage));
+  const leaders = getMatchStatLeaders(match.players);
   const playedAt = match.startTime ? new Date(match.startTime * 1000).toISOString() : undefined;
   const details = {
     kind: 'pro' as const,
@@ -47,11 +51,16 @@ export function Scoreboard({match, onPlayer}: {match: M; onPlayer: (slot: number
         <div className="match-card-list">
           {match.players.filter((player: P) => player.team === team).map((player: P) =>
             <MatchCard key={player.slot} compact
+              matchId={match.id} buildHistory={player.purchases && {
+                items: player.purchases.filter((item: {type: string}) => item.type === 'upgrade'), steps: player.abilityEvents,
+              }}
               hero={{id: player.heroId, name: player.hero, image: player.image}}
               player={player.name} accountId={player.accountId} mvp={player.mvp}
               won={winner == null ? null : winner === team} duration={duration} playedAt={playedAt}
               kda={[player.kills, player.deaths, player.assists]} netWorth={player.netWorth} heroDamage={player.damage}
-              healing={player.healing ?? null} items={player.purchases && inventoryAt(player, duration)} details={details}
+              objectiveDamage={player.objectiveDamage ?? null} topObjectiveDamage={topObjectiveDamage}
+              leadingStats={leadingStatsFor(player, leaders)} healing={player.healing ?? null}
+              items={player.purchases && inventoryAt(player, duration)} details={details}
               onOpen={() => onPlayer(player.slot)}/>)}
         </div>
       </section>)}

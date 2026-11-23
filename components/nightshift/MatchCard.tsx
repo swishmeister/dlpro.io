@@ -1,19 +1,28 @@
 'use client';
 
-import {useCallback, useEffect, useId, useRef, useState} from 'react';
+import {useCallback, useEffect, useId, useRef, useState, type CSSProperties} from 'react';
 import {ChevronDown, ChevronRight, Crown} from 'lucide-react';
+import type {BuildHistory} from '@/lib/deadlock-build-code';
 import {heroPortrait} from '@/lib/hero-portraits';
+import type {LeaderStat} from '@/lib/match-leaders.mjs';
 import type {RankedHero, RankedSkill} from '@/lib/ranked';
 import {ItemTile, type ShopItem} from './ItemTimeline';
 import InlineMatchScoreboard, {type MatchDetailSource} from './InlineMatchScoreboard';
 import PlayerNameLink from './PlayerNameLink';
+import CopyBuildButton from './CopyBuildButton';
 
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 const exact = new Intl.NumberFormat('en-US');
 const date = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', timeZone: 'America/New_York'});
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+function assignPortraitMotion(portrait: HTMLImageElement | null) {
+  if (portrait && !portrait.dataset.motion) {
+    portrait.dataset.motion = Math.random() < 0.5 ? 'slide-left' : 'slide-right';
+  }
+}
 
 type MatchCardProps = {
+  matchId: string;
   hero: RankedHero;
   player: string;
   accountId?: number | null;
@@ -24,8 +33,12 @@ type MatchCardProps = {
   kda: [number | null, number | null, number | null];
   netWorth: number | null;
   heroDamage: number | null;
+  objectiveDamage: number | null;
+  topObjectiveDamage: number | null;
+  leadingStats?: LeaderStat[];
   healing?: number | null;
   items?: ShopItem[];
+  buildHistory?: BuildHistory;
   compact?: boolean;
   detailSource?: MatchDetailSource;
   details: {kind: 'ranked'; skills: RankedSkill[]} | {kind: 'pro'; event: string; context: string; logo?: string};
@@ -59,7 +72,8 @@ function TierThreeOrder({skills}: {skills: RankedSkill[]}) {
 }
 
 export default function MatchCard({
-  hero, player, accountId, won, mvp, playedAt, duration, kda, netWorth, heroDamage, healing, items, details, onOpen,
+  matchId, hero, player, accountId, won, mvp, playedAt, duration, kda, netWorth, heroDamage, objectiveDamage, topObjectiveDamage, leadingStats,
+  healing, items, buildHistory, details, onOpen,
   detailSource, compact: compactCard = false,
 }: MatchCardProps) {
   const [expanded, setExpanded] = useState(false);
@@ -81,24 +95,36 @@ export default function MatchCard({
   const outcome = won === null ? 'unscored' : won ? 'win' : 'loss';
   const portrait = heroPortrait(hero.id, hero.image, won);
   const matchDate = playedAt && date.format(new Date(playedAt));
+  const buildSource = detailSource?.kind === 'pro' ? detailSource : detailSource?.kind === 'ranked'
+    ? {items: detailSource.match.build.items, steps: detailSource.match.build.skills}
+    : buildHistory;
+  const isLeader = (key: LeaderStat) => leadingStats?.includes(key) ??
+    (key === 'objectiveDamage' && objectiveDamage !== null && objectiveDamage > 0 && objectiveDamage === topObjectiveDamage);
+  const killsLeader = isLeader('kills');
+  const assistsLeader = isLeader('assists');
   const stats = [
     {key: 'kda', label: 'K / D / A', value: null},
-    {key: 'souls', label: 'Net worth', value: netWorth},
-    {key: 'damage', label: 'Hero damage', value: heroDamage},
+    {key: 'souls', label: 'Net worth', value: netWorth, leader: isLeader('netWorth')},
+    {key: 'damage', label: 'Hero damage', shortLabel: 'Hero dmg', value: heroDamage, leader: isLeader('damage')},
+    {
+      key: 'objective', label: 'Objective damage', shortLabel: 'Obj dmg', value: objectiveDamage,
+      leader: !expanded && isLeader('objectiveDamage'),
+    },
   ];
-  if (healing !== undefined) stats.push({key: 'healing', label: 'Healing', value: healing});
+  if (healing !== undefined) stats.push({key: 'healing', label: 'Healing', value: healing, leader: !expanded && isLeader('healing')});
 
   return <div className="match-card-group">
     <article className={`match-card${compactCard ? ' compact-match-card' : ''}`} data-kind={details.kind}
       data-outcome={outcome} data-mvp={mvp || undefined} data-expanded={expanded} onClick={detailSource ? toggleDetails : onOpen}>
+      <span className="match-card-art" aria-hidden="true">
+        {portrait.src && <img ref={assignPortraitMotion} className="match-card-portrait" src={portrait.src} alt="" loading="eager"
+          style={{'--portrait-size': portrait.scale} as CSSProperties}/>}
+      </span>
       <div className="match-card-identity">
-        <span className="match-card-art" aria-hidden="true">
-          {portrait && <img className="match-card-portrait" src={portrait} alt="" loading="lazy" decoding="async"/>}
-        </span>
         <div className="match-card-name">
           <strong><PlayerNameLink accountId={accountId} name={player} onClick={event => event.stopPropagation()}/></strong>
           <span className="match-card-hero-label">
-            {hero.name}
+            <a className="match-card-hero-link" href={`/heroes/${hero.id}`} onClick={event => event.stopPropagation()}>{hero.name}</a>
             {mvp && <span className="match-card-mvp" title="Most valuable player"><Crown size={14} aria-hidden="true"/>MVP</span>}
           </span>
         </div>
@@ -115,10 +141,14 @@ export default function MatchCard({
           </div>
           : <span className="match-card-kind">Ranked</span>)}
         <dl className="match-card-stats">
-          {stats.map(({key, label, value}) => <div key={key} className={`match-stat-${key}`}>
-            <dt>{key === 'damage' ? <abbr title={label}>Hero dmg</abbr> : label}</dt>
+          {stats.map(({key, label, shortLabel, value, leader}) => <div key={key} className={`match-stat-${key}`} data-leader={leader || undefined}>
+            <dt>{shortLabel ? <abbr title={label}>{shortLabel}</abbr> : label}</dt>
             <dd title={value == null ? undefined : exact.format(value)}>
-              {key === 'kda' ? <>{kda[0] ?? '—'} <span className="match-kda-divider">/</span> <span className="match-kda-deaths">{kda[1] ?? '—'}</span> <span className="match-kda-divider">/</span> {kda[2] ?? '—'}</>
+              {key === 'kda' ? <>
+                <span data-leader={killsLeader || undefined} title={killsLeader ? 'Match leader in kills' : undefined}>{kda[0] ?? '—'}</span>
+                {' '}<span className="match-kda-divider">/</span> {kda[1] ?? '—'} <span className="match-kda-divider">/</span>{' '}
+                <span data-leader={assistsLeader || undefined} title={assistsLeader ? 'Match leader in assists' : undefined}>{kda[2] ?? '—'}</span>
+              </>
                 : value == null ? '—' : compact.format(value)}
             </dd>
           </div>)}
@@ -140,10 +170,12 @@ export default function MatchCard({
         </button>}
         {detailSource && <button className="match-card-expand" type="button" aria-expanded={expanded} aria-controls={panelId}
           title={expanded ? 'Hide match details' : 'Show match details'}
-          aria-label={`${expanded ? 'Hide' : 'Show'} match details · ${hero.name} · match #${detailSource.kind === 'ranked' ? detailSource.match.matchId : detailSource.matchId}`}
+          aria-label={`${expanded ? 'Hide' : 'Show'} match details · ${hero.name} · match #${matchId}`}
           onClick={event => {event.stopPropagation(); toggleDetails();}}>
           <ChevronDown size={17} aria-hidden="true"/>
         </button>}
+        {hero.id > 0 && buildSource && ('url' in buildSource || buildSource.items.length > 0) && <CopyBuildButton iconOnly source={buildSource}
+          identity={{matchId, heroId: hero.id, heroName: hero.name, playerName: player}}/>}
       </div>
     </article>
     {detailSource && <div ref={panel} id={panelId} className="match-inline-scoreboard" hidden={!expanded}>

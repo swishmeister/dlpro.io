@@ -2,6 +2,7 @@ import {buildItemTimeline, wasSold} from '@/lib/item-timeline.mjs';
 import componentIds from '@/lib/data/item-components.json';
 import {items as itemCatalog} from '@/lib/data/catalog.json';
 import {ChevronRight} from 'lucide-react';
+import ItemEffectTooltip, {effectsByItem} from './ItemEffectTooltip';
 
 export type ShopItem = {
   id: number;
@@ -19,24 +20,31 @@ const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds
 const catalog: Record<string, {cost?: number | null; shop_image?: string | null; shop_image_webp?: string | null; local_image?: string | null}> = itemCatalog;
 const tiers: Record<number, string> = {800: 'I', 1600: 'II', 3200: 'III', 6400: 'IV'};
 
-export function ItemTile({item, compact = false, iconOnly = false, title}: {
+export function ItemTile({item, compact = false, iconOnly = false, title, showEffects = false}: {
   item: ShopItem;
   compact?: boolean;
   iconOnly?: boolean;
   title?: string;
+  showEffects?: boolean;
 }) {
   const sold = wasSold(item) ? ` · Sold at ${clock(item.soldTime!)}` : '';
   const definition = catalog[item.id];
   const image = definition?.local_image || definition?.shop_image_webp || definition?.shop_image || item.image;
   const tier = definition?.cost ? tiers[definition.cost] : undefined;
-  return <span className={`shop-tile ${item.slot} ${iconOnly ? 'icon-only' : compact ? 'compact' : ''}`}
-    title={title ?? `${item.name} · Bought at ${clock(item.time)}${sold}`}>
+  const effects = showEffects ? effectsByItem[item.id] : undefined;
+  const context = title ?? `Bought at ${clock(item.time)}${sold}`;
+  const tile = <span className={`shop-tile ${item.slot} ${iconOnly ? 'icon-only' : compact ? 'compact' : ''}`}
+    title={effects ? undefined : title ?? `${item.name} · ${context}`}
+    tabIndex={effects && !iconOnly ? 0 : undefined}>
     <span className="shop-art">
       {image && <img src={image} alt="" loading="lazy"/>}
       {tier && <span className="shop-tier" aria-hidden="true">{tier}</span>}
     </span>
     <span className={iconOnly ? 'sr-only' : 'shop-name'}>{item.name}</span>
   </span>;
+  return effects
+    ? <ItemEffectTooltip trigger={tile} effects={effects} name={item.name} slot={item.slot} image={image} context={context}/>
+    : tile;
 }
 
 export default function ItemTimeline({items, at, onSelect}: {
@@ -71,7 +79,7 @@ export default function ItemTimeline({items, at, onSelect}: {
               <span className="timeline-items">
                 {itemEvents.map(({item, action, label}) =>
                   <span className={`timeline-item ${action}`} key={`${action}-${item.index}`}>
-                    <ItemTile item={item} iconOnly title={`${label} at ${clock(time)}`}/>
+                    <ItemTile item={item} iconOnly showEffects title={`${label} at ${clock(time)}`}/>
                   </span>)}
               </span>
               <span className="timeline-time">{clock(time)}</span>

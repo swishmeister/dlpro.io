@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {makeRankedSnapshot, mergeRankedSnapshots, rankedQuery, trackedRoster, windowSeconds} from '../lib/ranked-collection.mjs';
+import {rankHeroes} from '../lib/ranked.ts';
 
 test('Ranked snapshot tracks each Steam account once and keeps both teammates in a shared game', () => {
   const roster = trackedRoster([
@@ -15,6 +16,7 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
   assert.equal(query.get('min_unix_timestamp'), String(end - windowSeconds));
   assert.equal(query.get('game_mode'), 'normal');
   assert.equal(query.get('match_mode'), 'ranked');
+  assert.equal(query.get('only_filtered_players'), 'false');
   assert.equal(query.get('extra_player_columns'), 'mvp_rank');
 
   const base = {
@@ -27,6 +29,7 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
     winning_team: 'Team0',
     players: [11, 22, 33].map(account_id => ({
       account_id, hero_id: 1, team: 'Team0', mvp_rank: account_id === 11 ? 1 : null,
+      final_stats: {boss_damage: account_id === 11 ? 18443 : 0},
     })),
   };
   const snapshot = makeRankedSnapshot({
@@ -47,11 +50,23 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
   assert.deepEqual(snapshot.matches.map(match => match.id), ['123-11', '123-22']);
   assert.equal(snapshot.matches[0].playedAt, snapshot.start);
   assert.deepEqual(snapshot.matches.map(match => match.mvp), [true, false]);
+  assert.deepEqual(snapshot.matches.map(match => match.objectiveDamage), [18443, 0]);
+  assert(snapshot.matches.every(match => match.topObjectiveDamage === null));
   assert(snapshot.matches.every(match => match.won && match.patch === snapshot.patches[0].id));
 
   const patchStart = Date.parse('2026-11-17T23:00:00Z') / 1000;
+  const fullRoster = [...base.players, ...Array.from({length: 9}, (_, i) => ({
+    account_id: 100 + i, hero_id: 1, team: i < 3 ? 'Team0' : 'Team1',
+    final_stats: {boss_damage: i === 8 ? 22178 : 0},
+  }))].map(player => ({
+    ...player,
+    kills: [11, 108].includes(player.account_id) ? 9 : 4,
+    assists: player.account_id === 22 ? 18 : 7,
+    net_worth: player.account_id === 108 ? 51230 : 32000,
+    final_stats: {...player.final_stats, kills: 4, player_damage: player.account_id === 11 ? 56000 : 42000, player_healing: 0},
+  }));
   const backfill = makeRankedSnapshot({
-    rows: [{...base, start_time: patchStart}, {...base, match_id: 129, start_time: patchStart - 1}],
+    rows: [{...base, start_time: patchStart, players: fullRoster}, {...base, match_id: 129, start_time: patchStart - 1}],
     roster,
     catalog: {heroes: {1: {name: 'Hero', image: ''}}, items: {}},
     patchNotes: [{title: 'Gameplay Update', pub_date: '2026-11-17T23:00:00Z'}],
@@ -61,18 +76,20 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
   assert.equal(Number(rankedQuery(roster, patchStart, end).get('min_unix_timestamp')), patchStart);
   assert.equal(backfill.start, '2026-11-17T23:00:00.000Z');
   assert.deepEqual(backfill.matches.map(match => match.id), ['123-11', '123-22']);
+  assert(backfill.matches.every(match => match.topObjectiveDamage === 22178));
+  assert.deepEqual(backfill.matches.map(match => match.leadingStats), [['kills', 'damage'], ['assists']]);
 });
 
 test('Incremental refresh retains earlier ranked games and replaces overlapping appearances', () => {
   const playedAt = '2026-11-21T00:00:00Z';
   const patch = {id: '2026-11-17T23:00:00Z', name: 'Gameplay Update'};
-  const row = {id: '123-11', matchId: '123', accountId: 11, patch: patch.id, playedAt, player: 'Old alias', won: false};
+  const row = {id: '123-11', matchId: '123', accountId: 11, patch: patch.id, playedAt, player: 'Old alias', won: false, objectiveDamage: 2048, topObjectiveDamage: 6000};
   const expired = {...row, id: '122-11', matchId: '122', playedAt: '2026-11-01T00:00:00Z'};
   const retained = {...row, id: '121-11', matchId: '121', playedAt: '2026-11-20T00:00:00Z'};
-  const newTeammate = {...row, id: '123-22', accountId: 22, won: true};
+  const newTeammate = {...row, id: '123-22', accountId: 22, won: true, objectiveDamage: 0};
   const refreshed = mergeRankedSnapshots(
     {matches: [expired, retained, row], patches: [patch]},
-    [{matches: [{...row, won: true}, newTeammate], patches: [patch]}],
+    [{matches: [{...row, won: true, objectiveDamage: null, topObjectiveDamage: null}, newTeammate], patches: [patch]}],
     {
       roster: [{id: 11, name: 'Current alias'}, {id: 22, name: 'Teammate'}],
       patchNotes: [],
@@ -86,4 +103,39 @@ test('Incremental refresh retains earlier ranked games and replaces overlapping 
     ['121-11', 'Current alias', false],
   ]);
   assert.deepEqual(refreshed.patches, [patch]);
+  assert.deepEqual(refreshed.matches.map(match => match.objectiveDamage), [2048, 0, 2048]);
+  assert(refreshed.matches.every(match => match.topObjectiveDamage === 6000));
+});
+
+test('Hero trends weight overall picks, win rate, and picks in the last seven days', () => {
+  const end = '2026-11-22T00:00:00Z';
+  const weekStart = '2026-11-15T00:00:00Z';
+  const older = '2026-11-14T23:59:59Z';
+  const heroA = {id: 1, name: 'Hero A', image: ''};
+  const heroB = {id: 2, name: 'Hero B', image: ''};
+  const heroC = {id: 3, name: 'Hero C', image: ''};
+  const matches = [
+    ...[true, true, false, false].map(won => ({hero: heroA, playedAt: older, won})),
+    {hero: heroA, playedAt: weekStart, won: false},
+    ...[true, true, false].map(won => ({hero: heroB, playedAt: end, won})),
+    {hero: heroB, playedAt: older, won: false},
+    {hero: heroC, playedAt: older, won: false},
+  ];
+
+  const [recentLeader, overallLeader, noRecentPicks] = rankHeroes(matches, end);
+  assert.equal(recentLeader.hero, heroB);
+  assert.equal(recentLeader.presence, 0.4);
+  assert.equal(recentLeader.winRate, 0.5);
+  assert.equal(recentLeader.weeklyPresence, 0.75);
+  assert.equal(recentLeader.score, 78);
+  assert.equal(overallLeader.hero, heroA);
+  assert.equal(overallLeader.weeklyPresence, 0.25);
+  assert.equal(overallLeader.score, 60 + 8 + 20 / 3);
+  assert.equal(noRecentPicks.weeklyPresence, 0);
+
+  const olderGames = matches.filter(match => match.playedAt === older);
+  const oldPatch = rankHeroes(olderGames, end);
+  assert(oldPatch.every(trend => trend.weeklyPresence === null && Number.isFinite(trend.score)));
+  assert.equal(oldPatch[0].score, 70);
+  assert.deepEqual(rankHeroes([], end), []);
 });

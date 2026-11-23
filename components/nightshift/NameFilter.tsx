@@ -7,7 +7,7 @@ import {matchesName} from '@/lib/name-search';
 export default function NameFilter({label, allLabel, choices, value, onChange}: {
   label: string;
   allLabel: string;
-  choices: {id: number; name: string}[];
+  choices: {id: number; name: string; icon?: string}[];
   value: string;
   onChange: (value: string) => void;
 }) {
@@ -16,7 +16,7 @@ export default function NameFilter({label, allLabel, choices, value, onChange}: 
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const selected = choices.find(choice => String(choice.id) === value)?.name;
-  const options = [
+  const options: {id: string; name: string; icon?: string}[] = [
     ...(!query.trim() ? [{id: '', name: allLabel}] : []),
     ...choices.filter(choice => matchesName(choice.name, query)).map(choice => ({...choice, id: String(choice.id)})),
   ];
@@ -68,7 +68,8 @@ export default function NameFilter({label, allLabel, choices, value, onChange}: 
       {options.map((option, index) => <li id={`${id}-option-${index}`} key={option.id} role="option"
         aria-selected={value === option.id} data-active={active === index}
         onMouseMove={() => setActive(index)} onMouseDown={event => event.preventDefault()} onClick={() => choose(option.id)}>
-        {option.name}
+        {option.icon && <img className="name-filter-icon" src={option.icon} alt="" width={23} height={23}/>}
+        <span>{option.name}</span>
       </li>)}
       {!options.length && <li role="presentation" className="name-filter-empty">No matches</li>}
     </ul>}

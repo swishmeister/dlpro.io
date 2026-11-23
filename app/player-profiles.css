@@ -146,7 +146,8 @@ main { max-width: 1440px; padding-top: 18px; }
   list-style: none;
 }
 .name-filter-options li { padding: 7px; font-size: .8rem; border-radius: 4px; }
-.name-filter-options [role="option"] { cursor: pointer; }
+.name-filter-options [role="option"] { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+.name-filter-icon { flex: none; object-fit: contain; }
 .name-filter-options [data-active="true"] { background: #414449; color: #fff; }
 .name-filter-empty { color: #bbbfc4; }
 
