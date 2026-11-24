@@ -1,9 +1,8 @@
-name: Refresh DLPRO match data
+name: Refresh DLPRO ranked matches
 
 on:
   schedule:
     - cron: '17 */2 * * *'
-    - cron: '47 14 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,99 +19,15 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-
-      - name: Refresh Night Shift archive
-        id: pro
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '47 14 * * *'
-        continue-on-error: true
-        env:
-          LIQUIPEDIA_CONTACT: ${{ secrets.LIQUIPEDIA_CONTACT }}
-        run: |
-          if [[ -z "$LIQUIPEDIA_CONTACT" ]]; then
-            echo "::notice::Set the LIQUIPEDIA_CONTACT secret to enable Night Shift imports."
-            exit 0
-          fi
-          node scripts/sync-liquipedia.mjs --discover
-          if ! git diff --quiet -- lib/data/registry.json; then
-            node scripts/normalize-collection.mjs
-            node --test tests/normalization.test.mjs
-          fi
-
-      - name: Restore incomplete tournament import
-        if: steps.pro.outcome == 'failure'
-        run: |
-          git restore -- lib/data public/data/matches
-          git clean -fd -- lib/data public/data/matches
-
       - name: Refresh ranked matches
         run: node scripts/sync-ranked.mjs --incremental
-
-      - name: Find data changes
-        id: changes
-        run: |
-          if [[ -n "$(git status --porcelain -- lib/data public/data/matches)" ]]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Verify match data
-        if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        run: node --test tests/*.test.mjs
-
-      - name: Install application dependencies
-        if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        run: npm ci
-
-      - name: Check that the source is current
-        if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        run: |
-          git fetch origin "$GITHUB_REF_NAME"
-          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]]; then
-            echo "::error::A newer source commit is available. Run the workflow again on the default branch."
-            exit 1
-          fi
-
-      - name: Publish to Cloudflare
-        if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
-            echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Actions secrets."
-            exit 1
-          fi
-          npm run build
-          set -o pipefail
-          upload_log=$(mktemp)
-          trap 'rm -f "$upload_log"' EXIT
-          if ! NO_COLOR=1 npm exec -- wrangler versions upload 2>&1 | tee "$upload_log"; then
-            # Wrangler prints the version ID before looking up the optional preview URL.
-            if ! grep -Fq '/workers/subdomain) failed.' "$upload_log" ||
-               ! grep -Fq 'Authentication error [code: 10000]' "$upload_log"; then
-              exit 1
-            fi
-          fi
-          version_id=$(sed -nE 's/^Worker Version ID: ([a-fA-F0-9-]+)$/\1/p' "$upload_log")
-          if [[ ! "$version_id" =~ ^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$ ]]; then
-            echo "::error::Wrangler did not return an uploaded Worker version ID."
-            exit 1
-          fi
-          npm exec -- wrangler versions deploy "${version_id}@100%" --yes
-
-      - name: Save the published data checkpoint
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- lib/data public/data/matches
-          git commit -m "Refresh DLPRO match data"
-          git push origin "HEAD:$GITHUB_REF_NAME"
-
-      - name: Report tournament import failure
-        if: steps.pro.outcome == 'failure'
-        run: |
-          echo "::error::Night Shift import failed. See the Refresh Night Shift archive step."
-          exit 1
+      - uses: ./.github/actions/publish-refresh
+        with:
+          collection: ranked
+          cloudflare_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
