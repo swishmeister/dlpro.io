@@ -4,8 +4,10 @@ import {useState} from 'react';
 import {ArrowLeft} from 'lucide-react';
 import type {HistoryMatch, PlayerHistory} from '@/lib/player-history';
 import {rankedInventoryAt} from '@/lib/ranked';
-import {tournamentLogo} from '@/lib/tournament';
+import CompetitiveMatchCard from './CompetitiveMatchCard';
 import MatchCard from './MatchCard';
+import {TeamName} from './TeamIdentity';
+import TrophyCabinet from './TrophyCabinet';
 
 const pageSize = 20;
 const filters = [
@@ -61,23 +63,15 @@ function ProfileOverview({matches}: {matches: HistoryMatch[]}) {
   </aside>;
 }
 
-function HistoryCard({game, player, accountId}: {
-  game: HistoryMatch; player: string; accountId: number;
-}) {
-  const details = game.kind === 'pro' ? {
-    kind: 'pro' as const, event: game.event.name, logo: tournamentLogo(game.event.name),
-    context: `${game.team} vs ${game.opponent} · ${game.event.stage} · Game ${game.event.game || 1}`,
-  } : {kind: 'ranked' as const, skills: game.match.build.skills};
-  return <MatchCard matchId={game.kind === 'pro' ? game.matchId : game.match.matchId}
-    hero={game.hero} player={player} won={game.won} playedAt={game.playedAt} duration={game.duration}
-    mvp={game.kind === 'pro' ? game.mvp : game.match.mvp}
+function HistoryCard({game, player}: {game: HistoryMatch; player: string}) {
+  if (game.kind !== 'ranked') return <CompetitiveMatchCard game={game} profileName={player}/>;
+  return <MatchCard matchId={game.match.matchId}
+    hero={game.hero} player={player} won={game.won} playedAt={game.playedAt} duration={game.duration} mvp={game.match.mvp}
     kda={game.kda} netWorth={game.netWorth} heroDamage={game.heroDamage}
-    objectiveDamage={game.objectiveDamage} topObjectiveDamage={game.topObjectiveDamage} leadingStats={game.leadingStats} details={details}
-    detailSource={game.kind === 'pro'
-      ? {kind: 'pro', matchId: game.matchId, accountId, url: game.detailUrl, duration: game.duration, teamNames: [game.event.teamNames[0], game.event.teamNames[1]]}
-      : {kind: 'ranked', match: game.match}}
-    healing={game.kind === 'pro' ? game.build?.healing : undefined}
-    items={game.kind === 'pro' ? game.build?.items : rankedInventoryAt(game.match)}/>;
+    objectiveDamage={game.objectiveDamage} topObjectiveDamage={game.topObjectiveDamage} leadingStats={game.leadingStats}
+    details={{kind: 'ranked', skills: game.match.build.skills}}
+    detailSource={{kind: 'ranked', match: game.match}}
+    items={rankedInventoryAt(game.match)}/>;
 }
 
 export default function PlayerProfile({player}: {player: PlayerHistory}) {
@@ -85,7 +79,7 @@ export default function PlayerProfile({player}: {player: PlayerHistory}) {
   const [limit, setLimit] = useState(pageSize);
   const {matches} = player;
   const ranked = matches.filter(match => match.kind === 'ranked');
-  const pro = matches.filter(match => match.kind === 'pro');
+  const pro = matches.filter(match => match.kind !== 'ranked');
   const favorite = heroHistory(matches)[0]?.hero;
   const filtered = {all: matches, ranked, pro};
   const games = filtered[filter];
@@ -94,9 +88,14 @@ export default function PlayerProfile({player}: {player: PlayerHistory}) {
     <section className="section-banner profile-banner">
       {favorite && <img className="profile-banner-art" src={favorite.image} alt=""/>}
       <div className="profile-banner-identity">
-        <div><p className="section-kicker">Player profile</p><h1>{player.name}</h1><p>{ranked.length} ranked · {pro.length} pro</p></div>
+        <div>
+          <h1>{player.name}</h1>
+          {player.team && <div className="profile-banner-team"><TeamName name={player.team} logo/></div>}
+          <p>{ranked.length} ranked · {pro.length} pro</p>
+        </div>
       </div>
     </section>
+    <TrophyCabinet trophies={player.trophies}/>
     <div className="profile-layout">
       <ProfileOverview matches={games}/>
       <section className="profile-history" aria-labelledby="profile-history-title">
@@ -112,7 +111,7 @@ export default function PlayerProfile({player}: {player: PlayerHistory}) {
         {games.length
           ? <ul className="profile-history-list match-card-list">
             {games.slice(0, limit).map(game => <li key={game.id}>
-              <HistoryCard game={game} player={player.name} accountId={player.id}/>
+              <HistoryCard game={game} player={player.name}/>
             </li>)}
           </ul>
           : <p className="empty-state">No {filter === 'pro' ? 'pro' : 'ranked'} matches in the downloaded history.</p>}

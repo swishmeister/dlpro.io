@@ -6,13 +6,6 @@
 .match-card-group,
 .match-card-list > li { min-width: 0; }
 
-.match-card,
-.team-scoreboards {
-  --leader-gold: #f4d49f;
-  --leader-blue: #baddf4;
-  --leader-green: #b9e2c6;
-}
-
 .match-card {
   --item-icon-size: 37px;
   --match-item-gap: 2px;
@@ -194,21 +187,15 @@
   font-variant-numeric: tabular-nums;
 }
 .match-card-stats > div { display: flex; flex-direction: column-reverse; gap: 2px; }
-.match-card-stats dt, .match-card-muted { color: #bdbfc3; font-size: .75rem; }
+.match-card-stats dt, .match-card-muted { color: #bdbfc3; font-size: .75rem; font-weight: 400; }
 .match-card-stats abbr { text-decoration: none; }
-.match-card-stats dd { margin: 0; color: #f1f2f4; font-size: .88rem; font-weight: 650; white-space: nowrap; }
-.match-card .match-card-stats > [data-leader="true"] dd,
-.match-card .match-stat-kda [data-leader="true"] { color: var(--leader-gold); }
-.match-card .match-card-stats > .match-stat-objective[data-leader="true"] dd { color: var(--leader-blue); }
-.match-card .match-card-stats > .match-stat-healing[data-leader="true"] dd { color: var(--leader-green); }
-.match-card-stats .match-stat-kda dd { font-weight: 750; }
+.match-card-stats dd { margin: 0; color: #f1f2f4; font-size: .88rem; font-weight: 700; white-space: nowrap; }
+.match-stat-number { font-weight: 700; }
+.match-stat-number[data-leader="true"] { font-size: 1.1em; }
+.match-stat-number[data-leader="true"]:is([data-metric="netWorth"], [data-metric="healing"]) { color: #88dfa8; }
+.match-stat-number[data-leader="true"][data-metric="kills"] { color: #ff8581; }
+.match-stat-number[data-leader="true"][data-metric="assists"] { color: #ffb775; }
 .match-kda-divider { color: #92979a; font-weight: 500; }
-
-.match-card .match-card-stats > :is(.match-stat-souls, .match-stat-damage)[data-leader="true"] dd,
-.match-card .match-stat-kda [data-leader="true"],
-.team-scoreboard-table td[data-leader="true"]:not([data-metric="objectiveDamage"], [data-metric="healing"]) .match-stat-leader-number {
-  text-shadow: 0 0 4px #ffcc7250;
-}
 
 .match-card[data-kind="ranked"] .match-card-info {
   --tier-icon-size: 25px;
@@ -377,18 +364,14 @@
   white-space: normal;
   font-variant-numeric: tabular-nums;
 }
-.team-scoreboard-table thead th { background: #1c1e21; color: #b3b7be; font-size: .67rem; font-weight: 650; }
+.team-scoreboard-table thead th { background: #1c1e21; color: #b3b7be; font-size: .67rem; font-weight: 400; }
 .team-scoreboard-table thead th:first-child { width: 24%; text-align: left; padding-inline-start: 9px; }
 .team-scoreboard-table thead th:last-child { width: calc(6 * var(--scoreboard-item-size) + 5 * var(--scoreboard-item-gap) + 6px); }
 .team-scoreboard-table abbr[title] { text-decoration: none; }
 .team-scoreboard-table tbody tr { background: var(--team-band); }
 .team-scoreboard-table tbody tr:nth-child(even) { background: var(--team-stripe); }
 .team-scoreboard-table tbody tr[data-selected="true"] { box-shadow: inset 3px 0 #f0ca81; background: #383533; }
-.team-scoreboard-table tbody td { font-size: .85rem; color: #ededee; font-weight: 650; }
-.team-scoreboard-table td[data-metric="deaths"] { color: #b8a4ad; font-weight: 550; }
-.team-scoreboard-table td[data-leader="true"] { color: var(--leader-gold); font-weight: 750; }
-.team-scoreboard-table td[data-metric="objectiveDamage"][data-leader="true"] { color: var(--leader-blue); }
-.team-scoreboard-table td[data-metric="healing"][data-leader="true"] { color: var(--leader-green); }
+.team-scoreboard-table tbody td { font-size: .94rem; color: #ededee; font-weight: 400; }
 .team-scoreboard-player { display: flex; align-items: center; gap: 6px; text-align: left; padding-inline-start: 4px; }
 .team-scoreboard-player > span { min-width: 0; line-height: 1.1; font-size: .79rem; overflow-wrap: anywhere; }
 .team-scoreboard-player small { display: block; color: #bfc1c7; font-size: .69rem; font-weight: 500; padding-top: 3px; }
@@ -474,6 +457,20 @@
 .match-detail-dialog .overview-heading { margin-bottom: 7px; }
 .match-detail-dialog .overview-heading .eyebrow { margin-bottom: 3px; }
 .match-detail-dialog .overview-footer { margin-top: 10px; flex-wrap: wrap; }
+.archive-scoreboard-heading h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
+.archive-scoreboard-heading .series-logo { width: 43px; height: 43px; }
+.archive-scoreboard-heading h3 > span { color: var(--muted); font-size: .8rem; font-weight: 400; }
+.archive-stat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 10px;
+  padding: 5px 10px;
+  list-style: none;
+  font-size: .76rem;
+  color: #c6c7ca;
+}
+.archive-stat-legend li + li { border-inline-start: 1px solid var(--border); padding-inline-start: 14px; }
 .archive-match-team {
   display: flex;
   align-items: center;
@@ -510,7 +507,6 @@
   max-width: none;
 }
 .compact-match-card .match-card-stats > div { display: grid; align-content: start; gap: 3px; line-height: 1.08; }
-.compact-match-card .match-card-stats dt { color: #b9bbbf; font-size: .75rem; }
 .compact-match-card .match-card-stats dd {
   grid-row: 1;
   color: #f7f8f9;
@@ -554,4 +550,19 @@
   }
   .match-detail-dialog .match-dialog-nav > button { pointer-events: auto; }
   .match-detail-dialog .overview-heading { min-height: 36px; padding-inline: 128px 48px; }
+}
+
+.match-card[data-kind="scrim"] { border-inline-start: 3px solid #688da6; }
+.match-card[data-kind="scrim"] .match-card-kind { background: #273744; color: #c1dced; }
+
+.team-scoreboard-table td[data-metric] .match-stat-number,
+.match-card-stats > :not(.match-stat-tier) dd {
+  -webkit-text-stroke: .28px #111216;
+}
+
+@media (forced-colors: active) {
+  .team-scoreboard-table td[data-metric] .match-stat-number,
+  .match-card-stats > :not(.match-stat-tier) dd {
+    -webkit-text-stroke: 0;
+  }
 }

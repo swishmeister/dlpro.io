@@ -64,9 +64,13 @@
   align-items: start;
 }
 
-.ranked-columns.hero-view {
-  grid-template-columns: minmax(0, 1fr);
-}
+.hero-player-ranking table { margin-top: 7px; }
+.hero-player-ranking :is(th, td) { padding: 7px 5px; text-align: right; white-space: nowrap; }
+.hero-player-ranking :is(th, td):nth-child(2) { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.hero-player-ranking tbody th { font-size: .82rem; letter-spacing: 0; }
+.hero-player-ranking tbody td { font-size: .8rem; }
+.hero-player-ranking tbody tr:last-child > * { border-bottom: 0; }
+.hero-player-ranking .team-ranking-note { margin-top: 8px; }
 
 .ranked-feed,
 .ranked-trends {
@@ -233,6 +237,7 @@
 
 @media (max-width: 775px) {
   .ranked-columns { grid-template-columns: minmax(0, 1fr); }
+  .hero-player-ranking { grid-row: 1; }
   .ranked-mobile-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--ranked-line); margin-bottom: 10px; }
   .ranked-mobile-tabs button { padding: 9px 11px; border-bottom: 2px solid transparent; color: var(--ranked-muted); }
   .ranked-mobile-tabs button[aria-pressed="true"] { color: var(--ranked-violet); border-color: var(--ranked-violet); }

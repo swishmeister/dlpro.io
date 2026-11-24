@@ -1,0 +1,144 @@
+.pro-archive-nav {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pro-archive-nav a {
+  padding: 9px 15px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.pro-archive-nav a:hover,
+.pro-archive-nav a[aria-current="page"] { color: var(--white); }
+.pro-archive-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+.scrim-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 270px);
+  gap: 16px;
+  padding-bottom: 36px;
+}
+
+.scrim-filters { display: flex; margin-bottom: 16px; }
+.scrim-day + .scrim-day { margin-top: 22px; }
+
+.scrim-day h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #c6c8cc;
+  font-size: .875rem;
+}
+
+.scrim-games, .scrim-rosters ul { margin: 0; padding: 0; list-style: none; }
+.scrim-games { display: grid; gap: 6px; }
+
+.scrim-game {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr) auto;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.scrim-game:hover { border-color: #55575b; background: #242527; }
+.scrim-game-meta, .scrim-side { display: grid; min-width: 0; gap: 4px; }
+.scrim-game-meta time, .scrim-side-title strong { font-size: .9rem; }
+.scrim-game-meta > span, .scrim-side small { color: var(--muted); font-size: .78rem; }
+
+.scrim-teams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.scrim-side-title, .scrim-lineup { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.scrim-lineup img { object-fit: contain; }
+.scrim-hero-fallback { font-size: .75rem; color: var(--muted); }
+.scrim-versus, .scrim-open-icon { color: var(--muted); }
+.scrim-versus { font-size: .8rem; }
+.scrim-winner {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #273c32;
+  color: #a9dfbb;
+  font-size: .75rem;
+  font-weight: 650;
+}
+
+.scrim-rosters {
+  align-self: start;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.scrim-rosters h2 { padding: 12px 14px; font-size: .95rem; }
+.scrim-rosters ul {
+  display: grid;
+  gap: 5px;
+  padding: 0 14px 12px;
+  color: #bdc0c4;
+  font-size: .85rem;
+}
+
+@media (max-width: 900px) {
+  .scrim-content { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .scrim-game { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+  .scrim-game-meta { display: flex; flex-wrap: wrap; justify-content: space-between; grid-column: 1 / -1; }
+  .scrim-teams { gap: 5px; }
+  .scrim-lineup { gap: 2px; }
+  .scrim-lineup img { width: 22px; height: 22px; }
+}
+
+.series-card, .scrim-game { position: relative; }
+.match-row-open {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
+}
+.series-card:has(.match-row-open:hover) { background: #232426; }
+.series-card .match-row-open:hover { background: transparent; }
+.team-name-link {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.team-name-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.scrim-side-title .series-logo { width: 42px; height: 42px; }
+.team-profile-heading { display: flex; align-items: center; gap: 15px; }
+.team-profile-heading .series-logo { width: 82px; height: 82px; }
+.team-profile-roster > p { padding: 0 14px 12px; }
+.team-roster-source { display: block; border-top: 1px solid var(--border); padding: 10px 14px; font-size: .8rem; }
+
+.team-history-tabs { display: flex; align-items: center; gap: 7px; margin-bottom: 14px; }
+.team-history-tabs button {
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.team-history-tabs button[aria-pressed="true"] { background: #2b2d31; color: var(--white); border-color: #55575b; }
+.team-history-tabs button span { margin-left: 4px; font-variant-numeric: tabular-nums; }

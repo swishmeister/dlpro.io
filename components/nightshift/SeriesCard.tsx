@@ -1,4 +1,6 @@
-import {ChevronRight, Clock, ExternalLink} from 'lucide-react';
+import {CalendarDays, ChevronRight, Clock, ExternalLink} from 'lucide-react';
+import {TeamLogo, TeamName} from './TeamIdentity';
+export {TeamLogo} from './TeamIdentity';
 import draftHeroes from '@/lib/data/draft-heroes.json';
 
 type PatronSide = 'amber' | 'sapphire';
@@ -40,22 +42,6 @@ export type MatchSummary = {
   };
 };
 
-const teamLogos: Record<string, string> = {
-  Cloud9: 'cloud9',
-  YFP: 'yfp',
-  'AIMERZ+': 'aimerz',
-  Leviathan: 'leviathan',
-  'Buff Enjoyers': 'buff-enjoyers',
-  Kastalia: 'kastalia',
-};
-
-export function TeamLogo({team}: {team: string}) {
-  const logo = teamLogos[team];
-  return <span className="series-logo" aria-hidden="true">
-    {logo ? <img src={`/branding/${logo}.webp`} alt="" loading="lazy"/> : team.slice(0, 2)}
-  </span>;
-}
-
 export function teamIndex(match: MatchSummary, name: string, fallback: number) {
   if (match.event.teamNames?.[0] === name) return 0;
   if (match.event.teamNames?.[1] === name) return 1;
@@ -74,6 +60,20 @@ export function getSeriesDetails(matches: MatchSummary[]) {
   return {games, teams, wins, heading, region, stage, series};
 }
 
+const eventDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric',
+});
+
+export function EventHeading({name, date, nightShift}: {name: string; date: string; nightShift: boolean}) {
+  return <div className="event-heading event-brand-heading">
+    {nightShift && <img src="/branding/night-shift-na.webp" alt=""/>}
+    <div>
+      <div className="event-date"><CalendarDays size={16}/><time dateTime={date}>{eventDate.format(new Date(`${date}T12:00:00Z`))}</time></div>
+      <h2>{name}</h2>
+    </div>
+  </div>;
+}
+
 export default function SeriesCard({matches, onOpen}: {
   matches: MatchSummary[];
   onOpen: () => void;
@@ -83,11 +83,11 @@ export default function SeriesCard({matches, onOpen}: {
 
   return <article className="series-card" aria-label={heading}>
     <button
-      className="series-toggle"
+      className="series-toggle match-row-open"
       aria-label={`${heading}, series score ${wins[0]} to ${wins[1]}, ${gameCount}`}
       aria-haspopup="dialog"
       onClick={onOpen}
-    >
+    />
       <span className="series-meta">
         <b className={`region-tag ${region.toLowerCase()}`}>{region}</b>
         <span>{stage}</span>
@@ -97,8 +97,7 @@ export default function SeriesCard({matches, onOpen}: {
       <span className="series-matchup">
         {teams.map((name, index) =>
           <span key={name} className={`series-team series-team-${index}`}>
-            <TeamLogo team={name}/>
-            <strong>{name}</strong>
+            <strong><TeamName name={name} logo/></strong>
           </span>
         )}
         <span className="series-score">
@@ -107,7 +106,6 @@ export default function SeriesCard({matches, onOpen}: {
           <strong className={wins[1] > wins[0] ? 'score-winner' : ''}>{wins[1]}</strong>
         </span>
       </span>
-    </button>
   </article>;
 }
 
@@ -137,7 +135,7 @@ export function SeriesGames({matches, onOpenGame}: {
         <p className="muted">Final team souls (net worth)</p>
       </div>
       {series && <a href={series.sourceUrl} target="_blank" rel="noreferrer">
-        Liquipedia bracket <ExternalLink size={13}/>
+        {series.sourceUrl.includes('liquipedia.net/') ? 'Liquipedia bracket' : 'Event bracket'} <ExternalLink size={13}/>
       </a>}
     </div>
     <div className="series-game-list">

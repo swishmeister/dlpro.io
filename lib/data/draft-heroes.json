@@ -1,7 +1,15 @@
 {
+  "1": {
+    "name": "Infernus",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
+  },
   "2": {
     "name": "Seven",
     "image": "/heroes/2.webp"
+  },
+  "3": {
+    "name": "Vindicta",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
   },
   "4": {
     "name": "Lady Geist",
@@ -14,6 +22,10 @@
   "7": {
     "name": "Wraith",
     "image": "/heroes/7.webp"
+  },
+  "8": {
+    "name": "McGinnis",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/engineer_card.webp"
   },
   "10": {
     "name": "Paradox",
@@ -47,6 +59,10 @@
     "name": "Grey Talon",
     "image": "/heroes/17.webp"
   },
+  "18": {
+    "name": "Mo & Krill",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+  },
   "19": {
     "name": "Shiv",
     "image": "/heroes/19.webp"
@@ -54,6 +70,10 @@
   "20": {
     "name": "Ivy",
     "image": "/heroes/20.webp"
+  },
+  "25": {
+    "name": "Warden",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
   },
   "27": {
     "name": "Yamato",
@@ -75,6 +95,14 @@
     "name": "Mirage",
     "image": "/heroes/52.webp"
   },
+  "58": {
+    "name": "Vyper",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kali_card.webp"
+  },
+  "60": {
+    "name": "Sinclair",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
+  },
   "63": {
     "name": "Mina",
     "image": "/heroes/63.webp"
@@ -87,6 +115,10 @@
     "name": "Venator",
     "image": "/heroes/65.webp"
   },
+  "66": {
+    "name": "Victor",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/frank_card.webp"
+  },
   "67": {
     "name": "Paige",
     "image": "/heroes/67.webp"
@@ -98,6 +130,10 @@
   "72": {
     "name": "Billy",
     "image": "/heroes/72.webp"
+  },
+  "76": {
+    "name": "Graves",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_card.webp"
   },
   "77": {
     "name": "Apollo",
@@ -118,6 +154,10 @@
   "81": {
     "name": "Celeste",
     "image": "/heroes/81.webp"
+  },
+  "84": {
+    "name": "Rat King",
+    "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
   },
   "85": {
     "name": "Solomon",

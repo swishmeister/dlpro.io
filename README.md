@@ -4,7 +4,7 @@ React/TypeScript and Vinext application for exploring weekly Night Shift matches
 
 ## Current collection
 
-14 verified NA/EU games from Night Shift #65 and #64, including challenger matches and finals (168 player builds). Event dates are November 18 and November 11, 2026, using the event's Eastern calendar date so matches that cross midnight UTC stay together. These dates come from event/match records rather than a hardcoded weekday. The old #29 games are retained only as regression fixtures and are not displayed.
+The pro archive covers verified tournament games played since the September 29, 2026 City Never Sleeps update. The importer discovers events through Liquipedia and loads available match telemetry through Deadlock API. It reports completed maps without published IDs, unavailable telemetry, and conflicts that need source verification.
 
 `lib/data/registry.json` uses Liquipedia's wiki API for event dates, patch, teams, bracket order, results, game IDs, VODs, and picks and bans. The registry keeps the source page and revision. Deadlock API provides the in-game telemetry, shop assets, and account IDs. The series overview adds those stats across completed games by team and Steam account.
 
@@ -30,7 +30,7 @@ Liquipedia lists #65 EU Finals Game 1 as `139876239`. The game API identifies th
 
 Use `match_info.damage_matrix`. `source_details.stat_type` and `source_name` are parallel arrays indexed by `source_details_index`. Select type 0 (ordinary damage), enemy roster slots only, and exclude aggregate `Bullet`, `Ability`, `Melee`, `Misc` entries to avoid double counting their detailed sources. Compressed target arrays omit leading zero samples: right-align with `sample_time_s`, prefixing zeros. Do not left-align or append the final value. Sum target arrays by source at each timestamp.
 
-This decoding is validated against each player's `stats[].player_damage` at **every shared timestamp**, plus final totals, for all 168 current player records. The source values are sampled cumulative data; lines between samples are visual interpolation and hover snaps to known sample times. These are not hit-by-hit replay events. Percentages use all source totals even when a line is hidden.
+The decoder checks each player's `stats[].player_damage` at every shared timestamp. When a historical replay has mismatched samples, the chart labels the discrepancy and preserves the reported values. The source values are sampled cumulative data; lines between samples are visual interpolation and hover snaps to known sample times. These are not hit-by-hit replay events. Percentages use all source totals even when a line is hidden.
 
 ### Souls
 
@@ -54,7 +54,7 @@ Assets and names are current, not historical patch snapshots. Shop/ability image
 - `scripts/sync-liquipedia.mjs`: refresh bracket and draft data for the curated archive through the Liquipedia MediaWiki API. Set `LIQUIPEDIA_CONTACT` to the project contact for the request header, or pass a saved MediaWiki revisions response as a filename to replay it offline. The sync validates lineups, outcome, and duration before writing the registry.
 - `scripts/normalize-collection.mjs`: regenerate published JSON and lightweight event summaries after sync.
 - `public/data/matches/`: normalized per-match data, loaded only when a match is opened.
-- `tests/normalization.test.mjs`: 22 checks, including all 14 current matches and old regression fixtures.
+- `tests/normalization.test.mjs`: validates recorded samples and keeps strict reconciliation checks for the original verified matches.
 
 Run `npm run dev`. Check with `node --test tests/normalization.test.mjs` and `node node_modules/typescript/bin/tsc --noEmit`. Regenerate after registry/catalog changes with `node scripts/normalize-collection.mjs`; build using `npm run build`.
 
@@ -66,23 +66,19 @@ Opening a ranked chart fetches archived timelines for that match on demand. Both
 
 ## Automatic Cloudflare updates
 
-The Cloudflare export includes the **Refresh DLPRO match data** GitHub Actions workflow. It refreshes ranked matches every two hours and checks Liquipedia for NA and EU Night Shift games daily and on manual runs. The ranked feed keeps up to 30 days and checks the last six hours again for matches the provider indexed late. The tournament archive keeps its existing games and adds completed games after game metadata agrees with the bracket. Newly discovered tournament accounts also receive up to three days of ranked history.
+The Cloudflare project has two GitHub Actions workflows. They share a deployment queue so their data changes and checkpoint commits run in order.
 
-1. Create an empty private GitHub repository and push the **contents** of the extracted `nightshift-cloudflare` folder to its default branch. Include `.github/workflows/refresh-matches.yml`. If you have Git installed, open PowerShell in that folder and replace the example URL with the URL of your new repository.
+| Workflow | Schedule | Data |
+| --- | --- | --- |
+| Refresh DLPRO ranked matches | Every two hours at minute 17 UTC | Ranked games for tracked Night Shift accounts |
+| Refresh DLPRO pro matches and scrims | Every 12 hours at 02:47 and 14:47 UTC | Official tournament games and qualifying scrims |
 
-   ```powershell
-   git init -b main
-   git add .
-   git commit -m "Set up DLPRO"
-   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-   git push -u origin main
-   ```
+1. Push both workflows, the shared action in `.github/actions/publish-refresh`, and the collection scripts to the repository's default branch.
+2. In **Settings → Secrets and variables → Actions**, confirm the existing **CLOUDFLARE_ACCOUNT_ID** and **CLOUDFLARE_API_TOKEN** secrets for the configured Worker. Set **LIQUIPEDIA_CONTACT** to the project contact for pro imports. See the [Liquipedia API terms](https://liquipedia.net/api-terms-of-use).
+3. In **Actions → Refresh DLPRO pro matches and scrims → Run workflow**, select the default branch and enable **Scan every archived tournament since City Never Sleeps** to retry the full historical scan. Leave it off for a routine refresh.
+4. Change the `schedule` cron in the matching file under `.github/workflows/` to adjust either timer. GitHub runs them while your PC is off.
 
-2. In GitHub, go to **Settings → Secrets and variables → Actions**. Add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as repository secrets. Create the token in your Cloudflare account with deployment access to the existing `nightshift-match-lab` Worker. The export targets the Worker already connected to `dlpro.io`. See [Cloudflare's GitHub Actions setup](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) and [Worker permissions](https://developers.cloudflare.com/workers/authorization/).
-3. Add `LIQUIPEDIA_CONTACT` as another repository secret using a project contact email for the Liquipedia API. The ranked schedule can run without it. See the [Liquipedia API terms](https://liquipedia.net/api-terms-of-use).
-4. On GitHub, open **Actions → Refresh DLPRO match data → Run workflow**. Verify the run succeeds and refresh [dlpro.io](https://dlpro.io). After setup GitHub runs the timer while your PC is off. Scheduled runs deploy when data changes. A manual run also lets you publish code updates.
-
-Each successful scheduled deployment saves the latest data back to the repository. Future edits should start from the latest GitHub version so they include the latest import checkpoint. Failed imports and builds are visible on the **Actions** tab. An unsuccessful ranked import leaves the prior Cloudflare deployment in service.
+The ranked feed keeps up to 30 days and checks the last six hours again for late indexing. The pro importer keeps the existing archive and adds validated games. The scrim importer checks recent custom games for at least four players from a tracked team's roster. Each successful scheduled deployment saves changed data back to GitHub. Start future updates from the latest commit. Failed imports and builds are visible in the Actions log, and a failed import keeps its prior snapshot.
 
 ## References
 

@@ -4,10 +4,12 @@ import {useState, type ReactNode} from 'react';
 import {ChevronDown, ExternalLink, X} from 'lucide-react';
 import {Tooltip} from 'radix-ui';
 import type {BuildIdentity} from '@/lib/deadlock-build-code';
+import type {LeaderStat} from '@/lib/match-leaders.mjs';
 import type {RankedTelemetry} from '@/lib/ranked';
 import AbilityGrid, {type Ability, type AbilityStep} from './AbilityGrid';
 import CopyBuildButton from './CopyBuildButton';
 import ItemTimeline, {ItemTile, type ShopItem} from './ItemTimeline';
+import MatchStatNumber from './MatchStatNumber';
 import PlayerDetailTabs, {type RankedDetailTab} from './PlayerDetailTabs';
 import PlayerNameLink from './PlayerNameLink';
 import SourceChart from './SourceChart';
@@ -27,6 +29,7 @@ type DetailPlayer = {
 type DetailViewProps = {
   matchId: string;
   player: DetailPlayer;
+  leadingStats: LeaderStat[];
   eyebrow: string;
   subtitle: ReactNode;
   duration: number;
@@ -91,7 +94,7 @@ export function BuildExplorer({build, duration, items, inventoryAt, abilities, s
 }
 
 export default function PlayerDetailView({
-  matchId, player, eyebrow, subtitle, duration, items, inventoryAt, abilities, steps, telemetry, playerSelection, onClose, onBack,
+  matchId, player, leadingStats, eyebrow, subtitle, duration, items, inventoryAt, abilities, steps, telemetry, playerSelection, onClose, onBack,
 }: DetailViewProps) {
   const [tab, setTab] = useState<RankedDetailTab>('Build & abilities');
   const [at, setAt] = useState(duration);
@@ -113,10 +116,18 @@ export default function PlayerDetailView({
     </header>
     <div className="player-toolbar">
       <div className="player-metrics">
-        <span><strong>{player.kda.map(value => value ?? '—').join(' / ')}</strong>K / D / A</span>
-        <span><strong>{formatStat(player.damage)}</strong>Hero damage</span>
+        <span><strong>
+          <MatchStatNumber metric="kills" leading={leadingStats.includes('kills')}>{player.kda[0] ?? '—'}</MatchStatNumber>
+          {' / '}{player.kda[1] ?? '—'}{' / '}
+          <MatchStatNumber metric="assists" leading={leadingStats.includes('assists')}>{player.kda[2] ?? '—'}</MatchStatNumber>
+        </strong>K / D / A</span>
+        <span><strong><MatchStatNumber metric="damage" leading={leadingStats.includes('damage')}>
+          {formatStat(player.damage)}
+        </MatchStatNumber></strong>Hero damage</span>
         <span><strong>{formatStat(telemetry?.soulsEarned ?? null)}</strong>Souls collected</span>
-        <span><strong>{formatStat(player.netWorth)}</strong>Net worth</span>
+        <span><strong><MatchStatNumber metric="netWorth" leading={leadingStats.includes('netWorth')}>
+          {formatStat(player.netWorth)}
+        </MatchStatNumber></strong>Net worth</span>
       </div>
       {playerSelection && <label className="select">
         <select aria-label="Select player" value={playerSelection.slot} onChange={event => {
