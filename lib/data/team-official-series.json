@@ -1,0 +1,8 @@
+[
+  {"id":"jamrave-1-final","event":"JAMRAVE #01","stage":"Finals","date":"2026-11-21","teams":["Leviathan","Buff Enjoyers"],"winner":"Buff Enjoyers","matches":["141442551","141475404"],"sourceUrl":"https://liquipedia.net/deadlock/JAMRAVE/1"},
+  {"id":"jamrave-1-be-kastalia","event":"JAMRAVE #01","stage":"Semifinals","date":"2026-11-21","teams":["Buff Enjoyers","Kastalia"],"winner":"Buff Enjoyers","matches":["141379015","141409040"],"sourceUrl":"https://liquipedia.net/deadlock/JAMRAVE/1"},
+  {"id":"jamrave-1-lev-whisper","event":"JAMRAVE #01","stage":"Semifinals","date":"2026-11-21","teams":["Leviathan","Lost Whisper"],"winner":"Leviathan","matches":["141318935","141341700"],"sourceUrl":"https://liquipedia.net/deadlock/JAMRAVE/1"},
+  {"id":"dlns-61-na-finals","event":"Night Shift #61","stage":"NA Finals","date":"2026-10-21","teams":["Melee Creeps","New Legacy"],"winner":"Melee Creeps","matches":["122038886","122069248"],"sourceUrl":"https://liquipedia.net/deadlock/Deadlock_Night_Shift/61/NA"},
+  {"id":"dlns-61-na-challenger","event":"Night Shift #61","stage":"NA Challenger","date":"2026-10-21","teams":["Team Serious","New Legacy"],"winner":"New Legacy","matches":["121996487"],"sourceUrl":"https://liquipedia.net/deadlock/Deadlock_Night_Shift/61/NA"},
+  {"id":"polymarket-1-semifinals","event":"Polymarket Tournament #01","stage":"Semifinals","date":"2026-11-19","teams":["AIMERZ+","Requiem"],"winner":"Requiem","matches":["140407918"],"sourceUrl":"https://www.deadfrag.com/events/polymarket-tournament"}
+]

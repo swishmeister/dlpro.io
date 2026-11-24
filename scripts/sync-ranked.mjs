@@ -13,7 +13,7 @@ if (extra.length || (option === '--patch' ? !patchId : Boolean(patchId) || (opti
 
 const read = async path => JSON.parse(await fs.readFile(path, 'utf8'));
 const [events, catalog] = await Promise.all([read('lib/data/events.json'), read('lib/data/catalog.json')]);
-const roster = trackedRoster(events);
+const roster = trackedRoster(events.filter(game => /^Night Shift #\d+$/.test(game.event.name)));
 if (!roster.length) throw new Error('No tracked accounts in the Night Shift archive.');
 
 async function get(path, retries = 3) {

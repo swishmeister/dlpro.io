@@ -1,0 +1,87 @@
+name: Publish a DLPRO data refresh
+description: Validate, deploy, and checkpoint the refreshed data
+inputs:
+  collection:
+    description: The data collection this workflow owns
+    required: true
+  cloudflare_token:
+    description: Cloudflare Worker deployment token
+    required: true
+  cloudflare_account:
+    description: Cloudflare account ID
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Find data changes
+      id: changes
+      shell: bash
+      env:
+        COLLECTION: ${{ inputs.collection }}
+      run: |
+        case "$COLLECTION" in
+          ranked) paths=(lib/data/ranked.json) ;;
+          competitive) paths=(
+            lib/data/registry.json lib/data/profiles.json lib/data/raw lib/data/events.json
+            lib/data/archive-builds.json lib/data/draft-heroes.json lib/data/scrims.json
+            lib/data/scrim-players.json lib/data/competitive-games.json public/data/matches public/data/scrims
+          ) ;;
+          *) echo "::error::Unknown data collection."; exit 1 ;;
+        esac
+        printf 'paths=%s\n' "${paths[*]}" >> "$GITHUB_OUTPUT"
+        if [[ -n "$(git status --porcelain -- "${paths[@]}")" ]]; then
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+        fi
+    - name: Verify match data
+      if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+      shell: bash
+      run: node --test tests/*.test.mjs
+    - name: Install application dependencies
+      if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+      shell: bash
+      run: npm ci
+    - name: Publish to Cloudflare
+      if: steps.changes.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+      shell: bash
+      env:
+        CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare_token }}
+        CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cloudflare_account }}
+      run: |
+        if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+          echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in Actions secrets."
+          exit 1
+        fi
+        git fetch origin "$GITHUB_REF_NAME"
+        if [[ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ]]; then
+          echo "::error::A newer commit is available. Run the workflow again on the default branch."
+          exit 1
+        fi
+        npm run build
+        set -o pipefail
+        upload_log=$(mktemp)
+        trap 'rm -f "$upload_log"' EXIT
+        if ! NO_COLOR=1 npm exec -- wrangler versions upload 2>&1 | tee "$upload_log"; then
+          # A Worker-scoped token may fail the preview URL lookup after a successful upload.
+          if ! grep -Fq '/workers/subdomain) failed.' "$upload_log" || ! grep -Fq 'Authentication error [code: 10000]' "$upload_log"; then
+            exit 1
+          fi
+        fi
+        version_id=$(sed -nE 's/^Worker Version ID: ([a-fA-F0-9-]+)$/\1/p' "$upload_log")
+        if [[ ! "$version_id" =~ ^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$ ]]; then
+          echo "::error::Wrangler did not return an uploaded Worker version ID."
+          exit 1
+        fi
+        npm exec -- wrangler versions deploy "${version_id}@100%" --yes
+    - name: Save the published data checkpoint
+      if: steps.changes.outputs.changed == 'true'
+      shell: bash
+      env:
+        PATHS: ${{ steps.changes.outputs.paths }}
+        COLLECTION: ${{ inputs.collection }}
+      run: |
+        read -r -a files <<< "$PATHS"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add -- "${files[@]}"
+        git commit -m "Refresh DLPRO $COLLECTION data"
+        git push origin "HEAD:$GITHUB_REF_NAME"

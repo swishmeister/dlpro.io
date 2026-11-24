@@ -1,0 +1,76 @@
+name: Refresh DLPRO pro matches and scrims
+
+on:
+  schedule:
+    - cron: '47 2,14 * * *'
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Scan every archived tournament since City Never Sleeps'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dlpro-match-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Refresh pro matches
+        id: pro
+        continue-on-error: true
+        env:
+          LIQUIPEDIA_CONTACT: ${{ secrets.LIQUIPEDIA_CONTACT }}
+          BACKFILL: ${{ inputs.backfill }}
+        run: |
+          if [[ -z "$LIQUIPEDIA_CONTACT" ]]; then
+            echo "::error::Set the LIQUIPEDIA_CONTACT secret to enable pro imports."
+            exit 1
+          fi
+          mode=--discover
+          if [[ "$BACKFILL" == true ]]; then mode=--backfill; fi
+          node scripts/sync-liquipedia.mjs "$mode"
+          if ! git diff --quiet -- lib/data/registry.json; then
+            node scripts/normalize-collection.mjs
+          fi
+      - name: Restore incomplete pro import
+        if: steps.pro.outcome == 'failure'
+        run: |
+          git restore -- lib/data public/data/matches
+          git clean -fd -- lib/data public/data/matches
+      - name: Refresh scrims
+        id: scrims
+        continue-on-error: true
+        run: node scripts/sync-scrims.mjs
+      - name: Restore incomplete scrim import
+        if: steps.scrims.outcome == 'failure'
+        run: |
+          git restore -- lib/data/scrims.json lib/data/scrim-players.json lib/data/competitive-games.json public/data/scrims
+          git clean -fd -- lib/data/scrims.json lib/data/scrim-players.json lib/data/competitive-games.json public/data/scrims
+      - uses: ./.github/actions/publish-refresh
+        if: steps.pro.outcome == 'success' || steps.scrims.outcome == 'success'
+        with:
+          collection: competitive
+          cloudflare_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          cloudflare_account: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Report failed imports
+        if: steps.pro.outcome == 'failure' || steps.scrims.outcome == 'failure'
+        env:
+          PRO_OUTCOME: ${{ steps.pro.outcome }}
+          SCRIM_OUTCOME: ${{ steps.scrims.outcome }}
+        run: |
+          echo "::error::Pro import: $PRO_OUTCOME. Scrim import: $SCRIM_OUTCOME. See the import steps."
+          exit 1

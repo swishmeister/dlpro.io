@@ -1,7 +1,10 @@
 import {useState} from 'react';
+import {X} from 'lucide-react';
+import Dialog from './Dialog';
+import {TeamName} from './TeamIdentity';
 import PlayerNameLink from './PlayerNameLink';
 import {
-  draftHeroCatalog, getSeriesDetails, SeriesGames, teamIndex, TeamLogo,
+  draftHeroCatalog, getSeriesDetails, SeriesGames, teamIndex,
   type MatchSummary, type SeriesPlayer,
 } from './SeriesCard';
 
@@ -50,7 +53,7 @@ function Players({games, teams}: {games: MatchSummary[]; teams: string[]}) {
       );
 
       return <section className="series-player-group" key={team}>
-        <h4><TeamLogo team={team}/>{team}</h4>
+        <h4><TeamName name={team} logo/></h4>
         <div className="scoreboard-scroll">
           <table aria-label={`${team} player totals`}>
             <thead><tr><th scope="col">Player</th><th scope="col">K / D / A</th><th scope="col">Hero damage</th><th scope="col">Heroes played</th></tr></thead>
@@ -172,7 +175,7 @@ function Draft({games, teams}: {games: MatchSummary[]; teams: string[]}) {
   </section>;
 }
 
-export default function SeriesOverview({matches, onOpenGame}: {
+function SeriesOverview({matches, onOpenGame}: {
   matches: MatchSummary[];
   onOpenGame: (match: MatchSummary) => void;
 }) {
@@ -185,9 +188,9 @@ export default function SeriesOverview({matches, onOpenGame}: {
       <p className="eyebrow">{event.name} · {region} {stage}</p>
       <h2 className="sr-only">{teams[0]} vs {teams[1]}</h2>
       <div className="series-dialog-matchup" aria-hidden="true">
-        <span><TeamLogo team={teams[0]}/>{teams[0]}</span>
+        <span><TeamName name={teams[0]} logo/></span>
         <strong>{wins[0]}<small>–</small>{wins[1]}</strong>
-        <span><TeamLogo team={teams[1]}/>{teams[1]}</span>
+        <span><TeamName name={teams[1]} logo/></span>
       </div>
       <p className="series-dialog-result">
         <span className="sr-only">Series score {wins[0]} to {wins[1]}. </span>
@@ -203,7 +206,18 @@ export default function SeriesOverview({matches, onOpenGame}: {
       <Draft games={games} teams={teams}/>
     </div>
     {series && <footer className="series-data-credit">
-      <span>Bracket and draft from <a href={series.sourceUrl} target="_blank" rel="noreferrer">Liquipedia</a> · Match stats from <a href="https://api.deadlock-api.com/docs" target="_blank" rel="noreferrer">Deadlock API</a></span>
+      <span><a href={series.sourceUrl} target="_blank" rel="noreferrer">Event bracket</a> · Match stats from <a href="https://api.deadlock-api.com/docs" target="_blank" rel="noreferrer">Deadlock API</a></span>
     </footer>}
   </>;
+}
+
+export function SeriesDialog({matches, onClose, onOpenGame}: {
+  matches: MatchSummary[];
+  onClose: () => void;
+  onOpenGame: (match: MatchSummary) => void;
+}) {
+  return <Dialog label="Series overview" className="series-dialog" onClose={onClose}>
+    <button className="icon-button series-dialog-close" aria-label="Close series" onClick={onClose}><X size={22}/></button>
+    <SeriesOverview matches={matches} onOpenGame={onOpenGame}/>
+  </Dialog>;
 }

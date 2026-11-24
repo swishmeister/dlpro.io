@@ -10,6 +10,7 @@ import {ItemTile, type ShopItem} from './ItemTimeline';
 import InlineMatchScoreboard, {type MatchDetailSource} from './InlineMatchScoreboard';
 import PlayerNameLink from './PlayerNameLink';
 import CopyBuildButton from './CopyBuildButton';
+import MatchStatNumber from './MatchStatNumber';
 
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 const exact = new Intl.NumberFormat('en-US');
@@ -41,7 +42,7 @@ type MatchCardProps = {
   buildHistory?: BuildHistory;
   compact?: boolean;
   detailSource?: MatchDetailSource;
-  details: {kind: 'ranked'; skills: RankedSkill[]} | {kind: 'pro'; event: string; context: string; logo?: string};
+  details: {kind: 'ranked'; skills: RankedSkill[]} | {kind: 'pro' | 'scrim'; event: string; context: string; logo?: string};
   onOpen?: () => void;
 };
 
@@ -102,16 +103,12 @@ export default function MatchCard({
     (key === 'objectiveDamage' && objectiveDamage !== null && objectiveDamage > 0 && objectiveDamage === topObjectiveDamage);
   const killsLeader = isLeader('kills');
   const assistsLeader = isLeader('assists');
-  const stats = [
-    {key: 'kda', label: 'K / D / A', value: null},
-    {key: 'souls', label: 'Net worth', value: netWorth, leader: isLeader('netWorth')},
-    {key: 'damage', label: 'Hero damage', shortLabel: 'Hero dmg', value: heroDamage, leader: isLeader('damage')},
-    {
-      key: 'objective', label: 'Objective damage', shortLabel: 'Obj dmg', value: objectiveDamage,
-      leader: !expanded && isLeader('objectiveDamage'),
-    },
+  const stats: {key: string; label: string; shortLabel?: string; value: number | null; metric: LeaderStat}[] = [
+    {key: 'souls', label: 'Net worth', value: netWorth, metric: 'netWorth'},
+    {key: 'damage', label: 'Hero damage', shortLabel: 'Hero dmg', value: heroDamage, metric: 'damage'},
+    {key: 'objective', label: 'Objective damage', shortLabel: 'Obj dmg', value: objectiveDamage, metric: 'objectiveDamage'},
   ];
-  if (healing !== undefined) stats.push({key: 'healing', label: 'Healing', value: healing, leader: !expanded && isLeader('healing')});
+  if (healing !== undefined) stats.push({key: 'healing', label: 'Healing', value: healing, metric: 'healing'});
 
   return <div className="match-card-group">
     <article className={`match-card${compactCard ? ' compact-match-card' : ''}`} data-kind={details.kind}
@@ -134,22 +131,27 @@ export default function MatchCard({
         </div>
       </div>
       <div className="match-card-info">
-        {!compactCard && (details.kind === 'pro'
+        {!compactCard && (details.kind !== 'ranked'
           ? <div className="match-card-event">
             {details.logo && <img src={details.logo} alt="" width={24} height={24} loading="lazy"/>}
-            <span><span className="match-card-kind">Pro match</span><strong>{details.event}</strong><small>{details.context}</small></span>
+            <span><span className="match-card-kind">{details.kind === 'scrim' ? 'Scrimmage' : 'Pro match'}</span>{details.event && <strong>{details.event}</strong>}<small>{details.context}</small></span>
           </div>
           : <span className="match-card-kind">Ranked</span>)}
         <dl className="match-card-stats">
-          {stats.map(({key, label, shortLabel, value, leader}) => <div key={key} className={`match-stat-${key}`} data-leader={leader || undefined}>
-            <dt>{shortLabel ? <abbr title={label}>{shortLabel}</abbr> : label}</dt>
-            <dd title={value == null ? undefined : exact.format(value)}>
-              {key === 'kda' ? <>
-                <span data-leader={killsLeader || undefined} title={killsLeader ? 'Match leader in kills' : undefined}>{kda[0] ?? '—'}</span>
-                {' '}<span className="match-kda-divider">/</span> {kda[1] ?? '—'} <span className="match-kda-divider">/</span>{' '}
-                <span data-leader={assistsLeader || undefined} title={assistsLeader ? 'Match leader in assists' : undefined}>{kda[2] ?? '—'}</span>
-              </>
-                : value == null ? '—' : compact.format(value)}
+          <div className="match-stat-kda">
+            <dt className={compactCard ? 'sr-only' : undefined}>K / D / A</dt>
+            <dd>
+              <MatchStatNumber metric="kills" leading={killsLeader}>{kda[0] ?? '—'}</MatchStatNumber>
+              {' '}<span className="match-kda-divider">/</span> {kda[1] ?? '—'} <span className="match-kda-divider">/</span>{' '}
+              <MatchStatNumber metric="assists" leading={assistsLeader}>{kda[2] ?? '—'}</MatchStatNumber>
+            </dd>
+          </div>
+          {stats.map(({key, label, shortLabel, value, metric}) => <div key={key} className={`match-stat-${key}`}>
+            <dt className={compactCard ? 'sr-only' : undefined}>{shortLabel ? <abbr title={label}>{shortLabel}</abbr> : label}</dt>
+            <dd>
+              <MatchStatNumber metric={metric} leading={isLeader(metric)} title={value == null ? undefined : exact.format(value)}>
+                {value == null ? '—' : compact.format(value)}
+              </MatchStatNumber>
             </dd>
           </div>)}
           {details.kind === 'ranked' && <TierThreeOrder skills={details.skills}/>}

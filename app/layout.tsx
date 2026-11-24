@@ -4,5 +4,7 @@ import './globals.css';
 import './tracked-builds.css';
 import './match-cards.css';
 import './player-profiles.css';
+import './scrims.css';
+import './team-rankings.css';
 export const metadata:Metadata={title:'DLPRO · Deadlock match stats',description:'Night Shift results, ranked builds, and match history for tracked Deadlock players.'};
 export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><SiteHeader/>{children}</body></html>}

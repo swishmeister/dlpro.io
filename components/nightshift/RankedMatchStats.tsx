@@ -20,9 +20,9 @@ const factions = ['Hidden King', 'Archmother'] as const;
 const number = new Intl.NumberFormat('en-US');
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 
-function StatValue({value, leading}: {value: number | null; leading?: boolean}) {
+function StatValue({value, leading, metric}: {value: number | null; leading?: boolean; metric?: Exclude<Metric, 'deaths'>}) {
   if (value === null) return <span aria-label="Unavailable">—</span>;
-  return <MatchStatNumber leading={leading} title={number.format(value)}>{compact.format(value)}</MatchStatNumber>;
+  return <MatchStatNumber leading={leading} metric={metric} title={number.format(value)}>{compact.format(value)}</MatchStatNumber>;
 }
 
 function teamTotal(players: RankedScoreboardPlayer[], key: Metric) {
@@ -87,10 +87,10 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
                     </span>
                   </div>
                 </th>
-                {metrics.map(({key}) => {
-                  const leader = key !== 'deaths' && leadingStats.includes(key);
-                  return <td key={key} data-metric={key} data-leader={leader}><StatValue value={player[key]} leading={leader}/></td>;
-                })}
+                {metrics.map(({key}) => <td key={key} data-metric={key}>
+                  <StatValue value={player[key]} leading={key !== 'deaths' && leadingStats.includes(key)}
+                    metric={key === 'deaths' ? undefined : key}/>
+                </td>)}
                 <td>{player.items?.length ? <div className="team-scoreboard-items">
                   {player.items.map(item => <ItemTile key={item.index} item={item} iconOnly/>)}
                 </div> : <span className="muted">—</span>}</td>

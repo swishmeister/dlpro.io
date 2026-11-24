@@ -1,0 +1,46 @@
+[
+  {"name":"AIMERZ+","slug":"aimerz","region":"NA","aliases":["Aimerz Esports","aimerz+ Esports"],"logo":"aimerz"},
+  {"name":"Buff Enjoyers","slug":"buff-enjoyers","region":"EU","logo":"buff-enjoyers"},
+  {"name":"Cloud9","slug":"cloud9","region":"NA","aliases":["C9","Melee Creeps"],"logo":"cloud9"},
+  {"name":"Kastalia","slug":"kastalia","region":"EU","logo":"kastalia"},
+  {"name":"Leviathan","slug":"leviathan","region":"EU","logo":"leviathan"},
+  {"name":"YFP","slug":"yfp","region":"NA","logo":"yfp"},
+  {
+    "name":"New Legacy","slug":"new-legacy","region":"NA","logo":"new-legacy",
+    "rosterSource":"https://liquipedia.net/deadlock/Deadlocker/Roster_Royale",
+    "roster":[
+      {"name":"eido","accountId":1676299122},
+      {"name":"dew","accountId":108710262},
+      {"name":"Parzelion","accountId":278919272},
+      {"name":"Venial","accountId":889536589},
+      {"name":"Recon"},
+      {"name":"Fishcake"}
+    ]
+  },
+  {
+    "name":"NTMR","slug":"ntmr","region":"NA","aliases":["Requiem"],"logo":"ntmr",
+    "rosterSource":"https://liquipedia.net/deadlock/Deadlock_Night_Shift/62/NA",
+    "nameSource":"https://edl.gg/news/ntmr-sign-requiem",
+    "roster":[
+      {"name":"1Worst","accountId":322867138},
+      {"name":"Bacas","accountId":1049109681},
+      {"name":"LaroKashi","accountId":1030320959},
+      {"name":"Machine","accountId":238401462},
+      {"name":"Sniper","accountId":445350335},
+      {"name":"Soyer","accountId":80488228}
+    ]
+  },
+  {
+    "name":"Lost Whisper","slug":"lost-whisper","region":"EU",
+    "rosterSource":"https://liquipedia.net/deadlock/JAMRAVE/1",
+    "nameSource":"https://www.deadfrag.com/teams/lost-whisper",
+    "roster":[
+      {"name":"arzo","accountId":124540485},
+      {"name":"cantsaymeow","accountId":112724001},
+      {"name":"IRezUmi","accountId":136898005},
+      {"name":"lorence","accountId":185598645},
+      {"name":"saintmxsm","accountId":1055638874},
+      {"name":"xenon","accountId":1080128109}
+    ]
+  }
+]

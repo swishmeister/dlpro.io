@@ -18,7 +18,9 @@ for (const event of registry) {
     [1 - winner]: event.teams.find(name => name !== event.winnerName),
   };
   const match = normalizeMatch(raw, catalog, profiles, {...event, teamNames});
-  fs.writeFileSync(`public/data/matches/${match.id}.json`, JSON.stringify(match));
+  const detailPath = `public/data/matches/${match.id}.json`;
+  if (fs.existsSync(detailPath)) match.fetchedAt = read(detailPath).fetchedAt ?? match.fetchedAt;
+  fs.writeFileSync(detailPath, JSON.stringify(match));
   finalBuilds[match.id] = Object.fromEntries(match.players.map(player => [
     player.slot, {healing: player.healing, items: inventoryAt(player, match.duration).slice(0, 12)},
   ]));
