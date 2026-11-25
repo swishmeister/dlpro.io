@@ -11685,5 +11685,515 @@
         }
       ]
     }
+  },
+  {
+    "id": "136170454",
+    "name": "Bear Pit",
+    "date": "2026-11-12",
+    "region": "International",
+    "stage": "Qualifier",
+    "game": 1,
+    "teams": [
+      "Circus Freaks",
+      "الوشق"
+    ],
+    "winnerName": "Circus Freaks",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit/Open_Qualifier",
+    "series": {
+      "id": "Deadlock AR/Bear Pit/Open Qualifier:R3M1:2026-11-12:Circus Freaks:الوشق",
+      "bestOf": 1,
+      "teams": [
+        "Circus Freaks",
+        "الوشق"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit/Open_Qualifier"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit/Open Qualifier",
+      "revision": 32634,
+      "matchId": "136170454",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Circus Freaks",
+          "side": "sapphire",
+          "picks": [
+            6,
+            67,
+            64,
+            16,
+            25,
+            4
+          ],
+          "bans": null
+        },
+        {
+          "name": "الوشق",
+          "side": "amber",
+          "picks": [
+            77,
+            12,
+            13,
+            7,
+            79,
+            50
+          ],
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "136196929",
+    "name": "Bear Pit",
+    "date": "2026-11-12",
+    "region": "International",
+    "stage": "Qualifier",
+    "game": 1,
+    "teams": [
+      "المعذره",
+      "Low Cortisol"
+    ],
+    "winnerName": "المعذره",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit/Open_Qualifier",
+    "series": {
+      "id": "Deadlock AR/Bear Pit/Open Qualifier:R3M2:2026-11-12:المعذره:Low Cortisol",
+      "bestOf": 1,
+      "teams": [
+        "المعذره",
+        "Low Cortisol"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit/Open_Qualifier"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit/Open Qualifier",
+      "revision": 32634,
+      "matchId": "136196929",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "المعذره",
+          "side": "amber",
+          "picks": null,
+          "bans": null
+        },
+        {
+          "name": "Low Cortisol",
+          "side": "sapphire",
+          "picks": [
+            81,
+            87,
+            19,
+            50,
+            1,
+            65
+          ],
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "136240848",
+    "name": "Bear Pit",
+    "date": "2026-11-12",
+    "region": "International",
+    "stage": "Qualifier",
+    "game": 1,
+    "teams": [
+      "Circus Freaks",
+      "المعذره"
+    ],
+    "winnerName": "Circus Freaks",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit/Open_Qualifier",
+    "series": {
+      "id": "Deadlock AR/Bear Pit/Open Qualifier:R4M1:2026-11-12:Circus Freaks:المعذره",
+      "bestOf": 3,
+      "teams": [
+        "Circus Freaks",
+        "المعذره"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit/Open_Qualifier"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit/Open Qualifier",
+      "revision": 32634,
+      "matchId": "136240848",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Circus Freaks",
+          "side": "sapphire",
+          "picks": [
+            88,
+            64,
+            79,
+            7,
+            15,
+            66
+          ],
+          "bans": null
+        },
+        {
+          "name": "المعذره",
+          "side": "amber",
+          "picks": null,
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "136274559",
+    "name": "Bear Pit",
+    "date": "2026-11-12",
+    "region": "International",
+    "stage": "Qualifier",
+    "game": 2,
+    "teams": [
+      "Circus Freaks",
+      "المعذره"
+    ],
+    "winnerName": "Circus Freaks",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit/Open_Qualifier",
+    "series": {
+      "id": "Deadlock AR/Bear Pit/Open Qualifier:R4M1:2026-11-12:Circus Freaks:المعذره",
+      "bestOf": 3,
+      "teams": [
+        "Circus Freaks",
+        "المعذره"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit/Open_Qualifier"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit/Open Qualifier",
+      "revision": 32634,
+      "matchId": "136274559",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Circus Freaks",
+          "side": "amber",
+          "picks": [
+            13,
+            6,
+            12,
+            1,
+            4,
+            27
+          ],
+          "bans": null
+        },
+        {
+          "name": "المعذره",
+          "side": "sapphire",
+          "picks": null,
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "137389657",
+    "name": "Bear Pit",
+    "date": "2026-11-14",
+    "region": "International",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Circus Freaks",
+      "dune ar"
+    ],
+    "winnerName": "dune ar",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit",
+    "series": {
+      "id": "Deadlock AR/Bear Pit:R1M1:2026-11-14:Circus Freaks:dune ar",
+      "bestOf": 3,
+      "teams": [
+        "Circus Freaks",
+        "dune ar"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit",
+      "revision": 32633,
+      "matchId": "137389657",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Circus Freaks",
+          "side": "amber",
+          "picks": [
+            13,
+            88,
+            18,
+            17,
+            25,
+            64
+          ],
+          "bans": null
+        },
+        {
+          "name": "dune ar",
+          "side": "sapphire",
+          "picks": [
+            11,
+            27,
+            12,
+            10,
+            31,
+            4
+          ],
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "137428906",
+    "name": "Bear Pit",
+    "date": "2026-11-14",
+    "region": "International",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Circus Freaks",
+      "dune ar"
+    ],
+    "winnerName": "Circus Freaks",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit",
+    "series": {
+      "id": "Deadlock AR/Bear Pit:R1M1:2026-11-14:Circus Freaks:dune ar",
+      "bestOf": 3,
+      "teams": [
+        "Circus Freaks",
+        "dune ar"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit",
+      "revision": 32633,
+      "matchId": "137428906",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Circus Freaks",
+          "side": "sapphire",
+          "picks": [
+            13,
+            31,
+            64,
+            7,
+            11,
+            81
+          ],
+          "bans": null
+        },
+        {
+          "name": "dune ar",
+          "side": "amber",
+          "picks": [
+            67,
+            86,
+            15,
+            6,
+            17,
+            10
+          ],
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "137459944",
+    "name": "Bear Pit",
+    "date": "2026-11-14",
+    "region": "International",
+    "stage": "Playoffs",
+    "game": 3,
+    "teams": [
+      "Circus Freaks",
+      "dune ar"
+    ],
+    "winnerName": "Circus Freaks",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit",
+    "series": {
+      "id": "Deadlock AR/Bear Pit:R1M1:2026-11-14:Circus Freaks:dune ar",
+      "bestOf": 3,
+      "teams": [
+        "Circus Freaks",
+        "dune ar"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit",
+      "revision": 32633,
+      "matchId": "137459944",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Circus Freaks",
+          "side": "amber",
+          "picks": [
+            66,
+            64,
+            7,
+            88,
+            11,
+            17
+          ],
+          "bans": null
+        },
+        {
+          "name": "dune ar",
+          "side": "sapphire",
+          "picks": [
+            67,
+            27,
+            13,
+            63,
+            80,
+            4
+          ],
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "137495447",
+    "name": "Bear Pit",
+    "date": "2026-11-14",
+    "region": "International",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Lil Bros",
+      "Circus Freaks"
+    ],
+    "winnerName": "Lil Bros",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit",
+    "series": {
+      "id": "Deadlock AR/Bear Pit:R2M1:2026-11-14:Lil Bros:Circus Freaks",
+      "bestOf": 3,
+      "teams": [
+        "Lil Bros",
+        "Circus Freaks"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit",
+      "revision": 32633,
+      "matchId": "137495447",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lil Bros",
+          "side": "amber",
+          "picks": [
+            52,
+            72,
+            88,
+            65,
+            12,
+            4
+          ],
+          "bans": null
+        },
+        {
+          "name": "Circus Freaks",
+          "side": "sapphire",
+          "picks": [
+            13,
+            64,
+            7,
+            81,
+            31,
+            15
+          ],
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "137525577",
+    "name": "Bear Pit",
+    "date": "2026-11-14",
+    "region": "International",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Lil Bros",
+      "Circus Freaks"
+    ],
+    "winnerName": "Lil Bros",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit",
+    "series": {
+      "id": "Deadlock AR/Bear Pit:R2M1:2026-11-14:Lil Bros:Circus Freaks",
+      "bestOf": 3,
+      "teams": [
+        "Lil Bros",
+        "Circus Freaks"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_AR/Bear_Pit"
+    },
+    "liquipedia": {
+      "title": "Deadlock AR/Bear Pit",
+      "revision": 32633,
+      "matchId": "137525577",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lil Bros",
+          "side": "sapphire",
+          "picks": [
+            13,
+            72,
+            2,
+            11,
+            4,
+            88
+          ],
+          "bans": null
+        },
+        {
+          "name": "Circus Freaks",
+          "side": "amber",
+          "picks": [
+            7,
+            64,
+            67,
+            31,
+            17,
+            52
+          ],
+          "bans": null
+        }
+      ]
+    }
   }
 ]

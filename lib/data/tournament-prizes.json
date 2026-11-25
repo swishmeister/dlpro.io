@@ -87,6 +87,10 @@
     "prizePoolUsd": 1000,
     "format": "online"
   },
+  "Deadlock Premier Copa America/1": {
+    "prizePoolUsd": 400,
+    "format": "online"
+  },
   "Deadlocker/Roster Royale": {
     "prizePoolUsd": 1000,
     "format": "online"
@@ -104,6 +108,10 @@
     "format": "online"
   },
   "EGB Deadlock Cup/5": {
+    "prizePoolUsd": 300,
+    "format": "online"
+  },
+  "EGB Deadlock Cup/6": {
     "prizePoolUsd": 300,
     "format": "online"
   },

@@ -339,6 +339,326 @@
   ],
   "matches": [
     {
+      "id": "143286103",
+      "startTime": 1795574363,
+      "duration": 1686,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "Cloud9",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            }
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 78,
+              "name": "Deadman Danny",
+              "image": "/heroes/78.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "143266278",
+      "startTime": 1795571751,
+      "duration": 1229,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "AIMERZ+",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 12,
+              "name": "Kelvin",
+              "image": "/heroes/12.webp"
+            },
+            {
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
+            },
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 20,
+              "name": "Ivy",
+              "image": "/heroes/20.webp"
+            },
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "143263567",
+      "startTime": 1795571386,
+      "duration": 2107,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "New Legacy",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 81,
+              "name": "Celeste",
+              "image": "/heroes/81.webp"
+            }
+          ]
+        },
+        {
+          "name": "Cloud9",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 35,
+              "name": "Viscous",
+              "image": "/heroes/35.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "143226036",
+      "startTime": 1795566255,
+      "duration": 1412,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "Cloud9",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            },
+            {
+              "id": 20,
+              "name": "Ivy",
+              "image": "/heroes/20.webp"
+            },
+            {
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            }
+          ]
+        },
+        {
+          "name": "YFP",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "142782731",
       "startTime": 1795488283,
       "duration": 1639,
