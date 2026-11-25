@@ -1,3 +1,7 @@
+import {currentTeamName} from './team-brand';
+import {primaryPlayerName} from './player-accounts';
+import {scrimSnapshot} from './scrims';
+import {official} from './pro-archive';
 import events from './data/events.json';
 import archiveBuilds from './data/archive-builds.json';
 import savedGames from './data/competitive-games.json';
@@ -9,6 +13,7 @@ type ArchivedBuild = {healing: number | null; items: RankedMatch['build']['items
 type CompetitiveEvent = {
   name: string;
   stage: string;
+  region?: string;
   game?: number;
   teamNames: Record<number, string>;
 };
@@ -29,6 +34,8 @@ export type HistorySummary = {
 
 export type CompetitiveHistoryMatch = HistorySummary & {
   kind: 'pro' | 'scrim';
+  eventTier?: string;
+  scrimRegions?: string[];
   matchId: string;
   accountId: number;
   player: string;
@@ -69,10 +76,12 @@ type CompetitiveGame = {
 
 const archiveInventory: Record<string, Record<number, ArchivedBuild | undefined> | undefined> = archiveBuilds;
 const archivedIds = new Set(events.map(game => game.id));
+const scrimsById = new Map(scrimSnapshot.matches.map(match => [match.id, match]));
+const eventTiers = new Map(official.map(match => [match.id, match.event.tier]));
 const extraGames: (CompetitiveGame & {kind: 'pro' | 'scrim'})[] = savedGames as (CompetitiveGame & {kind: 'pro' | 'scrim'})[];
 const games: (CompetitiveGame & {kind: 'pro' | 'scrim'})[] = [
   ...events.map(game => ({...game, kind: 'pro' as const})),
-  ...extraGames.filter(game => !archivedIds.has(game.id)),
+  ...extraGames.filter(game => !archivedIds.has(game.id) && (game.kind === 'pro' || scrimsById.has(game.id))),
 ];
 
 export const competitiveHistory: CompetitiveHistoryMatch[] = games.flatMap(game => {
@@ -81,8 +90,10 @@ export const competitiveHistory: CompetitiveHistoryMatch[] = games.flatMap(game 
   return game.players.flatMap(player => {
     if (!Number.isSafeInteger(player.accountId) || player.accountId <= 0) return [];
     return [{
-      kind: game.kind, id: `${game.kind}-${game.id}-${player.slot}`, matchId: game.id, event: game.event,
-      detailUrl: game.detailUrl, accountId: player.accountId, player: player.name,
+      kind: game.kind, id: `${game.kind}-${game.id}-${player.slot}`, matchId: game.id,
+      eventTier: eventTiers.get(game.id), scrimRegions: scrimsById.get(game.id)?.regions,
+      event: {...game.event, teamNames: Object.fromEntries(Object.entries(game.event.teamNames).map(([side, name]) => [side, currentTeamName(name)]))},
+      detailUrl: game.detailUrl, accountId: player.accountId, player: primaryPlayerName(player.accountId, player.name),
       playedAt: new Date(game.startTime * 1000).toISOString(),
       hero: {id: player.heroId, name: player.hero, image: player.image},
       won: game.winner === null ? null : game.winner === player.team,
@@ -90,8 +101,8 @@ export const competitiveHistory: CompetitiveHistoryMatch[] = games.flatMap(game 
       netWorth: player.netWorth, heroDamage: player.damage, objectiveDamage: player.objectiveDamage,
       topObjectiveDamage, leadingStats: leadingStatsFor(player, leaders), duration: game.duration, mvp: player.mvp,
       build: player.build ?? archiveInventory[game.id]?.[player.slot],
-      team: game.event.teamNames[player.team] ?? 'Opponents',
-      opponent: game.event.teamNames[1 - player.team] ?? 'Opponents',
+      team: currentTeamName(game.event.teamNames[player.team] ?? 'Opponents'),
+      opponent: currentTeamName(game.event.teamNames[1 - player.team] ?? 'Opponents'),
     }];
   });
 });

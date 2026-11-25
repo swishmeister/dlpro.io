@@ -1,33 +1,48 @@
 import {readFile, rename, writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
-import {proArchiveStartSeconds, proGameDate, tournamentIndex, wikiTournament} from '../lib/pro-collection.mjs';
+import {isApacEvent, proArchiveStart, proArchiveStartSeconds, proGameDate, tournamentIndex, wikiTournament} from '../lib/pro-collection.mjs';
+
+import {exactBracketMap} from '../lib/competitive-classification.mjs';
+import {createTeamIdentity} from '../lib/team-identity.mjs';
 
 const registryPath = 'lib/data/registry.json';
+const bracketsPath = 'lib/data/official-brackets.json';
+const prizesPath = 'lib/data/tournament-prizes.json';
 const readJSON = async path => JSON.parse(await readFile(path, 'utf8'));
-const [registry, catalog, directory] = await Promise.all([
+const [registry, catalog, directory, savedBrackets, scrims, review, savedPrizes] = await Promise.all([
   readJSON(registryPath), readJSON('lib/data/catalog.json'), readJSON('lib/data/team-directory.json'),
+  readJSON(bracketsPath), readJSON('lib/data/scrims.json'), readJSON('lib/data/scrim-review.json'), readJSON(prizesPath),
 ]);
 const args = process.argv.slice(2);
 const mode = args[0]?.startsWith('--') ? args.shift() : undefined;
 const snapshotPath = args[0];
-if (args.length > 1 || (mode && !['--discover', '--backfill'].includes(mode))) {
-  throw new Error('Usage: node scripts/sync-liquipedia.mjs [--discover | --backfill] [revision-response.json]');
+if (args.length > 1 || (mode && !['--discover', '--backfill', '--brackets-only'].includes(mode))) {
+  throw new Error('Usage: node scripts/sync-liquipedia.mjs [--discover | --backfill | --brackets-only] [revision-response.json]');
 }
 
 const wiki = 'https://liquipedia.net/deadlock';
-const aliases = new Map(directory.flatMap(team => [team.name, ...(team.aliases ?? [])].map(name => [name.toLowerCase(), team.name])));
-const teamName = name => aliases.get(name.toLowerCase()) ?? name;
+const {name: teamName} = createTeamIdentity(directory);
+const apacTitles = new Set(registry.filter(isApacEvent).flatMap(game => game.liquipedia?.title ? [game.liquipedia.title] : []));
+const apacFamilies = new Set([...apacTitles].flatMap(title => /^([^/]+)\/\d+$/.test(title) ? [title.split('/')[0]] : []));
+const isExcludedTitle = title => isApacEvent({title}) || apacTitles.has(title) || apacFamilies.has(title.split('/')[0]);
 // Liquipedia still lists the former Abrahams name for the squad that entered JAMRAVE as Lost Whisper.
 const seriesOverrides = {'141318935': {'Abrahams': 'Lost Whisper'}, '141341700': {'Abrahams': 'Lost Whisper'}};
 const names = new Map(Object.entries(catalog.heroes).map(([id, hero]) => [hero.name.toLowerCase(), Number(id)]));
 for (const [alias, name] of Object.entries({
-  geist: 'lady geist', harrow: 'nurse harrow', nurse: 'nurse harrow', danny: 'deadman danny', doorman: 'the doorman',
+  geist: 'lady geist', talon: 'grey talon', harrow: 'nurse harrow', nurse: 'nurse harrow', danny: 'deadman danny', doorman: 'the doorman',
   mo: 'mo & krill', 'mo and krill': 'mo & krill', moandkrill: 'mo & krill',
 })) names.set(alias, names.get(name));
 
-// Liquipedia lists an aborted lobby for this game. The replacement agrees with the draft, result and duration.
-const completedMatchIds = {'139876239': '139878037'};
+// The listed IDs refer to a replaced lobby (#65 EU) and a typo (#66 NA), respectively.
+const completedMatchIds = {'139876239': '139878037', '149790409': '142790409'};
+// The #66 EU qualifier lists the correct IDs with Games 1 and 2's durations swapped.
+const correctedDurations = {'142592828': 1889, '142617065': 2194};
+// The #59 NA qualifier repeats Game 1's side assignments for Game 2; its replay confirms the swapped sides and all twelve picks.
+const correctedSides = {'111701120': ['sapphire', 'amber']};
 const byId = new Map(registry.map(game => [game.id, game]));
+const linkedIds = new Map(registry.filter(game => game.liquipedia?.matchId)
+  .map(game => [game.liquipedia.matchId, game.id]));
+const bracketMatchId = game => completedMatchIds[game.listedId] ?? linkedIds.get(game.listedId) ?? game.listedId;
 const pagesByTitle = new Map();
 const stageParents = new Map();
 const historical = mode === '--backfill';
@@ -51,10 +66,11 @@ async function wikiJson(query) {
 
 function keepRevisions(response) {
   if (!Array.isArray(response.query?.pages)) throw new Error('Liquipedia did not return event revisions.');
-  for (const page of response.query.pages) if (!page.missing && page.revisions?.length) pagesByTitle.set(page.title, page);
+  for (const page of response.query.pages) if (!page.missing && page.revisions?.length && !isExcludedTitle(page.title)) pagesByTitle.set(page.title, page);
 }
 
 async function readRevisions(titles) {
+  titles = titles.filter(title => !isExcludedTitle(title));
   for (let index = 0; index < titles.length; index += 12) {
     keepRevisions(await wikiJson({
       action: 'query', prop: 'revisions', rvprop: 'ids|content', rvslots: 'main', redirects: '1',
@@ -78,8 +94,8 @@ if (snapshotPath) {
 } else {
   const index = await wikiJson({action: 'parse', page: 'Recent Tournament Results', prop: 'text', format: 'json', formatversion: '2'});
   if (typeof index.parse?.text !== 'string') throw new Error('Liquipedia tournament index is unavailable.');
-  const titles = new Set([...tournamentIndex(index.parse.text), ...recentEditions(58, ['NA', 'EU']), ...recentEditions(1, ['APAC']),
-    'JAMRAVE/1', '1win tourney deadlock/05', 'BUBCUP/2026/October', 'Nocturne Swim/1', 'Nocturne Swim/2',
+  const titles = new Set([...tournamentIndex(index.parse.text), ...recentEditions(58, ['NA', 'EU']),
+    'JAMRAVE/1', '1win tourney deadlock/05', 'BUBCUP/2026/October',
     'EGB Deadlock Cup/2', 'EGB Deadlock Cup/1']);
   if (historical) for (const game of registry) if (game.liquipedia?.title) titles.add(game.liquipedia.title);
   await readRevisions([...titles]);
@@ -98,20 +114,40 @@ function draftPart(fields, team, group) {
   return keys.length && ids.every(Boolean) ? ids : null;
 }
 
-function validatedEvent(candidate, metadata, archived) {
+const sideNames = ['amber', 'sapphire'];
+function bracketDuration(game) {
+  const length = game.map.get('length')?.split(':').map(Number);
+  return correctedDurations[game.listedId] ?? (length?.length === 2 && length.every(Number.isFinite)
+    ? length[0] * 60 + length[1] : undefined);
+}
+
+function listedSide(game, team) {
+  return correctedSides[game.listedId]?.[team - 1] ?? game.map.get(`team${team}side`)?.toLowerCase();
+}
+
+function mapIdentity(game) {
+  return {
+    game: game.game, winner: game.winner, listedId: game.listedId, matchId: bracketMatchId(game),
+    duration: bracketDuration(game), picks: [1, 2].map(team => draftPart(game.map, team, 'h')),
+    sides: [1, 2].map(team => {
+      const index = sideNames.indexOf(listedSide(game, team));
+      return index === -1 ? null : index;
+    }),
+  };
+}
+
+function validatedEvent(candidate, id, metadata, archived) {
   const raw = metadata.match_info;
   const {map, teams: listedTeams, winner, edition} = candidate;
-  const id = completedMatchIds[candidate.listedId] ?? candidate.listedId;
   if (!raw || String(raw.match_id) !== id || raw.players?.length !== 12 || raw.match_outcome !== 0 ||
       ![0, 1].includes(raw.winning_team) || !Number.isFinite(raw.start_time) || raw.start_time < proArchiveStartSeconds ||
       !Number.isFinite(raw.duration_s) || raw.duration_s <= 0) throw new Error('Incomplete, aborted, or out-of-range game metadata.');
   const teams = listedTeams.map(name => teamName(seriesOverrides[id]?.[name] ?? name));
   if (teams[0] === teams[1]) throw new Error('Bracket lists the same team on both sides.');
-  const sideNames = ['amber', 'sapphire'];
-  const sideFromWiki = map.get(`team${winner}side`)?.toLowerCase();
+  const sideFromWiki = listedSide(candidate, winner);
   if (sideNames.includes(sideFromWiki) && sideNames[raw.winning_team] !== sideFromWiki) throw new Error('Winning side disagrees with Liquipedia.');
-  const length = map.get('length')?.split(':').map(Number);
-  if (length?.length === 2 && length.every(Number.isFinite) && Math.abs(raw.duration_s - (length[0] * 60 + length[1])) > 2) {
+  const length = bracketDuration(candidate);
+  if (Number.isFinite(length) && Math.abs(raw.duration_s - length) > 2) {
     throw new Error('Duration disagrees with Liquipedia.');
   }
   const draftTeams = teams.map((name, index) => {
@@ -134,52 +170,100 @@ function validatedEvent(candidate, metadata, archived) {
   };
 }
 
-const candidates = new Map();
 const existingSeries = new Map();
+const incoming = [];
+const prizes = new Map(Object.entries(savedPrizes));
 for (const page of pagesByTitle.values()) {
   const parentTitle = stageParents.get(page.title) ?? page.title.replace(/\/(group stage|playoffs|results|qualifiers?)$/i, '');
   const parent = parentTitle === page.title ? undefined : pagesByTitle.get(parentTitle);
   const result = wikiTournament(page, parent);
-  if (!result.games.length && !result.missingIds) continue;
+  if (result.prize) {
+    const previous = prizes.get(result.tournamentTitle);
+    prizes.set(result.tournamentTitle, {...result.prize, format: result.prize.format ?? previous?.format});
+  }
+  if (!result.series.length) continue;
+  incoming.push(...result.series.filter(series => series.scheduled >= proArchiveStart && !isApacEvent(series)));
   coverage.sourcePages++;
   coverage.withoutIds += result.missingIds;
   for (const game of result.games) {
-    const id = completedMatchIds[game.listedId] ?? game.listedId;
-    const saved = byId.get(id);
-    if (saved?.liquipedia?.title && saved.liquipedia.title !== game.title) continue;
-    if (saved?.series?.id) existingSeries.set(game.seriesId, saved.series.id);
-    if (!saved && !mode && !snapshotPath) continue;
-    if (candidates.has(id) && !saved) {
-      const previous = candidates.get(id);
-      if (previous.title !== game.title) console.warn(`Several brackets list match ${id}. Keeping ${previous.title}.`);
-      continue;
+    const saved = byId.get(bracketMatchId(game));
+    if (saved?.series?.id && (!saved.liquipedia?.title || saved.liquipedia.title === game.title)) {
+      existingSeries.set(game.seriesId, saved.series.id);
     }
-    candidates.set(id, game);
   }
 }
 if (!coverage.sourcePages) throw new Error('Liquipedia returned no tournament brackets.');
-console.log(`Found ${candidates.size} published match IDs across ${coverage.sourcePages} source pages.`);
-coverage.publishedIds = candidates.size;
+
+const archivedIds = new Set(registry.map(game => game.id));
+const scrimCandidates = [...new Map([...scrims.matches, ...review].map(match => [match.id, match])).values()]
+  .filter(match => !archivedIds.has(match.id));
+const existingBrackets = new Map(savedBrackets.filter(series => !isApacEvent(series)).map(series => [series.id, series]));
+const recoveryCounts = new Map();
+const candidates = [];
+for (const series of incoming) {
+  const id = existingSeries.get(series.seriesId) ?? series.seriesId;
+  const correctedTeams = series.games.map(game => seriesOverrides[bracketMatchId(game)]).find(Boolean);
+  const teams = series.teams.map(name => teamName(correctedTeams?.[name] ?? name));
+  const bracket = {id, title: series.title, teams, bestOf: series.bestOf,
+    name: series.name, edition: series.edition, region: series.region, stage: series.stage, date: series.date, sourceUrl: series.sourceUrl,
+    scheduled: series.scheduled, scheduledAt: series.scheduledAt,
+    games: [], ...(series.reservedIds.length ? {reservedIds: series.reservedIds} : {})};
+  const previous = existingBrackets.get(id);
+  for (const game of series.games) {
+    const identity = mapIdentity(game);
+    const savedMap = previous?.games.find(map => map.game === identity.game);
+    if (!identity.matchId && savedMap?.verified) identity.matchId = savedMap.matchId;
+    const archive = byId.get(identity.matchId);
+    if (archive?.liquipedia?.title && archive.liquipedia.title !== game.title) continue;
+    identity.verified = Boolean(archive && (archive.liquipedia?.revision === game.revision || archive.game === game.game));
+    bracket.games.push(identity);
+    if (identity.matchId) coverage.publishedIds++;
+    if (mode === '--brackets-only' || (!mode && !snapshotPath && !archive)) continue;
+    const possible = !identity.verified
+      ? scrimCandidates.filter(match => exactBracketMap(match, bracket, identity))
+      : [];
+    if (possible.length === 1) recoveryCounts.set(possible[0].id, (recoveryCounts.get(possible[0].id) ?? 0) + 1);
+    if (archive?.liquipedia?.revision !== game.revision && (identity.matchId || possible.length === 1)) {
+      candidates.push({game, identity, suggestedId: possible.length === 1 ? possible[0].id : undefined});
+    }
+  }
+  existingBrackets.set(id, bracket);
+}
+
+console.log(`Found ${coverage.publishedIds} published match IDs across ${coverage.sourcePages} source pages.`);
 const updated = new Map();
 const newRaw = new Map();
-const pending = [...candidates].filter(([id, game]) => byId.get(id)?.liquipedia?.revision !== game.revision);
-for (let index = 0; index < pending.length; index += 4) {
-  await Promise.all(pending.slice(index, index + 4).map(async ([id, game]) => {
-    let metadata;
-    try {
-      metadata = await readJSON(`lib/data/raw/${id}.json`).catch(error => {
-        if (error.code !== 'ENOENT') throw error;
-        return gameMetadata(id);
-      });
-    } catch (error) {
-      coverage.unavailable.push({id, event: game.name, reason: error.message});
-      return;
-    }
-    try {
-      updated.set(id, validatedEvent(game, metadata, byId.get(id)));
-      if (!byId.has(id)) newRaw.set(id, metadata);
-    } catch (error) {
-      coverage.rejected.push({id, event: game.name, reason: error.message});
+async function verify(game, id) {
+  const metadata = await readJSON(`lib/data/raw/${id}.json`).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return gameMetadata(id);
+  });
+  try {
+    const event = validatedEvent(game, id, metadata, byId.get(id));
+    return {event, metadata};
+  } catch (error) {
+    error.invalidMetadata = true;
+    throw error;
+  }
+}
+for (let index = 0; index < candidates.length; index += 4) {
+  await Promise.all(candidates.slice(index, index + 4).map(async ({game, identity, suggestedId}) => {
+    const ids = new Set([identity.matchId, recoveryCounts.get(suggestedId) === 1 ? suggestedId : null]);
+    ids.delete(null);
+    ids.delete(undefined);
+    for (const id of ids) {
+      try {
+        const {event, metadata} = await verify(game, id);
+        if (updated.has(id)) continue;
+        identity.matchId = id;
+        identity.verified = true;
+        updated.set(id, event);
+        if (!byId.has(id)) newRaw.set(id, metadata);
+        return;
+      } catch (error) {
+        const failures = error.invalidMetadata ? coverage.rejected : coverage.unavailable;
+        failures.push({id, event: game.name, reason: error.message});
+      }
     }
   }));
 }
@@ -188,11 +272,13 @@ if (newRaw.size) await storeNewMatches(newRaw);
 const archive = [...registry.map(match => updated.get(match.id) ?? match), ...[...newRaw.keys()].sort((a, b) => Number(a) - Number(b)).map(id => updated.get(id))];
 const serialized = JSON.stringify(archive, null, 2) + '\n';
 if (await readFile(registryPath, 'utf8') !== serialized) await writeJSON(registryPath, serialized);
+const brackets = [...existingBrackets.values()].sort((a, b) => a.id.localeCompare(b.id));
+const bracketSnapshot = JSON.stringify(brackets) + '\n';
+if (await readFile(bracketsPath, 'utf8') !== bracketSnapshot) await writeJSON(bracketsPath, bracketSnapshot);
+const prizeSnapshot = JSON.stringify(Object.fromEntries([...prizes].sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n';
+if (await readFile(prizesPath, 'utf8') !== prizeSnapshot) await writeJSON(prizesPath, prizeSnapshot);
 console.log(`Verified ${newRaw.size} new games and updated ${updated.size - newRaw.size} saved games.`);
 console.log(JSON.stringify(coverage, null, 2));
-if (pending.length && !updated.size && coverage.unavailable.length === pending.length) {
-  throw new Error('Deadlock API metadata was unavailable for every pending game.');
-}
 
 async function gameMetadata(id) {
   for (let attempt = 0; ; attempt++) {

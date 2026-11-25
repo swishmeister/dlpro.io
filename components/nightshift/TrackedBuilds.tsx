@@ -1,23 +1,29 @@
 'use client';
 
 import {useEffect, useState, type ReactNode} from 'react';
-import {ArrowLeft, ChevronDown, TrendingUp} from 'lucide-react';
+import {ArrowDown, ArrowLeft, ArrowUp, ChevronDown, TrendingUp} from 'lucide-react';
 import type {CompetitiveHistoryMatch} from '@/lib/competitive-history';
 import CompetitiveMatchCard from './CompetitiveMatchCard';
 import MatchCard from './MatchCard';
 import NameFilter from './NameFilter';
-import PlayerNameLink from './PlayerNameLink';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
 import {rankedInventoryAt, rankHeroes, type HeroTrend, type RankedHero, type RankedMatch, type RankedSnapshot} from '@/lib/ranked';
 
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
+const count = new Intl.NumberFormat('en-US');
 const optionalPercent = (value: number | null | undefined) => value == null ? '—' : percent.format(value);
 const windowTime = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short',
 });
 const cardsPerPage = 24;
 const heroesPerPage = 10;
+const trendSortOptions = [
+  {id: 'score', label: 'Trending'},
+  {id: 'winRate', label: 'Win %'},
+  {id: 'presence', label: 'Presence'},
+] as const;
+type TrendMetric = typeof trendSortOptions[number]['id'];
 
 function BuildFeed({matches}: {matches: RankedMatch[]}) {
   if (!matches.length) return <div className="ranked-empty"><strong>No matching games</strong><p>Try a different patch or filter.</p></div>;
@@ -34,31 +40,56 @@ function BuildFeed({matches}: {matches: RankedMatch[]}) {
   </div>;
 }
 
-function HeroTrends({trends, limit, patch, onShowMore}: {
+function HeroTrends({trends, limit, patch, matchTotal, onShowMore}: {
   trends: HeroTrend[];
   limit: number;
   patch: string;
+  matchTotal: number;
   onShowMore: () => void;
 }) {
+  const [sort, setSort] = useState<{metric: TrendMetric; ascending: boolean}>({metric: 'score', ascending: false});
+  const sorted = sort.metric === 'score' ? trends : [...trends].sort((a, b) =>
+    (a[sort.metric] - b[sort.metric]) * (sort.ascending ? 1 : -1));
   const remaining = Math.min(heroesPerPage, trends.length - limit);
+  const sortBy = (metric: TrendMetric) => setSort(current => ({
+    metric, ascending: current.metric === metric && !current.ascending,
+  }));
+
   return <aside className="ranked-trends" aria-labelledby="ranked-trends-title">
     <header>
       <div className="ranked-section-icon" aria-hidden="true"><TrendingUp size={20}/></div>
-      <div><h2 id="ranked-trends-title">Hero trends</h2><p>Ranked appearances by patch</p></div>
+      <div><h2 id="ranked-trends-title">Hero trends</h2><p>{count.format(matchTotal)} ranked {matchTotal === 1 ? 'match' : 'matches'}</p></div>
+      <label className="select ranked-trend-sort">
+        <select aria-label="Sort hero trends" value={sort.metric} onChange={event => {
+          const option = trendSortOptions.find(option => option.id === event.target.value);
+          if (option) setSort({metric: option.id, ascending: false});
+        }}>
+          {trendSortOptions.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
+        </select><ChevronDown size={13} aria-hidden="true"/>
+      </label>
     </header>
-    <div className="ranked-trend-columns" aria-hidden="true"><span>Hero</span><span>Presence</span><span title="7-day presence">7d pick</span><span>Win rate</span></div>
+    <div className="ranked-trend-columns">
+      <span/>
+      {trendSortOptions.filter(option => option.id !== 'score').reverse().map(({id, label}) => {
+        const selected = sort.metric === id;
+        const Direction = selected && sort.ascending ? ArrowUp : ArrowDown;
+        return <button type="button" key={id} onClick={() => sortBy(id)} aria-controls="ranked-trend-list"
+          aria-pressed={selected} title={`Sort by ${label}, ${selected && !sort.ascending ? 'low to high' : 'high to low'}`}>
+          {label}<Direction size={12} aria-hidden="true"/>
+        </button>;
+      })}
+    </div>
     <ol className="ranked-trend-list" id="ranked-trend-list">
-      {trends.slice(0, limit).map((trend, index) => <li key={trend.hero.id}>
+      {sorted.slice(0, limit).map((trend, index) => <li key={trend.hero.id}>
         <a className="ranked-trend-row" href={`/heroes/${trend.hero.id}${patch ? `?patch=${encodeURIComponent(patch)}` : ''}`}
-          aria-label={`View ${trend.hero.name} ranked games, ${trend.games} appearances, ${percent.format(trend.presence)} presence, ${percent.format(trend.winRate)} win rate, ${trend.weeklyPresence === null ? 'no games in the 7-day window' : `${percent.format(trend.weeklyPresence)} 7-day presence`}`}>
+          aria-label={`View ${trend.hero.name} ranked games, ${trend.games} appearances, ${percent.format(trend.presence)} presence, ${percent.format(trend.winRate)} win rate`}>
           <span className="ranked-trend-hero">
             <span className="ranked-trend-rank">{index + 1}</span>
             <img className="ranked-minimap-icon" src={heroMinimapIcon(trend.hero.id, trend.hero.image)}
               width={29} height={29} alt=""/>
-            <span><strong>{trend.hero.name}</strong><small>{trend.games} {trend.games === 1 ? 'game' : 'games'}</small></span>
+            <span><strong>{trend.hero.name}</strong><small>{count.format(trend.games)} {trend.games === 1 ? 'match' : 'matches'}</small></span>
           </span>
           <span className="ranked-trend-presence"><strong>{percent.format(trend.presence)}</strong><span aria-hidden="true"><i style={{width: percent.format(trend.presence)}}/></span></span>
-          <span className="ranked-trend-weekly">{optionalPercent(trend.weeklyPresence)}</span>
           <span className="ranked-trend-win">{percent.format(trend.winRate)}</span>
         </a>
       </li>)}
@@ -69,12 +100,16 @@ function HeroTrends({trends, limit, patch, onShowMore}: {
     </button>}
     <details className="ranked-trend-method">
       <summary>How it’s ranked</summary>
-      <p>The trend score uses 60% overall presence, 20% win rate, and 20% presence in the seven days ending at the latest saved import. Pick counts are scaled to the most-played hero in each window. All three metrics follow the patch filter.</p>
+      <p>Presence is the share of tracked picks. Trending uses 60% overall presence, 20% win rate, and 20% presence in the seven days ending at the latest saved import. The trend score scales pick counts to the most-played hero in each window.</p>
     </details>
   </aside>;
 }
 
-function HeroPlayers({matches}: {matches: {accountId: number; player: string; won: boolean | null}[]}) {
+function HeroPlayers({matches, heroId, matchType}: {
+  matches: {accountId: number; player: string; won: boolean | null}[];
+  heroId: number;
+  matchType: 'ranked' | 'pro';
+}) {
   const counts = new Map<number, {name: string; games: number; scored: number; wins: number}>();
   for (const {accountId, player, won} of matches) {
     const account = primaryAccount(accountId);
@@ -91,7 +126,9 @@ function HeroPlayers({matches}: {matches: {accountId: number; player: string; wo
     {players.length ? <table aria-label="Players ranked by games on this hero">
       <thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col">Games</th><th scope="col">Win rate</th></tr></thead>
       <tbody>{players.map(([accountId, {name, games, wins, scored}], index) => <tr key={accountId}>
-        <td>{index + 1}</td><th scope="row"><PlayerNameLink accountId={accountId} name={name}/></th>
+        <td>{index + 1}</td><th scope="row">
+          <a className="player-profile-link" href={`/players/${accountId}?hero=${heroId}&type=${matchType}`}>{name}</a>
+        </th>
         <td>{games}</td><td>{scored > 0 ? percent.format(wins / scored) : '—'}</td>
       </tr>)}</tbody>
     </table> : <p className="team-ranking-note">No tracked games for this selection.</p>}
@@ -157,7 +194,7 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
     <div className={`ranked-columns ${hero ? 'hero-view' : ''}`}>
       <section className="ranked-feed" aria-labelledby="ranked-feed-title">
         <header className="ranked-feed-header">
-          <div><h2 id="ranked-feed-title">Match results</h2><p>{visibleMatches.length} {visibleMatches.length === 1 ? 'appearance' : 'appearances'} · newest first</p></div>
+          <h2 id="ranked-feed-title">Match results</h2>
           {!hero && <div className="ranked-filters">
             <NameFilter label="Player" allLabel="All players" choices={roster} value={player}
               onChange={value => {setPlayer(value); setLimit(cardsPerPage);}}/>
@@ -171,7 +208,8 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
           Show more matches · {visibleMatches.length - limit} remaining
         </button>}
       </section>
-      {hero ? <HeroPlayers matches={visibleMatches}/> : <HeroTrends trends={trends} limit={trendLimit} patch={patch}
+      {hero ? <HeroPlayers matches={visibleMatches} heroId={hero.id} matchType="ranked"/> : <HeroTrends trends={trends}
+        limit={trendLimit} patch={patch} matchTotal={new Set(patchMatches.map(match => match.matchId)).size}
         onShowMore={() => setTrendLimit(current => current + heroesPerPage)}/>}
     </div>
   </section>;
@@ -183,6 +221,14 @@ function ProHeroFeed({hero, matches, matchTypeFilter}: {
   matchTypeFilter: ReactNode;
 }) {
   const [limit, setLimit] = useState(cardsPerPage);
+  const [player, setPlayer] = useState('');
+  const players = new Map<number, string>();
+  for (const {accountId, player: name} of matches) {
+    const account = primaryAccount(accountId);
+    if (!players.has(account)) players.set(account, primaryPlayerName(accountId, name));
+  }
+  const choices = [...players].map(([id, name]) => ({id, name})).sort((a, b) => a.name.localeCompare(b.name));
+  const visibleMatches = player ? matches.filter(match => String(primaryAccount(match.accountId)) === player) : matches;
   return <section className="ranked-workspace">
     <a className="ranked-back secondary" href="/ranked"><ArrowLeft size={16} aria-hidden="true"/>All tracked builds</a>
     <header className="ranked-heading hero-heading">
@@ -194,18 +240,22 @@ function ProHeroFeed({hero, matches, matchTypeFilter}: {
     <div className="ranked-columns hero-view">
     <section className="ranked-feed" aria-labelledby="hero-pro-results">
       <header className="ranked-feed-header">
-        <div><h2 id="hero-pro-results">Match results</h2><p>{matches.length} {matches.length === 1 ? 'appearance' : 'appearances'} · newest first</p></div>
-        {matchTypeFilter}
+        <h2 id="hero-pro-results">Match results</h2>
+        <div className="ranked-filters">
+          <NameFilter label="Pro player" allLabel="All pro players" choices={choices} value={player}
+            onChange={value => {setPlayer(value); setLimit(cardsPerPage);}}/>
+          {matchTypeFilter}
+        </div>
       </header>
-      {matches.length > 0
+      {visibleMatches.length > 0
         ? <div className="ranked-game-list match-card-list">
-          {matches.slice(0, limit).map(match => <CompetitiveMatchCard key={match.id} game={match}/>)}
+          {visibleMatches.slice(0, limit).map(match => <CompetitiveMatchCard key={match.id} game={match}/>)}
         </div>
         : <div className="ranked-empty"><strong>No pro matches in the archive yet</strong></div>}
-      {matches.length > limit && <button type="button" className="secondary ranked-more-button"
-        onClick={() => setLimit(current => current + cardsPerPage)}>Show more matches · {matches.length - limit} remaining</button>}
+      {visibleMatches.length > limit && <button type="button" className="secondary ranked-more-button"
+        onClick={() => setLimit(current => current + cardsPerPage)}>Show more matches · {visibleMatches.length - limit} remaining</button>}
     </section>
-    <HeroPlayers matches={matches}/>
+    <HeroPlayers matches={matches} heroId={hero.id} matchType="pro"/>
     </div>
   </section>;
 }

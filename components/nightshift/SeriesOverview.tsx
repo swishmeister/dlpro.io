@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {X} from 'lucide-react';
+import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
 import Dialog from './Dialog';
 import {TeamName} from './TeamIdentity';
 import PlayerNameLink from './PlayerNameLink';
@@ -42,14 +43,14 @@ function Players({games, teams}: {games: MatchSummary[]; teams: string[]}) {
       const grouped = new Map<string, SeriesPlayer[]>();
       for (const roster of teamGames(games, team, index)) {
         for (const player of roster) {
-          const key = player.accountId ? String(player.accountId) : player.name;
+          const key = player.accountId ? String(primaryAccount(player.accountId)) : player.name;
           const entries = grouped.get(key) ?? [];
           entries.push(player);
           grouped.set(key, entries);
         }
       }
-      const rows = Array.from(grouped.values()).sort((a, b) =>
-        a[0].name.localeCompare(b[0].name)
+      const rows = [...grouped.entries()].sort(([, [a]], [, [b]]) =>
+        primaryPlayerName(a.accountId, a.name).localeCompare(primaryPlayerName(b.accountId, b.name))
       );
 
       return <section className="series-player-group" key={team}>
@@ -57,10 +58,10 @@ function Players({games, teams}: {games: MatchSummary[]; teams: string[]}) {
         <div className="scoreboard-scroll">
           <table aria-label={`${team} player totals`}>
             <thead><tr><th scope="col">Player</th><th scope="col">K / D / A</th><th scope="col">Hero damage</th><th scope="col">Heroes played</th></tr></thead>
-            <tbody>{rows.map(entries => {
+            <tbody>{rows.map(([key, entries]) => {
               const player = entries[0];
               const heroes = [...new Map(entries.map(entry => [entry.hero, entry])).values()];
-              return <tr key={player.accountId || player.name}>
+              return <tr key={key}>
                 <th scope="row"><PlayerNameLink accountId={player.accountId} name={player.name}/></th>
                 <td className="kda">{(['kills', 'deaths', 'assists'] as const).map(stat => value(statTotal(entries, stat))).join(' / ')}</td>
                 <td>{value(statTotal(entries, 'damage'), compact)}</td>
@@ -179,7 +180,7 @@ function SeriesOverview({matches, onOpenGame}: {
   matches: MatchSummary[];
   onOpenGame: (match: MatchSummary) => void;
 }) {
-  const {games, teams, wins, region, stage, series} = getSeriesDetails(matches);
+  const {games, teams, wins, region, stage, series, missingGames} = getSeriesDetails(matches);
   const event = games[0].event;
   const totalDuration = games.reduce((seconds, game) => seconds + game.duration, 0);
 
@@ -195,8 +196,10 @@ function SeriesOverview({matches, onOpenGame}: {
       <p className="series-dialog-result">
         <span className="sr-only">Series score {wins[0]} to {wins[1]}. </span>
         {series && <span>Best of {series.bestOf}</span>}
-        <span>{games.length} {games.length === 1 ? 'game' : 'games'}</span>
-        <span>{durationLabel(totalDuration)} played</span>
+        <span>{missingGames
+          ? `${games.length} of ${games.length + missingGames} games archived`
+          : `${games.length} ${games.length === 1 ? 'game' : 'games'}`}</span>
+        {!missingGames && <span>{durationLabel(totalDuration)} played</span>}
         {event.liquipedia?.patch && <span>Patch {event.liquipedia.patch}</span>}
       </p>
     </header>

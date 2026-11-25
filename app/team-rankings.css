@@ -151,7 +151,8 @@
 }
 .trophy-host-logo { width: 31px; height: 31px; flex: none; object-fit: contain; }
 .team-trophies li a:hover { border-color: #8b6531; }
-.team-trophies li a span { display: grid; gap: 1px; line-height: 1.2; }
+.trophy-details { display: grid; gap: 3px; min-width: 0; line-height: 1.2; }
+.trophy-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
 .team-trophies strong { color: #f3e2c4; font-size: .78rem; }
 .team-trophies time { color: var(--muted); font-size: .72rem; }
 @media (max-width: 580px) {

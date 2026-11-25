@@ -1,5 +1,6 @@
 import {CalendarDays, ChevronRight, Clock, ExternalLink} from 'lucide-react';
 import {TeamLogo, TeamName} from './TeamIdentity';
+import {EventTierBadge} from './ArchiveBadges';
 export {TeamLogo} from './TeamIdentity';
 import draftHeroes from '@/lib/data/draft-heroes.json';
 
@@ -32,11 +33,12 @@ export type MatchSummary = {
   players: SeriesPlayer[];
   event: {
     name: string;
+    tier?: string;
     region: string;
     stage: string;
     game?: number;
     teamNames?: Record<number, string>;
-    series?: {id: string; teams: string[]; bestOf: number; sourceUrl: string};
+    series?: {id: string; teams: string[]; bestOf: number; sourceUrl: string; recordedResult?: {wins: number[]; games: number}};
     liquipedia?: {revision: number; patch?: string; vod?: string};
     draft?: {teams: DraftTeam[]};
   };
@@ -53,33 +55,37 @@ export function getSeriesDetails(matches: MatchSummary[]) {
   const first = games[0];
   const {region, stage, series, teamNames} = first.event;
   const teams = series?.teams ?? [teamNames?.[0] ?? 'The Amber Hand', teamNames?.[1] ?? 'The Sapphire Flame'];
-  const wins = teams.map((name, index) =>
+  const missingGames = Math.max(0, (series?.recordedResult?.games ?? 0) - games.length);
+  const wins = missingGames && series?.recordedResult ? series.recordedResult.wins : teams.map((name, index) =>
     games.filter(game => game.winner === teamIndex(game, name, index)).length
   );
   const heading = `${teams[0]} vs ${teams[1]} · ${region} ${stage}`;
-  return {games, teams, wins, heading, region, stage, series};
+  return {games, teams, wins, heading, region, stage, series, missingGames};
 }
 
 const eventDate = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric',
 });
 
-export function EventHeading({name, date, nightShift}: {name: string; date: string; nightShift: boolean}) {
+export function EventHeading({name, date, nightShift, tier}: {name: string; date: string; nightShift: boolean; tier?: string}) {
   return <div className="event-heading event-brand-heading">
     {nightShift && <img src="/branding/night-shift-na.webp" alt=""/>}
     <div>
       <div className="event-date"><CalendarDays size={16}/><time dateTime={date}>{eventDate.format(new Date(`${date}T12:00:00Z`))}</time></div>
-      <h2>{name}</h2>
+      <div className="event-heading-title"><h2>{name}</h2><EventTierBadge tier={tier}/></div>
     </div>
   </div>;
 }
 
-export default function SeriesCard({matches, onOpen}: {
+export default function SeriesCard({matches, onOpen, showEvent = false}: {
   matches: MatchSummary[];
   onOpen: () => void;
+  showEvent?: boolean;
 }) {
-  const {games, teams, wins, heading, region, stage, series} = getSeriesDetails(matches);
-  const gameCount = `${games.length} ${games.length === 1 ? 'game' : 'games'}`;
+  const {games, teams, wins, heading, region, stage, series, missingGames} = getSeriesDetails(matches);
+  const gameCount = missingGames
+    ? `${games.length} of ${games.length + missingGames} games archived`
+    : `${games.length} ${games.length === 1 ? 'game' : 'games'}`;
 
   return <article className="series-card" aria-label={heading}>
     <button
@@ -90,6 +96,7 @@ export default function SeriesCard({matches, onOpen}: {
     />
       <span className="series-meta">
         <b className={`region-tag ${region.toLowerCase()}`}>{region}</b>
+        {showEvent && <><span className="series-event-name">{games[0].event.name}</span><EventTierBadge tier={games[0].event.tier}/></>}
         <span>{stage}</span>
         {series && <span className="series-format">Best of {series.bestOf}</span>}
         <span className="series-game-count">{gameCount}<ChevronRight size={17}/></span>

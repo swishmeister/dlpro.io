@@ -1,17 +1,19 @@
-import scrims from './data/scrims.json';
+import {scrimSnapshot as scrims} from './scrims';
 import {official, type OfficialMatch} from './pro-archive';
 import type {ScrimMatch} from './scrims';
-import {getScrimStandings, nightShiftStandings, teamRegion} from './night-shift-standings';
+import {getScrimStandings, nightShiftStandings} from './night-shift-standings';
+import {teamRegion} from './team-region';
 import {teamBrand, teamDirectory, teamSlug} from './team-brand';
 import {currentRoster} from './team-rosters';
+import {rosterNationality, type PlayerNationality} from './player-nationality';
 import {teamTrophies, type Trophy} from './trophies';
 
-type OfficialEvent = {name: string; date: string; series: {id: string; matches: OfficialMatch[]}[]};
-type TeamRank = {region: string; place: number; rating: number};
+type OfficialEvent = {name: string; date: string; tier?: string; series: {id: string; matches: OfficialMatch[]}[]};
+type TeamRank = {region: string; place: number | null; rating: number};
 
 export type TeamHistory = {
   name: string;
-  roster: {name: string; accountId?: number}[];
+  roster: {name: string; accountId?: number; nationality?: PlayerNationality}[];
   rosterSource?: string;
   region?: string;
   proRank: TeamRank | null;
@@ -28,9 +30,14 @@ const teamNames = new Map([
 ].map(name => [teamSlug(name), teamBrand(name)?.name ?? name]));
 
 function rankFor(standings: typeof nightShiftStandings | ReturnType<typeof getScrimStandings>, slug: string) {
-  for (const {region, teams} of standings) {
+  for (const standing of standings) {
+    const {region, teams} = standing;
     const index = teams.findIndex(team => teamSlug(team.name) === slug);
     if (index !== -1) return {region, place: index + 1, rating: teams[index].rating};
+    if ('provisional' in standing) {
+      const team = standing.provisional.find(team => teamSlug(team.name) === slug);
+      if (team) return {region, place: null, rating: team.rating};
+    }
   }
   return null;
 }
@@ -47,7 +54,7 @@ export function getTeamHistory(slug: string): TeamHistory | null {
 
     const {name, date} = event;
     const key = `${date}:${name}`;
-    const group = groups.get(key) ?? {name, date, series: []};
+    const group = groups.get(key) ?? {name, date, tier: event.tier, series: []};
     const id = `${event.region}:${event.series?.id ?? game.id}`;
     const series = group.series.find(series => series.id === id);
     if (series) series.matches.push(game);
@@ -57,7 +64,7 @@ export function getTeamHistory(slug: string): TeamHistory | null {
 
   return {
     name,
-    roster: currentRoster(name),
+    roster: currentRoster(name).map(player => ({...player, nationality: rosterNationality(slug, player)})),
     rosterSource: brand?.rosterSource,
     region: teamRegion(name),
     proRank: rankFor(nightShiftStandings, slug),

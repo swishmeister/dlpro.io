@@ -2,6 +2,7 @@
 import {useState,useEffect,useLayoutEffect} from 'react';
 import {CalendarDays,Search,ChevronDown,X,Download} from 'lucide-react';
 import {official as events} from '@/lib/pro-archive';
+import {teamBrand} from '@/lib/team-brand';
 import {groupMatches} from '@/lib/deadlock.mjs';
 import {nightShiftStandings} from '@/lib/night-shift-standings';
 import {NightShiftRankings} from '@/components/nightshift/TeamRankingPanels';
@@ -30,7 +31,7 @@ export default function Home(){const [query,setQuery]=useState(''),[region,setRe
    series.set(key,games);
   }
   const visibleSeries=[...series.entries()].filter(([,games])=>games.some(match=>
-   `${match.id} ${match.event.name} ${Object.values(match.event.teamNames||{}).join(' ')} ${match.players.map((p:P)=>p.name+' '+p.hero).join(' ')}`.toLowerCase().includes(term)
+   `${match.id} ${match.event.name} ${Object.values<string>(match.event.teamNames||{}).flatMap(name=>[name,...teamBrand(name)?.aliases??[]]).join(' ')} ${match.players.map((p:P)=>p.name+' '+p.hero).join(' ')}`.toLowerCase().includes(term)
   ));
   return {...group,series:visibleSeries};
  }).filter(group=>group.series.length);
@@ -98,10 +99,10 @@ export default function Home(){const [query,setQuery]=useState(''),[region,setRe
   <div className="section-banner-count"><strong>{events.length}</strong><span>Archived games</span></div>
  </section>
  <div className="night-shift-content"><div className="night-shift-archive">
- <div className="collection-tools"><label className="search"><Search size={18}/><input aria-label="Search tournament matches" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search a team, player, hero, or match ID"/></label><label className="select"><select aria-label="Filter by region" value={region} onChange={e=>setRegion(e.target.value)}><option>All regions</option><option>NA</option><option>EU</option><option>APAC</option><option>SA</option><option>Americas</option><option>International</option></select><ChevronDown size={15}/></label></div><div className="event-groups">
+ <div className="collection-tools"><label className="search"><Search size={18}/><input aria-label="Search tournament matches" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search a team, player, hero, or match ID"/></label><label className="select"><select aria-label="Filter by region" value={region} onChange={e=>setRegion(e.target.value)}><option>All regions</option><option>NA</option><option>EU</option><option>SA</option><option>Americas</option><option>International</option></select><ChevronDown size={15}/></label></div><div className="event-groups">
   {groups.map(group=>
    <section className="event-group" key={group.key}>
-    <EventHeading name={group.name} date={group.date} nightShift={group.name.startsWith('Night Shift #')}/>
+    <EventHeading name={group.name} date={group.date} nightShift={group.name.startsWith('Night Shift #')} tier={group.matches.find(match => match.event.tier)?.event.tier}/>
     <div className="event-series">
      {group.series.map(([key,games])=>
       <SeriesCard key={key} matches={games} onOpen={()=>openSeries(key)}/>

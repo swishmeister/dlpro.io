@@ -1,6 +1,9 @@
 import {mkdir, readFile, rename, writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {inventoryAt, normalizeMatch} from '../lib/deadlock.mjs';
+import {createTeamIdentity} from '../lib/team-identity.mjs';
+import {isApacEvent} from '../lib/pro-collection.mjs';
+import {reconcileScrims} from '../lib/competitive-classification.mjs';
 import {
   collectScrims, registeredScrimTeams, scrimLookbackSeconds, scrimPageSize, scrimQuery,
 } from '../lib/scrim-collection.mjs';
@@ -9,13 +12,16 @@ const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const output = 'lib/data/scrims.json';
 const detailDirectory = 'public/data/scrims';
 const playersPath = 'lib/data/scrim-players.json';
-const [archive, catalog, directory, official, playerNames, previous] = await Promise.all([
+const reviewPath = 'lib/data/scrim-review.json';
+const reconcileOnly = process.argv.includes('--reconcile-only');
+const [archive, catalog, directory, official, playerNames, previous, brackets, previousReview, registry] = await Promise.all([
   read('lib/data/events.json'), read('lib/data/catalog.json'),
   read('lib/data/team-directory.json'), read('lib/data/team-official-series.json'), read(playersPath),
   read(output).catch(error => {
     if (error.code !== 'ENOENT') throw error;
     return {teams: [], matches: []};
   }),
+  read('lib/data/official-brackets.json'), read(reviewPath), read('lib/data/registry.json'),
 ]);
 
 async function getJson(path, {allowEmpty = false} = {}) {
@@ -38,7 +44,11 @@ async function getJson(path, {allowEmpty = false} = {}) {
   }
 }
 
-const rosters = new Map(registeredScrimTeams(archive.filter(game => /^Night Shift #\d+$/.test(game.event.name))).map(team => [team.name, team]));
+const {name: currentTeamName} = createTeamIdentity(directory);
+const apacTeams = new Set(registry.filter(isApacEvent).flatMap(game => game.teams.map(currentTeamName)));
+for (const name of registry.filter(game => !isApacEvent(game)).flatMap(game => game.teams.map(currentTeamName))) apacTeams.delete(name);
+const activeTournamentGames = archive.filter(({event}) => !isApacEvent(event) && /^Night Shift #\d+$/.test(event.name));
+const rosters = new Map(registeredScrimTeams(activeTournamentGames, currentTeamName).map(team => [team.name, team]));
 for (const team of directory) {
   if (team.roster) rosters.set(team.name, {name: team.name, players: team.roster.filter(player => player.accountId)});
 }
@@ -47,7 +57,7 @@ const accounts = [...new Set(teams.flatMap(team => team.players.map(player => pl
 const rows = [];
 const end = Math.floor(Date.now() / 1000);
 const start = end - scrimLookbackSeconds;
-for (let index = 0; index < accounts.length; index += 40) {
+for (let index = 0; !reconcileOnly && index < accounts.length; index += 40) {
   const group = accounts.slice(index, index + 40);
   let beforeId;
   while (true) {
@@ -64,10 +74,24 @@ for (let index = 0; index < accounts.length; index += 40) {
   }
 }
 
-const archiveIds = archive.map(game => String(game.id));
+const archiveIds = registry.map(game => String(game.id));
 const officialIds = official.flatMap(series => series.matches);
 const savedIds = new Set(archiveIds);
-const matches = collectScrims({rows, teams, archivedIds: [...archiveIds, ...officialIds], catalog, previous: previous.matches});
+const knownOfficial = [...archiveIds, ...officialIds];
+const previousMatches = [...previousReview, ...previous.matches].filter(match =>
+  match.sides.every(side => !side.name || !apacTeams.has(currentTeamName(side.name))))
+  .map(match => ({...match, sides: match.sides.map(side => ({
+    ...side, name: side.name && currentTeamName(side.name),
+  }))}));
+const collected = collectScrims({rows, teams, archivedIds: knownOfficial, catalog, previous: previousMatches});
+const activeBrackets = brackets.filter(bracket => !isApacEvent(bracket))
+  .map(bracket => ({...bracket, teams: bracket.teams.map(currentTeamName)}));
+const {scrims: screened, review: pending} = reconcileScrims(collected, activeBrackets, knownOfficial);
+const priorPublished = new Set(previous.matches.map(match => match.id));
+const matches = reconcileOnly ? screened.filter(match => priorPublished.has(match.id)) : screened;
+const review = reconcileOnly ? [...pending, ...screened.filter(match => !priorPublished.has(match.id))] : pending;
+if (reconcileOnly) console.warn('Tournament scan unavailable. Existing scrims were rechecked and new scrims were held.');
+for (const game of review) console.warn(`Private match ${game.id} is held for tournament verification.`);
 const detailIds = [...new Set([...matches.map(match => match.id), ...officialIds.filter(id => !savedIds.has(id))])];
 await mkdir(detailDirectory, {recursive: true});
 const rosterNames = new Map(teams.flatMap(team => team.players.map(player => [player.accountId, player.name])));
@@ -164,6 +188,8 @@ const existing = await readFile(competitivePath, 'utf8').catch(error => {
   return '';
 });
 if (serialized !== existing) await writeJson(competitivePath, competitive);
+
+if (JSON.stringify(review) !== JSON.stringify(previousReview)) await writeJson(reviewPath, review);
 
 const snapshot = {teams, matches};
 if (JSON.stringify(previous) !== JSON.stringify(snapshot)) {

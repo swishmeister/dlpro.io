@@ -1,5 +1,5 @@
 import {useId} from 'react';
-import {teamBrand, teamSlug} from '@/lib/team-brand';
+import {currentTeamName, teamBrand, teamSlug} from '@/lib/team-brand';
 
 const keepBlue = '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 0 5 0 -.12';
 const lightInk = '0 0 0 0 .94  0 0 0 0 .95  0 0 0 0 .97  -.32 -.62 -.06 0 1';
@@ -32,6 +32,6 @@ export function TeamName({name, logo = false}: {name: string | null; logo?: bool
   if (!name || ['Opponents', 'The Amber Hand', 'The Sapphire Flame'].includes(name)) return <>{name ?? 'Opponents'}</>;
   return <a target="_self" href={`/teams/${teamSlug(name)}`} className="team-name-link">
     {logo && <TeamLogo team={name}/>}
-    {name}
+    {currentTeamName(name)}
   </a>;
 }

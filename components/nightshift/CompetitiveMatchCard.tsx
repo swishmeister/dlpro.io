@@ -15,6 +15,7 @@ export default function CompetitiveMatchCard({game, profileName}: {
     objectiveDamage={game.objectiveDamage} topObjectiveDamage={game.topObjectiveDamage} leadingStats={game.leadingStats}
     details={{
       kind: game.kind, event: scrimmage ? '' : game.event.name, logo: scrimmage ? undefined : tournamentLogo(game.event.name),
+      tier: game.eventTier, regions: game.scrimRegions,
       context: scrimmage ? opponents : `${opponents} · ${game.event.stage} · Game ${game.event.game ?? 1}`,
     }}
     detailSource={{

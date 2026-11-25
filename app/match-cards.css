@@ -172,7 +172,7 @@
   gap: 7px;
   min-width: 0;
 }
-.match-card-event img { flex: none; object-fit: contain; border-radius: 4px; background: #191a1c; }
+.match-card-event > img { flex: none; object-fit: contain; border-radius: 4px; background: #191a1c; }
 .match-card-event > span { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0; }
 .match-card-event .match-card-kind { background: #423623; color: #f2d7a2; }
 .match-card-event strong { font-size: .82rem; color: #eee4d1; }
@@ -449,94 +449,124 @@
 }
 
 .archive-match-teams { display: grid; gap: 14px; }
-.archive-match-teams > section { min-width: 0; }
-.archive-match-teams .match-card-list { gap: 5px; }
+.archive-match-side {
+  container: archive-match-side / inline-size;
+  min-width: 0;
+  --archive-card-gap: 7px;
+  --archive-card-inset: 5px;
+  --archive-action-width: 24px;
+  --archive-stat-columns: minmax(0, 1.27fr) repeat(4, minmax(0, 1fr));
+}
+.archive-match-side .match-card-list { container-type: normal; gap: 5px; }
 .match-detail-dialog .match-dialog-nav { padding: 5px 14px; }
 .match-detail-dialog .match-dialog-nav .secondary { padding: 5px 11px; }
 .match-detail-dialog .match-overview { padding: 9px 14px; }
 .match-detail-dialog .overview-heading { margin-bottom: 7px; }
 .match-detail-dialog .overview-heading .eyebrow { margin-bottom: 3px; }
 .match-detail-dialog .overview-footer { margin-top: 10px; flex-wrap: wrap; }
-.archive-scoreboard-heading h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
-.archive-scoreboard-heading .series-logo { width: 43px; height: 43px; }
-.archive-scoreboard-heading h3 > span { color: var(--muted); font-size: .8rem; font-weight: 400; }
-.archive-stat-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin: 0 0 10px;
-  padding: 5px 10px;
-  list-style: none;
-  font-size: .76rem;
-  color: #c6c7ca;
-}
-.archive-stat-legend li + li { border-inline-start: 1px solid var(--border); padding-inline-start: 14px; }
+.match-detail-dialog .archive-scoreboard-heading > .eyebrow { font-size: 11px; margin-top: 0; }
 .archive-match-team {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 10px;
-  margin: 0 0 5px;
+  min-height: 43px;
+  padding: 4px 9px;
+  margin: 0;
   border: 1px solid #36383c;
   border-radius: 5px;
   background: #202123;
-  font-size: .84rem;
+  font-size: 1rem;
 }
+.archive-match-team .series-logo { width: 32px; height: 32px; }
 .archive-match-victory { color: #afe0ba; font-size: .72rem; }
 
-.compact-match-card {
-  --item-icon-size: clamp(22px, 8cqi, 32px);
-  --card-identity-width: clamp(105px, 30cqi, 144px);
+.archive-match-side :is(.archive-team-legend, .compact-match-card) {
+  --item-icon-size: clamp(17px, 7.7cqi, 32px);
+  --match-item-gap: 2px;
+  --shop-grid-width: calc(6 * var(--item-icon-size) + 5 * var(--match-item-gap));
   --card-portrait-width: clamp(45px, 10cqi, 64px);
+  display: grid;
+  grid-template-columns: var(--card-portrait-width) minmax(0, 1fr) var(--archive-action-width);
+  column-gap: var(--archive-card-gap);
+  padding-inline: var(--archive-card-inset);
+  border-width: 1px;
+}
+.archive-team-legend {
+  border: 1px solid transparent;
+  padding-block: 5px;
+}
+.archive-stat-legend { grid-column: 1 / -1; }
+.archive-stat-legend,
+.archive-match-side .compact-match-card .match-card-stats {
+  display: grid;
+  grid-template-columns: var(--archive-stat-columns);
+  column-gap: 4px;
+  margin: 0;
+  max-width: none;
+  text-align: center;
+}
+.archive-stat-legend {
+  padding: 0;
+  list-style: none;
+  color: #c6c7ca;
+  font-size: clamp(.63rem, 1.55cqi, .76rem);
+  white-space: nowrap;
+  font-weight: 400;
+  line-height: 1.15;
+  align-items: center;
+}
+.archive-match-side .compact-match-card {
   --card-portrait-height: clamp(54px, 12.2cqi, 79px);
   --card-block-padding: 3px;
-  --card-column-gap: 7px;
-  grid-template-columns: var(--card-portrait-width) calc(var(--card-identity-width) - var(--card-portrait-width) - var(--card-column-gap)) minmax(0, 1fr) 24px;
-  grid-template-areas: "portrait identity info open" "portrait items items items";
+  grid-template-areas: "portrait identity open" "portrait items open" "info info info";
   row-gap: 4px;
-  padding: var(--card-block-padding) 5px;
+  padding-block: var(--card-block-padding);
+}
+.archive-match-side .compact-match-card[data-kind="pro"]:not([data-mvp="true"]) {
+  box-shadow: inset 2px 0 #9d8050;
+}
+.archive-match-side .compact-match-card[data-kind="scrim"]:not([data-mvp="true"]) {
+  box-shadow: inset 2px 0 #688da6;
 }
 .compact-match-card .match-card-name { gap: 1px; }
-.compact-match-card .match-card-name strong { font-size: .9rem; }
+.compact-match-card .match-card-name strong { font-size: .85rem; }
 .compact-match-card .match-card-name > span { font-size: .75rem; }
 .compact-match-card .match-outcome { font-size: .69rem; padding: 1px 5px; }
-.compact-match-card .match-card-info { container: player-stats / inline-size; padding-inline: clamp(3px, 1cqi, 10px); }
-.compact-match-card .match-card-stats {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px 10px;
-  max-width: none;
-}
-.compact-match-card .match-card-stats > div { display: grid; align-content: start; gap: 3px; line-height: 1.08; }
+.archive-match-side .compact-match-card .match-card-info { padding: 3px 0; }
+.compact-match-card .match-card-stats > div { display: block; min-width: 0; line-height: 1.1; }
 .compact-match-card .match-card-stats dd {
-  grid-row: 1;
   color: #f7f8f9;
-  font-size: clamp(.92rem, 6cqi, 1.13rem);
+  font-size: clamp(.76rem, 2.2cqi, 1.13rem);
   font-weight: 700;
   letter-spacing: -.025em;
 }
 @media (min-width: 1020px) {
   .archive-match-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-@container (min-width: 468px) {
-  .compact-match-card {
-    --card-identity-width: clamp(105px, 20cqi, 145px);
-    --item-icon-size: clamp(30px, 5cqi, 40px);
-    grid-template-columns: var(--card-portrait-width) calc(var(--card-identity-width) - var(--card-portrait-width) - var(--card-column-gap)) minmax(0, 1fr) var(--shop-grid-width) 24px;
+@container archive-match-side (430px <= width < 620px) {
+  .archive-match-side :is(.archive-team-legend, .compact-match-card) {
+    grid-template-columns: var(--card-portrait-width) minmax(0, 1fr) var(--shop-grid-width) var(--archive-action-width);
+  }
+  .archive-match-side .compact-match-card {
+    grid-template-areas: "portrait identity items open" "info info info info";
+  }
+}
+@container archive-match-side (min-width: 620px) {
+  .archive-match-side :is(.archive-team-legend, .compact-match-card) {
+    --card-identity-width: 138px;
+    --card-portrait-width: clamp(46px, 8cqi, 60px);
+    --item-icon-size: clamp(27px, 4.85cqi, 40px);
+    grid-template-columns: var(--card-portrait-width)
+      calc(var(--card-identity-width) - var(--card-portrait-width) - var(--archive-card-gap))
+      minmax(0, 1fr) var(--shop-grid-width) var(--archive-action-width);
+  }
+  .archive-team-legend .archive-stat-legend { grid-column: 3; }
+  .archive-stat-legend > :first-child,
+  .compact-match-card .match-stat-kda dd { margin-inline-end: 8px; }
+  .archive-match-side .compact-match-card {
     grid-template-areas: "portrait identity info items open";
   }
   .compact-match-card .match-card-items { justify-self: end; }
-}
-
-@container player-stats (min-width: 135px) {
-  .compact-match-card .match-card-stats { grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr); }
-}
-
-@container player-stats (min-width: 325px) {
-  .compact-match-card .match-card-stats {
-    grid-template-columns: minmax(max-content, 1.25fr) repeat(4, minmax(0, 1fr));
-    column-gap: 7px;
-  }
 }
 
 @media (min-width: 1020px) and (min-height: 680px) and (max-height: 800px) {
