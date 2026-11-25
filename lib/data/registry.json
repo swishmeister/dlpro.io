@@ -11468,7 +11468,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/66/EU",
-      "revision": 32580,
+      "revision": 32658,
       "matchId": "142592828",
       "patch": "2026-11-23"
     },
@@ -11514,7 +11514,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/66/EU",
-      "revision": 32580,
+      "revision": 32658,
       "matchId": "142617065",
       "patch": "2026-11-23"
     },
@@ -12192,6 +12192,207 @@
             52
           ],
           "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "143094983",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-24",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Lost Whisper",
+      "Kastalia"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M5:2026-11-24:Lost Whisper:Kastalia",
+      "bestOf": 2,
+      "teams": [
+        "Lost Whisper",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32649,
+      "patch": "2026-11-23",
+      "vod": "https://w.tv/1win_tourney_en/videos/01a20e2a-15dc-751c-b2f4-17f049a09425"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": [
+            20,
+            72,
+            65,
+            86,
+            85,
+            81
+          ],
+          "bans": [
+            63,
+            14,
+            17
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            7,
+            19,
+            6,
+            10,
+            50,
+            67
+          ],
+          "bans": [
+            52,
+            4,
+            87
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "143448974",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-25",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Lost Whisper",
+      "EVIL COMP"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M1:2026-11-25:Lost Whisper:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "Lost Whisper",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32649,
+      "patch": "2026-11-23",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": [
+            20,
+            72,
+            10,
+            65,
+            50,
+            85
+          ],
+          "bans": [
+            3,
+            63,
+            86
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            7,
+            17,
+            6,
+            19,
+            87,
+            64
+          ],
+          "bans": [
+            14,
+            88,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "143459723",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-25",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Lost Whisper",
+      "EVIL COMP"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M1:2026-11-25:Lost Whisper:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "Lost Whisper",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32649,
+      "patch": "2026-11-23",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": [
+            7,
+            72,
+            4,
+            65,
+            52,
+            67
+          ],
+          "bans": [
+            3,
+            63,
+            86
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            20,
+            10,
+            6,
+            19,
+            79,
+            64
+          ],
+          "bans": [
+            14,
+            88,
+            17
+          ]
         }
       ]
     }

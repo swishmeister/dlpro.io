@@ -339,6 +339,86 @@
   ],
   "matches": [
     {
+      "id": "143711228",
+      "startTime": 1795646006,
+      "duration": 1933,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "NTMR",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 35,
+              "name": "Viscous",
+              "image": "/heroes/35.webp"
+            },
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 12,
+              "name": "Kelvin",
+              "image": "/heroes/12.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 20,
+              "name": "Ivy",
+              "image": "/heroes/20.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "143286103",
       "startTime": 1795574363,
       "duration": 1686,
