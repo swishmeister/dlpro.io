@@ -1,10 +1,24 @@
 [
-  {"name":"AIMERZ+","slug":"aimerz","region":"NA","aliases":["Aimerz Esports","aimerz+ Esports"],"logo":"aimerz"},
+  {
+    "name":"AIMERZ+","slug":"aimerz","region":"NA","logo":"aimerz",
+    "aliases":["Aimerz Esports","aimerz+ Esports","Pulsar Esports","Pulsar"],
+    "nameSource":"https://liquipedia.net/deadlock/Aimerz_Esports",
+    "rosterSource":"https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/NA",
+    "roster":[
+      {"name":"Hydration","accountId":39488687},
+      {"name":"Konr","accountId":308362270},
+      {"name":"Spooky","accountId":102312863},
+      {"name":"Arctic","accountId":329035753},
+      {"name":"Snakes","accountId":924812291},
+      {"name":"Erebus","accountId":1902828658}
+    ]
+  },
   {"name":"Buff Enjoyers","slug":"buff-enjoyers","region":"EU","logo":"buff-enjoyers"},
   {"name":"Cloud9","slug":"cloud9","region":"NA","aliases":["C9","Melee Creeps"],"logo":"cloud9"},
   {"name":"Kastalia","slug":"kastalia","region":"EU","logo":"kastalia"},
   {"name":"Leviathan","slug":"leviathan","region":"EU","logo":"leviathan"},
   {"name":"YFP","slug":"yfp","region":"NA","logo":"yfp"},
+  {"name":"Team Serious","slug":"team-serious","region":"NA"},
   {
     "name":"New Legacy","slug":"new-legacy","region":"NA","logo":"new-legacy",
     "rosterSource":"https://liquipedia.net/deadlock/Deadlocker/Roster_Royale",

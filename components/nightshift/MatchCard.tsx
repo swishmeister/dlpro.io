@@ -11,6 +11,7 @@ import InlineMatchScoreboard, {type MatchDetailSource} from './InlineMatchScoreb
 import PlayerNameLink from './PlayerNameLink';
 import CopyBuildButton from './CopyBuildButton';
 import MatchStatNumber from './MatchStatNumber';
+import {EventTierBadge, RegionBadge} from './ArchiveBadges';
 
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 const exact = new Intl.NumberFormat('en-US');
@@ -42,7 +43,9 @@ type MatchCardProps = {
   buildHistory?: BuildHistory;
   compact?: boolean;
   detailSource?: MatchDetailSource;
-  details: {kind: 'ranked'; skills: RankedSkill[]} | {kind: 'pro' | 'scrim'; event: string; context: string; logo?: string};
+  details: {kind: 'ranked'; skills: RankedSkill[]} | {
+    kind: 'pro' | 'scrim'; event: string; context: string; logo?: string; tier?: string; regions?: string[];
+  };
   onOpen?: () => void;
 };
 
@@ -134,7 +137,12 @@ export default function MatchCard({
         {!compactCard && (details.kind !== 'ranked'
           ? <div className="match-card-event">
             {details.logo && <img src={details.logo} alt="" width={24} height={24} loading="lazy"/>}
-            <span><span className="match-card-kind">{details.kind === 'scrim' ? 'Scrimmage' : 'Pro match'}</span>{details.event && <strong>{details.event}</strong>}<small>{details.context}</small></span>
+            <span>
+              <span className="match-card-kind">{details.kind === 'scrim' ? 'Scrimmage' : 'Pro match'}</span>
+              {details.event && <><strong>{details.event}</strong><EventTierBadge tier={details.tier}/></>}
+              {details.regions?.map(region => <RegionBadge key={region} region={region}/>)}
+              <small>{details.context}</small>
+            </span>
           </div>
           : <span className="match-card-kind">Ranked</span>)}
         <dl className="match-card-stats">

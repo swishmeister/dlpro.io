@@ -22,6 +22,33 @@
 .event-brand-heading .event-date {
   margin-bottom: 2px;
 }
+.event-heading-title, .profile-identity-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.archive-badge {
+  display: inline-flex;
+  width: max-content;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: #c5c8ce;
+  background: #222427;
+  font-size: .75rem;
+  font-weight: 650;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.region-flag { display: block; width: 15px; height: 10px; object-fit: contain; flex: none; }
+.player-nationality-flags { display: inline-flex; align-items: center; flex: none; gap: 4px; }
+.player-nationality-flags img { display: block; width: 21px; height: 14px; object-fit: contain; }
+.event-tier-badge[data-tier="S"], .event-tier-badge[data-tier="A"] { color: #efce91; border-color: #645035; background: #342b20; }
+.event-tier-badge[data-tier="B"] { color: #c0d5eb; border-color: #43566c; background: #262e38; }
+.series-event-name { font-weight: 650; }
 .collection-tools:has(+ .event-groups) { padding-bottom: 12px; margin-bottom: 16px; }
 .event-groups .event-group { margin-bottom: 24px; }
 .event-series {

@@ -54,12 +54,19 @@ jobs:
       - name: Refresh scrims
         id: scrims
         continue-on-error: true
-        run: node scripts/sync-scrims.mjs
+        env:
+          PRO_OUTCOME: ${{ steps.pro.outcome }}
+        run: |
+          if [[ "$PRO_OUTCOME" == success ]]; then
+            node scripts/sync-scrims.mjs
+          else
+            node scripts/sync-scrims.mjs --reconcile-only
+          fi
       - name: Restore incomplete scrim import
         if: steps.scrims.outcome == 'failure'
         run: |
-          git restore -- lib/data/scrims.json lib/data/scrim-players.json lib/data/competitive-games.json public/data/scrims
-          git clean -fd -- lib/data/scrims.json lib/data/scrim-players.json lib/data/competitive-games.json public/data/scrims
+          git restore -- lib/data/scrims.json lib/data/scrim-review.json lib/data/scrim-players.json lib/data/competitive-games.json public/data/scrims
+          git clean -fd -- lib/data/scrims.json lib/data/scrim-review.json lib/data/scrim-players.json lib/data/competitive-games.json public/data/scrims
       - uses: ./.github/actions/publish-refresh
         if: steps.pro.outcome == 'success' || steps.scrims.outcome == 'success'
         with:

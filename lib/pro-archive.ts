@@ -1,4 +1,10 @@
 import events from './data/events.json';
+import brackets from './data/official-brackets.json';
+import {currentTeamName} from './team-brand';
+import {primaryPlayerName} from './player-accounts';
+import {tournamentMetadata} from './tournament-tiers';
+import {isApacEvent} from './pro-collection.mjs';
+import {bracketResult} from './competitive-classification.mjs';
 import competitiveGames from './data/competitive-games.json';
 import verifiedSeries from './data/team-official-series.json';
 import type {DraftTeam, MatchSummary} from '@/components/nightshift/SeriesCard';
@@ -35,15 +41,36 @@ const supplemental = verifiedSeries.flatMap(series => {
   });
 });
 
+const bracketsBySeries = new Map(brackets.map(bracket => [bracket.id, bracket]));
+const bracketScores = new Map(brackets.flatMap(bracket => {
+  const {wins, finished} = bracketResult(bracket);
+  return finished ? [[bracket.id, {teams: bracket.teams.map(currentTeamName), wins, games: bracket.games.length}] as const] : [];
+}));
 const knownStages = new Map(verifiedSeries.flatMap(series => series.matches.map(id =>
   [id, series.stage.replace(/^(NA|EU) /, '')] as const)));
-export const official: OfficialMatch[] = [
+const archive: OfficialMatch[] = [
   ...events.map(game => {
-    const stage = knownStages.get(game.id);
+    const identity = game.event.series;
+    const stage = (identity && bracketsBySeries.get(identity.id)?.stage) || knownStages.get(game.id);
+    const recorded = identity && bracketScores.get(identity.id);
+    const teams = identity?.teams.map(currentTeamName);
+    const positions = teams && recorded && teams.map(name => recorded.teams.indexOf(name));
+    const series = identity && recorded && positions?.length === 2 && positions.every(index => index !== -1)
+      ? {...identity, recordedResult: {wins: positions.map(index => recorded.wins[index]), games: recorded.games}}
+      : identity;
     const draft = game.event.draft && {teams: game.event.draft.teams.map((team): DraftTeam => ({
       ...team, side: team.side === 'amber' || team.side === 'sapphire' ? team.side : undefined,
     }))};
-    return {...game, event: {...game.event, stage: stage ?? game.event.stage, draft}};
+    return {...game, event: {...game.event, stage: stage ?? game.event.stage, series, draft}};
   }),
   ...supplemental,
-].sort((a, b) => b.startTime - a.startTime);
+];
+export const official = archive.filter(({event}) => !isApacEvent(event)).map(match => {
+  const {event} = match;
+  const teamNames = Object.fromEntries(Object.entries(event.teamNames).map(([side, name]) => [side, currentTeamName(name)]));
+  const series = event.series && {...event.series, teams: event.series.teams.map(currentTeamName)};
+  const draft = event.draft && {teams: event.draft.teams.map(team => ({...team, name: currentTeamName(team.name)}))};
+  const {tier} = tournamentMetadata(series?.sourceUrl ?? '');
+  const players = match.players.map(player => ({...player, name: primaryPlayerName(player.accountId, player.name)}));
+  return {...match, players, event: {...event, teamNames, series, draft, tier}};
+}).sort((a, b) => b.startTime - a.startTime);

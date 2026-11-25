@@ -24,7 +24,7 @@
   padding-bottom: 36px;
 }
 
-.scrim-filters { display: flex; margin-bottom: 16px; }
+.scrim-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .scrim-day + .scrim-day { margin-top: 22px; }
 
 .scrim-day h2 {
@@ -56,6 +56,8 @@
 .scrim-game-meta, .scrim-side { display: grid; min-width: 0; gap: 4px; }
 .scrim-game-meta time, .scrim-side-title strong { font-size: .9rem; }
 .scrim-game-meta > span, .scrim-side small { color: var(--muted); font-size: .78rem; }
+.scrim-game-regions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.scrim-card-type { font-size: .78rem; color: #c5c8ce; }
 
 .scrim-teams {
   display: grid;
@@ -130,9 +132,11 @@
 .team-profile-heading { display: flex; align-items: center; gap: 15px; }
 .team-profile-heading .series-logo { width: 82px; height: 82px; }
 .team-profile-roster > p { padding: 0 14px 12px; }
+.team-profile-roster li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.team-roster-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .team-roster-source { display: block; border-top: 1px solid var(--border); padding: 10px 14px; font-size: .8rem; }
 
-.team-history-tabs { display: flex; align-items: center; gap: 7px; margin-bottom: 14px; }
+.team-history-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px; }
 .team-history-tabs button {
   padding: 8px 11px;
   border: 1px solid var(--border);

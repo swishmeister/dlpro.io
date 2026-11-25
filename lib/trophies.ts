@@ -7,6 +7,7 @@ import {nightShiftTitles} from './night-shift-standings';
 import {teamSlug} from './team-brand';
 import {primaryAccount} from './player-accounts';
 import {currentRoster} from './team-rosters';
+import {tournamentMetadata} from './tournament-tiers';
 
 const cityNeverSleeps = '2026-09-29';
 const hosts = {
@@ -23,10 +24,22 @@ export type Trophy = {
   event: string;
   date: string;
   sourceUrl: string;
+  tier?: string;
   host: (typeof hosts)[keyof typeof hosts];
 };
 
 const historicLineups: Readonly<Partial<Record<string, {accountIds: number[]; sourceUrl: string}>>> = verifiedLineups;
+const tierPages: Readonly<Partial<Record<string, string>>> = {
+  '1win Tourney #03': '1win_tourney_deadlock/03',
+  '1win Tourney #04': '1win_tourney_deadlock/04',
+  'BUBCUP Invitational · October 2026': 'BUBCUP/2026/October',
+};
+
+function trophyTier(event: string, sourceUrl: string) {
+  const nightShift = /^Night Shift #(\d+) · (NA|EU)$/.exec(event);
+  const page = nightShift ? `Deadlock_Night_Shift/${nightShift[1]}/${nightShift[2]}` : tierPages[event];
+  return tournamentMetadata(page ? `https://liquipedia.net/deadlock/${page}` : sourceUrl).tier;
+}
 
 const tournamentGames = new Map(events.map(game => [game.id, game]));
 const supplementalGames = new Map(competitiveGames.filter(game => game.kind === 'pro').map(game => [game.id, game]));
@@ -81,7 +94,8 @@ for (const {date, event, host, team, sourceUrl} of titleResults) {
     : historic?.accountIds ?? [];
   const core = [...new Set(lineup.map(primaryAccount).filter(id => roster.has(id)))];
   if (core.length < 4) continue;
-  awarded.set(key, {trophy: {team, event, date, host, sourceUrl: clincher ? sourceUrl : historic?.sourceUrl ?? sourceUrl}, core});
+  awarded.set(key, {trophy: {team, event, date, host, tier: trophyTier(event, sourceUrl),
+    sourceUrl: clincher ? sourceUrl : historic?.sourceUrl ?? sourceUrl}, core});
 }
 
 const newestFirst = [...awarded.values()].sort((a, b) => b.trophy.date.localeCompare(a.trophy.date));

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {isApacEvent} from '../lib/pro-collection.mjs';
 import {inventoryAt, normalizeMatch} from '../lib/deadlock.mjs';
 
 const read = path => JSON.parse(fs.readFileSync(path));
@@ -10,7 +11,7 @@ const draftHeroes = {};
 const finalBuilds = {};
 
 fs.mkdirSync('public/data/matches', {recursive: true});
-for (const event of registry) {
+for (const event of registry.filter(event => !isApacEvent(event))) {
   const raw = read(`lib/data/raw/${event.id}.json`);
   const winner = raw.match_info.winning_team;
   const teamNames = {

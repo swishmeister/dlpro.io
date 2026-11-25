@@ -11442,5 +11442,248 @@
         }
       ]
     }
+  },
+  {
+    "id": "142592828",
+    "name": "Night Shift #66",
+    "edition": 66,
+    "date": "2026-11-25",
+    "region": "EU",
+    "stage": "Qualifier",
+    "game": 1,
+    "teams": [
+      "Kastalia",
+      "Lost Whisper"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/EU",
+    "series": {
+      "id": "Deadlock Night Shift/66/EU:R1M1:2026-11-23:Kastalia:Lost Whisper",
+      "bestOf": 3,
+      "teams": [
+        "Kastalia",
+        "Lost Whisper"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/66/EU",
+      "revision": 32580,
+      "matchId": "142592828",
+      "patch": "2026-11-23"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": null,
+          "bans": null
+        },
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": null,
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "142617065",
+    "name": "Night Shift #66",
+    "edition": 66,
+    "date": "2026-11-25",
+    "region": "EU",
+    "stage": "Qualifier",
+    "game": 2,
+    "teams": [
+      "Kastalia",
+      "Lost Whisper"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/EU",
+    "series": {
+      "id": "Deadlock Night Shift/66/EU:R1M1:2026-11-23:Kastalia:Lost Whisper",
+      "bestOf": 3,
+      "teams": [
+        "Kastalia",
+        "Lost Whisper"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/66/EU",
+      "revision": 32580,
+      "matchId": "142617065",
+      "patch": "2026-11-23"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": null,
+          "bans": null
+        },
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": null,
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "142790409",
+    "name": "Night Shift #66",
+    "edition": 66,
+    "date": "2026-11-25",
+    "region": "NA",
+    "stage": "Qualifier",
+    "game": 3,
+    "teams": [
+      "AIMERZ+",
+      "NTMR"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/NA",
+    "series": {
+      "id": "Deadlock Night Shift/66/NA:R1M1:2026-11-23:Aimerz Esports:NTMR",
+      "bestOf": 3,
+      "teams": [
+        "AIMERZ+",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/66/NA",
+      "revision": 32556,
+      "matchId": "149790409",
+      "patch": "2026-11-23",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "AIMERZ+",
+          "side": "amber",
+          "picks": [
+            4,
+            7,
+            6,
+            86,
+            17,
+            27
+          ],
+          "bans": [
+            50,
+            10,
+            20
+          ],
+          "firstRoundBans": [
+            50,
+            10
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "sapphire",
+          "picks": [
+            58,
+            19,
+            52,
+            87,
+            72,
+            63
+          ],
+          "bans": [
+            14,
+            88,
+            15
+          ],
+          "firstRoundBans": [
+            14,
+            88
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "111701120",
+    "name": "Night Shift #59",
+    "edition": 59,
+    "date": "2026-10-07",
+    "region": "NA",
+    "stage": "Qualifier",
+    "game": 2,
+    "teams": [
+      "New Legacy",
+      "NTMR"
+    ],
+    "winnerName": "New Legacy",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/59/NA",
+    "series": {
+      "id": "Deadlock Night Shift/59/NA:R1M1:2026-10-07:New Legacy:REQUIEM",
+      "bestOf": 3,
+      "teams": [
+        "New Legacy",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/59/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/59/NA",
+      "revision": 30656,
+      "matchId": "111701120",
+      "patch": "2026-09-29"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "New Legacy",
+          "side": "sapphire",
+          "picks": [
+            65,
+            27,
+            50,
+            69,
+            11,
+            10
+          ],
+          "bans": [
+            79,
+            67
+          ],
+          "firstRoundBans": [
+            79,
+            67
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            81,
+            18,
+            84,
+            77,
+            35,
+            60
+          ],
+          "bans": [
+            52,
+            1
+          ],
+          "firstRoundBans": [
+            52,
+            1
+          ]
+        }
+      ]
+    }
   }
 ]

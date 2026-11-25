@@ -170,7 +170,7 @@ main { max-width: 1440px; padding-top: 18px; }
   mask-image: linear-gradient(90deg, transparent, #000 48%, #000 76%, transparent);
 }
 .profile-banner-identity { position: relative; }
-.profile-banner-team { margin: 5px 0; font-weight: 650; }
+.profile-banner-team { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 5px 0; font-weight: 650; }
 .profile-banner-team .series-logo { width: 40px; height: 40px; }
 .profile-layout {
   display: grid;
@@ -219,6 +219,7 @@ main { max-width: 1440px; padding-top: 18px; }
   padding: 2px 2px 8px;
 }
 .profile-history-header p { margin-top: 4px; color: var(--muted); font-size: .78rem; }
+.profile-history-header .ranked-filters, .hero-view .ranked-filters { flex-wrap: wrap; }
 .profile-filters { display: flex; gap: 3px; padding: 3px; background: #191a1c; border: 1px solid #393b3f; border-radius: 6px; }
 .profile-filters button { padding: 7px 10px; border-radius: 4px; color: #b9bcc1; font-size: .8rem; font-weight: 650; }
 .profile-filters button:hover { background: #313337; }

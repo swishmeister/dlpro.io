@@ -90,3 +90,19 @@ The ranked feed keeps up to 30 days and checks the last six hours again for late
 - https://buildlock.io/ — original UX reference; no proprietary Buildlock dataset copied.
 
 Deadlock and game artwork belong to Valve. Independent, unaffiliated project.
+
+### Keeping official matches out of scrims
+
+The importer saves tournament brackets in `lib/data/official-brackets.json` as soon as a scan completes. A published tournament match ID is excluded from Scrims even when detailed replay data is unavailable. A private lobby that matches an unresolved bracket's teams and scheduled window stays in `lib/data/scrim-review.json` until the bracket is resolved. The next pro refresh tries to link held lobbies when both sides' six hero picks, the duration and the winner agree and there is one unambiguous candidate. The app shows the confirmed series result and the count of archived maps when replays are missing.
+
+If the tournament scan fails, the workflow rechecks the existing scrim feed and waits for a successful bracket scan before posting new scrims. Keep the `LIQUIPEDIA_CONTACT` repository secret configured for automatic imports.
+
+### Pro rankings and scrim form
+
+The pro refresh saves each event's USD prize pool and format. DLPRO assigns S-tier to offline events with at least $10,000, then uses minimum prize pools of $5,000 for A-tier, $1,000 for B-tier, $300 for C-tier, and $100 for D-tier. The NA and EU pro boards start teams at 1,000 Elo. A-tier series use K=40 and B-tier series use K=20. Teams earn a one-time attendance bonus of 20 Elo at A-tier events or 15 Elo at B-tier events after their first recorded map. Qualifiers share the parent event's tier and attendance bonus. When Liquipedia has a completed result, a series can count even if a replay is missing. Teams appear on the pro leaderboard after five completed rated series. Each completed Night Shift edition closes the region's rating week. For teams already in the rating pool, the inactivity penalty starts at 10 Elo and is multiplied by 1.5 each consecutive inactive week. Recorded official play resets the streak, including attendance at unrated events.
+
+The scrim importer rechecks seven days of private games. Official Elo changes and weekly deductions are applied to the scrim rating baseline. The scrim board sorts by rating change from eligible scrims in the last seven days and requires four core players on both teams. Scrims cannot change the official rating.
+
+### Team rebrands and regional coverage
+
+Add the previous name and URL slug to the team's aliases in `lib/data/team-directory.json` when a rebrand or organization pickup is confirmed. Keep source names on historical records. Profiles, standings and scrims use the current name, and an old profile URL redirects to the current team. APAC tournaments are excluded from discovery, replay imports and tracked roster seeding.

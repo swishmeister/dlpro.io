@@ -4,8 +4,11 @@ import {useState} from 'react';
 import {ArrowLeft} from 'lucide-react';
 import type {HistoryMatch, PlayerHistory} from '@/lib/player-history';
 import {rankedInventoryAt} from '@/lib/ranked';
+import {heroMinimapIcon} from '@/lib/hero-portraits';
+import {NationalityFlags, RegionBadge} from './ArchiveBadges';
 import CompetitiveMatchCard from './CompetitiveMatchCard';
 import MatchCard from './MatchCard';
+import NameFilter from './NameFilter';
 import {TeamName} from './TeamIdentity';
 import TrophyCabinet from './TrophyCabinet';
 
@@ -74,23 +77,36 @@ function HistoryCard({game, player}: {game: HistoryMatch; player: string}) {
     items={rankedInventoryAt(game.match)}/>;
 }
 
-export default function PlayerProfile({player}: {player: PlayerHistory}) {
-  const [filter, setFilter] = useState<MatchFilter>('all');
+export default function PlayerProfile({player, initialHero, initialType}: {
+  player: PlayerHistory; initialHero: string; initialType: MatchFilter;
+}) {
+  const [filter, setFilter] = useState<MatchFilter>(initialType);
+  const [hero, setHero] = useState(initialHero);
   const [limit, setLimit] = useState(pageSize);
   const {matches} = player;
   const ranked = matches.filter(match => match.kind === 'ranked');
   const pro = matches.filter(match => match.kind !== 'ranked');
-  const favorite = heroHistory(matches)[0]?.hero;
+  const heroes = heroHistory(matches);
+  const favorite = heroes[0]?.hero;
+  const heroChoices = heroes.map(({hero: entry}) => ({...entry, icon: heroMinimapIcon(entry.id, entry.image)}))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const heroName = heroChoices.find(choice => String(choice.id) === hero)?.name;
   const filtered = {all: matches, ranked, pro};
-  const games = filtered[filter];
+  const games = filtered[filter].filter(match => !hero || String(match.hero.id) === hero);
   return <main className="player-profile">
     <a className="profile-back" href="/"><ArrowLeft size={16} aria-hidden="true"/>Player search</a>
     <section className="section-banner profile-banner">
       {favorite && <img className="profile-banner-art" src={favorite.image} alt=""/>}
       <div className="profile-banner-identity">
         <div>
-          <h1>{player.name}</h1>
-          {player.team && <div className="profile-banner-team"><TeamName name={player.team} logo/></div>}
+          <div className="profile-identity-heading">
+            <h1>{player.name}</h1>
+            <NationalityFlags nationality={player.nationality}/>
+          </div>
+          {(player.team || player.region) && <div className="profile-banner-team">
+            {player.team && <TeamName name={player.team} logo/>}
+            {player.region && <RegionBadge region={player.region} showFlags={false}/>}
+          </div>}
           <p>{ranked.length} ranked · {pro.length} pro</p>
         </div>
       </div>
@@ -101,11 +117,17 @@ export default function PlayerProfile({player}: {player: PlayerHistory}) {
       <section className="profile-history" aria-labelledby="profile-history-title">
         <header className="profile-history-header">
           <div><h2 id="profile-history-title">Match history</h2><p>{games.length} {games.length === 1 ? 'match' : 'matches'} · newest first</p></div>
-          <div className="profile-filters" role="group" aria-label="Match type">
-            {filters.map(({id, label}) => <button type="button" key={id} aria-pressed={filter === id} onClick={() => {
-              setFilter(id);
+          <div className="ranked-filters">
+            <NameFilter label="Hero" allLabel="All heroes" choices={heroChoices} value={hero} onChange={value => {
+              setHero(value);
               setLimit(pageSize);
-            }}>{label}</button>)}
+            }}/>
+            <div className="profile-filters" role="group" aria-label="Match type">
+              {filters.map(({id, label}) => <button type="button" key={id} aria-pressed={filter === id} onClick={() => {
+                setFilter(id);
+                setLimit(pageSize);
+              }}>{label}</button>)}
+            </div>
           </div>
         </header>
         {games.length
@@ -114,7 +136,7 @@ export default function PlayerProfile({player}: {player: PlayerHistory}) {
               <HistoryCard game={game} player={player.name}/>
             </li>)}
           </ul>
-          : <p className="empty-state">No {filter === 'pro' ? 'pro' : 'ranked'} matches in the downloaded history.</p>}
+          : <p className="empty-state">No matching {filter === 'all' ? '' : `${filter} `}matches{heroName ? ` for ${heroName}` : ''}.</p>}
         {limit < games.length && <button className="secondary ranked-more-button" type="button" onClick={() => setLimit(limit + pageSize)}>Show more matches</button>}
       </section>
     </div>

@@ -1,6 +1,7 @@
 import {useId} from 'react';
 import {Trophy as TrophyIcon} from 'lucide-react';
 import type {Trophy} from '@/lib/trophies';
+import {EventTierBadge} from './ArchiveBadges';
 
 const date = new Intl.DateTimeFormat('en-US', {timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'});
 
@@ -8,8 +9,10 @@ function TrophyList({trophies}: {trophies: Trophy[]}) {
   return <ul>{trophies.map(trophy => <li key={trophy.event}>
     <a href={trophy.sourceUrl} target="_blank" rel="noreferrer">
       <img className="trophy-host-logo" src={`/branding/${trophy.host.logo}`} alt={trophy.host.name} loading="lazy"/>
-      <span><strong>{trophy.event}</strong>
-        <time dateTime={trophy.date}>{date.format(new Date(`${trophy.date}T12:00:00Z`))}</time>
+      <span className="trophy-details"><strong>{trophy.event}</strong>
+        <span className="trophy-meta"><EventTierBadge tier={trophy.tier}/>
+          <time dateTime={trophy.date}>{date.format(new Date(`${trophy.date}T12:00:00Z`))}</time>
+        </span>
       </span>
     </a>
   </li>)}</ul>;

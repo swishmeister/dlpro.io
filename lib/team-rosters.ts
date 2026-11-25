@@ -1,5 +1,5 @@
 import scrims from './data/scrims.json';
-import {primaryAccount} from './player-accounts';
+import {primaryAccount, primaryPlayerName} from './player-accounts';
 import {teamBrand, teamDirectory, teamSlug} from './team-brand';
 
 type RosterPlayer = {name: string; accountId?: number};
@@ -13,10 +13,19 @@ for (const team of teamDirectory) {
 }
 
 const teamsByPlayer = new Map<number, string | null>();
-for (const {name, players} of currentRosters.values()) {
-  for (const {accountId} of players) {
-    if (!accountId) continue;
-    const account = primaryAccount(accountId);
+for (const roster of currentRosters.values()) {
+  const {name, players} = roster;
+  const members = new Map<number | string, RosterPlayer>();
+  for (const player of players) {
+    const account = player.accountId ? primaryAccount(player.accountId) : undefined;
+    const key = account ?? player.name;
+    if (!members.has(key) || player.accountId === account) {
+      members.set(key, {...player, name: primaryPlayerName(player.accountId, player.name), accountId: account});
+    }
+  }
+  roster.players = [...members.values()];
+  for (const {accountId: account} of roster.players) {
+    if (!account) continue;
     const existing = teamsByPlayer.get(account);
     teamsByPlayer.set(account, existing === undefined || existing === name ? name : null);
   }
