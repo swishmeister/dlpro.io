@@ -57,6 +57,21 @@
   background: #161719;
 }
 
+.patch-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #665437;
+  border-radius: 8px;
+  background: #272218;
+  color: #eed8a7;
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.patch-notice svg { flex: none; margin-top: 2px; }
+
 .ranked-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);

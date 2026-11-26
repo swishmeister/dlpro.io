@@ -101,7 +101,7 @@ If the tournament scan fails, the workflow rechecks the existing scrim feed and 
 
 The pro refresh saves each event's USD prize pool and format. DLPRO assigns S-tier to offline events with at least $10,000, then uses minimum prize pools of $5,000 for A-tier, $1,000 for B-tier, $300 for C-tier, and $100 for D-tier. The NA and EU pro boards start teams at 1,000 Elo. A-tier series use K=40 and B-tier series use K=20. Teams earn a one-time attendance bonus of 20 Elo at A-tier events or 15 Elo at B-tier events after their first recorded map. Qualifiers share the parent event's tier and attendance bonus. When Liquipedia has a completed result, a series can count even if a replay is missing. Teams appear on the pro leaderboard after five completed rated series. Each completed Night Shift edition closes the region's rating week. For teams already in the rating pool, the inactivity penalty starts at 10 Elo and is multiplied by 1.5 each consecutive inactive week. Recorded official play resets the streak, including attendance at unrated events.
 
-The scrim importer rechecks seven days of private games. Official Elo changes and weekly deductions are applied to the scrim rating baseline. The scrim board sorts by rating change from eligible scrims in the last seven days and requires four core players on both teams. Scrims cannot change the official rating.
+The scrim importer rechecks seven days of private games. Each patch starts from each team's official Elo at the patch's published timestamp. Eligible scrims are assigned by match start time and update that patch's scrim Elo when completed. Both teams need at least four core players. The scrim archive and ranked matches default to the newest published patch.
 
 ### Team rebrands and regional coverage
 
