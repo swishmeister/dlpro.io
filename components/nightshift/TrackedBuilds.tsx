@@ -1,5 +1,7 @@
 'use client';
 
+import PatchNotice from './PatchNotice';
+
 import {useEffect, useState, type ReactNode} from 'react';
 import {ArrowDown, ArrowLeft, ArrowUp, ChevronDown, TrendingUp} from 'lucide-react';
 import type {CompetitiveHistoryMatch} from '@/lib/competitive-history';
@@ -81,7 +83,7 @@ function HeroTrends({trends, limit, patch, matchTotal, onShowMore}: {
     </div>
     <ol className="ranked-trend-list" id="ranked-trend-list">
       {sorted.slice(0, limit).map((trend, index) => <li key={trend.hero.id}>
-        <a className="ranked-trend-row" href={`/heroes/${trend.hero.id}${patch ? `?patch=${encodeURIComponent(patch)}` : ''}`}
+        <a className="ranked-trend-row" href={`/heroes/${trend.hero.id}?patch=${encodeURIComponent(patch)}`}
           aria-label={`View ${trend.hero.name} ranked games, ${trend.games} appearances, ${percent.format(trend.presence)} presence, ${percent.format(trend.winRate)} win rate`}>
           <span className="ranked-trend-hero">
             <span className="ranked-trend-rank">{index + 1}</span>
@@ -138,12 +140,14 @@ function HeroPlayers({matches, heroId, matchType}: {
 function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFilter}: {
   snapshot: RankedSnapshot;
   hero?: RankedHero;
-  patchSelection: string;
+  patchSelection?: string;
   onPatchChange: (patch: string) => void;
   matchTypeFilter?: ReactNode;
 }) {
   const {roster, matches, patches, start, end} = snapshot;
-  const patch = patches.some(option => option.id === patchSelection) ? patchSelection : '';
+  const latest = patches.find(option => option.id !== 'unknown')?.id;
+  const patch = patchSelection === '' || patches.some(option => option.id === patchSelection)
+    ? patchSelection ?? '' : latest ?? '';
   const [player, setPlayer] = useState('');
   const [heroFilter, setHeroFilter] = useState('');
   const [mobilePanel, setMobilePanel] = useState<'games' | 'trends'>('games');
@@ -179,6 +183,8 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
         </select><ChevronDown size={15} aria-hidden="true"/>
       </span></label>
     </header>
+
+    {patch === latest && <PatchNotice patch={patch} asOf={Date.parse(end)}/>}
 
     {hero ? <dl className="ranked-hero-stats">
       <div><dt>Tracked games</dt><dd>{selectedTrend?.games ?? 0}</dd></div>
@@ -260,7 +266,7 @@ function ProHeroFeed({hero, matches, matchTypeFilter}: {
   </section>;
 }
 
-export default function TrackedBuilds({hero, proMatches = [], initialPatch = ''}: {
+export default function TrackedBuilds({hero, proMatches = [], initialPatch}: {
   hero?: RankedHero;
   proMatches?: CompetitiveHistoryMatch[];
   initialPatch?: string;

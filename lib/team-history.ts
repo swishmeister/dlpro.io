@@ -1,7 +1,8 @@
 import {scrimSnapshot as scrims} from './scrims';
 import {official, type OfficialMatch} from './pro-archive';
 import type {ScrimMatch} from './scrims';
-import {getScrimStandings, nightShiftStandings} from './night-shift-standings';
+import {nightShiftStandings} from './night-shift-standings';
+import {getScrimStandings} from './scrim-standings';
 import {teamRegion} from './team-region';
 import {teamBrand, teamDirectory, teamSlug} from './team-brand';
 import {currentRoster} from './team-rosters';

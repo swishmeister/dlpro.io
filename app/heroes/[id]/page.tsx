@@ -20,6 +20,6 @@ export default async function HeroPage({params, searchParams}: PageProps) {
   const hero = getHero((await params).id);
   if (!hero) notFound();
   const {patch} = await searchParams;
-  return <main><TrackedBuilds key={hero.id} hero={hero} initialPatch={typeof patch === 'string' ? patch : ''}
+  return <main><TrackedBuilds key={hero.id} hero={hero} initialPatch={typeof patch === 'string' ? patch : undefined}
     proMatches={getCompetitiveHeroMatches(hero.id)}/></main>;
 }

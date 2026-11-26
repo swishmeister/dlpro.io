@@ -109,6 +109,12 @@ if (previous) {
   const newcomers = roster.filter(player => !trackedIds.has(player.id));
   const recent = await collect(newcomers, Math.max(start, end - windowSeconds), end);
   snapshot = mergeRankedSnapshots(previous, [latest, recent], {roster, patchNotes, start, end});
+} else if (patchIndex > 0) {
+  // An older backfill changes the match window but the patch list still includes today's patch.
+  snapshot.patches = [
+    ...patches.filter(patch => patch.time <= now).map(({id, name}) => ({id, name})),
+    ...latest.patches.filter(patch => patch.id === 'unknown'),
+  ];
 }
 if (previous && ['roster', 'patches', 'matches'].every(key => JSON.stringify(previous[key]) === JSON.stringify(snapshot[key]))) {
   console.log('Ranked data is unchanged.');

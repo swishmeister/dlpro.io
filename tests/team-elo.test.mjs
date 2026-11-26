@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {rateNightShift, rateScrimForm} from '../lib/team-elo.mjs';
+import {rateNightShift, rateScrimPatch} from '../lib/team-elo.mjs';
 import {getMatchStatLeaders, leadingStatsFor} from '../lib/match-leaders.mjs';
 
 const day = 24 * 60 * 60;
@@ -32,26 +32,30 @@ test('Night Shift rates a finished series once and tracks consecutive titles by 
   assert.equal(eu.champion.streak, 1);
 });
 
-test('Scrim form uses official Elo and needs four named core players on both teams', () => {
+test('Scrim Elo starts at the official patch baseline and counts qualifying results for the whole patch', () => {
   const match = (id, startTime, winner, playersA = 4, playersB = 4, opponent = 'YFP') => ({
     id, startTime, duration: 10, winner,
     sides: [{name: 'Cloud9', registeredPlayers: playersA}, {name: opponent, registeredPlayers: playersB}],
   });
-  const good = match('1', day * 9, 0);
-  const {rated, teams} = rateScrimForm([
-    good, good, match('2', day * 9, 0, 3, 6), match('3', day * 9, 0, 6, 6, null),
-    match('4', day * 11, 0), match('5', day * 2, 1, 6, 6, 'NTMR'),
-  ], [
-    {time: day * 8, winner: 'Cloud9', loser: 'YFP', change: 16},
-    {time: day * 8, team: 'Cloud9', change: -5},
-  ], day * 10);
-  assert.equal(rated, 1);
-  assert.equal(teams.length, 2);
-  assert.equal(teams[0].name, 'Cloud9');
-  assert.equal(teams[0].wins, 1);
-  assert.ok(teams[0].change > 0 && teams[0].change < 8);
-  assert.equal(teams[0].rating, 1016 - 5 - 8 + teams[0].change);
-  assert.equal(teams[1].change, -teams[0].change);
+  const baseline = [{name: 'Cloud9', rating: 1100}, {name: 'YFP', rating: 1000}];
+  assert.deepEqual(rateScrimPatch([], baseline, day).teams,
+    baseline.map(team => ({...team, wins: 0, losses: 0, change: 0})));
+
+  const first = match('1', day, 1);
+  const last = match('2', day * 9, 0, 6, 6, 'NTMR');
+  const {rated, teams} = rateScrimPatch([
+    last, first, first, match('3', day * 9, 0, 3, 6), match('4', day * 9, 0, 6, 6, null),
+    match('5', day * 10 - 5, 0),
+  ], baseline, day * 10);
+  assert.equal(rated, 2);
+  assert.deepEqual(teams.map(({name, wins, losses}) => [name, wins, losses]),
+    [['Cloud9', 1, 1], ['YFP', 1, 0], ['NTMR', 0, 1]]);
+  assert.ok(teams[0].change < 0);
+  assert.equal(teams[0].rating, 1100 + teams[0].change);
+  assert.ok(teams[1].rating > 1008);
+  assert.ok(teams[2].rating < 1000);
+  assert.deepEqual(rateScrimPatch([first, last], baseline, day * 10).teams, teams);
+  assert.deepEqual(rateScrimPatch([], baseline, day * 20).teams.map(team => team.rating), [1100, 1000]);
 });
 
 test('bracket scores rate an official final even if a map replay is missing', () => {

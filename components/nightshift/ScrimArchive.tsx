@@ -3,8 +3,9 @@
 import {useState} from 'react';
 import {CalendarDays, ChevronDown, ChevronRight} from 'lucide-react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
-import type {ScrimStanding} from '@/lib/night-shift-standings';
+import type {ScrimPatch} from '@/lib/scrim-standings';
 import {ScrimRankings} from './TeamRankingPanels';
+import PatchNotice from './PatchNotice';
 import type {ScrimMatch, ScrimSide, ScrimTeam} from '@/lib/scrims';
 import SavedMatchDialog, {type SavedMatch} from './SavedMatchDialog';
 import {TeamName} from './TeamIdentity';
@@ -79,14 +80,17 @@ export function ScrimGames({matches, onOpen}: {matches: ScrimMatch[]; onOpen: (m
   </>;
 }
 
-export default function ScrimArchive({teams, matches, standings, teamRegions}: {
-  teams: ScrimTeam[]; matches: ScrimMatch[]; standings: ScrimStanding[]; teamRegions: Record<string, string | undefined>;
+export default function ScrimArchive({teams, patches, asOf, teamRegions}: {
+  teams: ScrimTeam[]; patches: ScrimPatch[]; asOf: number; teamRegions: Record<string, string | undefined>;
 }) {
   const [team, setTeam] = useState('');
   const [region, setRegion] = useState('');
+  const [patchId, setPatchId] = useState('');
   const [selected, setSelected] = useState<SavedMatch | null>(null);
+  const latest = patches[0];
+  const patch = patches.find(option => option.id === patchId) ?? latest;
   const visibleTeams = teams.filter(({name}) => !region || teamRegions[name] === region);
-  const visibleMatches = matches.filter(match =>
+  const visibleMatches = patch.matches.filter(match =>
     (!region || match.regions.includes(region)) &&
     (!team || match.sides.some(side => side.name === team)));
   const changeRegion = (selected: string) => {
@@ -103,9 +107,16 @@ export default function ScrimArchive({teams, matches, standings, teamRegions}: {
       </div>
       <div className="section-banner-count"><strong>{visibleMatches.length}</strong><span>Matches</span></div>
     </section>
+    {patch === latest && <PatchNotice patch={patch.id} asOf={asOf}/>}
     <div className="scrim-content">
       <div>
         <div className="scrim-filters">
+          <label className="select">
+            <select aria-label="Filter scrims by patch" value={patch.id} onChange={event => setPatchId(event.target.value)}>
+              {patches.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
+            </select>
+            <ChevronDown size={15} aria-hidden="true"/>
+          </label>
           <label className="select">
             <select aria-label="Filter scrims by region" value={region} onChange={event => changeRegion(event.target.value)}>
               <option value="">All regions</option>
@@ -123,9 +134,9 @@ export default function ScrimArchive({teams, matches, standings, teamRegions}: {
           </label>
         </div>
         <ScrimGames matches={visibleMatches} onOpen={setSelected}/>
-        {!visibleMatches.length && <p className="empty-state">{team ? `No qualifying scrims for ${team} yet.` : 'No qualifying scrims found yet.'}</p>}
+        {!visibleMatches.length && <p className="empty-state">No qualifying scrims {team && `for ${team} `}on this patch.</p>}
       </div>
-      <ScrimRankings standings={standings.filter(standing => !region || standing.region === region)}/>
+      <ScrimRankings standings={patch.standings.filter(standing => !region || standing.region === region)}/>
     </div>
     {selected && <SavedMatchDialog match={selected} onClose={() => setSelected(null)}/>}
   </main>;

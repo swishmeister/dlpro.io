@@ -107,6 +107,34 @@ test('Incremental refresh retains earlier ranked games and replaces overlapping 
   assert(refreshed.matches.every(match => match.topObjectiveDamage === 6000));
 });
 
+test('The newest published patch is available before any tracked games arrive', () => {
+  const previousPatch = {id: '2026-11-05T05:02:30Z', name: 'Minor Update'};
+  const patch = {id: '2026-11-26T17:21:48Z', name: 'Gameplay Update'};
+  const patchNotes = [
+    {title: patch.name, pub_date: patch.id},
+    {title: 'Future Update', pub_date: '2026-11-27T17:00:00Z'},
+  ];
+  const end = Date.parse(patch.id) / 1000;
+  const snapshot = makeRankedSnapshot({rows: [], roster: [], catalog: {}, patchNotes, end});
+  assert.deepEqual(snapshot.patches, [patch]);
+  assert.deepEqual(snapshot.matches, []);
+
+  const previous = {matches: [], patches: [previousPatch]};
+  const refreshed = mergeRankedSnapshots(previous, [snapshot], {roster: [], patchNotes, start: end - 10, end});
+  assert.deepEqual(refreshed.patches, [patch, previousPatch]);
+  assert.deepEqual(refreshed.matches, []);
+
+  const savedMatch = {id: '123-11', matchId: '123', accountId: 11, patch: previousPatch.id};
+  const reclassified = mergeRankedSnapshots({
+    patches: [previousPatch],
+    matches: [
+      {...savedMatch, playedAt: new Date(end * 1000).toISOString()},
+      {...savedMatch, id: '122-11', matchId: '122', playedAt: new Date((end - 1) * 1000).toISOString()},
+    ],
+  }, [], {roster: [{id: 11, name: 'Player'}], patchNotes, start: end - 10, end});
+  assert.deepEqual(reclassified.matches.map(match => match.patch), [patch.id, previousPatch.id]);
+});
+
 test('Hero trends weight overall picks, win rate, and picks in the last seven days', () => {
   const end = '2026-11-22T00:00:00Z';
   const weekStart = '2026-11-15T00:00:00Z';
