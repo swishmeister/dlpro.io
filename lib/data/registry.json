@@ -11321,7 +11321,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/66/NA",
-      "revision": 32556,
+      "revision": 32666,
       "matchId": "142742481",
       "patch": "2026-11-23",
       "vod": ""
@@ -11352,7 +11352,14 @@
         {
           "name": "NTMR",
           "side": "sapphire",
-          "picks": null,
+          "picks": [
+            67,
+            17,
+            19,
+            6,
+            63,
+            4
+          ],
           "bans": [
             88,
             2,
@@ -11391,7 +11398,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/66/NA",
-      "revision": 32556,
+      "revision": 32666,
       "matchId": "142764911",
       "patch": "2026-11-23",
       "vod": ""
@@ -11560,7 +11567,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/66/NA",
-      "revision": 32556,
+      "revision": 32666,
       "matchId": "149790409",
       "patch": "2026-11-23",
       "vod": ""
