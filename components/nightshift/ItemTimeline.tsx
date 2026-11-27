@@ -1,5 +1,6 @@
 import {buildItemTimeline, wasSold} from '@/lib/item-timeline.mjs';
 import componentIds from '@/lib/data/item-components.json';
+import buildArtById from '@/lib/data/build-item-art.json';
 import {items as itemCatalog} from '@/lib/data/catalog.json';
 import {ChevronRight} from 'lucide-react';
 import ItemEffectTooltip, {effectsByItem} from './ItemEffectTooltip';
@@ -19,38 +20,48 @@ type TimelineEntry = {item: ShopItem; action: string; components: ShopItem[]};
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 const catalog: Record<string, {cost?: number | null; shop_image?: string | null; shop_image_webp?: string | null; local_image?: string | null}> = itemCatalog;
 const tiers: Record<number, string> = {800: 'I', 1600: 'II', 3200: 'III', 6400: 'IV'};
+const buildArt: Readonly<Record<number, string | undefined>> = buildArtById;
 
-export function ItemTile({item, compact = false, iconOnly = false, title, showEffects = false}: {
+export function ItemTile({item, compact = false, iconOnly = false, title, showEffects = false, useBuildArt = false, hoverTitle = true, boonPortrait}: {
   item: ShopItem;
   compact?: boolean;
   iconOnly?: boolean;
   title?: string;
   showEffects?: boolean;
+  useBuildArt?: boolean;
+  /** Show the browser's hover text when there is no effects tooltip. */
+  hoverTitle?: boolean;
+  boonPortrait?: string;
 }) {
   const sold = wasSold(item) ? ` · Sold at ${clock(item.soldTime!)}` : '';
   const definition = catalog[item.id];
-  const image = definition?.local_image || definition?.shop_image_webp || definition?.shop_image || item.image;
+  const artwork = useBuildArt ? buildArt[item.id] : undefined;
+  const icon = definition?.local_image || definition?.shop_image_webp || definition?.shop_image || item.image;
+  const image = artwork ? `/items/build/${item.id}.webp` : icon;
   const tier = definition?.cost ? tiers[definition.cost] : undefined;
   const effects = showEffects ? effectsByItem[item.id] : undefined;
   const context = title ?? `Bought at ${clock(item.time)}${sold}`;
   const tile = <span className={`shop-tile ${item.slot} ${iconOnly ? 'icon-only' : compact ? 'compact' : ''}`}
-    title={effects ? undefined : title ?? `${item.name} · ${context}`}
+    data-build-art={artwork}
+    title={effects || !hoverTitle ? undefined : title ?? `${item.name} · ${context}`}
     tabIndex={effects && !iconOnly ? 0 : undefined}>
     <span className="shop-art">
       {image && <img src={image} alt="" loading="lazy"/>}
       {tier && <span className="shop-tier" aria-hidden="true">{tier}</span>}
     </span>
-    <span className={iconOnly ? 'sr-only' : 'shop-name'}>{item.name}</span>
+    <span className={iconOnly || artwork === 'card' ? 'sr-only' : 'shop-name'}>{item.name}</span>
   </span>;
   return effects
-    ? <ItemEffectTooltip trigger={tile} effects={effects} name={item.name} slot={item.slot} image={image} context={context}/>
+    ? <ItemEffectTooltip trigger={tile} effects={effects} name={item.name} slot={item.slot} context={context}
+      boonPortrait={boonPortrait}/>
     : tile;
 }
 
-export default function ItemTimeline({items, at, onSelect}: {
+export default function ItemTimeline({items, at, onSelect, boonPortrait}: {
   items: ShopItem[];
   at: number;
   onSelect: (time: number) => void;
+  boonPortrait?: string;
 }) {
   const moments = buildItemTimeline(items, componentIds);
   return <section className="purchase-section">
@@ -79,7 +90,7 @@ export default function ItemTimeline({items, at, onSelect}: {
               <span className="timeline-items">
                 {itemEvents.map(({item, action, label}) =>
                   <span className={`timeline-item ${action}`} key={`${action}-${item.index}`}>
-                    <ItemTile item={item} iconOnly showEffects title={`${label} at ${clock(time)}`}/>
+                    <ItemTile item={item} iconOnly showEffects boonPortrait={boonPortrait} title={`${label} at ${clock(time)}`}/>
                   </span>)}
               </span>
               <span className="timeline-time">{clock(time)}</span>

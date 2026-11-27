@@ -9,7 +9,7 @@ function TrophyList({trophies}: {trophies: Trophy[]}) {
   return <ul>{trophies.map(trophy => <li key={trophy.event}>
     <a href={trophy.sourceUrl} target="_blank" rel="noreferrer">
       <img className="trophy-host-logo" src={`/branding/${trophy.host.logo}`} alt={trophy.host.name} loading="lazy"/>
-      <span className="trophy-details"><strong>{trophy.event}</strong>
+      <span className="trophy-details"><strong title={trophy.event}>{trophy.event}</strong>
         <span className="trophy-meta"><EventTierBadge tier={trophy.tier}/>
           <time dateTime={trophy.date}>{date.format(new Date(`${trophy.date}T12:00:00Z`))}</time>
         </span>

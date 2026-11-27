@@ -16,7 +16,9 @@ function AbilityIcon({image, name}: Ability) {
     : <span className="image-fallback" aria-hidden="true">{name.slice(0, 2)}</span>;
 }
 
-export default function AbilityGrid({abilities = [], steps = []}: {abilities?: Ability[]; steps?: AbilityStep[]}) {
+export default function AbilityGrid({abilities = [], steps = [], boonPortrait}: {
+  abilities?: Ability[]; steps?: AbilityStep[]; boonPortrait?: string;
+}) {
   if (!abilities.length || !steps.length) return <p className="empty-state">Ability upgrade events are unavailable.</p>;
 
   return <section className="ability-section">
@@ -38,7 +40,8 @@ export default function AbilityGrid({abilities = [], steps = []}: {abilities?: A
             <span><b>{ability.slot}</b>{ability.name}</span>
           </div>;
           return <div className="ability-grid-row" key={ability.id}>
-            {effects ? <AbilityEffectTooltip trigger={name} effects={effects} name={ability.name} image={ability.image}/> : name}
+            {effects ? <AbilityEffectTooltip trigger={name} effects={effects} name={ability.name}
+              boonPortrait={boonPortrait}/> : name}
             {steps.map((step, index) => {
               if (step.id !== ability.id) return <div key={index} className="ability-cell"/>;
               const unlocked = step.tier === 0;
@@ -49,8 +52,8 @@ export default function AbilityGrid({abilities = [], steps = []}: {abilities?: A
                 {!unlocked && <small aria-hidden="true">{step.tier ?? '?'}</small>}
               </div>;
               return effects
-                ? <AbilityEffectTooltip key={index} trigger={cell} effects={effects} name={ability.name} image={ability.image}
-                  context={context} selectedTier={step.tier}/>
+                ? <AbilityEffectTooltip key={index} trigger={cell} effects={effects} name={ability.name}
+                  context={context} selectedTier={step.tier} boonPortrait={boonPortrait}/>
                 : cell;
             })}
           </div>;

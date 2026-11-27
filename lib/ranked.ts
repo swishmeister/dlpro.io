@@ -85,6 +85,18 @@ export type RankedSnapshot = {
   matches: RankedMatch[];
 };
 
+export function countRankedMatches(matches: readonly Pick<RankedMatch, 'matchId' | 'patch'>[], patch?: string) {
+  const ids = new Set<string>();
+  for (const match of matches) {
+    if (patch === undefined || match.patch === patch) ids.add(match.matchId);
+  }
+  return ids.size;
+}
+
+export function isNewPatch(matchCount: number) {
+  return matchCount < 100;
+}
+
 export type HeroTrend = {
   hero: RankedHero;
   games: number;

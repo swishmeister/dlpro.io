@@ -2,8 +2,9 @@
 
 import {useState, type ReactNode} from 'react';
 import {ChevronDown, ExternalLink, X} from 'lucide-react';
-import {Tooltip} from 'radix-ui';
 import type {BuildIdentity} from '@/lib/deadlock-build-code';
+import {heroes} from '@/lib/data/catalog.json';
+import {heroMinimapIcon} from '@/lib/hero-portraits';
 import type {LeaderStat} from '@/lib/match-leaders.mjs';
 import type {RankedTelemetry} from '@/lib/ranked';
 import AbilityGrid, {type Ability, type AbilityStep} from './AbilityGrid';
@@ -13,6 +14,8 @@ import MatchStatNumber from './MatchStatNumber';
 import PlayerDetailTabs, {type RankedDetailTab} from './PlayerDetailTabs';
 import PlayerNameLink from './PlayerNameLink';
 import SourceChart from './SourceChart';
+
+const buildHeroes: Readonly<Record<number, {image?: string} | undefined>> = heroes;
 
 type DetailPlayer = {
   name: string;
@@ -70,7 +73,8 @@ export function BuildExplorer({build, duration, items, inventoryAt, abilities, s
   onTimeChange: (time: number) => void;
 }) {
   const inventory = inventoryAt(at);
-  return <Tooltip.Provider delayDuration={120} skipDelayDuration={200}>
+  const boonPortrait = heroMinimapIcon(build.heroId, buildHeroes[build.heroId]?.image ?? '');
+  return <>
     <section>
       <div className="section-heading">
         <div><span className="eyebrow">BUILD EXPLORER</span><h3>Inventory at {clock(at)}</h3></div>
@@ -84,13 +88,13 @@ export function BuildExplorer({build, duration, items, inventoryAt, abilities, s
         <button type="button" onClick={() => onTimeChange(duration)}>Final build · {clock(duration)}</button>
       </div>
       <div className="inventory">
-        {inventory.map(item => <ItemTile item={item} key={item.index} showEffects/>)}
+        {inventory.map(item => <ItemTile item={item} key={item.index} showEffects useBuildArt boonPortrait={boonPortrait}/>)}
         {!inventory.length && <p className="muted">No items recorded at this time.</p>}
       </div>
     </section>
-    <ItemTimeline items={items} at={at} onSelect={onTimeChange}/>
-    <AbilityGrid abilities={abilities} steps={steps}/>
-  </Tooltip.Provider>;
+    <ItemTimeline items={items} at={at} onSelect={onTimeChange} boonPortrait={boonPortrait}/>
+    <AbilityGrid abilities={abilities} steps={steps} boonPortrait={boonPortrait}/>
+  </>;
 }
 
 export default function PlayerDetailView({

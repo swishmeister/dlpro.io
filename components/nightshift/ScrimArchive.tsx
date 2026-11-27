@@ -80,8 +80,8 @@ export function ScrimGames({matches, onOpen}: {matches: ScrimMatch[]; onOpen: (m
   </>;
 }
 
-export default function ScrimArchive({teams, patches, asOf, teamRegions}: {
-  teams: ScrimTeam[]; patches: ScrimPatch[]; asOf: number; teamRegions: Record<string, string | undefined>;
+export default function ScrimArchive({teams, patches, rankedMatchCount, teamRegions}: {
+  teams: ScrimTeam[]; patches: ScrimPatch[]; rankedMatchCount: number; teamRegions: Record<string, string | undefined>;
 }) {
   const [team, setTeam] = useState('');
   const [region, setRegion] = useState('');
@@ -107,7 +107,7 @@ export default function ScrimArchive({teams, patches, asOf, teamRegions}: {
       </div>
       <div className="section-banner-count"><strong>{visibleMatches.length}</strong><span>Matches</span></div>
     </section>
-    {patch === latest && <PatchNotice patch={patch.id} asOf={asOf}/>}
+    {patch === latest && patch.id !== 'unknown' && <PatchNotice matchCount={rankedMatchCount}/>}
     <div className="scrim-content">
       <div>
         <div className="scrim-filters">

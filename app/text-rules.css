@@ -1,0 +1,55 @@
+/* Unified text rules — loaded last so they apply across every page.
+
+   1. Long unbroken strings (pasted names, URLs) wrap inside their box instead of running off the page.
+   2. One-line identity labels — player, team, hero, event and trophy names — never wrap onto a second line
+      and push the layout down. They stay on one line and end in "…"; the full text is in the element's title.
+   3. Flex and grid children that hold those labels may shrink below their text width, which is what lets the
+      ellipsis appear instead of the row overflowing. */
+
+body { overflow-wrap: break-word; }
+
+/* 3. Let label containers shrink. */
+.match-card-name,
+.match-card-identity,
+.match-card-event,
+.team-scoreboard-player > span,
+.ranked-trend-hero > span:last-child,
+.trophy-details,
+.series-team,
+.team-name-link,
+.profile-hero-list li > span,
+.player-search-results a > span { min-width: 0; }
+.team-name-link { max-width: 100%; }
+
+/* 2. One-line labels with an ellipsis. */
+.match-card-name strong,
+.match-card-name strong > :is(a, span),
+.match-card-name > span,
+.match-card-event small,
+.team-scoreboard-player > span > :is(a, span, button),
+.team-scoreboard-player small,
+.ranked-trend-hero strong,
+.ranked-trend-hero small,
+.team-name-text,
+.trophy-details > strong,
+.hero-player-ranking :is(th, td):nth-child(2) a,
+.team-rating-table .team-name-link {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.match-card-name strong > :is(a, span),
+.team-scoreboard-player > span > :is(a, span, button) { max-width: 100%; }
+.team-name-text { display: inline-block; vertical-align: bottom; }
+.team-rating-table .team-name-link { display: flex; }
+
+/* Short UI labels (nav links, filter pills, tags, stat labels) stay on one line. */
+.main-nav a,
+.profile-filter button,
+.pro-archive-nav a,
+.region-tag,
+.match-outcome,
+.match-card-stats dt { white-space: nowrap; }

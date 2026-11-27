@@ -5,6 +5,7 @@ import {getMatchStatLeaders, leadingStatsFor} from '@/lib/match-leaders.mjs';
 import {ItemTile} from './ItemTimeline';
 import MatchStatNumber from './MatchStatNumber';
 import PlayerNameLink from './PlayerNameLink';
+import {primaryPlayerName} from '@/lib/player-accounts';
 
 const metrics = [
   {key: 'netWorth', label: 'Souls', name: 'Final souls'},
@@ -22,7 +23,11 @@ const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFrac
 
 function StatValue({value, leading, metric}: {value: number | null; leading?: boolean; metric?: Exclude<Metric, 'deaths'>}) {
   if (value === null) return <span aria-label="Unavailable">—</span>;
-  return <MatchStatNumber leading={leading} metric={metric} title={number.format(value)}>{compact.format(value)}</MatchStatNumber>;
+  // Split "38.2K" so the suffix can be dimmed like the game's `.demote` text.
+  const [, amount, suffix] = /^(.*?\d)(\D*)$/.exec(compact.format(value)) ?? [, compact.format(value), ''];
+  return <MatchStatNumber leading={leading} metric={metric} title={number.format(value)}>
+    {amount}{suffix && <span className="match-stat-demote">{suffix}</span>}
+  </MatchStatNumber>;
 }
 
 function teamTotal(players: RankedScoreboardPlayer[], key: Metric) {
@@ -31,11 +36,14 @@ function teamTotal(players: RankedScoreboardPlayer[], key: Metric) {
     : null;
 }
 
-export default function RankedMatchStats({scoreboard, accountId, matchId, teamNames}: {
+export default function RankedMatchStats({scoreboard, accountId, matchId, teamNames, onPlayer}: {
   scoreboard: RankedScoreboard;
-  accountId: number;
+  /** Highlights this player's row. */
+  accountId?: number;
   matchId?: string;
   teamNames?: [string, string];
+  /** When set, a player's name (or anywhere on their row) opens their detailed stats. */
+  onPlayer?: (slot: number) => void;
 }) {
   const id = useId();
   const [names, setNames] = useState<Record<number, string>>({});
@@ -78,11 +86,20 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
             <tbody>{team.players.map(player => {
               const icon = heroMinimapIcon(player.heroId, player.image);
               const leadingStats = leadingStatsFor(player, leaders);
-              return <tr key={player.slot} data-selected={player.accountId === accountId}>
+              const name = primaryPlayerName(player.accountId, names[player.accountId] || player.name);
+              return <tr key={player.slot} data-selected={accountId != null && player.accountId === accountId}
+                data-opens={onPlayer ? true : undefined}
+                onClick={onPlayer && (event => {
+                  // Leave links, buttons and item tiles to their own behaviour.
+                  if (!(event.target as HTMLElement).closest('a, button, .shop-tile')) onPlayer(player.slot);
+                })}>
                 <th scope="row">
                   <div className="team-scoreboard-player">
                     {icon && <img className="team-scoreboard-icon" src={icon} alt="" loading="lazy"/>}
-                    <span><PlayerNameLink accountId={player.accountId} name={names[player.accountId] || player.name}/>
+                    <span>{onPlayer
+                      ? <button type="button" className="team-scoreboard-open" title={`${name} details`}
+                        onClick={() => onPlayer(player.slot)}>{name}</button>
+                      : <PlayerNameLink accountId={player.accountId} name={name}/>}
                       <small>{player.hero}{player.mvp ? ' · MVP' : ''}</small>
                     </span>
                   </div>
@@ -92,7 +109,8 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
                     metric={key === 'deaths' ? undefined : key}/>
                 </td>)}
                 <td>{player.items?.length ? <div className="team-scoreboard-items">
-                  {player.items.map(item => <ItemTile key={item.index} item={item} iconOnly/>)}
+                  {player.items.map(item => <ItemTile key={item.index} item={item} iconOnly showEffects
+                    boonPortrait={heroMinimapIcon(player.heroId, player.image)}/>)}
                 </div> : <span className="muted">—</span>}</td>
               </tr>;
             })}</tbody>

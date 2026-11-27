@@ -30,8 +30,9 @@ export function TeamLogo({team}: {team: string}) {
 
 export function TeamName({name, logo = false}: {name: string | null; logo?: boolean}) {
   if (!name || ['Opponents', 'The Amber Hand', 'The Sapphire Flame'].includes(name)) return <>{name ?? 'Opponents'}</>;
-  return <a target="_self" href={`/teams/${teamSlug(name)}`} className="team-name-link">
+  const label = currentTeamName(name);
+  return <a target="_self" href={`/teams/${teamSlug(name)}`} className="team-name-link" title={label}>
     {logo && <TeamLogo team={name}/>}
-    {currentTeamName(name)}
+    <span className="team-name-text">{label}</span>
   </a>;
 }

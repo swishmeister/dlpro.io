@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {makeRankedSnapshot, mergeRankedSnapshots, rankedQuery, trackedRoster, windowSeconds} from '../lib/ranked-collection.mjs';
-import {rankHeroes} from '../lib/ranked.ts';
+import {countRankedMatches, isNewPatch, rankHeroes} from '../lib/ranked.ts';
 
 test('Ranked snapshot tracks each Steam account once and keeps both teammates in a shared game', () => {
   const roster = trackedRoster([
@@ -133,6 +133,20 @@ test('The newest published patch is available before any tracked games arrive', 
     ],
   }, [], {roster: [{id: 11, name: 'Player'}], patchNotes, start: end - 10, end});
   assert.deepEqual(reclassified.matches.map(match => match.patch), [patch.id, previousPatch.id]);
+});
+
+test('A patch is new until it has 100 unique ranked matches', () => {
+  const patch = '2026-11-26T17:21:48Z';
+  const matches = Array.from({length: 99}, (_, index) => ({matchId: String(index), patch}));
+  matches.push({...matches[0]}, {matchId: '99', patch: '2026-11-05T05:02:30Z'});
+
+  assert.equal(countRankedMatches(matches, patch), 99);
+  assert.equal(isNewPatch(countRankedMatches(matches, patch)), true);
+  assert.equal(isNewPatch(countRankedMatches([], patch)), true);
+
+  matches.push({matchId: '100', patch});
+  assert.equal(countRankedMatches(matches, patch), 100);
+  assert.equal(isNewPatch(countRankedMatches(matches, patch)), false);
 });
 
 test('Hero trends weight overall picks, win rate, and picks in the last seven days', () => {
