@@ -75,7 +75,7 @@ export default function TeamProfile({team}: {team: TeamHistory}) {
     <TrophyCabinet trophies={team.trophies}/>
     <div className="scrim-content">
       <div>
-        <div className="team-history-tabs" role="group" aria-label="Match type">
+        <div className="profile-filters team-history-tabs" role="group" aria-label="Match type">
           <button type="button" aria-pressed={view === 'all'} onClick={() => setView('all')}>All matches <span>{officialCount + team.scrims.length}</span></button>
           <button type="button" aria-pressed={view === 'official'} onClick={() => setView('official')}>Pro matches <span>{officialCount}</span></button>
           <button type="button" aria-pressed={view === 'scrims'} onClick={() => setView('scrims')}>Scrims <span>{team.scrims.length}</span></button>

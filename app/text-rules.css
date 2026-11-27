@@ -1,8 +1,9 @@
 /* Unified text rules — loaded last so they apply across every page.
 
    1. Long unbroken strings (pasted names, URLs) wrap inside their box instead of running off the page.
-   2. One-line identity labels — player, team, hero, event and trophy names — never wrap onto a second line
+   2. One-line identity labels — player, team, hero and event names — never wrap onto a second line
       and push the layout down. They stay on one line and end in "…"; the full text is in the element's title.
+      Trophy names get two lines before the "…".
    3. Flex and grid children that hold those labels may shrink below their text width, which is what lets the
       ellipsis appear instead of the row overflowing. */
 
@@ -24,14 +25,14 @@ body { overflow-wrap: break-word; }
 /* 2. One-line labels with an ellipsis. */
 .match-card-name strong,
 .match-card-name strong > :is(a, span),
-.match-card-name > span,
+.match-card-name > span:not(.match-card-hero-label),
+.match-card-hero-link,
 .match-card-event small,
 .team-scoreboard-player > span > :is(a, span, button),
 .team-scoreboard-player small,
 .ranked-trend-hero strong,
 .ranked-trend-hero small,
 .team-name-text,
-.trophy-details > strong,
 .hero-player-ranking :is(th, td):nth-child(2) a,
 .team-rating-table .team-name-link {
   display: block;
@@ -45,11 +46,22 @@ body { overflow-wrap: break-word; }
 .team-scoreboard-player > span > :is(a, span, button) { max-width: 100%; }
 .team-name-text { display: inline-block; vertical-align: bottom; }
 .team-rating-table .team-name-link { display: flex; }
+/* The hero name shrinks; the MVP badge beside it never gets cut. */
+.match-card-hero-link { flex: 0 1 auto; }
+.match-card-mvp { flex: none; }
+
+/* Trophy names are too long for one line in the cabinet's cards: allow two, then "…". */
+.trophy-details > strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
 
 /* Short UI labels (nav links, filter pills, tags, stat labels) stay on one line. */
 .main-nav a,
-.profile-filter button,
-.pro-archive-nav a,
+.profile-filters :is(button, a),
 .region-tag,
 .match-outcome,
 .match-card-stats dt { white-space: nowrap; }

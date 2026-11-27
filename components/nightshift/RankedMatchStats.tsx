@@ -72,8 +72,14 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
       const title = `${id}-${team.index}`;
       return <section className="team-scoreboard" key={team.index} data-team={team.index} aria-labelledby={title}>
         <header className="team-scoreboard-header">
-          <h3 id={title}>{team.name}</h3>
-          {team.won !== null && <span className={`match-outcome ${team.won ? 'win' : 'loss'}`}>{team.won ? 'Victory' : 'Defeat'}</span>}
+          {/* The game's patron wordmark (Hidden King / Archmother), tinted with the team colour. */}
+          <h3 id={title} className="team-scoreboard-title">
+            <span className="team-scoreboard-patron" role="img" aria-label={factions[team.index]}/>
+            {team.name !== factions[team.index] && <span className="team-scoreboard-team">{team.name}</span>}
+          </h3>
+          {team.won !== null && <span className="team-scoreboard-result" data-won={team.won}>
+            {team.won ? 'Victorious' : 'Defeated'}
+          </span>}
           <div className="team-scoreboard-totals"><StatValue value={teamTotal(team.players, 'netWorth')}/> souls <span>·</span> <StatValue value={teamTotal(team.players, 'kills')}/> kills</div>
         </header>
         <div className="team-scoreboard-scroll" tabIndex={0} role="region" aria-labelledby={title}>

@@ -1,21 +1,5 @@
-.pro-archive-nav {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.pro-archive-nav a {
-  padding: 9px 15px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  font-size: .9rem;
-  font-weight: 650;
-}
-
-.pro-archive-nav a:hover,
-.pro-archive-nav a[aria-current="page"] { color: var(--white); }
-.pro-archive-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+/* Tab styling comes from .profile-filters (player-profiles.css). */
+.pro-archive-nav { width: fit-content; margin-bottom: 14px; }
 
 .scrim-content {
   display: grid;
@@ -87,7 +71,7 @@
   background: var(--surface);
 }
 
-.scrim-rosters h2 { padding: 12px 14px; font-size: .95rem; }
+.scrim-rosters h2 { padding: 12px 14px; font: 650 1.5rem/1.1 'Barlow Condensed', sans-serif; }
 .scrim-rosters ul {
   display: grid;
   gap: 5px;
@@ -136,13 +120,6 @@
 .team-roster-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .team-roster-source { display: block; border-top: 1px solid var(--border); padding: 10px 14px; font-size: .8rem; }
 
-.team-history-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 14px; }
-.team-history-tabs button {
-  padding: 8px 11px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: .85rem;
-}
-.team-history-tabs button[aria-pressed="true"] { background: #2b2d31; color: var(--white); border-color: #55575b; }
-.team-history-tabs button span { margin-left: 4px; font-variant-numeric: tabular-nums; }
+/* Tab styling comes from .profile-filters (player-profiles.css). */
+.team-history-tabs { width: fit-content; flex-wrap: wrap; margin-bottom: 14px; }
+.team-history-tabs button span { margin-left: 4px; font-variant-numeric: tabular-nums; opacity: .7; }

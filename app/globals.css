@@ -526,6 +526,7 @@
 }
 
 .build-tooltip {
+  pointer-events: none;
   --tooltip-title-font: VALVEOracle, Reaver, Georgia, serif;
   --effect-accent: #ebcef8;
   --effect-surface: #291c2a;
@@ -719,6 +720,17 @@
   font-size: .84rem;
   font-weight: 500;
   line-height: 1.3;
+}
+/* Purchase-time line ("Tier 2 at 15:06") sits inside the frame, aligned with the upgrade tiles. */
+.ability-effect-tooltip .effect-tooltip-context {
+  margin: 2px 14px 10px 18px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  background: #00000052;
+  color: var(--abl-silver);
+  font-family: var(--abl-text);
+  font-size: .76rem;
 }
 .ability-effect-tooltip .tooltip-value-affix { color: #a4a4a4; font-family: var(--abl-text); font-size: .72em; font-weight: 500; }
 .ability-tt-header { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px 8px 20px; }

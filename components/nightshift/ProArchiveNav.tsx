@@ -4,7 +4,7 @@ const tabs = [
 ];
 
 export default function ProArchiveNav({current}: {current: string}) {
-  return <nav className="pro-archive-nav" aria-label="Pro matches sections">
+  return <nav className="profile-filters pro-archive-nav" aria-label="Pro matches sections">
     {tabs.map(tab => <a key={tab.key} href={tab.href} target="_self"
       aria-current={tab.key === current ? 'page' : undefined}>{tab.label}</a>)}
   </nav>;
