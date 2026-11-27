@@ -67,27 +67,28 @@
   --mvp-glow: color-mix(in srgb, var(--mvp-fire) 60%, transparent);
 }
 
-/* The portrait and its fire sit under the card's text; free to rise above the card, but stopped
-   at the card's left border even when the fire grows on hover. */
+/* The portrait and its fire sit under the card's text. The fire is free to spread up and to the
+   right; the only limit is the card's left edge (the portrait column sits --card-pad-x inside it),
+   which it never crosses, even when it grows on hover. */
 .match-card[data-mvp="true"] .match-card-art {
   position: relative;
   z-index: -1;
-  clip-path: inset(-100% -16px 0 -6px);
+  clip-path: inset(-100% -100vw 0 calc(-1 * var(--card-pad-x, 7px)));
 }
+.archive-match-side .compact-match-card[data-mvp="true"] { --card-pad-x: var(--archive-card-inset); }
 .mvp-portrait-fire {
   position: absolute;
   z-index: -1;
   inset: 0 -10px;
-  clip-path: inset(-100% 0 0 10px);
   transform-origin: 50% 100%;
   transition: scale 260ms ease, filter 260ms ease;
 }
 
-/* One flame: a square window onto the 16-frame strip, its flat base and sides feathered. */
+/* One flame: a square window onto the 36-frame strip, its flat base and sides feathered. */
 .mvp-flame {
   position: absolute;
   aspect-ratio: 1;
-  background: var(--flame-frames) 0 0 / 100% 1600% no-repeat;
+  background: var(--flame-frames) 0 0 / 100% 3600% no-repeat;
   transform-origin: 50% 85%;
   rotate: var(--flame-lean, 0deg);
   scale: var(--flame-flip, 1) 1;
@@ -114,14 +115,14 @@
      step: a flicker through the frames, and a surge that swells and drops the flame. */
   .mvp-flame {
     animation-name: match-card-flame, mvp-flame-surge;
-    animation-timing-function: steps(16, jump-none), ease-in-out;
+    animation-timing-function: steps(36, jump-none), ease-in-out;
     animation-iteration-count: infinite;
   }
   /* The fireball's peak whips from side to side instead of surging. */
   .mvp-flame[data-tip] { animation-name: match-card-flame, mvp-flame-whip; }
   .mvp-spark { animation: mvp-spark 1.6s ease-out infinite; }
 
-  /* Steps through the 16 stacked frames: frame k sits at k/15 of the strip. */
+  /* Steps through the 36 stacked frames (frame k sits at k/35 of the strip); loops of about 1.5s play them at about 24fps. */
   @keyframes match-card-flame {
     from { background-position-y: 0%; }
     to { background-position-y: 100%; }
@@ -147,10 +148,10 @@
   }
 }
 
-/* Hovering an MVP card: the fire grows with the portrait, burns brighter and runs faster. */
+/* Hovering an MVP card: the fire grows with the portrait and burns brighter (MvpPortraitFire also
+   speeds it up smoothly). */
 @media (any-hover: hover) {
   .match-card[data-mvp="true"]:is(:hover, :focus-within) .mvp-portrait-fire {
-    --fire-pace: .55;
     scale: 1.2 1.28;
     filter: brightness(1.18) saturate(1.25);
   }
