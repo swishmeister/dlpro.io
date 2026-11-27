@@ -7,7 +7,7 @@ import {scrimSnapshot as snapshot} from '@/lib/scrims';
 export const metadata: Metadata = {title: 'Scrims · DLPRO'};
 
 export default function ScrimsPage() {
-  const {patches, asOf} = getScrimPatchArchive();
+  const {patches, rankedMatchCount} = getScrimPatchArchive();
   const teamRegions = Object.fromEntries(snapshot.teams.map(({name}) => [name, teamRegion(name)]));
-  return <ScrimArchive teams={snapshot.teams} patches={patches} asOf={asOf} teamRegions={teamRegions}/>;
+  return <ScrimArchive teams={snapshot.teams} patches={patches} rankedMatchCount={rankedMatchCount} teamRegions={teamRegions}/>;
 }

@@ -6,7 +6,17 @@
   --accent: #e2e3e5;
   --white: #f2f3f4;
 }
-body { background: var(--bg); color: var(--white); }
+/* Faint plaster texture over the base colour (a neutral white/black overlay, ~4% strength),
+   so the page background reads apart from the flat panels on top of it. */
+body {
+  background: url('/textures/plaster.webp') 0 0 / 640px, var(--bg);
+  background-attachment: fixed;
+  color: var(--white);
+}
+/* A 1px light line along the top edge of the large panels so they read as raised off the textured page. */
+:root { --panel-top-light: inset 0 1px 0 #ffffff1c; }
+.match-card, .series-card, .profile-panel, .profile-history, .scrim-game, .scrim-rosters,
+.team-ranking-panel, .team-trophies { box-shadow: var(--panel-top-light); }
 .site-header { background: #191a1c; height: auto; padding: 0; }
 .site-header-inner {
   width: min(1440px, 100%);

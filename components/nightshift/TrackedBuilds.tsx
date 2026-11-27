@@ -9,8 +9,9 @@ import CompetitiveMatchCard from './CompetitiveMatchCard';
 import MatchCard from './MatchCard';
 import NameFilter from './NameFilter';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
+import {winRateColor} from '@/lib/win-rate-color';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
-import {rankedInventoryAt, rankHeroes, type HeroTrend, type RankedHero, type RankedMatch, type RankedSnapshot} from '@/lib/ranked';
+import {countRankedMatches, rankedInventoryAt, rankHeroes, type HeroTrend, type RankedHero, type RankedMatch, type RankedSnapshot} from '@/lib/ranked';
 
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
 const count = new Intl.NumberFormat('en-US');
@@ -92,7 +93,7 @@ function HeroTrends({trends, limit, patch, matchTotal, onShowMore}: {
             <span><strong>{trend.hero.name}</strong><small>{count.format(trend.games)} {trend.games === 1 ? 'match' : 'matches'}</small></span>
           </span>
           <span className="ranked-trend-presence"><strong>{percent.format(trend.presence)}</strong><span aria-hidden="true"><i style={{width: percent.format(trend.presence)}}/></span></span>
-          <span className="ranked-trend-win">{percent.format(trend.winRate)}</span>
+          <span className="ranked-trend-win" style={{color: winRateColor(trend.winRate)}}>{percent.format(trend.winRate)}</span>
         </a>
       </li>)}
     </ol>
@@ -154,6 +155,7 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
   const [limit, setLimit] = useState(cardsPerPage);
   const [trendLimit, setTrendLimit] = useState(heroesPerPage);
   const patchMatches = patch ? matches.filter(match => match.patch === patch) : matches;
+  const matchCount = countRankedMatches(patchMatches);
   const heroes = [...new Map(matches.map(match => [match.hero.id, match.hero])).values()]
     .sort((a, b) => a.name.localeCompare(b.name));
   const trends = rankHeroes(patchMatches, end);
@@ -184,13 +186,13 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
       </span></label>
     </header>
 
-    {patch === latest && <PatchNotice patch={patch} asOf={Date.parse(end)}/>}
+    {patch === latest && <PatchNotice matchCount={matchCount}/>}
 
     {hero ? <dl className="ranked-hero-stats">
       <div><dt>Tracked games</dt><dd>{selectedTrend?.games ?? 0}</dd></div>
       <div><dt>Presence</dt><dd>{percent.format(selectedTrend?.presence ?? 0)}</dd></div>
       <div><dt>7-day presence</dt><dd>{optionalPercent(selectedTrend?.weeklyPresence)}</dd></div>
-      <div><dt>Win rate</dt><dd>{selectedTrend ? percent.format(selectedTrend.winRate) : '—'}</dd></div>
+      <div><dt>Win rate</dt><dd style={{color: winRateColor(selectedTrend?.winRate)}}>{selectedTrend ? percent.format(selectedTrend.winRate) : '—'}</dd></div>
       <div><dt>Trend score</dt><dd>{selectedTrend ? selectedTrend.score.toFixed(1) : '—'}</dd></div>
     </dl> : <nav className="ranked-mobile-tabs" aria-label="Ranked build views">
       <button type="button" aria-pressed={mobilePanel === 'games'} onClick={() => setMobilePanel('games')}>Ranked matches</button>
@@ -215,7 +217,7 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
         </button>}
       </section>
       {hero ? <HeroPlayers matches={visibleMatches} heroId={hero.id} matchType="ranked"/> : <HeroTrends trends={trends}
-        limit={trendLimit} patch={patch} matchTotal={new Set(patchMatches.map(match => match.matchId)).size}
+        limit={trendLimit} patch={patch} matchTotal={matchCount}
         onShowMore={() => setTrendLimit(current => current + heroesPerPage)}/>}
     </div>
   </section>;

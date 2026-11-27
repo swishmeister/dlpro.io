@@ -3,57 +3,84 @@
 import type {ReactElement} from 'react';
 import details from '@/lib/data/ability-effects.json';
 import BuildTooltip from './BuildTooltip';
+import TooltipStatValue, {type TooltipStat} from './TooltipStatValue';
 
-type AbilityStat = {label: string; value: string; spirit?: number};
+type TooltipText = string | {text: string; tone?: string}[];
 type AbilityDetails = {
-  header: AbilityStat[];
-  sections: {text?: string; groups?: {label?: string; stats: AbilityStat[]}[]; stats?: AbilityStat[]}[];
-  upgrades: {text?: string; stats?: AbilityStat[]}[];
+  header: TooltipStat[];
+  sections: {text?: TooltipText; groups?: {label?: string; stats: TooltipStat[]}[]; stats?: TooltipStat[]}[];
+  upgrades: {text?: string; stats?: TooltipStat[]}[];
 };
 
 export const detailsByAbility: Readonly<Record<number, AbilityDetails | undefined>> = details;
 const tierCosts = [1, 2, 5];
-const scale = new Intl.NumberFormat('en-US', {maximumFractionDigits: 3});
 
-function AbilityStats({stats, className}: {stats: AbilityStat[]; className: string}) {
-  return <dl className={className}>{stats.map(({label, value, spirit}) => <div key={`${label}: ${value}`}>
-    <dt>{label}</dt>
-    <dd>{value}{spirit !== undefined && <small title="Spirit scaling">×{scale.format(spirit)} Spirit</small>}</dd>
-  </div>)}</dl>;
+function Text({text}: {text: TooltipText}) {
+  return typeof text === 'string' ? <>{text}</>
+    : <>{text.map((run, index) => <span key={index} data-tone={run.tone}>{run.text}</span>)}</>;
 }
 
-export default function AbilityEffectTooltip({trigger, effects, name, image, context, selectedTier}: {
+/**
+ * Layout follows the game's ability tooltip (citadel_ability_details_panel / _property_panel /
+ * citadel_tooltip_ability_upgrade_button): name with header chips, description, "promoted" stat tiles,
+ * a two-column list of basic stats, then the three upgrade tiers side by side.
+ */
+export default function AbilityEffectTooltip({trigger, effects, name, context, selectedTier, boonPortrait}: {
   trigger: ReactElement;
   effects: AbilityDetails;
   name: string;
-  image: string;
   context?: string;
   selectedTier?: number | null;
+  boonPortrait?: string;
 }) {
+  const hasUpgrades = effects.upgrades.some(tier => tier.text || tier.stats?.length);
   return <BuildTooltip trigger={trigger} width={410} className="ability-effect-tooltip">
-    <div className="ability-effect-heading">
-      {image && <img src={image} alt=""/>}
-      <strong>{name}</strong>
-    </div>
-    {effects.header.length > 0 && <AbilityStats className="ability-effect-header-stats" stats={effects.header}/>}
-    {effects.sections.map(({text, groups, stats}, index) => <div className="ability-effect-section" key={index}>
-      {text && <p>{text}</p>}
-      {groups?.map(({label, stats: featured}, groupIndex) => <div className="ability-effect-group" key={groupIndex}>
-        {label && <div className="ability-effect-group-label">{label}</div>}
-        <AbilityStats className="ability-effect-featured" stats={featured}/>
-      </div>)}
-      {stats && <AbilityStats className="ability-effect-extra" stats={stats}/>}
-    </div>)}
-    {effects.upgrades.some(tier => tier.text || tier.stats?.length) &&
-      <div className="ability-effect-upgrades" aria-label="Ability upgrades">
-        {effects.upgrades.map(({text, stats}, index) => <div className="ability-effect-tier" key={index} data-current={selectedTier === index + 1}>
-          <div className="ability-effect-tier-label">
-            <img src="/game/Ability_point_unlock_icon.png" alt=""/>
-            {tierCosts[index]} AP
-          </div>
-          {text ? <p>{text}</p> : stats ? <AbilityStats className="ability-effect-tier-stats" stats={stats}/> : null}
+    <header className="ability-tt-header">
+      <strong className="ability-tt-name">{name}</strong>
+      {effects.header.length > 0 && <dl className="ability-tt-chips">
+        {effects.header.map(({label, ...stat}) => <div key={label} title={label}>
+          <dt className="sr-only">{label}</dt>
+          <dd><TooltipStatValue {...stat} boonPortrait={boonPortrait} mutedAffixes/></dd>
         </div>)}
-      </div>}
-    {context && <div className="item-effect-context">{context}</div>}
+      </dl>}
+    </header>
+
+    {effects.sections.map(({text, groups, stats}, index) => <section className="ability-tt-section" key={index}>
+      {text && <p className="ability-tt-desc"><Text text={text}/></p>}
+      {groups?.map(({label, stats: promoted}, groupIndex) => <div className="ability-tt-group" key={groupIndex}>
+        {label && <h3 className="ability-tt-group-label">{label}</h3>}
+        <dl className="ability-tt-promoted">
+          {promoted.map(({label: statLabel, ...stat}) => <div key={`${statLabel}: ${stat.value}`}
+            data-scaling={stat.scaling?.kind ?? (stat.spirit ? 'spirit' : undefined)}>
+            <dd><TooltipStatValue {...stat} boonPortrait={boonPortrait} mutedAffixes/></dd>
+            <dt>{statLabel}</dt>
+          </div>)}
+        </dl>
+      </div>)}
+      {stats && <dl className="ability-tt-basic">
+        {stats.map(({label, ...stat}) => <div key={`${label}: ${stat.value}`}>
+          <dd><TooltipStatValue {...stat} boonPortrait={boonPortrait} mutedAffixes/></dd>
+          <dt>{label}</dt>
+        </div>)}
+      </dl>}
+    </section>)}
+
+    {hasUpgrades && <ol className="ability-tt-upgrades" aria-label="Ability upgrades">
+      {effects.upgrades.map(({text, stats}, index) => <li key={index}
+        data-owned={selectedTier != null && index + 1 <= selectedTier ? true : undefined}
+        data-current={selectedTier === index + 1 ? true : undefined}>
+        <div className="ability-tt-cost">
+          <img src="/game/Ability_point_unlock_icon.png" alt=""/>
+          <span>{tierCosts[index]}<span className="sr-only"> ability points</span></span>
+        </div>
+        <div className="ability-tt-upgrade-body">
+          {text ? <p className="ability-tt-upgrade-text">{text}</p>
+            : stats?.map(({label, value}) => <p className="ability-tt-upgrade-stat" key={`${label}: ${value}`}>
+              <strong>{value}</strong><span>{label}</span>
+            </p>)}
+        </div>
+      </li>)}
+    </ol>}
+    {context && <div className="effect-tooltip-context">{context}</div>}
   </BuildTooltip>;
 }

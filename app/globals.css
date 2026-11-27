@@ -438,6 +438,14 @@
   border-radius: 4px;
 }
 .shop-tile.icon-only .shop-tier { width: 13px; height: 13px; font-size: 6px; }
+.shop-tile[data-build-art="card"] {
+  grid-template-rows: minmax(0, 1fr);
+  background: transparent;
+}
+.shop-tile[data-build-art="card"]:not(.icon-only) { border: 0; }
+.shop-tile[data-build-art="card"] .shop-art { background: transparent; }
+.shop-tile[data-build-art="card"] .shop-art img { object-fit: contain; }
+.shop-tile[data-build-art="card"].icon-only .shop-art img { object-fit: cover; object-position: top; }
 
 .shop-tile:focus-visible,
 .ability-name:focus-visible {
@@ -445,163 +453,472 @@
   outline-offset: 3px;
 }
 .ability-name[tabindex], .ability-cell.filled { cursor: help; }
+@font-face {
+  font-family: 'DLPRO Item Heading';
+  src: url('/game/item-fonts/valveoracle-medium.ttf') format('truetype');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Heading';
+  src: url('/game/item-fonts/valveoracle-semibold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-display: swap;
+}
+/* In English the game swaps its `sans` font (Radiance) for Retail Demo (see
+   panorama/fonts/fonts.conf). Retail Demo only has A-Z, a-z, 0-9, space, comma
+   and period, so Radiance is stacked behind it to supply other glyphs (- % ' : etc). */
+@font-face {
+  font-family: 'DLPRO Item Text';
+  src: url('/game/item-fonts/retaildemo-medium.otf') format('opentype');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Text';
+  src: url('/game/item-fonts/retaildemo-semibold.otf') format('opentype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Text';
+  src: url('/game/item-fonts/retaildemo-semibolditalic.otf') format('opentype');
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Text';
+  src: url('/game/item-fonts/retaildemo-bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Text Fallback';
+  src: url('/game/item-fonts/radiance-regular.otf') format('opentype');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Text Fallback';
+  src: url('/game/item-fonts/radiance-semibold.otf') format('opentype');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Text Fallback';
+  src: url('/game/item-fonts/radiance-semibolditalic.otf') format('opentype');
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Text Fallback';
+  src: url('/game/item-fonts/radiance-bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DLPRO Item Numbers';
+  src: url('/game/item-fonts/valvepulp-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
 .build-tooltip {
+  --tooltip-title-font: VALVEOracle, Reaver, Georgia, serif;
+  --effect-accent: #ebcef8;
+  --effect-surface: #291c2a;
+  --effect-backdrop: url('/game/tooltips/spirit.webp');
+  --effect-header: url('/game/tooltips/spirit-header.webp');
   position: relative;
   z-index: 100;
-  max-height: min(520px, max(0px, var(--radix-tooltip-content-available-height, 75vh)));
+  max-height: calc(100dvh - 24px);
   overflow: auto;
+  --tooltip-shift: 0px;
+  transform: translateY(var(--tooltip-shift)) scale(var(--tooltip-scale, 1));
+  transform-origin: top left;
   color: #f6f3ed;
-  background: #202024;
-  border: 1px solid #605467;
-  border-radius: 6px;
-  box-shadow: 0 10px 30px #000a;
+  background-color: var(--effect-surface);
+  background-image: linear-gradient(110deg, #13141a38, #17151b10), var(--effect-backdrop);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 12px;
+  box-shadow: 0 13px 38px #000b;
+  font-family: Radiance, 'Retail Demo', 'DM Sans', sans-serif;
   font-size: .8125rem;
   line-height: 1.4;
 }
 .item-effect-tooltip {
-  --effect-accent: #e8c4fc;
-  --effect-band: #523265;
-  --effect-surface: #32223b;
+  --tooltip-title-font: 'DLPRO Item Heading', Georgia, serif;
+  --effect-mask: url('/game/tooltips/spirit-mask-top.webp'), url('/game/tooltips/spirit-mask-mid.webp'), url('/game/tooltips/spirit-mask-bottom.webp');
+  --item-copy: #cdcdcd;
+  --item-cream: #ffefd7;
+  --item-muted: #c7bdb0;
   max-height: none;
   overflow: visible;
   pointer-events: none;
-  --item-popup-shift: 0px;
-  transform: translateY(var(--item-popup-shift)) scale(var(--item-popup-scale, 1));
-  transform-origin: top left;
-  background: linear-gradient(135deg, var(--effect-band), var(--effect-surface) 48%);
-  border-color: var(--effect-accent);
-  border-radius: 5px 13px 5px 8px;
+  border-radius: 0;
+  /* The card edge mask is sliced so its top and bottom cut-outs keep their natural size; only the middle
+     stretches. Stretching the whole mask grew the top-left notch on tall cards until it clipped the name. */
+  mask-image: var(--effect-mask);
+  mask-position: top, 0 20px, bottom;
+  mask-size: 100% auto, 100% calc(100% - 40px), 100% auto;
+  mask-repeat: no-repeat;
+  --item-text: 'DLPRO Item Text', 'DLPRO Item Text Fallback', 'DM Sans', sans-serif;
+  --item-value: 'DLPRO Item Heading', 'DLPRO Item Text Fallback', sans-serif;
+  font-family: var(--item-text);
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--item-copy);
 }
-/* Keep a full-height item card visible if neither side has enough room. */
-.item-effect-tooltip[data-side="top"] {
-  --item-popup-shift: max(0px, calc(100% - var(--radix-tooltip-content-available-height, 100%)));
+/* Fonts and sizes follow the game's citadel_tooltip_mod_details.vcss: its tooltip
+   is 450px wide, so each game size is scaled by 365/450 (~0.81). */
+.item-effect-tooltip .effect-tooltip-heading { padding-top: 16px; }
+.item-effect-tooltip .effect-tooltip-heading strong {
+  color: var(--item-cream);
+  font: 600 1.825rem/1.04 var(--tooltip-title-font);
 }
-.item-effect-tooltip[data-side="bottom"] {
-  --item-popup-shift: min(0px, calc(var(--radix-tooltip-content-available-height, 100%) - 100% * var(--item-popup-scale, 1)));
+/* .ModCost: soul icon + numericBlock (VALVE Pulp) bold 20px, under the name. */
+.item-effect-tooltip .item-effect-cost {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-top: 5px;
+  color: #99ffd6;
+  font-family: 'DLPRO Item Numbers', var(--item-text);
+  font-size: 1.01rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 4px #0008;
+}
+.item-effect-tooltip .item-effect-cost .tooltip-stat-icon { width: 1.05em; height: 1.2em; vertical-align: 0; }
+.item-effect-tooltip .effect-tooltip-label { color: var(--item-muted); font-weight: 600; font-size: .7rem; }
+/* .ActivePassiveLabel: bold upright for Active, semi-bold italic for Passive. */
+.item-effect-tooltip [data-effect-kind="passive"] > .effect-tooltip-label,
+.item-effect-tooltip [data-effect-kind="active"] > .effect-tooltip-label {
+  font-size: .84rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.item-effect-tooltip [data-effect-kind="passive"] > .effect-tooltip-label { font-style: italic; font-weight: 600; }
+/* .ModInfoLabel: sans medium 18px, line-height 135%. */
+.item-effect-tooltip .effect-tooltip-description {
+  margin: 0;
+  color: var(--item-copy);
+  background: #16141b69;
+  font-size: .913rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+/* Stat values use the game's `oracle` font (#BaseLabel / #ModifiedLabel). */
+.item-effect-tooltip .effect-tooltip-metrics dt { font-weight: 500; }
+/* Featured stats: 22px oracle value over a 16px medium label (.ImportantStatType). */
+.item-effect-tooltip .effect-tooltip-metrics { display: flex; flex-wrap: wrap; }
+.item-effect-tooltip .effect-tooltip-metrics > div {
+  flex: 1 1 96px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 7px 8px;
+  text-align: center;
+}
+.item-effect-tooltip .effect-tooltip-metrics dt { color: #f1ece4; font-size: .81rem; line-height: 1.1; }
+.item-effect-tooltip .effect-tooltip-metrics dd { font-size: 1.115rem; line-height: 1.15; }
+/* Minor stats: one full-width row reading "7s Duration", 18px value and label. */
+.item-effect-tooltip .effect-tooltip-metrics > div:not([data-featured]) {
+  order: 1;
+  flex-basis: 100%;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: .4em;
+  padding: 5px 10px;
+  text-align: start;
+}
+.item-effect-tooltip .effect-tooltip-metrics > div:not([data-featured]) dt { color: var(--item-copy); font-size: .913rem; }
+.item-effect-tooltip .effect-tooltip-metrics > div:not([data-featured]) dd { font-size: .913rem; }
+/* Innate bonuses: plain "+12% Stamina Recovery" lines (.AttributeBonusValue 19px, name 18px). */
+.item-effect-tooltip [data-effect-kind="innate"] .effect-tooltip-metrics { gap: 2px; }
+.item-effect-tooltip [data-effect-kind="innate"] .effect-tooltip-metrics > div {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.item-effect-tooltip [data-effect-kind="innate"] .effect-tooltip-metrics dt { font-size: .913rem; }
+.item-effect-tooltip [data-effect-kind="innate"] .effect-tooltip-metrics dd { font-size: .96rem; }
+/* .componentsLabel / .componentModName: bold 14px. */
+.item-effect-tooltip .item-effect-upgrades > .effect-tooltip-label { font-weight: 700; font-size: .71rem; }
+.item-effect-tooltip .item-effect-upgrades li { font-size: .71rem; font-weight: 700; }
+.item-effect-tooltip .effect-tooltip-context { font-size: .72rem; }
+/* .highlight is semi-bold; coloured highlights and negatives are bold. */
+.item-effect-tooltip .effect-tooltip-description [data-tone] { font-weight: 700; }
+.item-effect-tooltip [data-tone="highlight"] { color: #f8f8f8; }
+.item-effect-tooltip .effect-tooltip-description [data-tone="highlight"] { font-weight: 600; }
+/* .diminish: semi-bold italic 15px. */
+.item-effect-tooltip .effect-tooltip-description [data-tone="muted"] { color: #bfbbb0; font-size: .76rem; font-style: italic; font-weight: 600; }
+.item-effect-tooltip [data-tone="muted"] { color: var(--item-muted); font-style: italic; }
+.item-effect-tooltip [data-tone="negative"] { color: #ff9b91; }
+.item-effect-tooltip [data-tone="weapon"] { color: #ffca79; }
+.item-effect-tooltip [data-tone="vitality"] { color: #70f1bb; }
+.item-effect-tooltip [data-tone="spirit"] { color: #db9fff; }
+.item-effect-tooltip .effect-tooltip-metrics > div { background: #15131b82; }
+.item-effect-tooltip .effect-tooltip-metrics dd {
+  color: var(--item-cream);
+  font-family: var(--item-value);
+  font-weight: 600;
+}
+.item-effect-tooltip .tooltip-value-affix {
+  color: var(--item-muted);
+  font-size: .8em;
+}
+.item-effect-tooltip .effect-tooltip-context { padding: 6px 21px 14px; }
+.item-effect-tooltip .tooltip-stat-scaling { font-family: var(--item-text); }
+/* Shift the card into view when neither side can fit its full height. */
+.build-tooltip[data-side="top"] {
+  --tooltip-shift: max(0px, calc(100% - var(--radix-tooltip-content-available-height, 100%)));
+}
+.build-tooltip[data-side="bottom"] {
+  --tooltip-shift: min(0px, calc(var(--radix-tooltip-content-available-height, 100%) - 100% * var(--tooltip-scale, 1)));
 }
 .item-effect-tooltip[data-category="weapon"] {
   --effect-accent: #ffd197;
-  --effect-band: #85501e;
-  --effect-surface: #452e18;
+  --effect-surface: #443019;
+  --effect-backdrop: url('/game/tooltips/weapon.webp');
+  --effect-header: url('/game/tooltips/weapon-header.webp');
+  --effect-mask: url('/game/tooltips/weapon-mask-top.webp'), url('/game/tooltips/weapon-mask-mid.webp'), url('/game/tooltips/weapon-mask-bottom.webp');
 }
 .item-effect-tooltip[data-category="vitality"] {
   --effect-accent: #d9eca6;
-  --effect-band: #506331;
-  --effect-surface: #303b21;
+  --effect-surface: #323b26;
+  --effect-backdrop: url('/game/tooltips/vitality.webp');
+  --effect-header: url('/game/tooltips/vitality-header.webp');
+  --effect-mask: url('/game/tooltips/vitality-mask-top.webp'), url('/game/tooltips/vitality-mask-mid.webp'), url('/game/tooltips/vitality-mask-bottom.webp');
 }
-.item-effect-heading {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+/* Ability tooltip, after the game's citadel_ability_details_panel / citadel_ability_property_panel /
+   citadel_tooltip_ability_upgrade_button styles. Game sizes are scaled to this 410px card (~0.73). */
+.ability-effect-tooltip {
+  --effect-accent: #dbede6;
+  --abl-text: 'DLPRO Item Text', 'DLPRO Item Text Fallback', 'DM Sans', sans-serif;
+  --abl-oracle: 'DLPRO Item Heading', 'DM Sans', sans-serif;
+  --abl-offwhite: #ffefd7;
+  --abl-silver: #c6c6c6;
+  padding: 4px 0 6px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #ce90ff12, transparent 65%),
+    url('/game/tooltips/ability.webp') center / 100% 100% no-repeat;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 10px 16px #0009);
+  color: var(--abl-silver);
+  font-family: var(--abl-text);
+  font-size: .84rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.ability-effect-tooltip .tooltip-value-affix { color: #a4a4a4; font-family: var(--abl-text); font-size: .72em; font-weight: 500; }
+.ability-tt-header { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px 8px 20px; }
+.ability-tt-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--abl-offwhite);
+  font: 600 1.6rem/1.05 var(--abl-oracle);
+  text-shadow: 2px 2px 0 #0000004d;
+  overflow-wrap: anywhere;
+}
+.ability-tt-chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; max-width: 58%; margin: 2px 0 0; }
+.ability-tt-chips > div { display: flex; align-items: center; min-height: 26px; padding: 2px 7px; background: #ffffff08; }
+.ability-tt-chips dd { margin: 0; color: var(--abl-offwhite); font: 600 .9rem/1 var(--abl-oracle); white-space: nowrap; }
+.ability-tt-chips .tooltip-stat-icon:not([data-tone]) { opacity: .45; }
+.ability-tt-section { display: grid; gap: 8px; padding: 4px 20px 10px 24px; }
+.ability-tt-section + .ability-tt-section { padding-top: 8px; border-top: 1px solid #ffffff12; }
+.ability-tt-desc { margin: 0; white-space: pre-line; }
+.ability-tt-desc [data-tone] { font-weight: 700; }
+.ability-tt-desc [data-tone="highlight"] { color: var(--abl-offwhite); font-weight: 600; }
+.ability-tt-desc [data-tone="muted"] { color: #bfbbb080; font-style: italic; font-weight: 600; }
+.ability-tt-desc [data-tone="weapon"] { color: #ff9900; }
+.ability-tt-desc [data-tone="spirit"] { color: #ce90ff; }
+.ability-tt-desc [data-tone="vitality"] { color: #00ff99; }
+.ability-tt-desc [data-tone="negative"] { color: #ff6a6a; }
+.ability-tt-group { display: grid; gap: 4px; }
+.ability-tt-group-label { margin: 0; color: #909090; font: 700 .68rem/1.2 var(--abl-text); letter-spacing: .03em; text-transform: uppercase; }
+.ability-tt-promoted { display: flex; gap: 3px; margin: 0; }
+.ability-tt-promoted > div {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 12px 13px;
-  background: linear-gradient(146deg, #fff0 18%, #ffffff12 18%, #ffffff12 25%, #fff0 25%),
-    linear-gradient(160deg, var(--effect-band), #17120f9c);
-  border-bottom: 1px solid #ffffff24;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 62px;
+  padding: 13px 6px 7px;
+  background: #ffefd708;
+  text-align: center;
 }
-.item-effect-heading strong { display: block; font: 750 1.35rem/1.03 'Barlow Condensed', sans-serif; }
-.item-effect-art { width: 49px; height: 49px; border: 1px solid #ffffff45; border-radius: 4px; object-fit: cover; }
-.item-effect-heading > div { grid-column: 2; }
-.item-effect-cost { margin-top: 3px; color: #9ce4ce; font-weight: 650; }
-.item-effect-tier {
-  grid-column: 3;
-  align-self: start;
-  padding: 2px 6px;
+.ability-tt-promoted > div[data-scaling="spirit"] { border: 2px solid #8a55b366; background: radial-gradient(#00000080, #61348480); }
+.ability-tt-promoted > div[data-scaling="boon"] { border: 2px solid #99ffd61a; background: radial-gradient(#00000080, #99ffd61a); }
+.ability-tt-promoted dd { margin: 0; color: var(--abl-offwhite); font: 600 1.2rem/1 var(--abl-oracle); }
+.ability-tt-promoted dt { color: var(--abl-offwhite); font-size: .78rem; font-weight: 600; line-height: 1.15; opacity: .8; overflow-wrap: anywhere; }
+.ability-tt-promoted .tooltip-stat-value { justify-items: center; }
+.ability-tt-promoted .tooltip-stat-scaling { position: absolute; top: 3px; right: 4px; font-size: .66rem; }
+.ability-tt-promoted .tooltip-stat-icons img { width: auto; height: 14px; }
+.ability-tt-promoted > div[data-scaling] { padding-top: 22px; }
+.ability-tt-basic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2%; margin: 0; padding: 4px 5px; background: #ffefd708; }
+.ability-tt-basic > div { display: flex; align-items: center; gap: 5px; min-width: 0; min-height: 26px; padding: 2px 6px; }
+.ability-tt-basic dd { margin: 0; color: var(--abl-offwhite); font: 600 .84rem/1.1 var(--abl-oracle); white-space: nowrap; }
+.ability-tt-basic dt { min-width: 0; font-size: .78rem; font-weight: 400; line-height: 1.15; overflow-wrap: anywhere; }
+.ability-tt-basic .tooltip-stat-value { display: inline-flex; align-items: center; gap: 4px; }
+.ability-tt-upgrades { display: flex; gap: 4px; margin: 2px 0 0; padding: 6px 14px 8px 18px; list-style: none; }
+.ability-tt-upgrades > li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  background: url('/game/tooltips/ability-upgrade.webp') center / 100% 100% no-repeat, #1b1b1d;
+}
+.ability-tt-upgrades > li[data-current] { outline: 1px solid #69e799; outline-offset: -1px; }
+.ability-tt-cost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  margin: 2px;
+  background: #10130d;
+  color: var(--abl-offwhite);
+  font: 700 .95rem/1 var(--abl-text);
+}
+.ability-tt-cost img { width: 13px; height: 13px; object-fit: contain; }
+.ability-tt-upgrades > li[data-owned] .ability-tt-cost { background: #2b7047; }
+.ability-tt-upgrade-body { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 5px; min-height: 64px; padding: 6px 6px 8px; text-align: center; }
+.ability-tt-upgrade-text { margin: 0; color: var(--abl-offwhite); font-size: .74rem; font-weight: 600; line-height: 1.2; opacity: .65; white-space: pre-line; overflow-wrap: anywhere; }
+.ability-tt-upgrade-stat { display: grid; gap: 1px; margin: 0; }
+.ability-tt-upgrade-stat strong { color: var(--abl-offwhite); font: 600 1rem/1.1 var(--abl-oracle); }
+.ability-tt-upgrade-stat span { color: var(--abl-offwhite); font-size: .7rem; font-weight: 600; line-height: 1.15; opacity: .6; overflow-wrap: anywhere; }
+.ability-tt-upgrades > li[data-owned] :is(.ability-tt-upgrade-text, .ability-tt-upgrade-stat span) { opacity: .95; }
+.effect-tooltip-heading {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 11px 14px;
+  overflow: hidden;
+  border-bottom: 2px solid color-mix(in srgb, var(--effect-accent) 44%, transparent);
+}
+.item-effect-tooltip .effect-tooltip-heading::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #10131929, transparent), var(--effect-header) left center / cover no-repeat;
+  filter: brightness(1.16) saturate(1.24);
+  content: "";
+}
+.effect-tooltip-heading strong {
+  display: block;
+  font: 700 1.42rem/1.1 var(--tooltip-title-font);
+  text-shadow: 0 1px 5px #000, 0 1px 12px #000;
+}
+.effect-tooltip-section { display: grid; gap: 7px; padding: 10px 14px; }
+.effect-tooltip-section + .effect-tooltip-section { border-top: 1px solid #ffffff24; }
+.effect-tooltip-label {
+  margin: 0;
   color: var(--effect-accent);
-  border: 1px solid currentColor;
-  border-radius: 4px;
   font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.effect-tooltip-description {
+  padding: 7px 9px;
+  background: #16141bae;
+  border-radius: 4px;
+  white-space: pre-line;
+}
+.effect-tooltip-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 92px), 1fr));
+  gap: 4px;
+  margin: 0;
+}
+.effect-tooltip-metrics > div {
+  min-width: 0;
+  padding: 5px 8px;
+  background: #15131bc2;
+  border: 1px solid #ffffff26;
+  border-radius: 5px;
+}
+.effect-tooltip-metrics > div[data-featured="true"] {
+  border-color: color-mix(in srgb, var(--effect-accent) 47%, transparent);
+}
+.effect-tooltip-metrics dt { font-size: .69rem; }
+.build-tooltip dd {
+  margin: 0;
+  color: var(--effect-accent);
+  font-size: .92rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.tooltip-stat-value { display: inline-grid; justify-items: start; gap: 1px; }
+/* Game property icons (.ImportantStatImage / #AbilityPropertyIcon, 20px beside a 22px value).
+   White icons are tinted with the game's wash-color; untinted ones keep their own colours. */
+.tooltip-stat-icon {
+  display: inline-block;
+  width: .92em;
+  height: .92em;
+  margin-inline-end: .2em;
+  vertical-align: -.1em;
+  background: var(--stat-icon) center / contain no-repeat;
+}
+.tooltip-stat-icon[data-tone] {
+  background: var(--stat-icon-tone);
+  -webkit-mask: var(--stat-icon) center / contain no-repeat;
+  mask: var(--stat-icon) center / contain no-repeat;
+}
+.tooltip-stat-icon[data-tone="weapon"] { --stat-icon-tone: #ec9719; }
+.tooltip-stat-icon[data-tone="vitality"] { --stat-icon-tone: #00ff99; }
+.tooltip-stat-icon[data-tone="spirit"] { --stat-icon-tone: #ce90ff; }
+.tooltip-stat-icon[data-tone="fortitude"] { --stat-icon-tone: #7bba1d; }
+.tooltip-stat-icon[data-tone="souls"] { --stat-icon-tone: #99ffd6; }
+.tooltip-stat-icon[data-tone="enemy"] { --stat-icon-tone: #ff410d; }
+.tooltip-stat-scaling {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: #e1baf5;
+  font-size: .68rem;
+  font-weight: 650;
+  line-height: 1.25;
   white-space: nowrap;
 }
-.item-effect-section { display: grid; gap: 7px; padding: 8px 13px; }
-.item-effect-section + .item-effect-section { border-top: 1px solid #ffffff19; }
-.item-effect-section p { white-space: pre-line; }
-.item-effect-label { color: var(--effect-accent); font-size: .72rem; font-weight: 750; }
-.item-effect-section:not([data-effect-kind="innate"]) > .item-effect-label {
-  padding: 3px 6px;
-  background: #100c0a64;
-  border-inline-start: 2px solid var(--effect-accent);
-}
-.item-effect-stats,
-.item-effect-featured { margin: 0; display: grid; gap: 4px; }
-.item-effect-stats > div { display: flex; gap: 6px; justify-content: space-between; }
-.item-effect-stats dd,
-.item-effect-featured dd { margin: 0; color: var(--effect-accent); font-weight: 750; }
-.item-effect-stats dd { flex: none; }
-.item-effect-featured { grid-template-columns: repeat(auto-fit, minmax(83px, 1fr)); gap: 6px; }
-.item-effect-featured > div {
-  display: flex;
-  flex-direction: column-reverse;
-  padding: 6px 8px;
-  background: #110c0980;
-  border-bottom: 1px solid #ffffff27;
-}
-.item-effect-featured dt { font-size: .72rem; }
-.item-effect-featured dd { font-size: .95rem; }
-.item-effect-context,
+.tooltip-stat-scaling[data-scale="boon"] { color: #72e7cc; }
+.tooltip-stat-icons { display: inline-flex; align-items: center; }
+.tooltip-stat-icons img { width: 24px; height: 18px; object-fit: contain; }
+.tooltip-stat-scaling[data-scale="boon"] .tooltip-stat-icons img { width: 18px; }
+.tooltip-stat-icons .tooltip-boon-portrait { margin-inline-start: -4px; }
+.effect-tooltip-context,
 .item-effect-unavailable { padding: 6px 12px; color: #d1ccc3; }
-.item-effect-context { border-top: 1px solid #ffffff19; font-size: .72rem; }
-.item-effect-upgrades { background: #16100d66; }
+.effect-tooltip-context {
+  border-top: 1px solid #ffffff24;
+  border-radius: 0 0 12px 12px;
+  background: #15131bbc;
+  font-size: .72rem;
+}
 .item-effect-upgrades ul { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0; padding: 0; list-style: none; }
 .item-effect-upgrades li { display: flex; align-items: center; gap: 6px; font-weight: 650; }
 .item-effect-upgrades img { width: 23px; height: 23px; border-radius: 3px; object-fit: cover; }
 @media (max-height: 540px) {
-  .item-effect-heading { padding-block: 8px; }
-  .item-effect-art { width: 38px; height: 38px; }
-  .item-effect-section { padding-block: 5px; gap: 4px; }
-  .item-effect-featured > div { padding-block: 4px; }
+  .effect-tooltip-heading { min-height: 0; padding-block: 7px; }
+  .effect-tooltip-section { padding-block: 5px; gap: 4px; }
+  .effect-tooltip-metrics > div { padding-block: 3px; }
 }
-
-.ability-effect-tooltip {
-  background: linear-gradient(160deg, #28222a, #17181b 50%);
-  border-color: #81718e;
-}
-.ability-effect-heading {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 13px;
-  background: #ffffff08;
-}
-.ability-effect-heading img { width: 38px; height: 38px; object-fit: contain; }
-.ability-effect-heading strong { font: 750 1.45rem/1.1 'Barlow Condensed', sans-serif; color: #fff0d9; }
-.ability-effect-section { display: grid; gap: 8px; padding: 9px 13px; }
-.ability-effect-section + .ability-effect-section { border-top: 1px solid #ffffff19; }
-.ability-effect-section p { white-space: pre-line; }
-.ability-effect-header-stats,
-.ability-effect-featured,
-.ability-effect-extra,
-.ability-effect-tier-stats { margin: 0; }
-.ability-effect-header-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 9px 13px 0;
-}
-.ability-effect-header-stats > div {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  padding: 3px 7px;
-  border: 1px solid #ffffff1f;
-  border-radius: 4px;
-  color: #e5d6e7;
-  background: #ffffff09;
-  font-size: .72rem;
-}
-.ability-effect-tooltip dd { margin: 0; color: #f0c9ff; font-weight: 750; }
-.ability-effect-tooltip dd small { margin-inline-start: 4px; color: #d3addd; font-size: .64rem; }
-.ability-effect-group-label { margin-bottom: 4px; color: #d3bdde; font-size: .72rem; font-weight: 700; }
-.ability-effect-featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 4px; }
-.ability-effect-featured > div { display: flex; flex-direction: column-reverse; padding: 6px 8px; background: #ffffff0d; border-bottom: 1px solid #ffffff24; }
-.ability-effect-featured dt { color: #ddd6df; font-size: .72rem; }
-.ability-effect-extra > div,
-.ability-effect-tier-stats > div { display: flex; gap: 6px; justify-content: space-between; }
-.ability-effect-upgrades { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; padding: 3px 13px 12px; }
-.ability-effect-tier { padding: 6px; background: #302638; border: 1px solid #654f72; border-radius: 4px; font-size: .72rem; }
-.ability-effect-tier[data-current="true"] { border-color: #efcaff; }
-.ability-effect-tier-label { display: flex; gap: 4px; align-items: center; margin-bottom: 5px; color: #f0c9ff; font-weight: 800; }
-.ability-effect-tier-label img { width: 14px; height: 14px; object-fit: contain; }
 
 .purchase-section { margin: 0 0 18px; }
 .purchase-section .section-heading { flex-wrap: wrap; gap: 4px 12px; margin-bottom: 9px; }
@@ -632,6 +949,8 @@
   gap: 3px;
 }
 .timeline-items {
+  /* Same shop icons and size as the collapsed match card's item row. */
+  --item-icon-size: 37px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

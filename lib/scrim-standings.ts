@@ -1,5 +1,6 @@
 import ranked from './data/ranked.json';
 import {getOfficialStandingsAt} from './night-shift-standings';
+import {countRankedMatches} from './ranked';
 import {scrimSnapshot as scrims, type ScrimMatch} from './scrims';
 import {currentTeamName} from './team-brand';
 import {rateScrimPatch} from './team-elo.mjs';
@@ -44,7 +45,7 @@ export function getScrimPatchArchive(now = Date.now() / 1000) {
       const matches = byPatch.get(id) ?? [];
       return {id, name, matches, standings: scrimStandings(matches, start, now)};
     });
-  return {patches: archive, asOf: now * 1000};
+  return {patches: archive, rankedMatchCount: countRankedMatches(ranked.matches, archive[0].id)};
 }
 
 export type ScrimStanding = ReturnType<typeof scrimStandings>[number];

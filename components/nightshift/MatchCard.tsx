@@ -3,9 +3,10 @@
 import {useCallback, useEffect, useId, useRef, useState, type CSSProperties} from 'react';
 import {ChevronDown, ChevronRight, Crown} from 'lucide-react';
 import type {BuildHistory} from '@/lib/deadlock-build-code';
-import {heroPortrait} from '@/lib/hero-portraits';
+import {heroMinimapIcon, heroPortrait} from '@/lib/hero-portraits';
 import type {LeaderStat} from '@/lib/match-leaders.mjs';
 import type {RankedHero, RankedSkill} from '@/lib/ranked';
+import AbilityEffectTooltip, {detailsByAbility} from './AbilityEffectTooltip';
 import {ItemTile, type ShopItem} from './ItemTimeline';
 import InlineMatchScoreboard, {type MatchDetailSource} from './InlineMatchScoreboard';
 import PlayerNameLink from './PlayerNameLink';
@@ -54,7 +55,7 @@ export function MatchOutcome({won}: {won: boolean | null}) {
   return <span className={`match-outcome ${outcome}`}>{won === null ? 'Unscored' : won ? 'Win' : 'Loss'}</span>;
 }
 
-function TierThreeOrder({skills}: {skills: RankedSkill[]}) {
+function TierThreeOrder({skills, boonPortrait}: {skills: RankedSkill[]; boonPortrait: string}) {
   const bySlot = new Map<number, RankedSkill>();
   const upgrades = skills.filter(skill => skill.tier === 3).sort((a, b) => a.time - b.time || a.index - b.index);
   for (const skill of upgrades) {
@@ -65,10 +66,13 @@ function TierThreeOrder({skills}: {skills: RankedSkill[]}) {
     <dd className="match-card-skills">
       {[...bySlot.values()].map((skill, index) => {
         const label = `${index + 1}. ${skill.name} (ability ${skill.slot}) reached tier 3 at ${clock(skill.time)}`;
-        return <span key={skill.slot} className="match-card-skill" role="img" aria-label={label} title={label}>
+        const effects = detailsByAbility[skill.id];
+        const icon = <span key={skill.slot} className="match-card-skill" role="img" aria-label={label} title={effects ? undefined : label}>
           {skill.image ? <img src={skill.image} alt="" loading="lazy"/> : skill.slot}
           <span>{index + 1}</span>
         </span>;
+        return effects ? <AbilityEffectTooltip key={skill.slot} trigger={icon} effects={effects} name={skill.name}
+          context={`Tier 3 at ${clock(skill.time)}`} selectedTier={3} boonPortrait={boonPortrait}/> : icon;
       })}
       {!bySlot.size && 'None'}
     </dd>
@@ -98,6 +102,7 @@ export default function MatchCard({
   const toggleDetails = () => setExpanded(current => !current);
   const outcome = won === null ? 'unscored' : won ? 'win' : 'loss';
   const portrait = heroPortrait(hero.id, hero.image, won);
+  const boonPortrait = heroMinimapIcon(hero.id, hero.image);
   const matchDate = playedAt && date.format(new Date(playedAt));
   const buildSource = detailSource?.kind === 'pro' ? detailSource : detailSource?.kind === 'ranked'
     ? {items: detailSource.match.build.items, steps: detailSource.match.build.skills}
@@ -162,14 +167,15 @@ export default function MatchCard({
               </MatchStatNumber>
             </dd>
           </div>)}
-          {details.kind === 'ranked' && <TierThreeOrder skills={details.skills}/>}
+          {details.kind === 'ranked' && <TierThreeOrder skills={details.skills} boonPortrait={boonPortrait}/>}
         </dl>
       </div>
       <div className="match-card-items">
         {items ? <div className="match-card-item-grid" role="group" aria-label="Final items">
           {Array.from({length: 12}, (_, index) => {
             const item = items[index];
-            return item ? <ItemTile item={item} key={index} iconOnly/> : <span key={index} className="match-card-empty-item" aria-hidden="true"/>;
+            return item ? <ItemTile item={item} key={index} iconOnly hoverTitle={false}/>
+              : <span key={index} className="match-card-empty-item" aria-hidden="true"/>;
           })}
         </div> : <span className="match-card-muted">Build unavailable</span>}
       </div>
