@@ -38,43 +38,125 @@
 .match-card[data-kind="pro"] { border-inline-start: 3px solid #9d8050; }
 .match-card[data-expanded="true"] { border-end-start-radius: 0; border-end-end-radius: 0; }
 
+/* MVP cards: the in-game kill-streak fire. Colours sampled from the game's top-bar kill-streak
+   fire; the flame strip has them baked in, so keep these in step with it. A 2px glowing teal
+   border (the 1px border plus a 1px ring outside it, so no layout shift), and a fireball of
+   stylized flames behind the hero portrait (MvpPortraitFire) that grows and burns faster on hover. */
 .match-card[data-mvp="true"] {
-  border: 1px solid #ab7c3f;
+  --mvp-fire: #5fe9c8;
+  --mvp-fire-deep: #107868;
+  --mvp-fire-core: #96ffe0;
+  --flame-frames: url('/game/mvp/stylized-flame-strip.webp');
+  --card-edge: color-mix(in srgb, var(--mvp-fire) 75%, transparent);
+  --mvp-glow: color-mix(in srgb, var(--mvp-fire) 38%, transparent);
+  position: relative;
+  /* Above neighbouring cards, so the fire rising over the top isn't hidden under them. */
+  z-index: 1;
+  isolation: isolate;
+  border-color: var(--card-edge);
   background-image:
     linear-gradient(95deg, var(--outcome-wash), var(--outcome-fade) 23%, transparent 58%),
-    linear-gradient(110deg, transparent 20%, #9a6b3638 71%, #bd884637);
+    linear-gradient(110deg, transparent 20%, color-mix(in srgb, var(--mvp-fire-deep) 22%, transparent) 71%, color-mix(in srgb, var(--mvp-fire-deep) 30%, transparent));
+  box-shadow:
+    0 0 0 1px var(--card-edge),
+    0 0 12px 1px var(--mvp-glow),
+    inset 0 0 12px color-mix(in srgb, var(--mvp-fire) 14%, transparent);
+}
+.match-card[data-mvp="true"]:is(:hover, :focus-within) {
+  --card-edge: var(--mvp-fire);
+  --mvp-glow: color-mix(in srgb, var(--mvp-fire) 60%, transparent);
+}
+
+/* The portrait and its fire sit under the card's text. The fire is free to spread up and to the
+   right; the only limit is the card's left edge (the portrait column sits --card-pad-x inside it),
+   which it never crosses, even when it grows on hover. */
+.match-card[data-mvp="true"] .match-card-art {
+  position: relative;
+  z-index: -1;
+  clip-path: inset(-100% -100vw 0 calc(-1 * var(--card-pad-x, 7px)));
+}
+.archive-match-side .compact-match-card[data-mvp="true"] { --card-pad-x: var(--archive-card-inset); }
+.mvp-portrait-fire {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -10px;
+  transform-origin: 50% 100%;
+  transition: scale 260ms ease, filter 260ms ease;
+}
+
+/* One flame: a square window onto the 36-frame strip, its flat base and sides feathered. */
+.mvp-flame {
+  position: absolute;
+  aspect-ratio: 1;
+  background: var(--flame-frames) 0 0 / 100% 3600% no-repeat;
+  transform-origin: 50% 85%;
+  rotate: var(--flame-lean, 0deg);
+  scale: var(--flame-flip, 1) 1;
+  translate: -50% 0;
+  mask-image:
+    linear-gradient(to top, transparent, #000 16%),
+    linear-gradient(to right, transparent, #000 12% 88%, transparent);
+  mask-composite: intersect;
+}
+
+/* Sparks thrown up by the fire. */
+.mvp-spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--mvp-fire-core);
+  box-shadow: 0 0 4px 1px var(--mvp-fire);
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .match-card[data-mvp="true"] {
-    position: relative;
-    isolation: isolate;
+  /* Each flame sets its own durations and delays inline (scaled by --fire-pace), so no two move in
+     step: a flicker through the frames, and a surge that swells and drops the flame. */
+  .mvp-flame {
+    animation-name: match-card-flame, mvp-flame-surge;
+    animation-timing-function: steps(36, jump-none), ease-in-out;
+    animation-iteration-count: infinite;
   }
+  /* The fireball's peak whips from side to side instead of surging. */
+  .mvp-flame[data-tip] { animation-name: match-card-flame, mvp-flame-whip; }
+  .mvp-spark { animation: mvp-spark 1.6s ease-out infinite; }
 
-  .match-card[data-mvp="true"]::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(103deg, transparent 39%, #cc882c19 45%, #ffca6244 50%, #dc9d3519 55%, transparent 61%) right center / 270% 100% no-repeat;
-    animation: match-card-mvp-shine 5.6s linear infinite;
+  /* Steps through the 36 stacked frames (frame k sits at k/35 of the strip); loops of about 1.5s play them at about 24fps. */
+  @keyframes match-card-flame {
+    from { background-position-y: 0%; }
+    to { background-position-y: 100%; }
   }
-
-  @keyframes match-card-mvp-shine {
-    0% { background-position: right center; opacity: 0; }
-    7%, 32% { opacity: 1; }
-    40%, 100% { background-position: left center; opacity: 0; }
+  @keyframes mvp-flame-surge {
+    0%, 100% { transform: scale(1, 1); }
+    22% { transform: scale(1.1, 1.28); }
+    41% { transform: scale(.94, .86); }
+    63% { transform: scale(1.06, 1.18); }
+    82% { transform: scale(.97, .94); }
   }
-
-  .match-card[data-mvp="true"][data-expanded="false"] .match-card-art {
-    animation: match-card-mvp-pulse 2.2s ease-in-out infinite;
+  /* Sways the peak about its base and stretches it as it swings through the center. */
+  @keyframes mvp-flame-whip {
+    0%, 100% { transform: rotate(-8deg) scale(.96, 1); }
+    25% { transform: rotate(0deg) scale(1.02, 1.2); }
+    50% { transform: rotate(8deg) scale(.96, 1.02); }
+    75% { transform: rotate(0deg) scale(1.04, 1.26); }
   }
+  @keyframes mvp-spark {
+    0% { opacity: 0; translate: 0 0; scale: 1; }
+    15% { opacity: 1; }
+    100% { opacity: 0; translate: var(--spark-drift) var(--spark-rise); scale: .4; }
+  }
+}
 
-  @keyframes match-card-mvp-pulse {
-    0%, 100% { filter: drop-shadow(0 0 2px #ffca644d) drop-shadow(0 0 5px #d99b3926); }
-    50% { filter: drop-shadow(0 0 3px #ffdb79e0) drop-shadow(0 0 10px #ffbb5cb3); }
+/* Hovering an MVP card: the fire grows with the portrait and burns brighter (MvpPortraitFire also
+   speeds it up smoothly). */
+@media (any-hover: hover) {
+  .match-card[data-mvp="true"]:is(:hover, :focus-within) .mvp-portrait-fire {
+    scale: 1.2 1.28;
+    filter: brightness(1.18) saturate(1.25);
+  }
+  .match-card[data-mvp="true"]:is(:hover, :focus-within) .match-card-portrait[data-motion] {
+    transform: var(--portrait-hover) scale(calc(var(--portrait-size, 1) * 1.12));
   }
 }
 
@@ -84,8 +166,8 @@
   gap: 4px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: linear-gradient(115deg, #ffe4a2, #edb555);
-  color: #28190d;
+  background: linear-gradient(115deg, var(--mvp-fire-core, #96ffe0), var(--mvp-fire, #5fe9c8));
+  color: #06231f;
   font-size: .75rem;
   font-weight: 800;
   letter-spacing: .04em;
@@ -127,9 +209,6 @@
 }
 .match-card-portrait[src="/heroes/outcomes/20-loss.webp"] {
   clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%, 0 35%, 15% 31%);
-}
-.match-card[data-mvp="true"] .match-card-art {
-  filter: drop-shadow(0 0 2px #ffda7ab0) drop-shadow(0 0 8px #f9c95876);
 }
 @media (any-hover: hover) {
   .match-card:not([data-mvp="true"]):is(:hover, :focus-within) .match-card-art {
