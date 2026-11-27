@@ -12227,7 +12227,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/05/Group Stage",
-      "revision": 32752,
+      "revision": 32776,
       "patch": "2026-11-26",
       "vod": "https://w.tv/1win_tourney_en/videos/01a20e2a-15dc-751c-b2f4-17f049a09425"
     },
@@ -12294,7 +12294,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/05/Group Stage",
-      "revision": 32752,
+      "revision": 32776,
       "patch": "2026-11-26",
       "vod": "https://w.tv/1win_tourney_en/videos/01a2123b-9da7-70ff-a8f1-0882b8393550"
     },
@@ -12361,7 +12361,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/05/Group Stage",
-      "revision": 32752,
+      "revision": 32776,
       "patch": "2026-11-26",
       "vod": "https://w.tv/1win_tourney_en/videos/01a2123b-9da7-70ff-a8f1-0882b8393550"
     },
@@ -12890,7 +12890,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/05/Group Stage",
-      "revision": 32752,
+      "revision": 32776,
       "patch": "2026-11-26",
       "vod": "https://w.tv/1win_tourney_en/videos/01a21762-29c2-7299-b85a-8495a87c4661"
     },
@@ -12957,7 +12957,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/05/Group Stage",
-      "revision": 32752,
+      "revision": 32776,
       "patch": "2026-11-26",
       "vod": "https://w.tv/1win_tourney_en/videos/01a21762-29c2-7299-b85a-8495a87c4661"
     },
@@ -12995,6 +12995,73 @@
             7,
             88,
             80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "144083058",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-26",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Kastalia",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M4:2026-11-26:Kastalia:Buff Enjoyers",
+      "bestOf": 2,
+      "teams": [
+        "Kastalia",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32776,
+      "patch": "2026-11-26",
+      "vod": "https://w.tv/1win_tourney_en/videos/01a21762-29c2-7299-b85a-8495a87c4661"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            7,
+            20,
+            10,
+            88,
+            64,
+            31
+          ],
+          "bans": [
+            19,
+            50,
+            86
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            63,
+            65,
+            6,
+            87,
+            52,
+            76
+          ],
+          "bans": [
+            4,
+            12,
+            72
           ]
         }
       ]
