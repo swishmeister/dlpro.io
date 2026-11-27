@@ -12865,5 +12865,139 @@
         }
       ]
     }
+  },
+  {
+    "id": "144037621",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-26",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Leviathan",
+      "EVIL COMP"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M3:2026-11-26:Leviathan:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "Leviathan",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32735,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            65,
+            87,
+            6,
+            81,
+            80,
+            8
+          ],
+          "bans": [
+            4,
+            63,
+            86
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            10,
+            20,
+            72,
+            19,
+            67,
+            3
+          ],
+          "bans": [
+            7,
+            88,
+            50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "144054288",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-26",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Leviathan",
+      "EVIL COMP"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M3:2026-11-26:Leviathan:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "Leviathan",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32735,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            4,
+            65,
+            87,
+            20,
+            86,
+            12
+          ],
+          "bans": [
+            63,
+            3,
+            67
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            19,
+            10,
+            6,
+            81,
+            17,
+            14
+          ],
+          "bans": [
+            7,
+            88,
+            80
+          ]
+        }
+      ]
+    }
   }
 ]
