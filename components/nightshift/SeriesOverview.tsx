@@ -53,7 +53,7 @@ function Players({games, teams}: {games: MatchSummary[]; teams: string[]}) {
         primaryPlayerName(a.accountId, a.name).localeCompare(primaryPlayerName(b.accountId, b.name))
       );
 
-      return <section className="series-player-group" key={team}>
+      return <section className="series-player-group" data-team={index} key={team}>
         <h4><TeamName name={team} logo/></h4>
         <div className="scoreboard-scroll">
           <table aria-label={`${team} player totals`}>
@@ -185,7 +185,7 @@ function SeriesOverview({matches, onOpenGame}: {
   const totalDuration = games.reduce((seconds, game) => seconds + game.duration, 0);
 
   return <>
-    <header className="series-dialog-heading">
+    <header className="series-dialog-heading" data-winner={wins[0] > wins[1] ? 0 : wins[1] > wins[0] ? 1 : undefined}>
       <p className="eyebrow">{event.name} · {region} {stage}</p>
       <h2 className="sr-only">{teams[0]} vs {teams[1]}</h2>
       <div className="series-dialog-matchup" aria-hidden="true">

@@ -1,0 +1,196 @@
+/* Series overview (the dialog that opens from a pro or scrim series card), restyled to match the
+   match cards and the in-game post-game scoreboard: the card paper with green for the winner and
+   red for the loser, the game's patron wordmarks and fonts, and team-coloured table bands. */
+
+.dialog.series-dialog {
+  --series-oracle: 'DLPRO Item Heading', 'DM Sans', sans-serif;
+  --series-pulp: 'DLPRO Item Numbers', 'DM Sans', sans-serif;
+  --win-surface: #183426;
+  --win-edge: rgb(120 210 165 / .35);
+  --loss-surface: #3d1a20;
+  --loss-edge: rgb(230 120 135 / .3);
+  background: #121315;
+  border-color: #2c2e31;
+}
+
+/* Heading: a banner split down the middle, the series winner's half washed green and the loser's
+   red, both fading into the centre where the score sits. */
+.series-dialog .series-dialog-heading {
+  position: relative;
+  isolation: isolate;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid #2c2e31;
+  background:
+    linear-gradient(90deg, var(--left, transparent), transparent 42%, transparent 58%, var(--right, transparent)),
+    #16171a;
+}
+.series-dialog-heading[data-winner="0"] { --left: #1f4a35; --right: #4a1f27; }
+.series-dialog-heading[data-winner="1"] { --left: #4a1f27; --right: #1f4a35; }
+.series-dialog-heading::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/game/cards/paint-strokes.webp') center / 1320px auto repeat;
+  mix-blend-mode: overlay;
+  opacity: .9;
+  pointer-events: none;
+}
+.series-dialog-heading .eyebrow {
+  color: #b8bbc0;
+  font: 600 .72rem/1.2 var(--series-pulp);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.series-dialog-matchup { gap: 26px; margin: 12px 0 8px; }
+.series-dialog-matchup > span { font: 600 clamp(1.05rem, 2.2vw, 1.45rem)/1.1 var(--series-oracle); color: #ffefd7; }
+.series-dialog-matchup .series-logo { width: 58px; height: 58px; }
+.series-dialog-matchup > strong {
+  gap: 12px;
+  color: #ffefd7;
+  font: 700 3rem/1 'Barlow Condensed', sans-serif;
+  text-shadow: 0 2px 10px rgb(0 0 0 / .6);
+}
+.series-dialog-matchup > strong small { color: #8d9096; font-size: 1.6rem; }
+.series-dialog-result { gap: 6px; }
+.series-dialog-result > span {
+  padding: 3px 9px;
+  border: 1px solid #ffffff14;
+  border-radius: 999px;
+  background: rgb(0 0 0 / .35);
+  color: #d6d8dc;
+  font: 500 .76rem/1.3 var(--series-oracle);
+}
+
+.series-overview-body { padding: 16px 20px 18px; }
+.series-overview-body h3 {
+  color: #ffefd7;
+  font: 650 1.35rem/1.1 'Barlow Condensed', sans-serif;
+  letter-spacing: .01em;
+}
+.series-overview-body > section + section { margin-top: 22px; padding-top: 16px; border-top: 1px solid #25272a; }
+.series-games-heading a { font-size: .8rem; }
+
+/* Game rows: each lineup is a slice of match-card paper, green for the side that won the game and
+   red for the side that lost, with the patron wordmark under the team name. */
+.series-game-list { gap: 9px; }
+.series-game-row {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #2c2e31;
+  border-radius: 8px;
+  background: #16171a;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+.series-game-row:hover { background: #16171a; border-color: #5b5e63; transform: translateY(-1px); }
+.game-card-header {
+  margin: 0;
+  padding: 7px 12px;
+  border-bottom: 1px solid #0c0d0e;
+  background: #0f1012;
+}
+.game-card-header strong { color: #ffefd7; font: 600 .95rem/1 var(--series-oracle); }
+.game-duration { color: #a7aab0; font-family: var(--series-oracle); }
+.game-opponents { gap: 0; }
+.game-lineup {
+  --lineup-surface: var(--loss-surface);
+  padding: 9px 12px 10px;
+  row-gap: 7px;
+  background-color: var(--lineup-surface);
+  background-image:
+    linear-gradient(to right, transparent 10%, rgb(19 21 22 / .6) 95%),
+    url('/game/cards/paint-strokes.webp');
+  background-size: auto, 1320px auto;
+  background-repeat: no-repeat, repeat;
+  background-blend-mode: normal, overlay;
+}
+.game-lineup[data-won="true"] { --lineup-surface: var(--win-surface); }
+.game-lineup + .game-lineup {
+  padding-left: 12px;
+  border-left: 1px solid #0c0d0e;
+  background-image:
+    linear-gradient(to left, transparent 10%, rgb(19 21 22 / .6) 95%),
+    url('/game/cards/paint-strokes.webp');
+}
+.game-team strong { color: #ffefd7; font: 600 1rem/1.15 var(--series-oracle); }
+.game-team .series-logo { width: 44px; height: 44px; }
+/* The patron name drawn as the game's wordmark art (text kept for screen readers). */
+.game-patron {
+  width: 64px;
+  height: 20px;
+  margin-top: 3px;
+  color: transparent;
+  font-size: 0;
+  background: #f6c47a;
+  mask: url('/game/post-game/hidden-king.webp') left center / contain no-repeat;
+}
+.game-patron.sapphire { width: 70px; background: #a9c4ff; mask-image: url('/game/post-game/archmother.webp'); }
+.game-lineup + .game-lineup .game-patron { margin-left: auto; mask-position: right center; }
+.game-win {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgb(6 22 15 / .6);
+  color: #b9f0cb;
+  font: 600 .74rem/1.4 var(--series-oracle);
+}
+.game-souls { font-family: var(--series-oracle); }
+.game-souls strong { color: #ffefd7; font-size: 1.05rem; }
+.game-souls strong span { color: #b6b9be; }
+.game-souls small { background: rgb(6 22 15 / .6); color: #9affd6; font-family: var(--series-oracle); }
+.game-heroes > span { width: 40px; height: 46px; border: 1px solid #00000080; border-radius: 5px; background: #0f1012; box-shadow: 0 1px 2px #0008; }
+.game-bans { color: #d9a9b3; font: 500 .72rem/1 var(--series-oracle); }
+.game-ban-hero { border-color: #6e4858; background: #0f1012; }
+
+/* Series players: tables in the post-game scoreboard style, a header band in the team's colour
+   and dark striped rows (first team amber, second team sapphire, as on the in-game scoreboard). */
+.series-player-group {
+  --team-color: #d4860b;
+  --team-ink: #f6c47a;
+  overflow: hidden;
+  border: 1px solid #25272a;
+  border-radius: 7px;
+}
+.series-player-group[data-team="1"] { --team-color: #4d75c3; --team-ink: #a9c4ff; }
+.series-player-group + .series-player-group { margin-top: 12px; }
+.series-player-group h4 {
+  margin: 0;
+  padding: 7px 10px;
+  border-bottom: 2px solid color-mix(in srgb, var(--team-color) 55%, #111214);
+  background: color-mix(in srgb, var(--team-color) 26%, #101113);
+  color: #ffefd7;
+  font: 600 1.1rem/1.1 var(--series-oracle);
+}
+.series-player-group .series-logo { width: 36px; height: 36px; }
+.series-player-group table { border-collapse: collapse; }
+.series-player-group thead th {
+  padding: 6px 10px;
+  border-bottom: 1px solid #0b0c0d;
+  background: #0e0f11;
+  color: color-mix(in srgb, var(--team-ink) 60%, #8a8d92);
+  font: 700 .68rem/1 var(--series-pulp);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.series-player-group tbody tr { background: color-mix(in srgb, var(--team-color) 12%, #111214); }
+.series-player-group tbody tr:nth-child(even) { background: color-mix(in srgb, var(--team-color) 7%, #111214); }
+.series-player-group :is(tbody th, td) { padding: 6px 10px; border-bottom: 1px solid #0b0c0d; }
+.series-player-group tbody th { color: #ffefd7; font: 500 .88rem/1.2 var(--series-oracle); }
+.series-player-group td { color: #d9dbde; font: 500 .9rem/1.2 var(--series-oracle); font-variant-numeric: tabular-nums; }
+.series-player-group td.kda { color: #ffefd7; }
+.series-hero-list img { width: 36px; height: 42px; border: 1px solid #00000080; border-radius: 5px; background: #0f1012; }
+
+/* Draft priority. */
+.draft-team-label select { background: #16171a; border-color: #2c2e31; }
+.priority-legend { color: #c9cbcf; }
+.priority-row { border-color: #25272a; background: #16171a; }
+.priority-count { color: #ffefd7; border-right-color: #25272a; }
+.priority-hero { background: #1d1f22; border: 1px solid #ffffff0a; }
+.priority-hero-detail strong { color: #ffefd7; font-family: var(--series-oracle); font-weight: 500; }
+.priority-hero img { border-radius: 4px; }
+
+.series-data-credit { border-top-color: #25272a; background: #0f1012; }
+
+@media (max-width: 700px) {
+  .series-dialog-matchup .series-logo { width: 42px; height: 42px; }
+  .series-dialog-matchup > strong { font-size: 2.2rem; }
+}

@@ -14,6 +14,93 @@
 .night-shift-archive .series-score { font-size: 1.85rem; gap: 8px; }
 .night-shift-archive .series-team-0 .team-name-link { flex-direction: row-reverse; }
 
+/* Matchup importance (SeriesCard `ranked`): the closer both teams are to the top of the current
+   standings, the more the card glows gold. --importance runs from 0 to 1 (#1 vs #2). */
+.series-card[data-importance] {
+  --heat: #e9b44f;
+  --heat-mix: calc(var(--importance) * 100%);
+  border-color: color-mix(in srgb, var(--heat) calc(var(--importance) * 75%), #37383a);
+  background:
+    radial-gradient(ellipse 60% 140% at 50% 100%, color-mix(in srgb, var(--heat) calc(var(--importance) * 22%), transparent), transparent 70%),
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--heat) calc(var(--importance) * 9%), transparent) 50%, transparent),
+    var(--surface);
+  box-shadow:
+    0 0 calc(var(--importance) * 18px) color-mix(in srgb, var(--heat) calc(var(--importance) * 35%), transparent),
+    var(--panel-top-light);
+}
+.series-card[data-importance]:has(.match-row-open:hover) {
+  background:
+    radial-gradient(ellipse 60% 140% at 50% 100%, color-mix(in srgb, var(--heat) calc(var(--importance) * 30%), transparent), transparent 70%),
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--heat) calc(var(--importance) * 12%), transparent) 50%, transparent),
+    #232426;
+}
+.series-card[data-importance] .series-score strong { color: color-mix(in srgb, #ffe2a3 calc(var(--importance) * 100%), #ebecee); }
+.series-card[data-importance] .score-winner { color: color-mix(in srgb, #ffd479 calc(var(--importance) * 100%), #c8efce); }
+.series-rank {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--heat, #e9b44f) calc(var(--importance, 0) * 30%), #2a2b2e);
+  color: color-mix(in srgb, #ffe2a3 calc(var(--importance, 0) * 100%), #b9babc);
+  font-size: .72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.series-team-0 .series-rank { order: -1; }
+/* The very top matchups (#1 vs #2, #1 vs #3) also get a slow light sweep across them. */
+.series-card[data-importance="headline"] { isolation: isolate; }
+.series-card[data-importance="headline"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: 40%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, #ffd98a1c 45%, #ffe7ab3d 50%, #ffd98a1c 55%, transparent 75%);
+  transform: translateX(-110%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .series-card[data-importance="headline"]::after { animation: headline-sweep 6s ease-in-out infinite; }
+  @keyframes headline-sweep {
+    0%, 20% { transform: translateX(-110%); }
+    75%, 100% { transform: translateX(260%); }
+  }
+}
+
+/* Reigning champion: the MVP treatment from the match cards (teal glowing border and the
+   in-game kill-streak fire behind the team logo) in place of the old gold shine. */
+.champion-summary.champion-mvp {
+  --mvp-fire: #5fe9c8;
+  --mvp-fire-deep: #107868;
+  --mvp-fire-core: #96ffe0;
+  --flame-frames: url('/game/mvp/stylized-flame-strip.webp');
+  position: relative;
+  isolation: isolate;
+  border-color: color-mix(in srgb, var(--mvp-fire) 75%, transparent);
+  background:
+    linear-gradient(to right, transparent 25%, rgb(19 21 22 / .8) 92%),
+    #133024;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--mvp-fire) 75%, transparent),
+    0 0 12px 1px color-mix(in srgb, var(--mvp-fire) 38%, transparent),
+    inset 0 0 12px color-mix(in srgb, var(--mvp-fire) 14%, transparent);
+  color: #d5efe6;
+}
+.champion-mvp strong { color: #effff9; }
+.champion-mvp .champion-label { color: var(--mvp-fire-core); }
+.champion-mvp .series-logo { position: relative; }
+/* The fire sits behind the logo: a box the size of the logo, anchored to its bottom. */
+.champion-fire {
+  position: absolute;
+  z-index: -1;
+  left: 6px;
+  top: 26px;
+  width: 58px;
+  height: 52px;
+  pointer-events: none;
+}
+.champion-fire .mvp-portrait-fire { clip-path: none; }
+
 .team-ranking-sidebar { display: grid; align-content: start; min-width: 0; gap: 10px; }
 .team-ranking-panel {
   display: grid;

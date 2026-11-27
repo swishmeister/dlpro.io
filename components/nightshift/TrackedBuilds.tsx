@@ -164,27 +164,32 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
     ? match.hero.id === hero.id
     : (!player || match.accountId === Number(player)) && (!heroFilter || match.hero.id === Number(heroFilter)));
 
+  const patchSelect = <label className="ranked-patch"><span>Patch</span><span className="select">
+    <select aria-label="Patch by published update date" value={patch} onChange={event => {
+      onPatchChange(event.target.value);
+      setLimit(cardsPerPage);
+      setTrendLimit(heroesPerPage);
+    }}>
+      <option value="">All patches</option>
+      {patches.map(option => <option value={option.id} key={option.id}>{option.name}</option>)}
+    </select><ChevronDown size={15} aria-hidden="true"/>
+  </span></label>;
+
   return <section className="ranked-workspace" data-mobile-panel={mobilePanel}>
-    {hero && <a className="ranked-back secondary" href="/ranked"><ArrowLeft size={16} aria-hidden="true"/>All tracked builds</a>}
-    <header className={`ranked-heading ${hero ? 'hero-heading' : ''}`}>
-      <div className="ranked-heading-copy">
-        {hero && <img className="ranked-portrait" src={hero.image} alt=""/>}
-        <div>
-          <h1>{hero ? `${hero.name} matches` : 'Ranked matches'}</h1>
-          <p>Imported matches · {windowTime.formatRange(new Date(start), new Date(end))}</p>
+    {/* The all-heroes page has no heading bar; its patch picker sits with the match filters. */}
+    {hero ? <>
+      <a className="ranked-back secondary" href="/ranked"><ArrowLeft size={16} aria-hidden="true"/>All tracked builds</a>
+      <header className="ranked-heading hero-heading">
+        <div className="ranked-heading-copy">
+          <img className="ranked-portrait" src={hero.image} alt=""/>
+          <div>
+            <h1>{hero.name} matches</h1>
+            <p>Imported matches · {windowTime.formatRange(new Date(start), new Date(end))}</p>
+          </div>
         </div>
-      </div>
-      <label className="ranked-patch"><span>Patch</span><span className="select">
-        <select aria-label="Patch by published update date" value={patch} onChange={event => {
-          onPatchChange(event.target.value);
-          setLimit(cardsPerPage);
-          setTrendLimit(heroesPerPage);
-        }}>
-          <option value="">All patches</option>
-          {patches.map(option => <option value={option.id} key={option.id}>{option.name}</option>)}
-        </select><ChevronDown size={15} aria-hidden="true"/>
-      </span></label>
-    </header>
+        {patchSelect}
+      </header>
+    </> : <h1 className="sr-only">Ranked matches</h1>}
 
     {patch === latest && <PatchNotice matchCount={matchCount}/>}
 
@@ -208,6 +213,7 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
               onChange={value => {setPlayer(value); setLimit(cardsPerPage);}}/>
             <NameFilter label="Hero" allLabel="All heroes" choices={heroes.map(entry => ({...entry, icon: heroMinimapIcon(entry.id, entry.image)}))} value={heroFilter}
               onChange={value => {setHeroFilter(value); setLimit(cardsPerPage);}}/>
+            {patchSelect}
           </div>}
           {matchTypeFilter}
         </header>

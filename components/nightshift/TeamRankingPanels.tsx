@@ -3,6 +3,7 @@ import type {NightShiftStanding} from '@/lib/night-shift-standings';
 import type {ScrimStanding} from '@/lib/scrim-standings';
 import {minimumProSeries} from '@/lib/team-elo.mjs';
 import {TeamName} from './TeamIdentity';
+import {MvpPortraitFire} from './MvpFire';
 
 const points = new Intl.NumberFormat('en-US', {maximumFractionDigits: 0});
 const signed = new Intl.NumberFormat('en-US', {maximumFractionDigits: 0, signDisplay: 'exceptZero'});
@@ -35,7 +36,8 @@ export function NightShiftRankings({standings}: {standings: NightShiftStanding[]
     {standings.map(({region, champion, teams}) => <section className="team-ranking-panel" key={region}
       aria-labelledby={`standings-${region}`}>
       <h2 id={`standings-${region}`}>{region} Pro rankings</h2>
-      {champion ? <div className="champion-summary gold-banner">
+      {champion ? <div className="champion-summary champion-mvp">
+        <span className="champion-fire"><MvpPortraitFire seed={`champion:${region}:${champion.name}`}/></span>
         <span className="champion-label"><Trophy size={14} aria-hidden="true"/> Reigning champion</span>
         <strong><TeamName name={champion.name} logo/></strong>
         <span><a href={champion.url} target="_blank" rel="noreferrer">Night Shift #{champion.edition}</a>

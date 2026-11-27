@@ -13,6 +13,7 @@ import PlayerNameLink from './PlayerNameLink';
 import CopyBuildButton from './CopyBuildButton';
 import MatchStatNumber from './MatchStatNumber';
 import {EventTierBadge, RegionBadge} from './ArchiveBadges';
+import {MvpPortraitFire, paperPosition} from './MvpFire';
 
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 const exact = new Intl.NumberFormat('en-US');
@@ -120,9 +121,11 @@ export default function MatchCard({
 
   return <div className="match-card-group">
     <article className={`match-card${compactCard ? ' compact-match-card' : ''}`} data-kind={details.kind}
-      data-outcome={outcome} data-mvp={mvp || undefined} data-expanded={expanded} onClick={detailSource ? toggleDetails : onOpen}>
+      data-outcome={outcome} data-mvp={mvp || undefined} data-expanded={expanded} onClick={detailSource ? toggleDetails : onOpen}
+      style={paperPosition(`${matchId}:${accountId ?? player}`)}>
       <span className="match-card-art" aria-hidden="true">
-        {portrait.src && <img ref={assignPortraitMotion} className="match-card-portrait" src={portrait.src} alt="" loading="eager"
+        {mvp && <MvpPortraitFire seed={`${matchId}:${accountId ?? player}`}/>}
+        {portrait.src &&<img ref={assignPortraitMotion} className="match-card-portrait" src={portrait.src} alt="" loading="eager"
           style={{'--portrait-size': portrait.scale} as CSSProperties}/>}
       </span>
       <div className="match-card-identity">

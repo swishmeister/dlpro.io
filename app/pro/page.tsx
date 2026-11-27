@@ -94,10 +94,7 @@ export default function Home(){const [query,setQuery]=useState(''),[region,setRe
  function exportImports(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({schemaVersion:2,imports},null,2)],{type:'application/json'}));a.href=u;a.download='nightshift-imports.json';a.click();URL.revokeObjectURL(u)}
  return <div className="app"><main>
  <ProArchiveNav current="night-shift"/>
- <section className="section-banner archive-banner">
-  <div><p className="section-kicker">Tournament archive</p><h1>Pro matches</h1><p>Series results, drafts, and builds from verified tournament games.</p></div>
-  <div className="section-banner-count"><strong>{events.length}</strong><span>Archived games</span></div>
- </section>
+ <h1 className="sr-only">Pro matches</h1>
  <div className="night-shift-content"><div className="night-shift-archive">
  <div className="collection-tools"><label className="search"><Search size={18}/><input aria-label="Search tournament matches" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search a team, player, hero, or match ID"/></label><label className="select"><select aria-label="Filter by region" value={region} onChange={e=>setRegion(e.target.value)}><option>All regions</option><option>NA</option><option>EU</option><option>SA</option><option>Americas</option><option>International</option></select><ChevronDown size={15}/></label></div><div className="event-groups">
   {groups.map(group=>
@@ -105,7 +102,7 @@ export default function Home(){const [query,setQuery]=useState(''),[region,setRe
     <EventHeading name={group.name} date={group.date} nightShift={group.name.startsWith('Night Shift #')} tier={group.matches.find(match => match.event.tier)?.event.tier}/>
     <div className="event-series">
      {group.series.map(([key,games])=>
-      <SeriesCard key={key} matches={games} onOpen={()=>openSeries(key)}/>
+      <SeriesCard key={key} matches={games} onOpen={()=>openSeries(key)} ranked/>
      )}
     </div>
    </section>

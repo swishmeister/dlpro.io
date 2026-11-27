@@ -1,4 +1,6 @@
+import type {CSSProperties} from 'react';
 import {CalendarDays, ChevronRight, Clock, ExternalLink} from 'lucide-react';
+import {matchupImportance, teamRank} from '@/lib/matchup-importance';
 import {TeamLogo, TeamName} from './TeamIdentity';
 import {EventTierBadge} from './ArchiveBadges';
 export {TeamLogo} from './TeamIdentity';
@@ -77,17 +79,23 @@ export function EventHeading({name, date, nightShift, tier}: {name: string; date
   </div>;
 }
 
-export default function SeriesCard({matches, onOpen, showEvent = false}: {
+export default function SeriesCard({matches, onOpen, showEvent = false, ranked = false}: {
   matches: MatchSummary[];
   onOpen: () => void;
   showEvent?: boolean;
+  /* Highlight the matchup by the teams' current ranks (pro matches page). */
+  ranked?: boolean;
 }) {
   const {games, teams, wins, heading, region, stage, series, missingGames} = getSeriesDetails(matches);
   const gameCount = missingGames
     ? `${games.length} of ${games.length + missingGames} games archived`
     : `${games.length} ${games.length === 1 ? 'game' : 'games'}`;
+  const importance = ranked ? matchupImportance(teams) : 0;
+  const ranks = ranked ? teams.map(teamRank) : [];
 
-  return <article className="series-card" aria-label={heading}>
+  return <article className="series-card" aria-label={heading}
+    data-importance={importance >= .85 ? 'headline' : importance > 0 ? 'ranked' : undefined}
+    style={importance > 0 ? {'--importance': importance.toFixed(3)} as CSSProperties : undefined}>
     <button
       className="series-toggle match-row-open"
       aria-label={`${heading}, series score ${wins[0]} to ${wins[1]}, ${gameCount}`}
@@ -105,6 +113,7 @@ export default function SeriesCard({matches, onOpen, showEvent = false}: {
         {teams.map((name, index) =>
           <span key={name} className={`series-team series-team-${index}`}>
             <strong><TeamName name={name} logo/></strong>
+            {importance > 0 && ranks[index] && <small className="series-rank" title={`Ranked #${ranks[index]} in ${region}`}>#{ranks[index]}</small>}
           </span>
         )}
         <span className="series-score">
@@ -187,7 +196,7 @@ export function SeriesGames({matches, onOpenGame}: {
             <ChevronRight className="game-chevron" size={16} aria-hidden="true"/>
           </span>
           <span className="game-opponents">
-            {lineups.map(team => <span className="game-lineup" key={team.name}>
+            {lineups.map(team => <span className="game-lineup" data-won={team.won} key={team.name}>
               <span className="game-team">
                 <TeamLogo team={team.name}/>
                 <span>

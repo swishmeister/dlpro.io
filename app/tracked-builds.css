@@ -116,6 +116,11 @@
   padding-block: 5px;
   background: #191a1c;
 }
+/* In the filter row the patch picker drops its visible "Patch" label (the select keeps its
+   accessible name) so it lines up with the player and hero filters. */
+.ranked-filters .ranked-patch > span:first-child { display: none; }
+.ranked-filters .ranked-patch { align-self: center; }
+.ranked-filters .ranked-patch .select select { font-size: .82rem; min-width: 0; }
 
 .ranked-portrait {
   display: block;
