@@ -355,10 +355,10 @@
 .team-scoreboard-totals { margin-inline-start: auto; color: #c9cace; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .team-scoreboard-scroll { overflow-x: auto; }
 .team-scoreboard-table {
-  --scoreboard-item-size: 22px;
+  --scoreboard-item-size: 28px;
   --scoreboard-item-gap: 2px;
   width: 100%;
-  min-width: 660px;
+  min-width: 820px;
   table-layout: fixed;
   border-collapse: collapse;
 }
@@ -370,8 +370,13 @@
   font-variant-numeric: tabular-nums;
 }
 .team-scoreboard-table thead th { background: #0e0f11; color: #b3b7be; font-size: .67rem; font-weight: 400; }
-.team-scoreboard-table thead th:first-child { width: 24%; text-align: left; padding-inline-start: 9px; }
-.team-scoreboard-table thead th:last-child { width: calc(6 * var(--scoreboard-item-size) + 5 * var(--scoreboard-item-gap) + 6px); }
+/* Fixed player and stat columns; the final items take the rest in one row, like the game's ItemsContainer. */
+.team-scoreboard-table thead th:first-child { width: 160px; text-align: left; padding-inline-start: 9px; }
+.team-scoreboard-table thead th:nth-child(2) { width: 66px; }
+.team-scoreboard-table thead th:is(:nth-child(3), :nth-child(4), :nth-child(5)) { width: 38px; }
+.team-scoreboard-table thead th:is(:nth-child(6), :nth-child(7), :nth-child(8)) { width: 74px; }
+.team-scoreboard-table thead th:last-child { width: calc(12 * var(--scoreboard-item-size) + 11 * var(--scoreboard-item-gap) + 16px); text-align: left; padding-inline-start: 10px; }
+.team-scoreboard-table thead th { white-space: nowrap; }
 .team-scoreboard-table abbr[title] { text-decoration: none; }
 .team-scoreboard-table tbody tr { background: var(--team-band); }
 .team-scoreboard-table tbody tr:nth-child(even) { background: var(--team-stripe); }
@@ -383,12 +388,12 @@
 .team-scoreboard-icon { width: 35px; height: 35px; flex: none; object-fit: contain; }
 .team-scoreboard-items {
   --item-icon-size: var(--scoreboard-item-size);
-  display: grid;
-  grid-template-columns: repeat(6, var(--item-icon-size));
-  justify-content: center;
+  display: flex;
   gap: var(--scoreboard-item-gap);
+  padding-inline-start: 7px;
 }
-.team-scoreboard-items .shop-tile.icon-only { border: 0; }
+.team-scoreboard-items .shop-tile.icon-only { flex: none; border: 0; opacity: .88; transition: opacity 80ms ease-in-out, transform 80ms ease-in-out; }
+.team-scoreboard-items .shop-tile.icon-only:hover { position: relative; z-index: 1; opacity: 1; transform: scale(1.2); }
 .team-scoreboard-items .shop-tier { display: none; }
 
 /* Fonts from the game's post-game scoreboard (citadel_db_post_game_scoreboard_new.vcss):
@@ -432,6 +437,84 @@
 .team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"][data-metric="assists"] { --shine-from: #ff8563; --shine-to: #cc5a3b; }
 .team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"][data-metric="healing"] { --shine-from: #b7ff9a; --shine-to: #6b8f56; --shine-flat: #769e5f; }
 .team-scoreboard-table .match-stat-number[data-leader="true"] .match-stat-demote { color: var(--shine-flat); }
+
+/* Stat leaders: the game's team starburst behind the number at 40% (starburst_team1/2.vsvg), and its
+   "QuestGroove" animation — number and star rock together in held steps, -3° → 2° → -1° → 0° every 2s. */
+.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"] {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  min-width: 40px;
+  padding: 6px 2px 5px;
+  line-height: 28px;
+  animation: scoreboard-quest-groove 2s infinite;
+  /* The game draws leaders with `text-shadow: 0 0 0 4 black` — a hard black outline, not a glow — and
+     brightness 1.3. A painted-behind stroke reproduces the outline so the number sits cleanly on the star. */
+  -webkit-text-stroke: 4px #000;
+  paint-order: stroke fill;
+  filter: brightness(1.15);
+}
+.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  background: url('/game/post-game/starburst-team1.svg') center / contain no-repeat;
+  opacity: .4;
+}
+.team-scoreboard[data-team="1"] .team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"]::before {
+  background-image: url('/game/post-game/starburst-team2.svg');
+}
+@keyframes scoreboard-quest-groove {
+  0%, 25% { transform: rotate(-3deg); }
+  26%, 50% { transform: rotate(2deg); }
+  51%, 75% { transform: rotate(-1deg); }
+  76%, 100% { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"] { animation: none; }
+}
+
+/* Team header: the patron wordmark art washed in the team colour (team1/team2_patron_logo), the pro team
+   name beside it, and the game's "Victorious" / "Defeated" labels (citadel_db_post_game_team.vcss). */
+.team-scoreboard-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.team-scoreboard-patron {
+  display: block;
+  flex: none;
+  height: 30px;
+  aspect-ratio: 377 / 120;
+  background: var(--team-ink);
+  opacity: .9;
+  mask: url('/game/post-game/hidden-king.webp') left center / contain no-repeat;
+}
+.team-scoreboard[data-team="1"] .team-scoreboard-patron {
+  aspect-ratio: 415 / 120;
+  mask-image: url('/game/post-game/archmother.webp');
+}
+.team-scoreboard-team {
+  min-width: 0;
+  overflow: hidden;
+  color: #ffefd7;
+  font: 600 1.15rem/1.1 var(--scoreboard-oracle);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.team-scoreboard-result {
+  display: inline-block;
+  padding: 0 4px;
+  font: 700 1.1rem/1.2 var(--scoreboard-oracle);
+  white-space: nowrap;
+  rotate: -3deg;
+}
+.team-scoreboard-result[data-won="true"] { color: #ffefd7; text-shadow: 0 0 6px var(--team-color), 0 0 12px var(--team-color); }
+.team-scoreboard-result[data-won="false"] {
+  color: color-mix(in srgb, var(--stat-ink) 55%, transparent);
+  mask: url('/game/post-game/text-speckle-mask.webp') center / 180% auto;
+}
 
 .profile-hero-list .ranked-portrait { border: 0; background: none; }
 
@@ -649,3 +732,16 @@
 .team-scoreboard-open:hover { text-decoration: underline; text-underline-offset: 2px; }
 .team-scoreboard-table tbody tr[data-opens] { cursor: pointer; }
 .team-scoreboard-table tbody tr[data-opens]:hover { background: var(--team-selected); }
+
+/* Pro and scrim games open in the wide match dialog, which has room for larger final items. */
+.match-detail-dialog .team-scoreboard-table { min-width: 980px; }
+/* Columns scale with the dialog, and the items fill their column: up to 12 per row, capped at 38px so they stay secondary to the stats. */
+.match-detail-dialog .team-scoreboard-table thead th:first-child { width: 17%; }
+.match-detail-dialog .team-scoreboard-table thead th:nth-child(2) { width: 8.5%; }
+.match-detail-dialog .team-scoreboard-table thead th:is(:nth-child(3), :nth-child(4), :nth-child(5)) { width: 4.5%; }
+.match-detail-dialog .team-scoreboard-table thead th:is(:nth-child(6), :nth-child(7), :nth-child(8)) { width: 8.5%; }
+.match-detail-dialog .team-scoreboard-table thead th:last-child { width: auto; }
+.match-detail-dialog .team-scoreboard-items {
+  container-type: inline-size;
+  --item-icon-size: min(38px, calc((100cqi - 11 * var(--scoreboard-item-gap)) / 12));
+}

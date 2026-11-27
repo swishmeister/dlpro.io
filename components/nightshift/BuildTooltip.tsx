@@ -30,7 +30,9 @@ export default function BuildTooltip({trigger, children, width, className, categ
   const anchor = useRef<HTMLElement>(null);
   const [container, setContainer] = useState<HTMLElement | null>(null);
 
-  return <Tooltip.Root onOpenChange={open => {
+  // The popup holds nothing interactive, so it closes as soon as the cursor leaves the trigger and never
+  // blocks the neighbouring item: no hover grace area, no pointer capture (see .build-tooltip in globals.css).
+  return <Tooltip.Root disableHoverableContent onOpenChange={open => {
     if (open) setContainer(anchor.current?.closest('dialog') ?? null);
   }}>
     <Tooltip.Trigger asChild ref={node => {anchor.current = node;}}>{trigger}</Tooltip.Trigger>
@@ -38,7 +40,7 @@ export default function BuildTooltip({trigger, children, width, className, categ
       <Tooltip.Content ref={fitWithinViewport} className={`build-tooltip ${className}`} data-category={category}
         style={{width: `min(${width}px, calc(100vw - 24px))`}}
         onClick={event => event.stopPropagation()}
-        side="top" align="center" sideOffset={8} collisionPadding={12} sticky="always" hideWhenDetached>
+        side="top" align="center" sideOffset={4} collisionPadding={12} sticky="always" hideWhenDetached>
         {children}
       </Tooltip.Content>
     </Tooltip.Portal>

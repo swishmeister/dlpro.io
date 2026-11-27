@@ -13,6 +13,44 @@ body {
   background-attachment: fixed;
   color: var(--white);
 }
+/* Section scene (in-game screenshot) seen through one large pane of frosted glass (glassmorphism):
+   the shot is softly blurred so its lights read as smooth colour fields, a bloom layer lets the neon glow through
+   the frost, a light dark tint keeps the panels on top legible (a little deeper behind the centre column), and a
+   faint diagonal sheen with a soft top-left glow gives the glass its reflection. The image fits the window width;
+   the shots are chosen with their subjects at the edges. Panels on top are unchanged. */
+.site-backdrop {
+  --scene-fit: top center / 100% auto no-repeat;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+.site-backdrop::before,
+.site-backdrop > span {
+  content: '';
+  position: absolute;
+  inset: -60px;
+  background: var(--scene) var(--scene-fit);
+}
+.site-backdrop::before { filter: blur(16px) saturate(1.3) brightness(1.05); }
+.site-backdrop-sides { display: none; }
+.site-backdrop-bloom {
+  filter: blur(34px) saturate(1.4) brightness(1.6);
+  mix-blend-mode: screen;
+  opacity: .3;
+}
+.site-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, #ffffff14 0%, #ffffff06 28%, #ffffff00 52%, #ffffff05 78%, #ffffff0d 100%),
+    radial-gradient(ellipse 60% 45% at 12% 0%, #ffffff12, #ffffff00 70%),
+    linear-gradient(90deg, #0b0c0e00 0%, #0b0c0e4d 30%, #0b0c0e4d 70%, #0b0c0e00 100%),
+    linear-gradient(180deg, #0b0c0e59 0%, #0e0f1275 55%, #131417c7 100%);
+}
 /* A 1px light line along the top edge of the large panels so they read as raised off the textured page. */
 :root { --panel-top-light: inset 0 1px 0 #ffffff1c; }
 .match-card, .series-card, .profile-panel, .profile-history, .scrim-game, .scrim-rosters,
@@ -231,9 +269,10 @@ main { max-width: 1440px; padding-top: 18px; }
 .profile-history-header p { margin-top: 4px; color: var(--muted); font-size: .78rem; }
 .profile-history-header .ranked-filters, .hero-view .ranked-filters { flex-wrap: wrap; }
 .profile-filters { display: flex; gap: 3px; padding: 3px; background: #191a1c; border: 1px solid #393b3f; border-radius: 6px; }
-.profile-filters button { padding: 7px 10px; border-radius: 4px; color: #b9bcc1; font-size: .8rem; font-weight: 650; }
-.profile-filters button:hover { background: #313337; }
-.profile-filters button[aria-pressed="true"] { color: #1a1b1d; background: #d7d9dd; }
+/* Shared tab group: player/hero match-type filters, team match history tabs and the pro section nav. */
+.profile-filters :is(button, a) { padding: 7px 10px; border-radius: 4px; color: #b9bcc1; font-size: .8rem; font-weight: 650; }
+.profile-filters :is(button, a):hover { background: #313337; color: #b9bcc1; }
+.profile-filters :is(button[aria-pressed="true"], a[aria-current="page"]) { color: #1a1b1d; background: #d7d9dd; }
 @media (max-width: 999px) {
   .profile-layout { grid-template-columns: 1fr; }
   .profile-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
