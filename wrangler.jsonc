@@ -3,5 +3,12 @@
   "name": "nightshift-match-lab",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-05-15",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  // Hourly ranked data refresh: the Worker's scheduled handler starts the GitHub workflow.
+  // The GitHub token is the GITHUB_DISPATCH_TOKEN secret (wrangler secret put GITHUB_DISPATCH_TOKEN).
+  "triggers": {"crons": ["0 * * * *"]},
+  "vars": {
+    "GITHUB_REPO": "swishmeister/dlpro.io",
+    "GITHUB_WORKFLOW": "refresh-matches.yml"
+  }
 }
