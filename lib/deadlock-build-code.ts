@@ -1,7 +1,8 @@
 import {wasSold} from './item-timeline.mjs';
 
 export type BuildIdentity = {heroId: number; heroName: string; playerName: string; matchId: string};
-export type BuildPurchase = {id: number; index: number; time: number; soldTime?: number | null; flags?: number};
+/** imbue: the hero ability the item is imbued to (exported as the build's imbue target). */
+export type BuildPurchase = {id: number; index: number; time: number; soldTime?: number | null; flags?: number; imbue?: number | null};
 export type BuildAbilityStep = {id: number; time: number; tier: number | null; index?: number};
 export type BuildHistory = {items: readonly BuildPurchase[]; steps?: readonly BuildAbilityStep[]};
 
@@ -53,7 +54,9 @@ function float(field: number, value: number) {
 function encodeCategory(name: string, purchases: BuildPurchase[], sellPriorities: Map<BuildPurchase, number>) {
   const mods = purchases.flatMap(item => {
     const priority = sellPriorities.get(item);
-    return message(1, [...uint(1, item.id), ...(priority ? uint(4, priority) : [])]);
+    // CMsgHeroBuild.BuildModEntry: ability_id = 1, sell_priority = 4, imbue_target_ability_id = 5.
+    const imbue = item.imbue && isGameId(item.imbue) ? uint(5, item.imbue) : [];
+    return message(1, [...uint(1, item.id), ...(priority ? uint(4, priority) : []), ...imbue]);
   });
   const height = 163 + 120 * (Math.ceil(purchases.length / 6) - 1);
   return message(1, [...mods, ...string(2, name), ...float(4, 504), ...float(5, height)]);

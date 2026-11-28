@@ -7,6 +7,8 @@ export type RankedItem = {
   image: string;
   soldTime: number | null;
   flags: number;
+  /** The hero ability this item is imbued to, when it is. */
+  imbue?: number | null;
 };
 
 type RankedAbility = {id: number; slot: number; name: string; image: string};
