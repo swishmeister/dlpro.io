@@ -100,13 +100,7 @@ export default function ScrimArchive({teams, patches, rankedMatchCount, teamRegi
 
   return <main className="scrim-archive">
     <ProArchiveNav current="scrims"/>
-    <section className="section-banner archive-banner">
-      <div>
-        <h1>Scrims</h1>
-        <p>Custom matches with at least four teammates from a tracked roster.</p>
-      </div>
-      <div className="section-banner-count"><strong>{visibleMatches.length}</strong><span>Matches</span></div>
-    </section>
+    <h1 className="sr-only">Scrims</h1>
     {patch === latest && patch.id !== 'unknown' && <PatchNotice matchCount={rankedMatchCount}/>}
     <div className="scrim-content">
       <div>

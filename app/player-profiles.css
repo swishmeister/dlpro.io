@@ -218,6 +218,68 @@ main { max-width: 1440px; padding-top: 18px; }
   mask-image: linear-gradient(90deg, transparent, #000 48%, #000 76%, transparent);
 }
 .profile-banner-identity { position: relative; }
+
+/* Player profile header: no boxed banner. Title chips across the top, a framed portrait of the
+   player's most played hero with a tracked-match badge, the name and team, and match-type tabs,
+   all over that hero's art fading in from the right. */
+.profile-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 14px;
+  margin: -8px 0 14px;
+  padding: 14px 0 0;
+}
+.profile-trophy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.profile-trophy-chips :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px 3px 4px;
+  border: 1px solid #ffffff14;
+  border-radius: 4px;
+  background: #1d1f23d9;
+  color: #e9c785;
+  font-size: .72rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.profile-trophy-chips button { padding-left: 7px; color: #c3c6cb; }
+.profile-trophy-chips :is(a, button):hover { border-color: #e9c78566; background: #26282cd9; }
+.profile-trophy-chips img { width: 16px; height: 16px; object-fit: contain; }
+.profile-hero-identity { display: flex; align-items: center; gap: 20px; }
+.profile-hero-text { display: grid; gap: 4px; min-width: 0; }
+.profile-hero h1 { font: 650 clamp(2.2rem, 4.5vw, 3rem)/1 'Barlow Condensed', sans-serif; }
+.profile-hero .profile-banner-team { margin: 0; }
+.profile-rank { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin: 0; font-size: .85rem; color: var(--muted); }
+.profile-rank img { width: 30px; height: 30px; object-fit: contain; margin: -4px -2px; }
+.profile-rank strong { color: var(--rank-color, var(--white)); font-size: 1rem; }
+.profile-patch select { min-height: 34px; padding-block: 5px; background: #191a1c; font-size: .82rem; }
+.profile-tabs {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid #2c2e31;
+}
+.profile-tabs button {
+  margin-bottom: -1px;
+  padding: 9px 0 10px;
+  border-bottom: 2px solid transparent;
+  color: #e6e7e9;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.profile-tabs button:hover { color: #fff; }
+.profile-tabs button[aria-pressed="true"] { color: #6aa8ff; border-bottom-color: #4b8df8; }
+@media (max-width: 580px) {
+  .profile-tabs { gap: 18px; }
+}
 .profile-banner-team { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 5px 0; font-weight: 650; }
 .profile-banner-team .series-logo { width: 40px; height: 40px; }
 .profile-layout {

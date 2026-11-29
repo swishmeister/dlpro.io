@@ -1,0 +1,505 @@
+{
+ "updatedAt": "2026-11-29T21:46:16.926Z",
+ "tiers": [
+  {
+   "tier": 0,
+   "name": "Obscurus",
+   "color": "#333333"
+  },
+  {
+   "tier": 1,
+   "name": "Initiate",
+   "color": "#6A3E1E"
+  },
+  {
+   "tier": 2,
+   "name": "Seeker",
+   "color": "#882355"
+  },
+  {
+   "tier": 3,
+   "name": "Acolyte",
+   "color": "#5C6DAB"
+  },
+  {
+   "tier": 4,
+   "name": "Sentinel",
+   "color": "#719C47"
+  },
+  {
+   "tier": 5,
+   "name": "Mystic",
+   "color": "#DDA326"
+  },
+  {
+   "tier": 6,
+   "name": "Ritualist",
+   "color": "#EE4F57"
+  },
+  {
+   "tier": 7,
+   "name": "Emissary",
+   "color": "#B47FEB"
+  },
+  {
+   "tier": 8,
+   "name": "Oracle",
+   "color": "#955138"
+  },
+  {
+   "tier": 9,
+   "name": "Phantom",
+   "color": "#7C7C7C"
+  },
+  {
+   "tier": 10,
+   "name": "Ascendant",
+   "color": "#C39751"
+  },
+  {
+   "tier": 11,
+   "name": "Eternus",
+   "color": "#5CE9A9"
+  }
+ ],
+ "accounts": {
+  "5278896": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T09:59:03.000Z"
+  },
+  "25821887": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T00:33:27.000Z"
+  },
+  "35187362": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-27T15:17:04.000Z"
+  },
+  "39488687": {
+   "badge": 111,
+   "tier": 11,
+   "subrank": 1,
+   "lastMatch": "2026-11-23T22:46:01.000Z"
+  },
+  "59313281": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-26T00:47:07.000Z"
+  },
+  "80488228": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-29T18:13:28.000Z"
+  },
+  "87241154": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T22:07:39.000Z"
+  },
+  "97533101": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-25T20:06:32.000Z"
+  },
+  "97652111": {
+   "badge": 105,
+   "tier": 10,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T23:10:21.000Z"
+  },
+  "102312863": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T06:08:05.000Z"
+  },
+  "107504213": {
+   "badge": 101,
+   "tier": 10,
+   "subrank": 1,
+   "lastMatch": "2026-11-28T00:03:55.000Z"
+  },
+  "108710262": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-29T07:00:28.000Z"
+  },
+  "112724001": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-29T15:53:08.000Z"
+  },
+  "114943410": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-29T03:07:46.000Z"
+  },
+  "124207225": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-10-16T00:27:24.000Z"
+  },
+  "124540485": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-29T12:03:07.000Z"
+  },
+  "136898005": {
+   "badge": 111,
+   "tier": 11,
+   "subrank": 1,
+   "lastMatch": "2026-11-29T12:11:43.000Z"
+  },
+  "185598645": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T19:37:51.000Z"
+  },
+  "194833486": {
+   "badge": 106,
+   "tier": 10,
+   "subrank": 6,
+   "lastMatch": "2026-11-29T20:36:18.000Z"
+  },
+  "225764206": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T19:45:15.000Z"
+  },
+  "236574534": {
+   "badge": 111,
+   "tier": 11,
+   "subrank": 1,
+   "lastMatch": "2026-11-28T15:24:39.000Z"
+  },
+  "238401462": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-27T18:54:57.000Z"
+  },
+  "241312861": {
+   "badge": 104,
+   "tier": 10,
+   "subrank": 4,
+   "lastMatch": "2026-11-23T05:06:12.000Z"
+  },
+  "244109796": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T06:05:16.000Z"
+  },
+  "271562520": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-04T00:28:46.000Z"
+  },
+  "278919272": {
+   "badge": 0,
+   "tier": 0,
+   "subrank": 0,
+   "lastMatch": "2026-11-29T07:22:10.000Z"
+  },
+  "280308116": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T04:04:51.000Z"
+  },
+  "281768392": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T15:22:20.000Z"
+  },
+  "295164305": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-29T20:01:06.000Z"
+  },
+  "296965803": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-26T00:47:07.000Z"
+  },
+  "298155885": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T23:30:40.000Z"
+  },
+  "298305257": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-27T22:39:15.000Z"
+  },
+  "302551575": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-29T20:36:18.000Z"
+  },
+  "308362270": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-27T08:38:59.000Z"
+  },
+  "322867138": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-27T03:25:51.000Z"
+  },
+  "323142724": {
+   "badge": 106,
+   "tier": 10,
+   "subrank": 6,
+   "lastMatch": "2026-11-28T02:46:12.000Z"
+  },
+  "329035753": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-29T11:38:05.000Z"
+  },
+  "344946432": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-28T22:34:05.000Z"
+  },
+  "399289886": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-29T20:51:17.000Z"
+  },
+  "407786402": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-28T02:46:12.000Z"
+  },
+  "409056238": {
+   "badge": 104,
+   "tier": 10,
+   "subrank": 4,
+   "lastMatch": "2026-11-07T17:36:43.000Z"
+  },
+  "445350335": {
+   "badge": 111,
+   "tier": 11,
+   "subrank": 1,
+   "lastMatch": "2026-11-27T02:44:30.000Z"
+  },
+  "483770846": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-29T20:01:06.000Z"
+  },
+  "827206244": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-29T03:24:52.000Z"
+  },
+  "888853854": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-29T09:59:03.000Z"
+  },
+  "889536589": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-29T20:36:18.000Z"
+  },
+  "906011648": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T23:54:03.000Z"
+  },
+  "911856667": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T02:11:17.000Z"
+  },
+  "914913299": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-26T17:43:41.000Z"
+  },
+  "924812291": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T12:31:14.000Z"
+  },
+  "984254212": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T23:54:03.000Z"
+  },
+  "1030320959": {
+   "badge": 106,
+   "tier": 10,
+   "subrank": 6,
+   "lastMatch": "2026-11-27T22:43:32.000Z"
+  },
+  "1034123675": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T19:45:15.000Z"
+  },
+  "1049109681": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-27T03:25:51.000Z"
+  },
+  "1053706881": {
+   "badge": 111,
+   "tier": 11,
+   "subrank": 1,
+   "lastMatch": "2026-11-28T23:44:33.000Z"
+  },
+  "1055638874": {
+   "badge": 111,
+   "tier": 11,
+   "subrank": 1,
+   "lastMatch": "2026-11-28T12:57:54.000Z"
+  },
+  "1062664388": {
+   "badge": 111,
+   "tier": 11,
+   "subrank": 1,
+   "lastMatch": "2026-11-21T23:20:31.000Z"
+  },
+  "1080128109": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-27T16:49:24.000Z"
+  },
+  "1186801441": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-29T00:25:31.000Z"
+  },
+  "1285605078": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T19:45:15.000Z"
+  },
+  "1444662928": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-29T10:15:41.000Z"
+  },
+  "1477660209": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-28T22:41:41.000Z"
+  },
+  "1676299122": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T08:47:22.000Z"
+  },
+  "1682391475": {
+   "badge": 0,
+   "tier": 0,
+   "subrank": 0,
+   "lastMatch": "2026-11-29T07:22:10.000Z"
+  },
+  "1730032433": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-29T10:35:47.000Z"
+  },
+  "1742834852": {
+   "badge": 105,
+   "tier": 10,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T21:00:22.000Z"
+  },
+  "1822530191": {
+   "badge": 113,
+   "tier": 11,
+   "subrank": 3,
+   "lastMatch": "2026-11-29T10:35:47.000Z"
+  },
+  "1825325343": {
+   "badge": 114,
+   "tier": 11,
+   "subrank": 4,
+   "lastMatch": "2026-11-29T00:15:34.000Z"
+  },
+  "1840902834": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-28T15:32:17.000Z"
+  },
+  "1841436897": {
+   "badge": 111,
+   "tier": 11,
+   "subrank": 1,
+   "lastMatch": "2026-11-29T08:33:31.000Z"
+  },
+  "1852114301": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-29T19:39:26.000Z"
+  },
+  "1871021649": {
+   "badge": 116,
+   "tier": 11,
+   "subrank": 6,
+   "lastMatch": "2026-11-29T20:51:17.000Z"
+  },
+  "1902828658": {
+   "badge": 115,
+   "tier": 11,
+   "subrank": 5,
+   "lastMatch": "2026-11-24T21:32:54.000Z"
+  }
+ }
+}
