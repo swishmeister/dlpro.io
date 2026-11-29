@@ -125,3 +125,18 @@ test('Build codes require a recorded hero and purchase', () => {
   assert.throws(() => makeDeadlockBuildCode(identity, []), /no recorded purchases/);
   assert.throws(() => makeDeadlockBuildCode({...identity, heroId: 0}, []), /no recorded hero/);
 });
+
+test('Imbued items export their imbue target ability', () => {
+  // Apollo's Flawless Advance (147493976) imbued into item 754480263, from a recorded match.
+  const imbued = {id: 754480263, index: 0, time: 300, imbue: 147493976};
+  const plain = {id: 1235347618, index: 1, time: 420, imbue: null};
+  const code = makeDeadlockBuildCode({...identity, heroId: 77, heroName: 'Apollo'}, [imbued, plain]);
+  const frame = Buffer.from(code, 'base64');
+  const payload = zlib.zstdDecompressSync?.(frame) ?? frame.subarray(12);
+  const details = decode(decode(payload).get(10)[0]);
+  const mods = details.get(1).flatMap(category => decode(category).get(1)).map(decode);
+  const entry = id => mods.find(mod => mod.get(1)[0] === id);
+  // CMsgHeroBuild.BuildModEntry.imbue_target_ability_id = 5
+  assert.deepEqual(entry(754480263).get(5), [147493976]);
+  assert.equal(entry(1235347618).get(5), undefined);
+});

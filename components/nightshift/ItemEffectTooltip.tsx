@@ -19,13 +19,15 @@ export const effectsByItem: Readonly<Record<number, ItemEffects | undefined>> = 
 const sectionNames: Record<string, string> = {innate: 'Stat bonuses', passive: 'Passive', active: 'Active'};
 const items: Readonly<Record<number, {name: string; local_image?: string | null; shop_image_webp?: string | null} | undefined>> = catalog;
 
-export default function ItemEffectTooltip({trigger, effects, name, slot, context, boonPortrait}: {
+export default function ItemEffectTooltip({trigger, effects, name, slot, context, boonPortrait, imbue}: {
   trigger: ReactElement;
   effects: ItemEffects;
   name: string;
   slot: string;
   context: string;
   boonPortrait?: string;
+  /** The hero ability this item is imbued to. */
+  imbue?: {name: string; image?: string};
 }) {
   // Matches the in-game card header: item name, then the soul icon and price.
   return <BuildTooltip trigger={trigger} width={365} className="item-effect-tooltip" category={slot}>
@@ -39,6 +41,10 @@ export default function ItemEffectTooltip({trigger, effects, name, slot, context
         </div>}
       </div>
     </header>
+    {imbue && <section className="effect-tooltip-section item-effect-imbue">
+      <h3 className="effect-tooltip-label">Imbued</h3>
+      <p>{imbue.image && <img src={imbue.image} alt=""/>}{imbue.name}</p>
+    </section>}
     {effects.sections.map(({kind, text, stats}, index) => <section className="effect-tooltip-section" data-effect-kind={kind} key={index}>
       <h3 className="effect-tooltip-label">{sectionNames[kind] ?? 'Effect'}</h3>
       {text && <p className="effect-tooltip-description">

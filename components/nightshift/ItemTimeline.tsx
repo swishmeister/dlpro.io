@@ -14,11 +14,19 @@ export type ShopItem = {
   time: number;
   soldTime?: number | null;
   flags?: number;
+  /** The hero ability this item is imbued to, when it is. */
+  imbue?: number | null;
 };
 
 type TimelineEntry = {item: ShopItem; action: string; components: ShopItem[]};
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-const catalog: Record<string, {cost?: number | null; shop_image?: string | null; shop_image_webp?: string | null; local_image?: string | null}> = itemCatalog;
+const catalog: Record<string, {name?: string; cost?: number | null; shop_image?: string | null; shop_image_webp?: string | null; local_image?: string | null}> = itemCatalog;
+
+/* The ability an item is imbued to (name and icon), from the shared catalog. */
+export function imbuedAbility(item: Pick<ShopItem, 'imbue'>) {
+  const ability = item.imbue ? catalog[item.imbue] : undefined;
+  return ability?.name ? {name: ability.name, image: ability.local_image ?? ability.shop_image_webp ?? undefined} : undefined;
+}
 const tiers: Record<number, string> = {800: 'I', 1600: 'II', 3200: 'III', 6400: 'IV'};
 const buildArt: Readonly<Record<number, string | undefined>> = buildArtById;
 
@@ -40,20 +48,27 @@ export function ItemTile({item, compact = false, iconOnly = false, title, showEf
   const image = artwork ? `/items/build/${item.id}.webp` : icon;
   const tier = definition?.cost ? tiers[definition.cost] : undefined;
   const effects = showEffects ? effectsByItem[item.id] : undefined;
+  const imbue = imbuedAbility(item);
   const context = title ?? `Bought at ${clock(item.time)}${sold}`;
+  const imbueText = imbue ? ` · Imbued: ${imbue.name}` : '';
   const tile = <span className={`shop-tile ${item.slot} ${iconOnly ? 'icon-only' : compact ? 'compact' : ''}`}
     data-build-art={artwork}
-    title={effects || !hoverTitle ? undefined : title ?? `${item.name} · ${context}`}
+    title={effects || !hoverTitle ? undefined : `${title ?? `${item.name} · ${context}`}${imbueText}`}
     tabIndex={effects && !iconOnly ? 0 : undefined}>
     <span className="shop-art">
       {image && <img src={image} alt="" loading="lazy"/>}
       {tier && <span className="shop-tier" aria-hidden="true">{tier}</span>}
+      {imbue && <span className="shop-imbue" aria-hidden="true">
+        {imbue.image ? <img src={imbue.image} alt="" loading="lazy"/> : imbue.name.slice(0, 1)}
+      </span>}
     </span>
-    <span className={iconOnly || artwork === 'card' ? 'sr-only' : 'shop-name'}>{item.name}</span>
+    <span className={iconOnly || artwork === 'card' ? 'sr-only' : 'shop-name'}>
+      {item.name}{imbue && <span className="sr-only"> (imbued: {imbue.name})</span>}
+    </span>
   </span>;
   return effects
     ? <ItemEffectTooltip trigger={tile} effects={effects} name={item.name} slot={item.slot} context={context}
-      boonPortrait={boonPortrait}/>
+      boonPortrait={boonPortrait} imbue={imbue}/>
     : tile;
 }
 
