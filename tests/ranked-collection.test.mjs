@@ -181,3 +181,21 @@ test('Hero trends weight overall picks, win rate, and picks in the last seven da
   assert.equal(oldPatch[0].score, 70);
   assert.deepEqual(rankHeroes([], end), []);
 });
+
+test('A small follow-up patch is combined with the patch before it', () => {
+  const folded = '2026-11-28T02:33:46Z', base = '2026-11-26T17:21:48Z';
+  const patchNotes = [
+    {title: 'Minor Update - 11-27-2026', pub_date: folded},
+    {title: 'Minor Update - 11-26-2026', pub_date: base},
+  ];
+  const match = (id, playedAt, patch) => ({id, matchId: id, accountId: 1, playedAt, patch, build: {items: []}});
+  const previous = {
+    start: '2026-11-20T00:00:00.000Z', end: '2026-11-28T10:00:00.000Z', roster: [{id: 1, name: 'A'}],
+    patches: [{id: folded, name: 'Minor Update - 11-27-2026'}, {id: base, name: 'Minor Update - 11-26-2026'}],
+    matches: [match('2', '2026-11-28T05:00:00.000Z', folded), match('1', '2026-11-27T05:00:00.000Z', base)],
+  };
+  const start = Date.parse(previous.start) / 1000, end = Date.parse(previous.end) / 1000;
+  const merged = mergeRankedSnapshots(previous, [], {roster: previous.roster, patchNotes, start, end});
+  assert.deepEqual(merged.patches, [{id: base, name: 'Minor Updates - 11-26 & 11-27-2026'}]);
+  assert.deepEqual(merged.matches.map(entry => entry.patch), [base, base]);
+});
