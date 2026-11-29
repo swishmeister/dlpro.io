@@ -4,14 +4,37 @@ import {teamRegion} from './team-region';
 import {primaryAccount, primaryPlayerName} from './player-accounts';
 import {playerNationality, type PlayerNationality} from './player-nationality';
 import {playerTrophies, type Trophy} from './trophies';
+import {playerRank, type PlayerRank} from './player-rank';
 import type {RankedMatch, RankedSnapshot} from './ranked';
 import {competitiveHistory, type CompetitiveHistoryMatch, type HistorySummary} from './competitive-history';
 
 const snapshot = ranked as RankedSnapshot;
 const patches = new Map(snapshot.patches.map(patch => [patch.id, patch.name]));
+/* Published patches, oldest first; a match belongs to the latest patch published before it. */
+const patchTimeline = snapshot.patches.filter(patch => patch.id !== 'unknown').sort((a, b) => a.id.localeCompare(b.id));
+function patchAt(playedAt: string) {
+  let found: string | undefined;
+  for (const patch of patchTimeline) if (patch.id <= playedAt) found = patch.id;
+  return found;
+}
+function matchPatches(matches: HistoryMatch[]) {
+  const matchPatch: Record<string, string> = {};
+  const used = new Set<string>();
+  for (const match of matches) {
+    const id = patchAt(match.playedAt);
+    if (!id) continue;
+    matchPatch[match.id] = id;
+    used.add(id);
+  }
+  const list = [...used].sort((a, b) => b.localeCompare(a)).map(id => ({id, name: patches.get(id) ?? id}));
+  return {patches: list, matchPatch};
+}
 export type HistoryMatch = CompetitiveHistoryMatch | (HistorySummary & {kind: 'ranked'; match: RankedMatch; patch?: string});
 type History = {id: number; name: string; matches: HistoryMatch[]};
-export type PlayerHistory = History & {team: string | null; region?: string; nationality?: PlayerNationality; trophies: Trophy[]};
+export type PlayerHistory = History & {team: string | null; region?: string; nationality?: PlayerNationality; trophies: Trophy[]; rank?: PlayerRank;
+  /* Patches this player has matches on, newest first, and the patch id of each match. */
+  patches: {id: string; name: string}[]; matchPatch: Record<string, string>;
+};
 
 const histories = new Map<number, History>();
 for (const {id, name} of snapshot.roster) {
@@ -54,7 +77,9 @@ export function getPlayerHistory(id: string): PlayerHistory | undefined {
       region: (team ? teamRegion(team) : undefined) ?? playedRegion,
       nationality: playerNationality(player.id),
       trophies: playerTrophies(player.id),
+      rank: playerRank(player.id),
       matches,
+      ...matchPatches(matches),
     };
   }
 }

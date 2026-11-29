@@ -26,6 +26,8 @@ jobs:
           node-version: 24
       - name: Refresh ranked matches
         run: node scripts/sync-ranked.mjs --incremental
+      - name: Refresh player ranks and leaderboard positions
+        run: node scripts/sync-player-ranks.mjs
       - uses: ./.github/actions/publish-refresh
         with:
           collection: ranked

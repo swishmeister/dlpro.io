@@ -164,27 +164,21 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
     ? match.hero.id === hero.id
     : (!player || match.accountId === Number(player)) && (!heroFilter || match.hero.id === Number(heroFilter)));
 
+  const patchSelect = <label className="ranked-patch"><span>Patch</span><span className="select">
+    <select aria-label="Patch by published update date" value={patch} onChange={event => {
+      onPatchChange(event.target.value);
+      setLimit(cardsPerPage);
+      setTrendLimit(heroesPerPage);
+    }}>
+      <option value="">All patches</option>
+      {patches.map(option => <option value={option.id} key={option.id}>{option.name}</option>)}
+    </select><ChevronDown size={15} aria-hidden="true"/>
+  </span></label>;
+
   return <section className="ranked-workspace" data-mobile-panel={mobilePanel}>
-    {hero && <a className="ranked-back secondary" href="/ranked"><ArrowLeft size={16} aria-hidden="true"/>All tracked builds</a>}
-    <header className={`ranked-heading ${hero ? 'hero-heading' : ''}`}>
-      <div className="ranked-heading-copy">
-        {hero && <img className="ranked-portrait" src={hero.image} alt=""/>}
-        <div>
-          <h1>{hero ? `${hero.name} matches` : 'Ranked matches'}</h1>
-          <p>Imported matches · {windowTime.formatRange(new Date(start), new Date(end))}</p>
-        </div>
-      </div>
-      <label className="ranked-patch"><span>Patch</span><span className="select">
-        <select aria-label="Patch by published update date" value={patch} onChange={event => {
-          onPatchChange(event.target.value);
-          setLimit(cardsPerPage);
-          setTrendLimit(heroesPerPage);
-        }}>
-          <option value="">All patches</option>
-          {patches.map(option => <option value={option.id} key={option.id}>{option.name}</option>)}
-        </select><ChevronDown size={15} aria-hidden="true"/>
-      </span></label>
-    </header>
+    {/* No heading bar: the patch picker sits with the match filters, and on hero pages the hero's
+        name and portrait title the match list. */}
+    {!hero && <h1 className="sr-only">Ranked matches</h1>}
 
     {patch === latest && <PatchNotice matchCount={matchCount}/>}
 
@@ -202,12 +196,18 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
     <div className={`ranked-columns ${hero ? 'hero-view' : ''}`}>
       <section className="ranked-feed" aria-labelledby="ranked-feed-title">
         <header className="ranked-feed-header">
-          <h2 id="ranked-feed-title">Match results</h2>
+          {hero
+            ? <h1 id="ranked-feed-title" className="ranked-hero-title" title={`Imported matches · ${windowTime.formatRange(new Date(start), new Date(end))}`}>
+              <img className="ranked-portrait" src={hero.image} alt=""/>{hero.name} matches
+            </h1>
+            : <h2 id="ranked-feed-title">Match results</h2>}
+          {hero && <div className="ranked-filters">{patchSelect}</div>}
           {!hero && <div className="ranked-filters">
             <NameFilter label="Player" allLabel="All players" choices={roster} value={player}
               onChange={value => {setPlayer(value); setLimit(cardsPerPage);}}/>
             <NameFilter label="Hero" allLabel="All heroes" choices={heroes.map(entry => ({...entry, icon: heroMinimapIcon(entry.id, entry.image)}))} value={heroFilter}
               onChange={value => {setHeroFilter(value); setLimit(cardsPerPage);}}/>
+            {patchSelect}
           </div>}
           {matchTypeFilter}
         </header>

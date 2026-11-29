@@ -1,7 +1,7 @@
 'use client';
 
-import {useState} from 'react';
-import {ArrowLeft} from 'lucide-react';
+import {useState, type CSSProperties} from 'react';
+import {ChevronDown} from 'lucide-react';
 import type {HistoryMatch, PlayerHistory} from '@/lib/player-history';
 import {rankedInventoryAt} from '@/lib/ranked';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
@@ -10,9 +10,11 @@ import CompetitiveMatchCard from './CompetitiveMatchCard';
 import MatchCard from './MatchCard';
 import NameFilter from './NameFilter';
 import {TeamName} from './TeamIdentity';
-import TrophyCabinet from './TrophyCabinet';
 
 const pageSize = 20;
+/* Titles shown as chips across the top of the profile before "+N more". */
+const trophyChips = 6;
+const chipDate = new Intl.DateTimeFormat('en-US', {timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'});
 const filters = [
   {id: 'all', label: 'All matches'},
   {id: 'ranked', label: 'Ranked'},
@@ -82,36 +84,59 @@ export default function PlayerProfile({player, initialHero, initialType}: {
 }) {
   const [filter, setFilter] = useState<MatchFilter>(initialType);
   const [hero, setHero] = useState(initialHero);
+  const [patch, setPatch] = useState('');
   const [limit, setLimit] = useState(pageSize);
-  const {matches} = player;
+  const [showAllTrophies, setShowAllTrophies] = useState(false);
+  const {matches, rank} = player;
   const ranked = matches.filter(match => match.kind === 'ranked');
   const pro = matches.filter(match => match.kind !== 'ranked');
   const heroes = heroHistory(matches);
-  const favorite = heroes[0]?.hero;
   const heroChoices = heroes.map(({hero: entry}) => ({...entry, icon: heroMinimapIcon(entry.id, entry.image)}))
     .sort((a, b) => a.name.localeCompare(b.name));
   const heroName = heroChoices.find(choice => String(choice.id) === hero)?.name;
   const filtered = {all: matches, ranked, pro};
-  const games = filtered[filter].filter(match => !hero || String(match.hero.id) === hero);
+  const games = filtered[filter].filter(match =>
+    (!hero || String(match.hero.id) === hero) && (!patch || player.matchPatch[match.id] === patch));
+  const trophies = showAllTrophies ? player.trophies : player.trophies.slice(0, trophyChips);
+  const reset = () => setLimit(pageSize);
   return <main className="player-profile">
-    <a className="profile-back" href="/"><ArrowLeft size={16} aria-hidden="true"/>Player search</a>
-    <section className="section-banner profile-banner">
-      {favorite && <img className="profile-banner-art" src={favorite.image} alt=""/>}
-      <div className="profile-banner-identity">
-        <div>
+    <header className="profile-hero" style={rank ? {'--rank-color': rank.color} as CSSProperties : undefined}>
+      {player.trophies.length > 0 && <ul className="profile-trophy-chips" aria-label="Titles won">
+        {trophies.map(trophy => <li key={trophy.event}>
+          <a href={trophy.sourceUrl} target="_blank" rel="noreferrer"
+            title={`${trophy.event}${trophy.tier ? ` · ${trophy.tier}-tier` : ''} · ${chipDate.format(new Date(`${trophy.date}T12:00:00Z`))}`}>
+            <img src={`/branding/${trophy.host.logo}`} alt=""/>{trophy.event}
+          </a>
+        </li>)}
+        {player.trophies.length > trophyChips && <li>
+          <button type="button" onClick={() => setShowAllTrophies(!showAllTrophies)} aria-expanded={showAllTrophies}>
+            {showAllTrophies ? 'Show fewer' : `+${player.trophies.length - trophyChips} more`}
+          </button>
+        </li>}
+      </ul>}
+      <div className="profile-hero-identity">
+        <div className="profile-hero-text">
           <div className="profile-identity-heading">
             <h1>{player.name}</h1>
             <NationalityFlags nationality={player.nationality}/>
           </div>
+          {rank && <p className="profile-rank">
+            <img src={rank.emblem} alt=""/>
+            <strong>{rank.name} {rank.subrank}</strong>
+          </p>}
           {(player.team || player.region) && <div className="profile-banner-team">
             {player.team && <TeamName name={player.team} logo/>}
             {player.region && <RegionBadge region={player.region} showFlags={false}/>}
           </div>}
-          <p>{ranked.length} ranked · {pro.length} pro</p>
         </div>
       </div>
-    </section>
-    <TrophyCabinet trophies={player.trophies}/>
+      <nav className="profile-tabs" aria-label="Match type">
+        {filters.map(({id, label}) => <button type="button" key={id} aria-pressed={filter === id} onClick={() => {
+          setFilter(id);
+          reset();
+        }}>{label}</button>)}
+      </nav>
+    </header>
     <div className="profile-layout">
       <ProfileOverview matches={games}/>
       <section className="profile-history" aria-labelledby="profile-history-title">
@@ -120,14 +145,18 @@ export default function PlayerProfile({player, initialHero, initialType}: {
           <div className="ranked-filters">
             <NameFilter label="Hero" allLabel="All heroes" choices={heroChoices} value={hero} onChange={value => {
               setHero(value);
-              setLimit(pageSize);
+              reset();
             }}/>
-            <div className="profile-filters" role="group" aria-label="Match type">
-              {filters.map(({id, label}) => <button type="button" key={id} aria-pressed={filter === id} onClick={() => {
-                setFilter(id);
-                setLimit(pageSize);
-              }}>{label}</button>)}
-            </div>
+            <label className="select profile-patch">
+              <select aria-label="Filter matches by patch" value={patch} onChange={event => {
+                setPatch(event.target.value);
+                reset();
+              }}>
+                <option value="">All patches</option>
+                {player.patches.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
+              </select>
+              <ChevronDown size={15} aria-hidden="true"/>
+            </label>
           </div>
         </header>
         {games.length
@@ -136,7 +165,7 @@ export default function PlayerProfile({player, initialHero, initialType}: {
               <HistoryCard game={game} player={player.name}/>
             </li>)}
           </ul>
-          : <p className="empty-state">No matching {filter === 'all' ? '' : `${filter} `}matches{heroName ? ` for ${heroName}` : ''}.</p>}
+          : <p className="empty-state">No matching {filter === 'all' ? '' : `${filter} `}matches{heroName ? ` for ${heroName}` : ''}{patch ? ' on this patch' : ''}.</p>}
         {limit < games.length && <button className="secondary ranked-more-button" type="button" onClick={() => setLimit(limit + pageSize)}>Show more matches</button>}
       </section>
     </div>

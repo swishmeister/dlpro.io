@@ -116,6 +116,14 @@
   padding-block: 5px;
   background: #191a1c;
 }
+/* Hero pages: the hero's portrait and name title the match list (no heading bar). */
+.ranked-hero-title { display: flex; align-items: center; gap: 10px; font: 650 1.9rem/1.1 'Barlow Condensed', sans-serif; }
+.ranked-hero-title .ranked-portrait { width: 44px; height: 52px; }
+/* In the filter row the patch picker drops its visible "Patch" label (the select keeps its
+   accessible name) so it lines up with the player and hero filters. */
+.ranked-filters .ranked-patch > span:first-child { display: none; }
+.ranked-filters .ranked-patch { align-self: center; }
+.ranked-filters .ranked-patch .select select { font-size: .82rem; min-width: 0; }
 
 .ranked-portrait {
   display: block;
