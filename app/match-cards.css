@@ -223,8 +223,17 @@
 .match-card-hero-label { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 7px; }
 .match-card-hero-link { color: inherit; text-underline-offset: 3px; }
 .match-card-hero-link:is(:hover, :focus-visible) { color: #fff; text-decoration: underline; }
-.match-card-result { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; }
-.match-card-result > span:last-child { white-space: nowrap; }
+/* These links are one-line labels with overflow hidden (text-rules.css), which cut the hover underline off.
+   Keep the line close to the text and give it room below, without changing the row height. */
+.match-card-name :is(strong, .player-profile-link, .match-card-hero-link) {
+  padding-block-end: 3px;
+  margin-block-end: -3px;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+/* Outcome on its own line with the date and length beneath it, all flush with the player name. */
+.match-card-result { display: grid; justify-items: start; gap: 2px; line-height: 1.15; }
+.match-card-result > span:last-child { white-space: nowrap; color: #b9babd; }
 .match-outcome,
 .match-card-kind {
   display: inline-block;
@@ -238,6 +247,26 @@
 }
 .match-outcome.win { background: #263c32; color: #afe0ba; }
 .match-outcome.loss { background: #422a36; color: #f0b5c5; }
+/* Full cards show the outcome as the game's post-game "Victorious" / "Defeated" lettering across the foot
+   of the portrait, in the game's tilted Oracle lettering, on a green (win) or red (loss) plate. */
+.match-card-verdict {
+  grid-area: portrait;
+  align-self: end;
+  justify-self: center;
+  z-index: 1;
+  margin-block-end: -6px;
+  font: 700 clamp(.6rem, 1.85cqi, .95rem)/1 'DLPRO Item Heading', var(--font-body);
+  white-space: nowrap;
+  rotate: -3deg;
+  pointer-events: none;
+  padding: 1px 4px 0;
+  border-radius: 2px;
+  color: #fff6e6;
+  text-shadow: 0 1px 1px #0009;
+  box-shadow: 0 1px 4px #000a;
+}
+.match-card-verdict[data-won="true"] { background: #2f8455; }
+.match-card-verdict[data-won="false"] { background: #a8323f; }
 
 .match-card-info {
   grid-area: info;
@@ -269,11 +298,36 @@
 .match-card-stats dt, .match-card-muted { color: #bdbfc3; font-size: .75rem; font-weight: 400; }
 .match-card-stats abbr { text-decoration: none; }
 .match-card-stats dd { margin: 0; color: #f1f2f4; font-size: .88rem; font-weight: 700; white-space: nowrap; }
+/* Full cards: K/D/A with net worth beneath it, marked by the game's soul icon instead of a label. */
+/* Packed to the bottom of the row like the other columns (they are column-reverse), so the rows line up. */
+.match-card:not(.compact-match-card) .match-stat-kda { flex-direction: column; justify-content: flex-end; }
+.match-stat-souls { display: flex; align-items: center; gap: 4px; }
+.match-card-stats dd.match-stat-souls { font-size: .8rem; }
+.match-card:not(.compact-match-card) .match-stat-kda dd:first-of-type { font-size: 1.02rem; }
+/* Both rows of every stat column have a fixed height, so the souls figure always lines up with the
+   DMG / Obj dmg / Healing legends whatever the text sizes are (leaders are drawn larger). */
+.match-card:not(.compact-match-card) .match-card-stats > :not(.match-stat-tier) dd { line-height: 1.25rem; }
+.match-card:not(.compact-match-card) .match-card-stats > :not(.match-stat-tier) :is(dt:not(.sr-only), dd.match-stat-souls) { line-height: 1.05rem; }
+/* MVP badge on full cards: a small tag beside the Ranked / Pro match / Scrimmage tag. */
+.match-card-tags { display: flex; align-items: center; gap: 4px; }
+.match-card-tags .match-card-kind,
+.match-card-mvp-tag { padding: 2px 5px; font-size: .76rem; line-height: 1.15; vertical-align: middle; }
+.match-card-mvp-tag svg { width: 1.05em; height: 1.05em; }
+.match-souls-icon {
+  flex: none;
+  width: .5em;
+  height: .95em;
+  background: #99ffd6;
+  mask: url('/game/property-icons/icon_soul.svg') center / contain no-repeat;
+}
 .match-stat-number { font-weight: 700; }
 .match-stat-number[data-leader="true"] { font-size: 1.1em; }
-.match-stat-number[data-leader="true"]:is([data-metric="netWorth"], [data-metric="healing"]) { color: #88dfa8; }
-.match-stat-number[data-leader="true"][data-metric="kills"] { color: #ff8581; }
-.match-stat-number[data-leader="true"][data-metric="assists"] { color: #ffb775; }
+/* Leader colours match the match stats tab (its --shine-from values, with the same brightness lift). */
+.match-stat-number[data-leader="true"]:is([data-metric="netWorth"], [data-metric="healing"], [data-metric="kills"], [data-metric="assists"]) { filter: brightness(1.15); }
+.match-stat-number[data-leader="true"][data-metric="netWorth"] { color: #9affd6; }
+.match-stat-number[data-leader="true"][data-metric="healing"] { color: #b7ff9a; }
+.match-stat-number[data-leader="true"][data-metric="kills"] { color: #ff6464; }
+.match-stat-number[data-leader="true"][data-metric="assists"] { color: #ff8563; }
 .match-kda-divider { color: #92979a; font-weight: 500; }
 
 .match-card[data-kind="ranked"] .match-card-info {
@@ -318,9 +372,15 @@
 
 @container ranked-card-info (min-width: 390px) {
   .match-card-stats {
-    grid-template-columns: minmax(max-content, 1.15fr) repeat(3, minmax(max-content, 1fr)) calc(4 * var(--tier-icon-size) + 3 * var(--tier-icon-gap));
+    /* The tier column fits four icons plus a margin, so a fully maxed build never runs into the items. */
+    /* Each column is as wide as its own text (K/D/A, DMG, Obj dmg, Healing) and the spare room is shared
+       equally between them, so the visible gaps match even though "DMG" is shorter than its neighbours. */
+    grid-template-columns: 6.6rem 2.75rem 3.3rem 3.1rem calc(4 * var(--tier-icon-size) + 3 * var(--tier-icon-gap) + 12px);
+    justify-content: space-between;
   }
-  .match-stat-tier { grid-column: auto; justify-self: stretch; }
+  /* Icons centred over the "Tier 3 order" legend, whether there are three or four. */
+  .match-stat-tier { grid-column: auto; justify-self: stretch; padding-inline-end: 12px; text-align: center; }
+  .match-stat-tier .match-card-skills { justify-content: center; }
 }
 
 .match-card-items { grid-area: items; justify-self: start; }
@@ -430,16 +490,24 @@
   border-bottom: 2px solid var(--team-edge);
   border-radius: 5px 5px 0 0;
 }
-.team-scoreboard-header h3 { color: var(--team-ink); font: 650 1.35rem/1.1 'Barlow Condensed', sans-serif; }
+.team-scoreboard-header h3 { color: var(--team-ink); font: 650 1.35rem/1.1 var(--font-display); }
 .team-scoreboard-totals { margin-inline-start: auto; color: #c9cace; font-size: .78rem; font-variant-numeric: tabular-nums; }
-.team-scoreboard-scroll { overflow-x: auto; }
+/* Only sideways scrolling: a stat leader's rocking starburst pokes a pixel or two past its row, which used
+   to add a vertical scrollbar here (and, by narrowing the table, a horizontal one too). */
+.team-scoreboard-scroll { overflow-x: auto; overflow-y: hidden; }
+/* The table and the graph share one geometry (a 24px header strip and 48px rows), so switching between
+   them moves nothing. */
+.team-scoreboard-table thead th { height: 24px; padding-block: 0; }
+.team-scoreboard-table tbody :is(th, td) { height: 48px; padding-block: 0; }
 .team-scoreboard-table {
   --scoreboard-item-size: 28px;
   --scoreboard-item-gap: 2px;
   width: 100%;
   min-width: 820px;
   table-layout: fixed;
-  border-collapse: collapse;
+  /* Separate (not collapsed) borders keep every row on whole pixels, the same as the graph's rows. */
+  border-collapse: separate;
+  border-spacing: 0;
 }
 .team-scoreboard-table :is(th, td) {
   padding: 4px 3px;
@@ -465,6 +533,21 @@
 .team-scoreboard-player > span { min-width: 0; line-height: 1.1; font-size: .79rem; overflow-wrap: anywhere; }
 .team-scoreboard-player small { display: block; color: #bfc1c7; font-size: .69rem; font-weight: 500; padding-top: 3px; }
 .team-scoreboard-icon { width: 35px; height: 35px; flex: none; object-fit: contain; }
+/* MVP trophy (the game's mvp_trophy.vsvg): pushed to the right edge of the player cell and vertically
+   centred, with the game's soft image shadow (citadel_db_post_game_scoreboard_new.vcss .MVPContainer).
+   The negative block margin lets it stand taller than the text without stretching the row. */
+/* Ranked matches: a small teal crown after the player's name, centred in the row (the series view's MVP mark). */
+.team-scoreboard-crown { flex: none; display: grid; margin-inline-start: 2px; color: #5fe9c8; }
+.team-scoreboard-mvp { display: flex; flex: none; align-items: center; gap: 2px; margin-inline: auto -4px; }
+.team-scoreboard-mvp img {
+  flex: none;
+  /* The artwork has empty space around the trophy for its own glow, so the box is larger than it looks. */
+  width: 41px;
+  height: 52px;
+  margin-block: -14px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 4px #0008);
+}
 .team-scoreboard-items {
   --item-icon-size: var(--scoreboard-item-size);
   display: flex;
@@ -495,7 +578,7 @@
 .team-scoreboard-player > span > :is(a, span, button) { color: inherit; }
 .team-scoreboard-player small { font-family: var(--scoreboard-oracle); font-weight: 500; color: #a9abb1; }
 .team-scoreboard-table td[data-metric] { font-family: var(--scoreboard-oracle); }
-.team-scoreboard-table td[data-metric] .match-stat-number { font-weight: 600; }
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number { font-weight: 600; }
 
 /* Number colours from the same stylesheet: copperFlat for Amber (team 0), steelFlat for Sapphire (team 1),
    deaths dimmed, the "K" suffix (.demote) at ~47%, and each stat leader in the bright end of its "shine" colour (flat, for legibility). */
@@ -505,21 +588,21 @@
 .team-scoreboard-table td[data-metric] { color: var(--stat-ink); }
 .team-scoreboard-table td[data-metric="deaths"] .match-stat-number { opacity: .45; }
 .team-scoreboard-table .match-stat-demote { color: color-mix(in srgb, var(--stat-ink) 47%, transparent); }
-.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"] {
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"] {
   --shine-from: var(--stat-shine-from);
   --shine-flat: var(--stat-ink);
   font-size: 1.1em;
   color: var(--shine-from);
 }
-.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"][data-metric="netWorth"] { --shine-from: #9affd6; --shine-to: #568f78; --shine-flat: #5f9e85; }
-.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"][data-metric="kills"] { --shine-from: #ff6464; --shine-to: #cc413a; }
-.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"][data-metric="assists"] { --shine-from: #ff8563; --shine-to: #cc5a3b; }
-.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"][data-metric="healing"] { --shine-from: #b7ff9a; --shine-to: #6b8f56; --shine-flat: #769e5f; }
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"][data-metric="netWorth"] { --shine-from: #9affd6; --shine-to: #568f78; --shine-flat: #5f9e85; }
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"][data-metric="kills"] { --shine-from: #ff6464; --shine-to: #cc413a; }
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"][data-metric="assists"] { --shine-from: #ff8563; --shine-to: #cc5a3b; }
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"][data-metric="healing"] { --shine-from: #b7ff9a; --shine-to: #6b8f56; --shine-flat: #769e5f; }
 .team-scoreboard-table .match-stat-number[data-leader="true"] .match-stat-demote { color: var(--shine-flat); }
 
 /* Stat leaders: the game's team starburst behind the number at 40% (starburst_team1/2.vsvg), and its
    "QuestGroove" animation — number and star rock together in held steps, -3° → 2° → -1° → 0° every 2s. */
-.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"] {
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"] {
   position: relative;
   isolation: isolate;
   display: inline-block;
@@ -533,7 +616,7 @@
   paint-order: stroke fill;
   filter: brightness(1.15);
 }
-.team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"]::before {
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"]::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -545,7 +628,7 @@
   background: url('/game/post-game/starburst-team1.svg') center / contain no-repeat;
   opacity: .4;
 }
-.team-scoreboard[data-team="1"] .team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"]::before {
+.team-scoreboard[data-team="1"] :is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"]::before {
   background-image: url('/game/post-game/starburst-team2.svg');
 }
 @keyframes scoreboard-quest-groove {
@@ -555,7 +638,7 @@
   76%, 100% { transform: rotate(0deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .team-scoreboard-table td[data-metric] .match-stat-number[data-leader="true"] { animation: none; }
+  :is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number[data-leader="true"] { animation: none; }
 }
 
 /* Team header: the patron wordmark art washed in the team colour (team1/team2_patron_logo), the pro team
@@ -626,6 +709,7 @@
   }
   .team-scoreboard-player:hover .team-scoreboard-icon,
   .ranked-trend-row:hover .ranked-minimap-icon,
+  .ranked-tier-hero:hover .ranked-minimap-icon,
   .profile-hero-list li:hover .ranked-portrait {
     transform: translateY(-3px) rotate(0deg) scale(1.06);
   }
@@ -647,7 +731,8 @@
     grid-template-areas: "portrait identity info items open";
   }
   .match-card[data-kind="ranked"] {
-    --card-identity-width: clamp(130px, 22cqi, 208px);
+    /* Wide enough for the Ranked and MVP tags with clear space before the souls figure; the stat columns give up the room. */
+    --card-identity-width: clamp(140px, 24.5cqi, 234px);
     --card-column-gap: 7px;
   }
   .match-card-items { justify-self: end; }
@@ -794,13 +879,13 @@
 .match-card[data-kind="scrim"] { border-inline-start: 3px solid #688da6; }
 .match-card[data-kind="scrim"] .match-card-kind { background: #273744; color: #c1dced; }
 
-.team-scoreboard-table td[data-metric] .match-stat-number,
+:is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number,
 .match-card-stats > :not(.match-stat-tier) dd {
   -webkit-text-stroke: .28px #111216;
 }
 
 @media (forced-colors: active) {
-  .team-scoreboard-table td[data-metric] .match-stat-number,
+  :is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number,
   .match-card-stats > :not(.match-stat-tier) dd {
     -webkit-text-stroke: 0;
   }
@@ -824,3 +909,109 @@
   container-type: inline-size;
   --item-icon-size: min(38px, calc((100cqi - 11 * var(--scoreboard-item-gap)) / 12));
 }
+
+/* Table / graph switch: one button in the first team's header, beside its totals. Lettered like the
+   scoreboard's column headers (the game's Pulp caps). */
+.scoreboard-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--team-ink) 35%, transparent);
+  border-radius: 4px;
+  background: #0e0f11b3;
+  color: #d9dade;
+  font: 700 .7rem/1 'DLPRO Item Numbers', var(--font-body);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.scoreboard-view-toggle:is(:hover, :focus-visible) { border-color: var(--team-ink); color: #ffefd7; }
+.scoreboard-view-toggle + .team-scoreboard-totals { margin-inline-start: 4px; }
+
+/* Graph view: one horizontal bar per player for the chosen stat, in the team colour, beside the hero
+   icon. Both teams share one axis (--graph-tick is the gridline spacing), so bars compare across the
+   whole match. The value is printed past the end of each bar in the scoreboard's number ink, and the
+   stat leader's value gets the table's starburst. */
+.team-scoreboard-graph {
+  --graph-name: 49px;
+  --graph-label: 6rem;
+  font-family: var(--scoreboard-oracle);
+}
+.scoreboard-graph-head,
+.scoreboard-graph-row { display: grid; grid-template-columns: var(--graph-name) minmax(0, 1fr); align-items: center; }
+/* Header row: the stat columns as buttons; the chosen one is lit. */
+.scoreboard-graph-head { height: 24px; background: #0e0f11; }
+.scoreboard-graph-stats { display: flex; height: 100%; overflow: hidden; }
+.scoreboard-graph-stats button {
+  padding: 0 10px;
+  border-bottom: 2px solid transparent;
+  color: color-mix(in srgb, var(--stat-ink) 70%, transparent);
+  font: 700 .7rem/1 var(--scoreboard-pulp);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.scoreboard-graph-stats button:is(:hover, :focus-visible) { color: #ffefd7; }
+.scoreboard-graph-stats button[aria-pressed="true"] { border-color: var(--team-ink); color: #ffefd7; }
+.scoreboard-graph-row { height: 48px; border-bottom: 1px solid #0b0c0e; background: var(--team-band); }
+.scoreboard-graph-row:nth-child(odd) { background: var(--team-stripe); }
+.scoreboard-graph-row[data-selected="true"] { box-shadow: inset 3px 0 #f0ca81; background: var(--team-selected); }
+.scoreboard-graph-row[data-opens] { cursor: pointer; }
+.scoreboard-graph-row[data-opens]:hover { background: var(--team-selected); }
+/* Same box as the table's player cell (3px cell padding, then the player block's own 4px), so the icon
+   sits on exactly the same pixels in either view. */
+.scoreboard-graph-icon { display: flex; align-items: center; height: 100%; padding-inline-start: 3px; }
+.scoreboard-graph-track { position: relative; align-self: stretch; display: flex; align-items: center; gap: 6px; min-width: 0; }
+/* Recessive gridlines across the scale (everything left of the space kept for value labels). */
+.scoreboard-graph-track::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--graph-label) 0 0;
+  border-inline-end: 1px solid #ffffff12;
+  background: linear-gradient(to right, #ffffff12 1px, transparent 1px) 0 0 / var(--graph-tick) 100%;
+  pointer-events: none;
+}
+.scoreboard-graph-bar {
+  position: relative;
+  flex: none;
+  width: calc((100% - var(--graph-label)) * var(--share));
+  min-width: 2px;
+  height: 16px;
+  border-radius: 0 4px 4px 0;
+  background: var(--team-color);
+  box-shadow: inset 0 1px #ffffff2e, inset 0 -2px 3px #0003;
+}
+.scoreboard-graph-row:hover .scoreboard-graph-bar { filter: brightness(1.18); }
+.scoreboard-graph-value {
+  position: relative;
+  color: var(--stat-ink);
+  font-size: .88rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The bars fill in quickly when the graph opens or the stat changes; the values ride out with them. */
+@media (prefers-reduced-motion: no-preference) {
+  .scoreboard-graph-bar { animation: scoreboard-graph-fill 380ms cubic-bezier(.16, .8, .3, 1) backwards; }
+  @keyframes scoreboard-graph-fill { from { width: 0; } }
+}
+
+/* Ranked match cards: all text, numbers included, in the site's original DM Sans (not the separate
+   numeral font), and stat leaders in the same ink as every other number (they keep their larger size). */
+.match-card[data-kind="ranked"] { font-family: 'DM Sans', Arial, sans-serif; }
+.match-card[data-kind="ranked"] .match-stat-number[data-leader="true"] { color: inherit; filter: none; }
+/* ...and those numbers are plain: regular weight, with no hairline outline. */
+.match-card[data-kind="ranked"] .match-card-stats > :not(.match-stat-tier) dd,
+.match-card[data-kind="ranked"] .match-card-stats .match-stat-number,
+.match-card[data-kind="ranked"] .match-kda-divider { font-weight: 400; -webkit-text-stroke: 0; text-shadow: none; }
+/* Ranked cards: a slightly larger K/D/A with deaths in red, and the souls centred beneath it. The pair
+   is only as wide as the K/D/A (so the souls centre on it) and sits in the middle of the row's height. */
+.match-card[data-kind="ranked"]:not(.compact-match-card) .match-stat-kda { justify-self: center; width: max-content; justify-content: center; align-items: center; }
+.match-card[data-kind="ranked"]:not(.compact-match-card) .match-stat-kda dd:first-of-type { font-size: 1.1rem; }
+.match-card[data-kind="ranked"] .match-kda-deaths { color: #ff6464; }
+/* The K/D/A itself is bold (the slashes stay light), and the K/D/A-and-souls pair sits 3px lower,
+   which puts the souls level with the Dmg / Obj dmg / Healing labels. */
+.match-card[data-kind="ranked"] .match-card-stats .match-stat-kda dd:first-of-type,
+.match-card[data-kind="ranked"] .match-card-stats .match-stat-kda dd:first-of-type .match-stat-number { font-weight: 700; }
+.match-card[data-kind="ranked"]:not(.compact-match-card) .match-stat-kda { translate: 0 3px; }

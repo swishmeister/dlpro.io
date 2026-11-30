@@ -74,6 +74,7 @@ function HistoryCard({game, player}: {game: HistoryMatch; player: string}) {
     hero={game.hero} player={player} won={game.won} playedAt={game.playedAt} duration={game.duration} mvp={game.match.mvp}
     kda={game.kda} netWorth={game.netWorth} heroDamage={game.heroDamage}
     objectiveDamage={game.objectiveDamage} topObjectiveDamage={game.topObjectiveDamage} leadingStats={game.leadingStats}
+    healing={game.match.healing ?? null}
     details={{kind: 'ranked', skills: game.match.build.skills}}
     detailSource={{kind: 'ranked', match: game.match}}
     items={rankedInventoryAt(game.match)}/>;

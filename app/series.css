@@ -1,0 +1,343 @@
+/* Series view (the dialog opened from a pro series): a result banner, then the games and game MVPs
+   beside per-team player panels. It borrows the site's panels, display headings, match-card tints,
+   Victory / Defeat plates and soul icon. */
+.dialog.series-dialog {
+  --series-win: #2f8455;
+  --series-loss: #a8323f;
+  width: min(1240px, 100%);
+  padding: 12px;
+  background: var(--bg);
+}
+.series-dialog .series-dialog-close { top: 22px; right: 22px; z-index: 2; }
+
+.series-plate {
+  display: inline-block;
+  padding: 1px 5px 0;
+  border-radius: 2px;
+  background: var(--series-loss);
+  box-shadow: 0 1px 4px #000a;
+  color: #fff6e6;
+  font: 700 .82rem/1 'DLPRO Item Heading', var(--font-body);
+  text-shadow: 0 1px 1px #0009;
+  white-space: nowrap;
+  rotate: -3deg;
+}
+.series-plate[data-won="true"] { background: var(--series-win); }
+
+/* Banner: the winner's side is washed green and the loser's red, like the match cards. */
+.series-banner {
+  --wash-0: transparent;
+  --wash-1: transparent;
+  --fade-0: transparent;
+  --fade-1: transparent;
+  padding: 14px 18px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, var(--wash-0), var(--fade-0) 12%, transparent 30%, transparent 70%, var(--fade-1) 88%, var(--wash-1)),
+    var(--surface);
+  box-shadow: var(--panel-top-light, none);
+}
+.series-banner[data-leader="0"] { --wash-0: #377c5548; --fade-0: #377c551c; --wash-1: #9a485948; --fade-1: #9a48591c; }
+.series-banner[data-leader="1"] { --wash-0: #9a485948; --fade-0: #9a48591c; --wash-1: #377c5548; --fade-1: #377c551c; }
+.series-banner-event,
+.series-banner-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+.series-banner-event { padding-inline: 44px; }
+.series-banner-event strong { color: var(--white); font-size: .9rem; }
+.series-banner-matchup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(10px, 3vw, 30px);
+  margin: 12px 0 11px;
+}
+.series-banner-team { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.series-banner-team[data-side="0"] { flex-direction: row-reverse; text-align: right; }
+.series-banner-team .series-logo { width: clamp(44px, 7vw, 72px); height: clamp(44px, 7vw, 72px); }
+.series-banner-name { display: grid; justify-items: start; gap: 5px; min-width: 0; }
+.series-banner-team[data-side="0"] .series-banner-name { justify-items: end; }
+.series-banner-name .team-name-link { color: var(--white); font: 650 clamp(1.25rem, 3vw, 2.1rem)/1.05 var(--font-display); }
+.series-banner-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8f9195;
+  font: 700 clamp(2.2rem, 6vw, 3.4rem)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.series-banner-score [data-lead] { color: var(--white); }
+.series-banner-score small { font-size: .5em; color: #6f7175; }
+.series-banner-facts > span:not(.sr-only) {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #2b2d30;
+  color: #dcdde0;
+  font-size: .74rem;
+  font-weight: 600;
+}
+
+.series-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 250px);
+  align-items: start;
+  gap: 12px;
+  margin-top: 12px;
+}
+.series-main,
+.series-side-column { display: grid; gap: 12px; min-width: 0; }
+/* The MVP fire's animated flames reach past the bottom of their cards (out of sight, but still counted
+   as content), which made the window's scroll height flicker and its scrollbar blink in and out,
+   resizing everything. Clipping just outside this column stops them counting; the glow still fits. */
+.series-main { overflow: clip; overflow-clip-margin: 14px; }
+
+.series-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.series-section-head h3 { margin: 0; font: 600 1.65rem/1.15 var(--font-display); }
+.series-source-link { display: inline-flex; align-items: center; gap: 4px; }
+.series-source-link:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.series-empty,
+.series-note { margin: 6px 0; color: var(--muted); font-size: .8rem; }
+
+/* Games: one card per game, split down the middle, each half tinted by its result. */
+.series-game-cards { display: grid; gap: 8px; }
+.series-game {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #36383c;
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: var(--panel-top-light, none);
+  color: var(--white);
+  text-align: left;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+.series-game:is(:hover, :focus-visible) { background: #232426; border-color: #55575c; }
+.series-game-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #2c2d30;
+}
+.series-game-head strong { font: 650 1.45rem/1 var(--font-display); }
+.series-game-time,
+.series-game-open { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.series-game-open { margin-inline-start: auto; }
+.series-game:is(:hover, :focus-visible) .series-game-open { color: var(--white); }
+.series-game-sides { display: grid; grid-template-columns: 1fr 1fr; }
+.series-side {
+  --side-wash: transparent;
+  --side-fade: transparent;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "team souls" "heroes heroes" "bans bans";
+  /* The top row is as tall as a souls block with a lead line, so both halves' heroes and bans line up. */
+  grid-template-rows: minmax(76px, auto) auto auto;
+  align-items: center;
+  gap: 10px 12px;
+  min-width: 0;
+  padding: 13px 14px 13px 16px;
+  background: linear-gradient(90deg, var(--side-wash), var(--side-fade) 22%, transparent 55%);
+}
+.series-side[data-won="true"] { --side-wash: #377c5548; --side-fade: #377c551c; }
+.series-side[data-won="false"] { --side-wash: #9a485948; --side-fade: #9a48591c; }
+/* The second team mirrors the first, so both read outward from the centre line. */
+.series-side[data-side="1"] {
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "souls team" "heroes heroes" "bans bans";
+  padding: 13px 16px 13px 14px;
+  border-inline-start: 1px solid #2c2d30;
+  background: linear-gradient(270deg, var(--side-wash), var(--side-fade) 22%, transparent 55%);
+}
+.series-side-team { grid-area: team; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.series-side-team .series-logo { width: 46px; height: 46px; }
+.series-side-name { display: grid; justify-items: start; gap: 4px; min-width: 0; }
+.series-side-name strong { overflow: hidden; max-width: 100%; font-size: 1.08rem; line-height: 22px; white-space: nowrap; text-overflow: ellipsis; }
+/* Souls block, toward the centre line: the side's patron wordmark (Hidden King / Archmother, from the
+   game's post-game screen), the team's souls, and the lead under the higher total. */
+.series-side-souls { grid-area: souls; align-self: start; display: grid; justify-items: end; gap: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.series-side[data-side="1"] .series-side-souls { justify-items: start; }
+.series-patron-logo {
+  height: 28px;
+  aspect-ratio: 377 / 120;
+  background: #e2b765;
+  opacity: .92;
+  mask: url('/game/post-game/hidden-king.webp') center / contain no-repeat;
+}
+.series-patron-logo.sapphire { aspect-ratio: 415 / 120; background: #7fb4e6; mask-image: url('/game/post-game/archmother.webp'); }
+.series-side-total { display: flex; align-items: center; gap: 6px; font-size: 1.12rem; line-height: 1.15; }
+/* Same colour and lift as a souls stat leader on the match cards. */
+.series-side-souls[data-lead] .series-side-total strong { color: #9affd6; filter: brightness(1.15); text-shadow: 0 2px 3px #000d; }
+.series-side-souls small {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #263c32;
+  color: #afe0ba;
+  font-size: .76rem;
+  font-weight: 650;
+}
+.series-side-heroes,
+.series-side-bans { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.series-side-heroes { grid-area: heroes; }
+/* Lineups use the game's minimap icons, which are cut-out heads and need no frame. */
+.series-side-heroes > span { display: grid; place-items: center; width: 46px; height: 46px; font-size: .7rem; }
+.series-side-heroes img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1px 2px #0009); }
+.series-side-bans { grid-area: bans; color: var(--muted); font-size: .78rem; }
+/* Bans: the hero's minimap icon, greyed out and struck through. */
+.series-ban { position: relative; display: grid; place-items: center; width: 30px; height: 30px; }
+.series-ban img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(.85) brightness(.7); }
+.series-ban::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1px), #e0667a calc(50% - 1px), #e0667a calc(50% + 1px), transparent calc(50% + 1px));
+}
+.series-side[data-side="1"] :is(.series-side-team, .series-side-heroes, .series-side-bans) { flex-direction: row-reverse; }
+.series-side[data-side="1"] .series-side-name { justify-items: end; text-align: right; }
+
+/* Player panels: the hero page's leaderboard panel, one per team, listing each player's hero per game.
+   The game columns have a fixed width, so the icons line up in both tables. */
+.series-team-panel h3 {
+  margin: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  font: 650 1.4rem/1.1 var(--font-display);
+}
+.series-team-panel h3 .team-name-link { display: inline-flex; align-items: center; gap: 8px; color: var(--white); }
+.series-team-panel h3 .series-logo { width: 30px; height: 30px; }
+.series-team-panel table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.series-team-panel :is(th, td):not(:first-child) { width: 2.6rem; text-align: center; }
+.series-hero-icon { display: block; width: 28px; height: 28px; margin-inline: auto; object-fit: contain; }
+.series-hero-none { color: #6f7175; }
+.series-team-panel :is(th, td) { padding: 5px 4px; border-bottom: 1px solid #2a2b2e; text-align: right; white-space: nowrap; }
+.series-team-panel :is(th, td):first-child { padding-inline-start: 10px; text-align: left; }
+.series-team-panel :is(th, td):last-child { padding-inline-end: 10px; }
+.series-team-panel thead th { color: var(--muted); font-size: .72rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.series-team-panel thead abbr { text-decoration: none; }
+.series-team-panel tbody th { color: var(--white); font-size: .84rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.series-player-name { display: inline-block; max-width: calc(100% - 26px); overflow: hidden; vertical-align: middle; text-overflow: ellipsis; }
+.series-team-panel tbody td { font-size: .8rem; }
+.series-team-panel tbody tr:last-child > * { border-bottom: 0; }
+/* Hovering a player lights up their row. */
+.series-team-panel tbody tr { transition: background-color 140ms ease-out, box-shadow 140ms ease-out; }
+.series-team-panel tbody tr:hover { background: #ffffff0d; box-shadow: inset 0 0 16px #ffffff14, inset 2px 0 var(--scene-accent, #c9ccd2); }
+.series-team-panel tbody tr:hover th { text-shadow: 0 0 10px #ffffff80; }
+.series-team-panel tbody tr:hover .series-hero-icon { filter: drop-shadow(0 0 5px #ffffff66); }
+.series-mvp-mark { display: inline-flex; align-items: center; gap: 2px; margin-inline-start: 5px; vertical-align: middle; color: #5fe9c8; font-size: .7rem; font-weight: 700; }
+
+/* Game MVPs: one card per game with the MVP match card's teal edge, glow and portrait fire
+   (MvpPortraitFire). The whole card opens that game's match stats. */
+.series-mvp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.series-mvp {
+  --mvp-fire: #5fe9c8;
+  --mvp-fire-deep: #107868;
+  --mvp-fire-core: #96ffe0;
+  --flame-frames: url('/game/mvp/stylized-flame-strip.webp');
+  --mvp-edge: color-mix(in srgb, var(--mvp-fire) 75%, transparent);
+  --mvp-glow: color-mix(in srgb, var(--mvp-fire) 38%, transparent);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  /* Portrait column and height of a match card at desktop width. */
+  --card-portrait-height: 96px;
+  --card-block-padding: 5px;
+  grid-template-columns: 85px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: var(--card-block-padding) 14px var(--card-block-padding) 7px;
+  border: 1px solid var(--mvp-edge);
+  border-radius: 7px;
+  background:
+    linear-gradient(110deg, transparent 20%, color-mix(in srgb, var(--mvp-fire-deep) 22%, transparent) 71%, color-mix(in srgb, var(--mvp-fire-deep) 30%, transparent)),
+    var(--surface);
+  box-shadow:
+    0 0 0 1px var(--mvp-edge),
+    0 0 12px 1px var(--mvp-glow),
+    inset 0 0 12px color-mix(in srgb, var(--mvp-fire) 14%, transparent);
+  transition: background-color 160ms ease-out;
+}
+.series-mvp:is(:hover, :focus-within) {
+  --mvp-edge: var(--mvp-fire);
+  --mvp-glow: color-mix(in srgb, var(--mvp-fire) 60%, transparent);
+  background-color: #232426;
+}
+.series-mvp-open { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: none; cursor: pointer; }
+/* The portrait is the match card's own (.match-card-portrait): same size, feathered edges and fire.
+   It and its fire sit under the text; the fire may rise above the card but never crosses its left edge. */
+.series-mvp-art {
+  position: relative;
+  z-index: -1;
+  align-self: stretch;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  min-height: calc(var(--card-portrait-height) + var(--card-block-padding));
+  margin-block-end: calc(-1 * var(--card-block-padding));
+  clip-path: inset(-100% -100vw 0 -7px);
+  pointer-events: none;
+}
+.series-mvp-who,
+.series-mvp-stats { position: relative; z-index: 1; pointer-events: none; }
+.series-mvp-who { display: grid; gap: 3px; min-width: 0; }
+.series-mvp-who a { pointer-events: auto; }
+.series-mvp-game { display: flex; align-items: center; gap: 7px; color: #c4c6ca; font-size: .82rem; white-space: nowrap; }
+.series-mvp-who strong { overflow: hidden; font-size: 1.15rem; line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; }
+.series-mvp-meta { overflow: hidden; color: #c4c6ca; font-size: .82rem; white-space: nowrap; text-overflow: ellipsis; }
+/* Two-by-two stat block; every cell is a number over a small second line. */
+.series-mvp-stats { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px 22px; margin: 0; font-variant-numeric: tabular-nums; }
+.series-mvp-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 1px; }
+.series-mvp-stats > .series-mvp-kda { flex-direction: column; justify-content: flex-start; }
+.series-mvp-stats dt { color: #bdbfc3; font-size: .74rem; line-height: 1.05rem; }
+.series-mvp-stats dd { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.25rem; white-space: nowrap; }
+.series-mvp-kda dd > span { color: #92979a; font-weight: 500; }
+.series-mvp-stats dd.series-mvp-souls { font-size: .84rem; line-height: 1.05rem; }
+/* Hover, as on MVP match cards: the fire grows and brightens and the portrait leans and enlarges. */
+@media (any-hover: hover) {
+  .series-mvp:is(:hover, :focus-within) .mvp-portrait-fire { scale: 1.2 1.28; filter: brightness(1.18) saturate(1.25); }
+  .series-mvp:is(:hover, :focus-within) .match-card-portrait[data-motion] {
+    transform: var(--portrait-hover) scale(calc(var(--portrait-size, 1) * 1.12));
+  }
+}
+
+.series-credit { display: block; margin-top: 10px; padding: 2px 4px; border: 0; color: var(--muted); font-size: .74rem; }
+.series-credit a { color: #c9cacc; }
+
+@media (max-width: 900px) {
+  .series-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .dialog.series-dialog { padding: 8px; }
+  .series-dialog .series-dialog-close { top: 14px; right: 14px; }
+  .series-banner { padding: 12px 10px; }
+  .series-banner-team,
+  .series-banner-team[data-side="0"] { flex-direction: column; gap: 6px; text-align: center; }
+  .series-banner-name,
+  .series-banner-team[data-side="0"] .series-banner-name { justify-items: center; }
+  .series-game-sides { grid-template-columns: 1fr; }
+  .series-side[data-side="1"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "team souls" "heroes heroes" "bans bans";
+    padding: 9px 10px 9px 12px;
+    border-inline-start: 0;
+    border-block-start: 1px solid #2c2d30;
+    background: linear-gradient(90deg, var(--side-wash), var(--side-fade) 22%, transparent 55%);
+  }
+  .series-side[data-side="1"] :is(.series-side-team, .series-side-heroes, .series-side-bans) { flex-direction: row; }
+  .series-side[data-side="1"] .series-side-name { justify-items: start; text-align: left; }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .series-hero-icon { transform: rotate(-2deg); transition: transform 180ms ease; }
+  .series-team-panel tbody tr:hover .series-hero-icon { transform: translateY(-2px) rotate(0deg) scale(1.06); }
+}
