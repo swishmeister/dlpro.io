@@ -13674,5 +13674,139 @@
         }
       ]
     }
+  },
+  {
+    "id": "145137672",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Buff Enjoyers",
+      "mischief"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M2:2026-11-28:Buff Enjoyers:mischief",
+      "bestOf": 2,
+      "teams": [
+        "Buff Enjoyers",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32802,
+      "patch": "2026-11-05",
+      "vod": "https://w.tv/1win_tourney_en/videos/01a221ae-e018-7187-89bf-730afc747d26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            14,
+            25,
+            50,
+            80,
+            64,
+            13
+          ],
+          "bans": [
+            52,
+            17,
+            15
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "amber",
+          "picks": [
+            65,
+            86,
+            4,
+            67,
+            3,
+            10
+          ],
+          "bans": [
+            6,
+            72,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145188806",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Buff Enjoyers",
+      "Leviathan"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M3:2026-11-28:Buff Enjoyers:Leviathan",
+      "bestOf": 2,
+      "teams": [
+        "Buff Enjoyers",
+        "Leviathan"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32802,
+      "patch": "2026-11-05",
+      "vod": "https://w.tv/1win_tourney_en/videos/01a221ae-e018-7187-89bf-730afc747d26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            86,
+            12,
+            17,
+            72,
+            81,
+            20
+          ],
+          "bans": [
+            52,
+            4,
+            10
+          ]
+        },
+        {
+          "name": "Leviathan",
+          "side": "amber",
+          "picks": [
+            63,
+            50,
+            6,
+            19,
+            69,
+            60
+          ],
+          "bans": [
+            65,
+            14,
+            13
+          ]
+        }
+      ]
+    }
   }
 ]
