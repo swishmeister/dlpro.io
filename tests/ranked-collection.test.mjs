@@ -257,3 +257,53 @@ test('The November 30 follow-up shares the November 29 patch window', () => {
   assert.deepEqual(merged.patches, expectedPatches);
   assert.deepEqual(merged.matches.map(({id, patch}) => [id, patch]), [['3', base], ['2', base], ['1', earlier]]);
 });
+
+test('A small follow-up patch is combined with the patch before it', () => {
+  const folded = '2026-11-28T02:33:46Z', base = '2026-11-26T17:21:48Z';
+  const patchNotes = [
+    {title: 'Minor Update - 11-27-2026', pub_date: folded},
+    {title: 'Minor Update - 11-26-2026', pub_date: base},
+  ];
+  const match = (id, playedAt, patch) => ({id, matchId: id, accountId: 1, playedAt, patch, build: {items: []}});
+  const previous = {
+    start: '2026-11-20T00:00:00.000Z', end: '2026-11-28T10:00:00.000Z', roster: [{id: 1, name: 'A'}],
+    patches: [{id: folded, name: 'Minor Update - 11-27-2026'}, {id: base, name: 'Minor Update - 11-26-2026'}],
+    matches: [match('2', '2026-11-28T05:00:00.000Z', folded), match('1', '2026-11-27T05:00:00.000Z', base)],
+  };
+  const start = Date.parse(previous.start) / 1000, end = Date.parse(previous.end) / 1000;
+  const merged = mergeRankedSnapshots(previous, [], {roster: previous.roster, patchNotes, start, end});
+  assert.deepEqual(merged.patches, [{id: base, name: 'Minor Updates - 11-26 & 11-27-2026'}]);
+  assert.deepEqual(merged.matches.map(entry => entry.patch), [base, base]);
+});
+
+test('The November 30 follow-up shares the November 29 patch window', () => {
+  const earlier = '2026-11-26T17:21:48Z';
+  const base = '2026-11-30T02:04:28Z';
+  const followUp = '2026-11-30T15:23:43Z';
+  const patchNotes = [
+    {title: 'Minor Update - 11-30-2026', pub_date: followUp},
+    {title: 'Minor Update - 11-29-2026', pub_date: base},
+    {title: 'Minor Update - 11-27-2026', pub_date: '2026-11-28T02:33:46Z'},
+    {title: 'Minor Update - 11-26-2026', pub_date: earlier},
+  ];
+  const expectedPatches = [
+    {id: base, name: 'Minor Updates - 11-29 & 11-30-2026'},
+    {id: earlier, name: 'Minor Updates - 11-26 & 11-27-2026'},
+  ];
+  assert.deepEqual(rankedPatches(patchNotes).map(({id, name}) => ({id, name})), expectedPatches);
+
+  const roster = [{id: 1, name: 'A'}];
+  const previous = {
+    patches: patchNotes.map(({pub_date, title}) => ({id: pub_date, name: title})),
+    matches: [
+      {id: '3', matchId: '3', accountId: 1, playedAt: followUp, patch: followUp},
+      {id: '2', matchId: '2', accountId: 1, playedAt: base, patch: base},
+      {id: '1', matchId: '1', accountId: 1, playedAt: '2026-11-30T02:04:27Z', patch: earlier},
+    ],
+  };
+  const merged = mergeRankedSnapshots(previous, [], {
+    roster, patchNotes, start: Date.parse(earlier) / 1000, end: Date.parse(followUp) / 1000,
+  });
+  assert.deepEqual(merged.patches, expectedPatches);
+  assert.deepEqual(merged.matches.map(({id, patch}) => [id, patch]), [['3', base], ['2', base], ['1', earlier]]);
+});

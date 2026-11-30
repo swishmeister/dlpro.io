@@ -4352,7 +4352,7 @@
     "name": "EGB Deadlock Cup #2",
     "date": "2026-10-17",
     "region": "EU",
-    "stage": "Playoffs",
+    "stage": "Finals",
     "game": 1,
     "teams": [
       "Echo Team",
@@ -4371,7 +4371,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/2",
-      "revision": 32408,
+      "revision": 32838,
       "matchId": "119065969"
     },
     "draft": {
@@ -8195,7 +8195,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/4",
-      "revision": 32406,
+      "revision": 32836,
       "matchId": "128528696",
       "patch": "2026-10-30",
       "vod": ""
@@ -8263,7 +8263,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/4",
-      "revision": 32406,
+      "revision": 32836,
       "matchId": "128532380",
       "patch": "2026-10-30",
       "vod": ""
@@ -9639,7 +9639,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/5",
-      "revision": 32413,
+      "revision": 32835,
       "matchId": "133010844",
       "patch": "2026-11-05",
       "vod": ""
@@ -9707,7 +9707,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/5",
-      "revision": 32413,
+      "revision": 32835,
       "matchId": "133011355",
       "patch": "2026-11-05",
       "vod": ""
@@ -9775,7 +9775,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/5",
-      "revision": 32413,
+      "revision": 32835,
       "matchId": "133078082",
       "patch": "2026-11-05",
       "vod": ""
@@ -9843,7 +9843,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/5",
-      "revision": 32413,
+      "revision": 32835,
       "matchId": "133082001",
       "patch": "2026-11-05",
       "vod": ""
@@ -9911,7 +9911,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/5",
-      "revision": 32413,
+      "revision": 32835,
       "matchId": "133101346",
       "patch": "2026-11-05",
       "vod": ""
@@ -11048,7 +11048,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/7",
-      "revision": 32423,
+      "revision": 32833,
       "matchId": "141420334",
       "patch": "2026-11-05",
       "vod": ""
@@ -11184,7 +11184,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/7",
-      "revision": 32423,
+      "revision": 32833,
       "matchId": "141449928",
       "patch": "2026-11-05",
       "vod": ""
@@ -11252,7 +11252,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/7",
-      "revision": 32423,
+      "revision": 32833,
       "matchId": "141475272",
       "patch": "2026-11-05",
       "vod": ""
@@ -13330,6 +13330,480 @@
             14,
             65,
             63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145246988",
+    "name": "EGB Deadlock Cup #8",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Echo Team",
+      "Riffraff"
+    ],
+    "winnerName": "Riffraff",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8",
+    "series": {
+      "id": "EGB Deadlock Cup/8:R1M1:2026-11-28:Echo Team:Riffraff",
+      "bestOf": 1,
+      "teams": [
+        "Echo Team",
+        "Riffraff"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/8",
+      "revision": 32832,
+      "matchId": "145246988",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            72,
+            63,
+            15,
+            14,
+            4,
+            12
+          ],
+          "bans": [
+            6,
+            79,
+            10
+          ]
+        },
+        {
+          "name": "Riffraff",
+          "side": "sapphire",
+          "picks": [
+            25,
+            86,
+            81,
+            87,
+            13,
+            27
+          ],
+          "bans": [
+            60,
+            17,
+            65
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145277355",
+    "name": "EGB Deadlock Cup #8",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "The Sopranos",
+      "Echo Team"
+    ],
+    "winnerName": "Echo Team",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8",
+    "series": {
+      "id": "EGB Deadlock Cup/8:R1M3:2026-11-28:The Sopranos:Echo Team",
+      "bestOf": 1,
+      "teams": [
+        "The Sopranos",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/8",
+      "revision": 32832,
+      "matchId": "145277355",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "The Sopranos",
+          "side": "sapphire",
+          "picks": [
+            10,
+            4,
+            80,
+            65,
+            78,
+            79
+          ],
+          "bans": [
+            6,
+            14,
+            63
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            25,
+            72,
+            31,
+            19,
+            69,
+            60
+          ],
+          "bans": [
+            87,
+            13,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145277834",
+    "name": "EGB Deadlock Cup #8",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Riffraff",
+      "ludomani"
+    ],
+    "winnerName": "Riffraff",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8",
+    "series": {
+      "id": "EGB Deadlock Cup/8:R3M1:2026-11-28:Riffraff:ludomani",
+      "bestOf": 1,
+      "teams": [
+        "Riffraff",
+        "ludomani"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/8",
+      "revision": 32832,
+      "matchId": "145277834",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Riffraff",
+          "side": "sapphire",
+          "picks": [
+            65,
+            81,
+            66,
+            87,
+            72,
+            31
+          ],
+          "bans": [
+            50,
+            63,
+            35
+          ]
+        },
+        {
+          "name": "ludomani",
+          "side": "amber",
+          "picks": [
+            25,
+            6,
+            4,
+            79,
+            14,
+            17
+          ],
+          "bans": [
+            13,
+            86,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145308147",
+    "name": "EGB Deadlock Cup #8",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Echo Team",
+      "ChaosRising"
+    ],
+    "winnerName": "Echo Team",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8",
+    "series": {
+      "id": "EGB Deadlock Cup/8:R2M1:2026-11-28:Echo Team:ChaosRising",
+      "bestOf": 1,
+      "teams": [
+        "Echo Team",
+        "ChaosRising"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/8",
+      "revision": 32832,
+      "matchId": "145308147",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Echo Team",
+          "side": "sapphire",
+          "picks": [
+            13,
+            6,
+            10,
+            67,
+            17,
+            27
+          ],
+          "bans": [
+            87,
+            63,
+            12
+          ]
+        },
+        {
+          "name": "ChaosRising",
+          "side": "amber",
+          "picks": [
+            25,
+            65,
+            14,
+            19,
+            79,
+            72
+          ],
+          "bans": [
+            60,
+            15,
+            81
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145398295",
+    "name": "EGB Deadlock Cup #8",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Riffraff",
+      "ludomani"
+    ],
+    "winnerName": "ludomani",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8",
+    "series": {
+      "id": "EGB Deadlock Cup/8:R4M1:2026-11-28:Riffraff:ludomani",
+      "bestOf": 1,
+      "teams": [
+        "Riffraff",
+        "ludomani"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/8"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/8",
+      "revision": 32832,
+      "matchId": "145398295",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Riffraff",
+          "side": "sapphire",
+          "picks": [
+            25,
+            87,
+            72,
+            65,
+            12,
+            60
+          ],
+          "bans": [
+            66,
+            19,
+            17
+          ]
+        },
+        {
+          "name": "ludomani",
+          "side": "amber",
+          "picks": [
+            4,
+            50,
+            86,
+            31,
+            14,
+            84
+          ],
+          "bans": [
+            13,
+            6,
+            81
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145137672",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Buff Enjoyers",
+      "mischief"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M2:2026-11-28:Buff Enjoyers:mischief",
+      "bestOf": 2,
+      "teams": [
+        "Buff Enjoyers",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32802,
+      "patch": "2026-11-05",
+      "vod": "https://w.tv/1win_tourney_en/videos/01a221ae-e018-7187-89bf-730afc747d26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            14,
+            25,
+            50,
+            80,
+            64,
+            13
+          ],
+          "bans": [
+            52,
+            17,
+            15
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "amber",
+          "picks": [
+            65,
+            86,
+            4,
+            67,
+            3,
+            10
+          ],
+          "bans": [
+            6,
+            72,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145188806",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-28",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Buff Enjoyers",
+      "Leviathan"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M3:2026-11-28:Buff Enjoyers:Leviathan",
+      "bestOf": 2,
+      "teams": [
+        "Buff Enjoyers",
+        "Leviathan"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32802,
+      "patch": "2026-11-05",
+      "vod": "https://w.tv/1win_tourney_en/videos/01a221ae-e018-7187-89bf-730afc747d26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            86,
+            12,
+            17,
+            72,
+            81,
+            20
+          ],
+          "bans": [
+            52,
+            4,
+            10
+          ]
+        },
+        {
+          "name": "Leviathan",
+          "side": "amber",
+          "picks": [
+            63,
+            50,
+            6,
+            19,
+            69,
+            60
+          ],
+          "bans": [
+            65,
+            14,
+            13
           ]
         }
       ]
