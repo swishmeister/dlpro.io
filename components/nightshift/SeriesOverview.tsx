@@ -1,28 +1,20 @@
-import {useState} from 'react';
-import {X} from 'lucide-react';
+import type {CSSProperties} from 'react';
+import {ChevronRight, Clock, Crown, ExternalLink, X} from 'lucide-react';
+import {heroMinimapIcon, heroPortrait} from '@/lib/hero-portraits';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
+import {EventTierBadge, RegionBadge} from './ArchiveBadges';
 import Dialog from './Dialog';
-import {TeamName} from './TeamIdentity';
+import {MvpPortraitFire} from './MvpFire';
+import {TeamLogo, TeamName} from './TeamIdentity';
 import PlayerNameLink from './PlayerNameLink';
 import {
-  draftHeroCatalog, getSeriesDetails, SeriesGames, teamIndex,
+  draftHeroCatalog, finalSouls, getSeriesDetails, patrons, teamIndex,
   type MatchSummary, type SeriesPlayer,
 } from './SeriesCard';
 
-type Stat = 'kills' | 'deaths' | 'assists' | 'damage';
 const number = new Intl.NumberFormat('en-US');
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
 const value = (count: number | null, format = number) => count === null ? '—' : format.format(count);
-
-function statTotal(players: SeriesPlayer[], stat: Stat) {
-  let total = 0;
-  for (const player of players) {
-    const amount = player[stat];
-    if (typeof amount !== 'number' || !Number.isFinite(amount)) return null;
-    total += amount;
-  }
-  return players.length ? total : null;
-}
 
 function teamGames(games: MatchSummary[], name: string, index: number) {
   return games.map(game => {
@@ -36,143 +28,205 @@ function durationLabel(seconds: number) {
   return `${minutes}m ${seconds % 60}s`;
 }
 
-function Players({games, teams}: {games: MatchSummary[]; teams: string[]}) {
-  return <section className="series-player-groups" aria-labelledby="series-players-title">
-    <h3 id="series-players-title">Series players</h3>
-    {teams.map((team, index) => {
-      const grouped = new Map<string, SeriesPlayer[]>();
-      for (const roster of teamGames(games, team, index)) {
-        for (const player of roster) {
-          const key = player.accountId ? String(primaryAccount(player.accountId)) : player.name;
-          const entries = grouped.get(key) ?? [];
-          entries.push(player);
-          grouped.set(key, entries);
-        }
-      }
-      const rows = [...grouped.entries()].sort(([, [a]], [, [b]]) =>
-        primaryPlayerName(a.accountId, a.name).localeCompare(primaryPlayerName(b.accountId, b.name))
-      );
+/* Same as the match cards: each portrait leans left or right at random when its card is hovered. */
+function assignPortraitMotion(portrait: HTMLImageElement | null) {
+  if (portrait && !portrait.dataset.motion) portrait.dataset.motion = Math.random() < 0.5 ? 'slide-left' : 'slide-right';
+}
 
-      return <section className="series-player-group" key={team}>
-        <h4><TeamName name={team} logo/></h4>
-        <div className="scoreboard-scroll">
-          <table aria-label={`${team} player totals`}>
-            <thead><tr><th scope="col">Player</th><th scope="col">K / D / A</th><th scope="col">Hero damage</th><th scope="col">Heroes played</th></tr></thead>
-            <tbody>{rows.map(([key, entries]) => {
-              const player = entries[0];
-              const heroes = [...new Map(entries.map(entry => [entry.hero, entry])).values()];
-              return <tr key={key}>
-                <th scope="row"><PlayerNameLink accountId={player.accountId} name={player.name}/></th>
-                <td className="kda">{(['kills', 'deaths', 'assists'] as const).map(stat => value(statTotal(entries, stat))).join(' / ')}</td>
-                <td>{value(statTotal(entries, 'damage'), compact)}</td>
-                <td><div className="series-hero-list">{heroes.map(hero => <span key={hero.hero} title={hero.hero}>
-                  {hero.image && <img src={hero.image} alt={hero.hero} loading="lazy"/>}
-                  {!hero.image && hero.hero}
-                </span>)}</div></td>
-              </tr>;
-            })}</tbody>
-          </table>
-        </div>
-      </section>;
-    })}
+/** The tilted Victory / Defeat plate from the match cards. */
+function ResultPlate({won}: {won: boolean}) {
+  return <span className="series-plate" data-won={won}>{won ? 'Victory' : 'Defeat'}</span>;
+}
+
+function Games({games, teams, onOpenGame}: {
+  games: MatchSummary[];
+  teams: string[];
+  onOpenGame: (match: MatchSummary) => void;
+}) {
+  return <section className="series-section" aria-labelledby="series-games-title">
+    <h3 id="series-games-title" className="sr-only">Games</h3>
+    <div className="series-game-cards">
+      {games.map(game => {
+        const lineups = teams.map((name, i) => {
+          const teamSlot = teamIndex(game, name, i);
+          const players = game.players.filter(player => player.team === teamSlot);
+          const draft = game.event.draft?.teams.find(team => team.name === name);
+          const pickOrder = draft?.picks;
+          if (pickOrder) {
+            const position = new Map(pickOrder.map((heroId, index) => [heroId, index]));
+            players.sort((a, b) => (position.get(a.heroId ?? 0) ?? 99) - (position.get(b.heroId ?? 0) ?? 99));
+          }
+          const side = draft?.side ?? (teamSlot === 0 ? 'amber' : 'sapphire');
+          return {name, players, side, bans: draft?.bans, firstRoundBans: draft?.firstRoundBans, souls: finalSouls(players), won: game.winner === teamSlot};
+        });
+        const winner = lineups.find(team => team.won)?.name;
+        const high = Math.max(lineups[0].souls ?? 0, lineups[1].souls ?? 0);
+        const low = Math.min(lineups[0].souls ?? 0, lineups[1].souls ?? 0);
+        const lead = low > 0 && high > low ? `+${((high - low) / low * 100).toFixed(1)}%` : null;
+        const summary = lineups.map(team => `${team.name}${team.souls === null ? ', souls unavailable' : ` ${number.format(team.souls)} souls`}`).join(', ');
+        const duration = `${Math.floor(game.duration / 60)}:${String(game.duration % 60).padStart(2, '0')}`;
+        return <button
+          key={game.id}
+          className="series-game"
+          aria-label={`Game ${game.event.game ?? 1}, ${summary}, ${winner ? winner + ' wins' : 'no winner'}, ${duration}`}
+          aria-description={[
+            ...lineups.map(team => [
+              `${team.name}, ${patrons[team.side]}`,
+              `Heroes: ${team.players.map(player => player.hero).join(', ')}`,
+              team.bans ? `Bans: ${team.bans.map(id => draftHeroCatalog[id]?.name ?? `Hero ${id}`).join(', ')}` : 'Bans unavailable',
+            ].join('. ')),
+            ...(lead ? [`${lineups.find(team => team.souls === high)?.name} soul lead ${lead}`] : []),
+          ].join('. ')}
+          aria-haspopup="dialog"
+          onClick={() => onOpenGame(game)}
+        >
+          <span className="series-game-head">
+            <strong>Game {game.event.game ?? 1}</strong>
+            <span className="series-game-time"><Clock size={13} aria-hidden="true"/>{duration}</span>
+            <span className="series-game-open">Match stats<ChevronRight size={15} aria-hidden="true"/></span>
+          </span>
+          <span className="series-game-sides">
+            {lineups.map((team, index) => <span className="series-side" data-side={index} key={team.name}
+              data-won={game.winner === null ? undefined : team.won}>
+              <span className="series-side-team">
+                <TeamLogo team={team.name}/>
+                <span className="series-side-name">
+                  <strong>{team.name}</strong>
+                  {game.winner !== null && <ResultPlate won={team.won}/>}
+                </span>
+              </span>
+              {/* Patron wordmark for the side this team played, over the team's souls; the richer team's
+                  total takes the stat-leader colour and shows its lead underneath. */}
+              <span className="series-side-souls" data-lead={(lead && team.souls === high) || undefined}>
+                <span className={`series-patron-logo ${team.side}`} role="img" aria-label={patrons[team.side]} title={patrons[team.side]}/>
+                <span className="series-side-total" title="Final team souls (net worth)">
+                  <span className="match-souls-icon" aria-hidden="true"/>
+                  <strong>{team.souls === null ? '—' : number.format(team.souls)}</strong>
+                </span>
+                {lead && team.souls === high && <small title="Soul lead relative to the other team’s total">{lead}</small>}
+              </span>
+              <span className="series-side-heroes" role="group" aria-label={`${team.name} heroes played`}>
+                {team.players.map((player, i) => <span key={player.slot ?? i} title={player.hero}>
+                  {player.image ? <img src={heroMinimapIcon(player.heroId, player.image)} alt={player.hero}/> : <span aria-label={player.hero}>{player.hero.slice(0, 2)}</span>}
+                </span>)}
+              </span>
+              <span className="series-side-bans">
+                <span>Bans</span>
+                {team.bans === undefined || team.bans === null ? <span>Unavailable</span> :
+                 team.bans.length === 0 ? <span>None</span> :
+                 team.bans.map((id, banIndex) => {
+                   const hero = draftHeroCatalog[id];
+                   const phase = team.firstRoundBans?.includes(id) ? 'First-round ban' : 'Ban';
+                   return <span className="series-ban" key={`${id}-${banIndex}`} title={`${hero?.name ?? `Hero ${id}`} · ${phase}`}>
+                     {hero?.image ? <img src={heroMinimapIcon(id, hero.image)} alt={hero.name}/> : String(id)}
+                   </span>;
+                 })}
+              </span>
+            </span>)}
+          </span>
+        </button>;
+      })}
+    </div>
   </section>;
 }
 
-const priorityLabels = {
-  pick: 'Pick',
-  ban: 'Ban',
-  'first-ban': 'First-round ban',
-} as const;
-type PriorityKind = keyof typeof priorityLabels;
-type DraftDot = {kind: PriorityKind; label: string};
-type PriorityHero = {id: number; dots: DraftDot[]};
-
-function Draft({games, teams}: {games: MatchSummary[]; teams: string[]}) {
-  const [team, setTeam] = useState('');
-  const selected = team ? [team] : teams;
-  const priority = new Map<number, PriorityHero>();
-  let pickGames = 0;
-  let banGames = 0;
-  let firstBanGames = 0;
-
-  for (const game of games) {
-    const draft = selected.map(name => game.event.draft?.teams.find(row => row.name === name));
-    if (draft.every(row => Array.isArray(row?.picks))) pickGames++;
-    if (draft.every(row => Array.isArray(row?.bans))) banGames++;
-    if (draft.every(row => Array.isArray(row?.firstRoundBans))) firstBanGames++;
-
-    for (const teamDraft of draft) {
-      if (!teamDraft) continue;
-      for (const kind of ['ban', 'pick'] as const) {
-        const heroes = kind === 'ban' ? teamDraft.bans : teamDraft.picks;
-        for (const id of heroes ?? []) {
-          const hero = priority.get(id) ?? {id, dots: []};
-          const marked = kind === 'ban' && teamDraft.firstRoundBans?.includes(id) ? 'first-ban' : kind;
-          const label = `Game ${game.event.game ?? 1} · ${teamDraft.name} · ${priorityLabels[marked]}`;
-          hero.dots.push({kind: marked, label});
-          priority.set(id, hero);
+/* Each team's players and the hero they played in each game (one minimap icon per game, in game order). */
+function Players({games, teams}: {games: MatchSummary[]; teams: string[]}) {
+  return <>
+    {teams.map((team, index) => {
+      const grouped = new Map<string, (SeriesPlayer | undefined)[]>();
+      teamGames(games, team, index).forEach((roster, gameIndex) => {
+        for (const player of roster) {
+          const key = player.accountId ? String(primaryAccount(player.accountId)) : player.name;
+          const entries = grouped.get(key) ?? Array<SeriesPlayer | undefined>(games.length).fill(undefined);
+          entries[gameIndex] = player;
+          grouped.set(key, entries);
         }
-      }
-    }
-  }
+      });
+      const first = (entries: (SeriesPlayer | undefined)[]) => entries.find(Boolean)!;
+      const rows = [...grouped.values()].sort((a, b) =>
+        primaryPlayerName(first(a).accountId, first(a).name).localeCompare(primaryPlayerName(first(b).accountId, first(b).name))
+      );
 
-  const byPresence = new Map<number, PriorityHero[]>();
-  for (const hero of priority.values()) {
-    const size = hero.dots.length;
-    const group = byPresence.get(size) ?? [];
-    group.push(hero);
-    byPresence.set(size, group);
-  }
+      return <section className="series-team-panel profile-panel" key={team} aria-label={`${team} players`}>
+        <h3><TeamName name={team} logo/></h3>
+        <table aria-label={`${team} heroes played`}>
+          <thead><tr>
+            <th scope="col">Player</th>
+            {games.map(game => <th scope="col" key={game.id}><abbr title={`Game ${game.event.game ?? 1}`}>G{game.event.game ?? 1}</abbr></th>)}
+          </tr></thead>
+          <tbody>{rows.map(entries => {
+            const player = first(entries);
+            const mvps = entries.filter(entry => entry?.mvp).length;
+            return <tr key={player.accountId ?? player.name}>
+              <th scope="row">
+                <span className="series-player-name"><PlayerNameLink accountId={player.accountId} name={player.name}/></span>
+                {mvps > 0 && <span className="series-mvp-mark" title={`Game MVP${mvps > 1 ? ` in ${mvps} games` : ''}`}>
+                  <Crown size={12} aria-hidden="true"/>{mvps > 1 && mvps}<span className="sr-only"> Game MVP</span>
+                </span>}
+              </th>
+              {entries.map((entry, gameIndex) => <td key={games[gameIndex].id}>
+                {!entry ? <span className="series-hero-none" title="Did not play">—</span>
+                  : entry.image ? <img className="series-hero-icon" src={heroMinimapIcon(entry.heroId, entry.image)} alt={entry.hero} title={entry.hero} loading="lazy"/>
+                  : entry.hero}
+              </td>)}
+            </tr>;
+          })}</tbody>
+        </table>
+      </section>;
+    })}
+  </>;
+}
 
-  return <section className="series-draft">
-    <div className="series-draft-controls">
-      <div>
-        <h3>Hero priority</h3>
-        <p className="muted">One dot per pick or ban.</p>
-      </div>
-      <label className="draft-team-label">Team
-        <select value={team} onChange={event => setTeam(event.target.value)}>
-          <option value="">Both teams</option>
-          {teams.map(name => <option key={name} value={name}>{name}</option>)}
-        </select>
-      </label>
-    </div>
-    {!priority.size ? <p className="empty-state">No Liquipedia draft data is linked for these games.</p> : <>
-      <ul className="priority-legend" aria-label="Draft dot legend">
-        {(Object.keys(priorityLabels) as PriorityKind[]).map(kind => <li key={kind}>
-          <i className={`priority-dot ${kind}`} aria-hidden="true"/>
-          {priorityLabels[kind]}
-        </li>)}
-      </ul>
-      {firstBanGames !== games.length &&
-        <p className="priority-note">First-round ban coverage: {firstBanGames} of {games.length} games.</p>}
-      {(pickGames !== games.length || banGames !== games.length) &&
-        <p className="priority-note">Liquipedia coverage: picks for {pickGames} of {games.length} games · bans for {banGames} of {games.length}.</p>}
-      <ol className="priority-board" aria-label="Heroes grouped by draft appearances">
-        {[...byPresence.entries()].sort(([a], [b]) => b - a).map(([count, heroes]) =>
-          <li className="priority-row" key={count}>
-            <strong className="priority-count" aria-label={`${count} draft appearances`}>{count}</strong>
-            <ul className="priority-heroes">{heroes.sort((a, b) =>
-              (draftHeroCatalog[a.id]?.name ?? '').localeCompare(draftHeroCatalog[b.id]?.name ?? '')
-            ).map(({id, dots}) => {
-              const hero = draftHeroCatalog[id];
-              const name = hero?.name ?? `Hero ${id}`;
-              const picks = dots.filter(dot => dot.kind.endsWith('pick')).length;
-              const bans = dots.length - picks;
-              return <li className="priority-hero" key={id} aria-label={`${name}, ${picks} picks, ${bans} bans`} title={`${name} · ${picks} picks · ${bans} bans`}>
-                {hero?.image && <img src={hero.image} alt="" loading="lazy"/>}
-                <div className="priority-hero-detail">
-                  <strong>{name}</strong>
-                  <div className="priority-dots">
-                    {dots.map(({kind, label}, index) => <i className={`priority-dot ${kind}`} key={index} title={label} role="img" aria-label={label}/>)}
-                  </div>
-                </div>
-              </li>;
-            })}</ul>
-          </li>
-        )}
-      </ol>
-    </>}
+/* The most valuable player of each game, with their line from that game. */
+function GameMvps({games, teams, onOpenGame}: {
+  games: MatchSummary[];
+  teams: string[];
+  onOpenGame: (match: MatchSummary) => void;
+}) {
+  const mvps = games.flatMap(game => {
+    const player = game.players.find(entry => entry.mvp);
+    if (!player) return [];
+    // The same result portrait the MVP match cards use (the hero's victory pose when their team won).
+    const portrait = player.image ? heroPortrait(player.heroId, player.image, game.winner === null ? null : game.winner === player.team) : null;
+    return [{game, player, portrait, team: teams.find((name, index) => teamIndex(game, name, index) === player.team)}];
+  });
+  if (!mvps.length) return null;
+
+  return <section className="series-section" aria-labelledby="series-mvps-title">
+    <header className="series-section-head"><h3 id="series-mvps-title">Game MVPs</h3></header>
+    <ul className="series-mvp-cards">
+      {mvps.map(({game, player, portrait, team}) => <li className="series-mvp" key={game.id}>
+        {/* The whole card opens the game; the player's name stays its own link above it. */}
+        <button className="series-mvp-open" aria-haspopup="dialog" onClick={() => onOpenGame(game)}
+          aria-label={`Game ${game.event.game ?? 1} MVP, ${primaryPlayerName(player.accountId, player.name)} on ${player.hero}: open match stats`}/>
+        <span className="series-mvp-art" aria-hidden="true">
+          <MvpPortraitFire seed={`series:${game.id}:${player.accountId ?? player.name}`}/>
+          {portrait && <img ref={assignPortraitMotion} className="match-card-portrait" src={portrait.src} alt=""
+            style={{'--portrait-size': portrait.scale} as CSSProperties}/>}
+        </span>
+        <div className="series-mvp-who">
+          <span className="series-mvp-game">
+            Game {game.event.game ?? 1}
+            <span className="match-card-mvp match-card-mvp-tag"><Crown size={12} aria-hidden="true"/>MVP</span>
+          </span>
+          <strong><PlayerNameLink accountId={player.accountId} name={player.name}/></strong>
+          <span className="series-mvp-meta">{player.hero}{team && <> · {team}</>}</span>
+        </div>
+        {/* The match card's four stats in a two-by-two block: K/D/A over souls, Dmg, Obj dmg and Healing. */}
+        <dl className="series-mvp-stats">
+          <div className="series-mvp-kda">
+            <dt className="sr-only">K / D / A</dt>
+            <dd>{value(player.kills)} <span>/</span> {value(player.deaths ?? null)} <span>/</span> {value(player.assists ?? null)}</dd>
+            <dt className="sr-only">Net worth</dt>
+            <dd className="series-mvp-souls"><span className="match-souls-icon" aria-hidden="true"/>{value(player.netWorth ?? null, compact)}</dd>
+          </div>
+          <div><dt>Dmg</dt><dd>{value(player.damage ?? null, compact)}</dd></div>
+          <div><dt>Obj dmg</dt><dd>{value(player.objectiveDamage ?? null, compact)}</dd></div>
+          <div><dt>Healing</dt><dd>{value(player.healing ?? null, compact)}</dd></div>
+        </dl>
+      </li>)}
+    </ul>
   </section>;
 }
 
@@ -183,17 +237,32 @@ function SeriesOverview({matches, onOpenGame}: {
   const {games, teams, wins, region, stage, series, missingGames} = getSeriesDetails(matches);
   const event = games[0].event;
   const totalDuration = games.reduce((seconds, game) => seconds + game.duration, 0);
+  const leader = wins[0] === wins[1] ? null : wins[0] > wins[1] ? 0 : 1;
+  const team = (index: number) => <div className="series-banner-team" data-side={index}>
+    <TeamLogo team={teams[index]}/>
+    <span className="series-banner-name">
+      <TeamName name={teams[index]}/>
+      {leader !== null && <ResultPlate won={leader === index}/>}
+    </span>
+  </div>;
 
   return <>
-    <header className="series-dialog-heading">
-      <p className="eyebrow">{event.name} · {region} {stage}</p>
+    <header className="series-banner" data-leader={leader ?? undefined}>
+      <p className="series-banner-event">
+        <strong>{event.name}</strong>
+        <EventTierBadge tier={event.tier}/>
+        <RegionBadge region={region}/>
+        <span>{stage}</span>
+      </p>
       <h2 className="sr-only">{teams[0]} vs {teams[1]}</h2>
-      <div className="series-dialog-matchup" aria-hidden="true">
-        <span><TeamName name={teams[0]} logo/></span>
-        <strong>{wins[0]}<small>–</small>{wins[1]}</strong>
-        <span><TeamName name={teams[1]} logo/></span>
+      <div className="series-banner-matchup">
+        {team(0)}
+        <strong className="series-banner-score" aria-hidden="true">
+          <span data-lead={leader === 0 || undefined}>{wins[0]}</span><small>–</small><span data-lead={leader === 1 || undefined}>{wins[1]}</span>
+        </strong>
+        {team(1)}
       </div>
-      <p className="series-dialog-result">
+      <p className="series-banner-facts">
         <span className="sr-only">Series score {wins[0]} to {wins[1]}. </span>
         {series && <span>Best of {series.bestOf}</span>}
         <span>{missingGames
@@ -203,13 +272,19 @@ function SeriesOverview({matches, onOpenGame}: {
         {event.liquipedia?.patch && <span>Patch {event.liquipedia.patch}</span>}
       </p>
     </header>
-    <div className="series-overview-body">
-      <SeriesGames matches={games} onOpenGame={onOpenGame}/>
-      <Players games={games} teams={teams}/>
-      <Draft games={games} teams={teams}/>
+    <div className="series-columns">
+      <div className="series-main">
+        <Games games={games} teams={teams} onOpenGame={onOpenGame}/>
+        <GameMvps games={games} teams={teams} onOpenGame={onOpenGame}/>
+      </div>
+      <aside className="series-side-column" aria-label="Series players">
+        <Players games={games} teams={teams}/>
+      </aside>
     </div>
-    {series && <footer className="series-data-credit">
-      <span><a href={series.sourceUrl} target="_blank" rel="noreferrer">Event bracket</a> · Match stats from <a href="https://api.deadlock-api.com/docs" target="_blank" rel="noreferrer">Deadlock API</a></span>
+    {series && <footer className="series-credit">
+      <a className="series-source-link" href={series.sourceUrl} target="_blank" rel="noreferrer">
+        {series.sourceUrl.includes('liquipedia.net/') ? 'Liquipedia bracket' : 'Event bracket'} <ExternalLink size={12} aria-hidden="true"/>
+      </a> · Match stats from <a href="https://api.deadlock-api.com/docs" target="_blank" rel="noreferrer">Deadlock API</a>
     </footer>}
   </>;
 }

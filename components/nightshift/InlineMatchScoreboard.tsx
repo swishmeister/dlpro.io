@@ -93,7 +93,7 @@ export default function InlineMatchScoreboard({source, onReady}: {source: MatchD
     <div className="match-inline-body">
       {tab === 'Match Stats' ? (data
         ? <RankedMatchStats scoreboard={data.scoreboard} accountId={accountId} matchId={ranked?.matchId}
-          teamNames={source.kind === 'pro' ? source.teamNames : undefined}/>
+          teamNames={source.kind === 'pro' ? source.teamNames : undefined} showMvp={source.kind !== 'ranked'}/>
         : status)
         : tab === 'Build & abilities' ? (ranked
           ? <BuildExplorer duration={duration} items={ranked.build.items} inventoryAt={time => rankedInventoryAt(ranked, time)}

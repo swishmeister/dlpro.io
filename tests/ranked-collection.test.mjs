@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {makeRankedSnapshot, mergeRankedSnapshots, rankedPatches, rankedQuery, trackedRoster, windowSeconds} from '../lib/ranked-collection.mjs';
-import {countRankedMatches, isNewPatch, rankHeroes} from '../lib/ranked.ts';
+import {countRankedMatches, isNewPatch, rankHeroTiers, rankHeroes} from '../lib/ranked.ts';
 
 test('Ranked snapshot tracks each Steam account once and keeps both teammates in a shared game', () => {
   const roster = trackedRoster([
@@ -149,37 +149,63 @@ test('A patch is new until it has 100 unique ranked matches', () => {
   assert.equal(isNewPatch(countRankedMatches(matches, patch)), false);
 });
 
-test('Hero trends weight overall picks, win rate, and picks in the last seven days', () => {
-  const end = '2026-11-22T00:00:00Z';
-  const weekStart = '2026-11-15T00:00:00Z';
-  const older = '2026-11-14T23:59:59Z';
+test('Hero trends use the newest 45% of unique games in each patch and the 35/10/55 weights', () => {
   const heroA = {id: 1, name: 'Hero A', image: ''};
   const heroB = {id: 2, name: 'Hero B', image: ''};
   const heroC = {id: 3, name: 'Hero C', image: ''};
+  const match = (id, hero, won, patch = 'selected') => ({
+    matchId: String(id), hero, won, patch,
+    playedAt: new Date(Date.UTC(2026, 10, patch === 'selected' ? 22 : 1, 0, 0, id === 6 ? 5 : id)).toISOString(),
+  });
   const matches = [
-    ...[true, true, false, false].map(won => ({hero: heroA, playedAt: older, won})),
-    {hero: heroA, playedAt: weekStart, won: false},
-    ...[true, true, false].map(won => ({hero: heroB, playedAt: end, won})),
-    {hero: heroB, playedAt: older, won: false},
-    {hero: heroC, playedAt: older, won: false},
+    ...[1, 2, 3, 4, 5, 9].map((id, index) => match(id, heroA, index < 3)),
+    ...[6, 7, 8, 9, 10].map((id, index) => match(id, heroB, index < 3)),
+    match(8, heroC, false),
   ];
 
-  const [recentLeader, overallLeader, noRecentPicks] = rankHeroes(matches, end);
+  const [recentLeader, overallLeader, otherHero] = rankHeroes(matches);
   assert.equal(recentLeader.hero, heroB);
-  assert.equal(recentLeader.presence, 0.4);
-  assert.equal(recentLeader.winRate, 0.5);
-  assert.equal(recentLeader.weeklyPresence, 0.75);
-  assert.equal(recentLeader.score, 78);
+  assert.equal(recentLeader.presence, 5 / 12);
+  assert.equal(recentLeader.winRate, 3 / 5);
+  assert.equal(recentLeader.recentPresence, 5 / 7);
+  assert.equal(recentLeader.score, 10 * (5 / 6) + 35 + 33);
   assert.equal(overallLeader.hero, heroA);
-  assert.equal(overallLeader.weeklyPresence, 0.25);
-  assert.equal(overallLeader.score, 60 + 8 + 20 / 3);
-  assert.equal(noRecentPicks.weeklyPresence, 0);
+  assert.equal(overallLeader.recentPresence, 1 / 7);
+  assert.equal(overallLeader.score, 44.5);
+  assert.equal(otherHero.recentPresence, 1 / 7);
 
-  const olderGames = matches.filter(match => match.playedAt === older);
-  const oldPatch = rankHeroes(olderGames, end);
-  assert(oldPatch.every(trend => trend.weeklyPresence === null && Number.isFinite(trend.score)));
-  assert.equal(oldPatch[0].score, 70);
-  assert.deepEqual(rankHeroes([], end), []);
+  const allPatches = rankHeroes([...matches, match(20, heroC, true, 'older')]);
+  assert.equal(allPatches.find(trend => trend.hero === heroC).recentPresence, 1 / 4);
+  assert.deepEqual(rankHeroes([]), []);
+});
+
+test('Hero tiers follow the score distribution and use separate pick and win-rate cutoffs', () => {
+  const scores = [100, 78, 65, 60, 58, 50, 48, 40, 30, 20, 101, 102];
+  const trends = scores.map((score, index) => {
+    const id = index + 1;
+    const hero = {id, name: `Hero ${id}`, image: ''};
+    const games = id === 12 ? 4 : 100;
+    const wins = id === 12 ? 0 : id === 11 ? 44 : 45;
+    return {hero, games, wins, presence: 0.1, recentPresence: 0.1, winRate: wins / games, score};
+  });
+  const unpicked = {id: 13, name: 'Unpicked hero', image: ''};
+  const tiers = rankHeroTiers([...trends].reverse(), [trends[0].hero, unpicked, unpicked]);
+
+  assert.deepEqual(tiers.map(({tier, heroes}) => [tier, heroes.map(({hero}) => hero.id)]), [
+    ['S', [1]], ['A', [2]], ['B', [3, 4, 5, 6, 7]], ['C', [8, 9, 10]],
+    ['D', [11]], ['F', [13]], ['U', [12]],
+  ]);
+  assert.deepEqual(tiers.find(({tier}) => tier === 'F').heroes, [{hero: unpicked, games: 0, presence: 0, winRate: null}]);
+  assert.deepEqual(rankHeroTiers([], [unpicked]), []);
+
+  const tied = rankHeroTiers(trends.slice(0, 3).map(trend => ({...trend, score: 0.1})), []);
+  assert.deepEqual(tied.filter(({heroes}) => heroes.length).map(({tier}) => tier), ['B']);
+
+  const crowdedTop = rankHeroTiers(Array.from({length: 25}, (_, index) => ({
+    ...trends[0], hero: {id: index, name: `Hero ${index}`, image: ''}, score: index < 5 ? 100 : 10,
+  })), []);
+  assert.equal(crowdedTop.find(({tier}) => tier === 'S').heroes.length, 4);
+  assert.equal(crowdedTop.find(({tier}) => tier === 'A').heroes.length, 1);
 });
 
 test('A small follow-up patch is combined with the patch before it', () => {

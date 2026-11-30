@@ -51,7 +51,7 @@ export function MvpPortraitFire({seed}: {seed: string}) {
      durations, this keeps each flame at its current point, so the change is smooth. */
   useEffect(() => {
     const fire = ref.current;
-    const card = fire?.closest('.match-card');
+    const card = fire?.closest('.match-card, .series-mvp');
     if (!fire || !card || typeof fire.getAnimations !== 'function') return;
     const setRate = (rate: number) => {
       for (const animation of fire.getAnimations({subtree: true})) animation.updatePlaybackRate(rate);

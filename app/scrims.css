@@ -71,7 +71,7 @@
   background: var(--surface);
 }
 
-.scrim-rosters h2 { padding: 12px 14px; font: 650 1.5rem/1.1 'Barlow Condensed', sans-serif; }
+.scrim-rosters h2 { padding: 12px 14px; font: 650 1.5rem/1.1 var(--font-display); }
 .scrim-rosters ul {
   display: grid;
   gap: 5px;

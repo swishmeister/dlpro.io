@@ -3,10 +3,9 @@
 import {useCallback, useEffect, useId, useRef, useState, type CSSProperties} from 'react';
 import {ChevronDown, ChevronRight, Crown} from 'lucide-react';
 import type {BuildHistory} from '@/lib/deadlock-build-code';
-import {heroMinimapIcon, heroPortrait} from '@/lib/hero-portraits';
+import {heroPortrait} from '@/lib/hero-portraits';
 import type {LeaderStat} from '@/lib/match-leaders.mjs';
 import type {RankedHero, RankedSkill} from '@/lib/ranked';
-import AbilityEffectTooltip, {detailsByAbility} from './AbilityEffectTooltip';
 import {ItemTile, type ShopItem} from './ItemTimeline';
 import InlineMatchScoreboard, {type MatchDetailSource} from './InlineMatchScoreboard';
 import PlayerNameLink from './PlayerNameLink';
@@ -56,7 +55,7 @@ export function MatchOutcome({won}: {won: boolean | null}) {
   return <span className={`match-outcome ${outcome}`}>{won === null ? 'Unscored' : won ? 'Win' : 'Loss'}</span>;
 }
 
-function TierThreeOrder({skills, boonPortrait}: {skills: RankedSkill[]; boonPortrait: string}) {
+function TierThreeOrder({skills}: {skills: RankedSkill[]}) {
   const bySlot = new Map<number, RankedSkill>();
   const upgrades = skills.filter(skill => skill.tier === 3).sort((a, b) => a.time - b.time || a.index - b.index);
   for (const skill of upgrades) {
@@ -67,13 +66,10 @@ function TierThreeOrder({skills, boonPortrait}: {skills: RankedSkill[]; boonPort
     <dd className="match-card-skills">
       {[...bySlot.values()].map((skill, index) => {
         const label = `${index + 1}. ${skill.name} (ability ${skill.slot}) reached tier 3 at ${clock(skill.time)}`;
-        const effects = detailsByAbility[skill.id];
-        const icon = <span key={skill.slot} className="match-card-skill" role="img" aria-label={label} title={effects ? undefined : label}>
+        return <span key={skill.slot} className="match-card-skill" role="img" aria-label={label}>
           {skill.image ? <img src={skill.image} alt="" loading="lazy"/> : skill.slot}
           <span>{index + 1}</span>
         </span>;
-        return effects ? <AbilityEffectTooltip key={skill.slot} trigger={icon} effects={effects} name={skill.name}
-          context={`Tier 3 at ${clock(skill.time)}`} selectedTier={3} boonPortrait={boonPortrait}/> : icon;
       })}
       {!bySlot.size && 'None'}
     </dd>
@@ -103,7 +99,6 @@ export default function MatchCard({
   const toggleDetails = () => setExpanded(current => !current);
   const outcome = won === null ? 'unscored' : won ? 'win' : 'loss';
   const portrait = heroPortrait(hero.id, hero.image, won);
-  const boonPortrait = heroMinimapIcon(hero.id, hero.image);
   const matchDate = playedAt && date.format(new Date(playedAt));
   const buildSource = detailSource?.kind === 'pro' ? detailSource : detailSource?.kind === 'ranked'
     ? {items: detailSource.match.build.items, steps: detailSource.match.build.skills}
@@ -113,11 +108,13 @@ export default function MatchCard({
   const killsLeader = isLeader('kills');
   const assistsLeader = isLeader('assists');
   const stats: {key: string; label: string; shortLabel?: string; value: number | null; metric: LeaderStat}[] = [
-    {key: 'souls', label: 'Net worth', value: netWorth, metric: 'netWorth'},
-    {key: 'damage', label: 'Hero damage', shortLabel: 'Hero dmg', value: heroDamage, metric: 'damage'},
+    // Full cards show net worth under the K/D/A instead of in a column of its own.
+    ...(compactCard ? [{key: 'souls', label: 'Net worth', value: netWorth, metric: 'netWorth' as const}] : []),
+    {key: 'damage', label: 'Hero damage', shortLabel: 'Dmg', value: heroDamage, metric: 'damage'},
     {key: 'objective', label: 'Objective damage', shortLabel: 'Obj dmg', value: objectiveDamage, metric: 'objectiveDamage'},
   ];
-  if (healing !== undefined) stats.push({key: 'healing', label: 'Healing', value: healing, metric: 'healing'});
+  // Every full card has a healing column ("—" when the figure is unknown) so the columns line up down the list.
+  if (healing !== undefined || !compactCard) stats.push({key: 'healing', label: 'Healing', value: healing ?? null, metric: 'healing'});
 
   return <div className="match-card-group">
     <article className={`match-card${compactCard ? ' compact-match-card' : ''}`} data-kind={details.kind}
@@ -127,16 +124,18 @@ export default function MatchCard({
         {portrait.src &&<img ref={assignPortraitMotion} className="match-card-portrait" src={portrait.src} alt="" loading="eager"
           style={{'--portrait-size': portrait.scale} as CSSProperties}/>}
       </span>
+      {!compactCard && won !== null && <span className="match-card-verdict" data-won={won}>{won ? 'Victory' : 'Defeat'}</span>}
       <div className="match-card-identity">
         <div className="match-card-name">
           <strong><PlayerNameLink accountId={accountId} name={player} onClick={event => event.stopPropagation()}/></strong>
           <span className="match-card-hero-label">
             <a className="match-card-hero-link" href={`/heroes/${hero.id}`} onClick={event => event.stopPropagation()}>{hero.name}</a>
-            {mvp && <span className="match-card-mvp" title="Most valuable player"><Crown size={14} aria-hidden="true"/>MVP</span>}
+            {mvp && compactCard && <span className="match-card-mvp" title="Most valuable player"><Crown size={14} aria-hidden="true"/>MVP</span>}
           </span>
         </div>
         <div className="match-card-result">
-          <MatchOutcome won={won}/>
+          {compactCard || won === null ? <MatchOutcome won={won}/>
+            : details.kind === 'ranked' && <span className="match-card-tags"><span className="match-card-kind">Ranked</span>{mvp && <span className="match-card-mvp match-card-mvp-tag" title="Most valuable player"><Crown size={12} aria-hidden="true"/>MVP</span>}</span>}
           {!compactCard && <span>{matchDate && <><time dateTime={playedAt}>{matchDate}</time> · </>}{clock(duration)}</span>}
         </div>
       </div>
@@ -146,20 +145,30 @@ export default function MatchCard({
             {details.logo && <img src={details.logo} alt="" width={24} height={24} loading="lazy"/>}
             <span>
               <span className="match-card-kind">{details.kind === 'scrim' ? 'Scrimmage' : 'Pro match'}</span>
+              {mvp && <span className="match-card-mvp match-card-mvp-tag" title="Most valuable player"><Crown size={12} aria-hidden="true"/>MVP</span>}
               {details.event && <><strong>{details.event}</strong><EventTierBadge tier={details.tier}/></>}
               {details.regions?.map(region => <RegionBadge key={region} region={region}/>)}
               <small>{details.context}</small>
             </span>
           </div>
-          : <span className="match-card-kind">Ranked</span>)}
+          : null)}
         <dl className="match-card-stats">
           <div className="match-stat-kda">
-            <dt className={compactCard ? 'sr-only' : undefined}>K / D / A</dt>
+            <dt className="sr-only">K / D / A</dt>
             <dd>
               <MatchStatNumber metric="kills" leading={killsLeader}>{kda[0] ?? '—'}</MatchStatNumber>
-              {' '}<span className="match-kda-divider">/</span> {kda[1] ?? '—'} <span className="match-kda-divider">/</span>{' '}
+              {' '}<span className="match-kda-divider">/</span> <span className="match-kda-deaths">{kda[1] ?? '—'}</span> <span className="match-kda-divider">/</span>{' '}
               <MatchStatNumber metric="assists" leading={assistsLeader}>{kda[2] ?? '—'}</MatchStatNumber>
             </dd>
+            {!compactCard && <>
+              <dt className="sr-only">Net worth</dt>
+              <dd className="match-stat-souls">
+                <span className="match-souls-icon" aria-hidden="true"/>
+                <MatchStatNumber metric="netWorth" leading={isLeader('netWorth')} title={netWorth == null ? undefined : `${exact.format(netWorth)} souls`}>
+                  {netWorth == null ? '—' : compact.format(netWorth)}
+                </MatchStatNumber>
+              </dd>
+            </>}
           </div>
           {stats.map(({key, label, shortLabel, value, metric}) => <div key={key} className={`match-stat-${key}`}>
             <dt className={compactCard ? 'sr-only' : undefined}>{shortLabel ? <abbr title={label}>{shortLabel}</abbr> : label}</dt>
@@ -169,7 +178,7 @@ export default function MatchCard({
               </MatchStatNumber>
             </dd>
           </div>)}
-          {details.kind === 'ranked' && <TierThreeOrder skills={details.skills} boonPortrait={boonPortrait}/>}
+          {details.kind === 'ranked' && <TierThreeOrder skills={details.skills}/>}
         </dl>
       </div>
       <div className="match-card-items">
