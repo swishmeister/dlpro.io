@@ -87,8 +87,10 @@ export function MvpPortraitFire({seed}: {seed: string}) {
         '--flame-lean': `${(lean + (rand() * 2 - 1) * 4).toFixed(1)}deg`,
         // Mirror flames on the right so every flame curls in toward the center.
         '--flame-flip': lean < 0 ? -1 : 1,
-        animationDuration: `${seconds(flicker)}, ${seconds(motion)}`,
-        animationDelay: `${seconds(flickerDelay)}, ${seconds(-rand() * motion)}`,
+        '--flame-flicker': seconds(flicker),
+        '--flame-flicker-delay': seconds(flickerDelay),
+        animationDuration: seconds(motion),
+        animationDelay: seconds(-rand() * motion),
       } as CSSProperties,
     };
   });
