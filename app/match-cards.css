@@ -84,7 +84,7 @@
   transition: scale 260ms ease, filter 260ms ease;
 }
 
-/* One flame: a square window onto the 36-frame strip, its flat base and sides feathered. The strip is
+/* One flame: a square window onto the 36-frame strip, its edges feathered. The strip is
    the window's ::before, 36 frames tall, and the flicker slides it up with a transform: the graphics card
    moves it without repainting, where stepping a background position repainted every flame every frame. */
 .mvp-flame {
@@ -95,8 +95,10 @@
   rotate: var(--flame-lean, 0deg);
   scale: var(--flame-flip, 1) 1;
   translate: -50% 0;
+  /* The top edge is faded too: the strip slides by fractions of a pixel, which can show a hairline of the
+     frame above (its solid base) along the window's top. Every frame's top 5% is empty, so no flame is cut. */
   mask-image:
-    linear-gradient(to top, transparent, #000 16%),
+    linear-gradient(to top, transparent, #000 16% 95%, transparent),
     linear-gradient(to right, transparent, #000 12% 88%, transparent);
   mask-composite: intersect;
 }
