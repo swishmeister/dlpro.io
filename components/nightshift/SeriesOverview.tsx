@@ -195,7 +195,7 @@ function GameMvps({games, teams, onOpenGame}: {
 
   return <section className="series-section" aria-labelledby="series-mvps-title">
     <header className="series-section-head"><h3 id="series-mvps-title">Game MVPs</h3></header>
-    <ul className="series-mvp-cards">
+    <ul className="series-mvp-cards" data-single={mvps.length === 1 || undefined}>
       {mvps.map(({game, player, portrait, team}) => <li className="series-mvp" key={game.id}>
         {/* The whole card opens the game; the player's name stays its own link above it. */}
         <button className="series-mvp-open" aria-haspopup="dialog" onClick={() => onOpenGame(game)}

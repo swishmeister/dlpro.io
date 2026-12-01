@@ -302,6 +302,21 @@
 .series-mvp-stats dd { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.25rem; white-space: nowrap; }
 .series-mvp-kda dd > span { color: #92979a; font-weight: 500; }
 .series-mvp-stats dd.series-mvp-souls { font-size: .84rem; line-height: 1.05rem; }
+/* A one-game series has a single MVP card with the full width to itself, so it takes the wide ranked
+   match card's layout: portrait, a fixed-width identity column, then the four stats in one row. */
+.series-mvp-cards[data-single] { container: series-mvp-single / inline-size; }
+@container series-mvp-single (min-width: 480px) {
+  .series-mvp {
+    grid-template-columns: 85px clamp(140px, 24.5cqi, 234px) minmax(0, 1fr);
+    gap: 9px;
+  }
+  .series-mvp-stats {
+    grid-template-columns: 6.6rem 2.75rem 3.3rem 3.1rem;
+    justify-content: start;
+    gap: 3px clamp(12px, 3cqi, 28px);
+  }
+  .series-mvp-stats > .series-mvp-kda { justify-content: flex-end; }
+}
 /* Hover, as on MVP match cards: the fire grows and brightens and the portrait leans and enlarges. */
 @media (any-hover: hover) {
   .series-mvp:is(:hover, :focus-within) .mvp-portrait-fire { scale: 1.2 1.28; filter: brightness(1.18) saturate(1.25); }
