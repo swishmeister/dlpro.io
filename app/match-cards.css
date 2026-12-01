@@ -84,31 +84,19 @@
   transition: scale 260ms ease, filter 260ms ease;
 }
 
-/* One flame: a square window onto the 36-frame strip, its edges feathered. The strip is
-   the window's ::before, 36 frames tall, and the flicker slides it up with a transform: the graphics card
-   moves it without repainting, where stepping a background position repainted every flame every frame. */
+/* One flame: a square window onto the 36-frame strip, its flat base and sides feathered. */
 .mvp-flame {
   position: absolute;
-  overflow: hidden;
   aspect-ratio: 1;
+  background: var(--flame-frames) 0 0 / 100% 3600% no-repeat;
   transform-origin: 50% 85%;
   rotate: var(--flame-lean, 0deg);
   scale: var(--flame-flip, 1) 1;
   translate: -50% 0;
-  /* The top edge is faded too: the strip slides by fractions of a pixel, which can show a hairline of the
-     frame above (its solid base) along the window's top. Every frame's top 5% is empty, so no flame is cut. */
   mask-image:
-    linear-gradient(to top, transparent, #000 16% 95%, transparent),
+    linear-gradient(to top, transparent, #000 16%),
     linear-gradient(to right, transparent, #000 12% 88%, transparent);
   mask-composite: intersect;
-}
-.mvp-flame::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3600%;
-  background: var(--flame-frames) 0 0 / 100% 100% no-repeat;
-  will-change: transform;
 }
 
 /* Sparks thrown up by the fire. */
@@ -123,19 +111,23 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Each flame sets its own timings inline, so no two move in step: the strip flickers through the
-     frames (--flame-flicker), and the window surges, swelling and dropping the flame. */
-  .mvp-flame { animation: mvp-flame-surge ease-in-out infinite; }
-  .mvp-flame::before { animation: match-card-flame var(--flame-flicker, 1.5s) steps(36, jump-none) var(--flame-flicker-delay, 0s) infinite; }
+  /* Each flame sets its own durations and delays inline (scaled by --fire-pace), so no two move in
+     step: a flicker through the frames, and a surge that swells and drops the flame. A flame is a
+     small background, so stepping its frames costs little; sliding a 36-frame strip with a transform
+     instead made every flame a strip-sized graphics layer, which made scrolling lag on every page. */
+  .mvp-flame {
+    animation-name: match-card-flame, mvp-flame-surge;
+    animation-timing-function: steps(36, jump-none), ease-in-out;
+    animation-iteration-count: infinite;
+  }
   /* The fireball's peak whips from side to side instead of surging. */
-  .mvp-flame[data-tip] { animation-name: mvp-flame-whip; }
+  .mvp-flame[data-tip] { animation-name: match-card-flame, mvp-flame-whip; }
   .mvp-spark { animation: mvp-spark 1.6s ease-out infinite; }
 
-  /* Steps through the 36 stacked frames: frame k is the strip moved up by k/36 of its height, so the
-     last frame (35) sits at -35/36. Loops of about 1.5s play them at about 24fps. */
+  /* Steps through the 36 stacked frames (frame k sits at k/35 of the strip); loops of about 1.5s play them at about 24fps. */
   @keyframes match-card-flame {
-    from { transform: translateY(0); }
-    to { transform: translateY(calc(-100% * 35 / 36)); }
+    from { background-position-y: 0%; }
+    to { background-position-y: 100%; }
   }
   @keyframes mvp-flame-surge {
     0%, 100% { transform: scale(1, 1); }
