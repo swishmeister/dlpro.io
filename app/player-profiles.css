@@ -7,11 +7,20 @@
   --white: #f2f3f4;
 }
 /* Faint plaster texture over the base colour (a neutral white/black overlay, ~4% strength),
-   so the page background reads apart from the flat panels on top of it. */
+   so the page background reads apart from the flat panels on top of it. It stays still while the page
+   scrolls. It sits on its own fixed layer instead of using `background-attachment: fixed`, which made
+   the browser repaint the whole page on every scroll frame (about 30x the paint work on long pages). */
 body {
-  background: url('/textures/plaster.webp') 0 0 / 640px, var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--white);
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/textures/plaster.webp') 0 0 / 640px, var(--bg);
 }
 /* Section scene (in-game screenshot) seen through one large pane of frosted glass (glassmorphism):
    the shot is softly blurred so its lights read as smooth colour fields, a bloom layer lets the neon glow through

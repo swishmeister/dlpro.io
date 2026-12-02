@@ -70,6 +70,18 @@ export function MvpPortraitFire({seed}: {seed: string}) {
     };
   }, []);
 
+  /* Pause the fire while it is off screen. Each flame frame repaints the page around it, and a page
+     of MVP cards kept every fire burning, on screen or not, which made scrolling heavier. The margin
+     restarts a fire just before it scrolls into view. */
+  useEffect(() => {
+    const fire = ref.current;
+    if (!fire || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => fire.toggleAttribute('data-paused', !entry.isIntersecting),
+      {rootMargin: '200px 0px'});
+    observer.observe(fire);
+    return () => observer.disconnect();
+  }, []);
+
   const rand = random(`portrait:${seed}`);
   const between = ([min, max]: [number, number]) => min + rand() * (max - min);
   // Shuffle the flicker speeds, and start each flame at an evenly spaced point in the frame loop

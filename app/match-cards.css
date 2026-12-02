@@ -84,6 +84,9 @@
   transition: scale 260ms ease, filter 260ms ease;
 }
 
+/* MvpPortraitFire marks a fire that is off screen; its flames and sparks hold still until it returns. */
+.mvp-portrait-fire[data-paused] :is(.mvp-flame, .mvp-spark) { animation-play-state: paused; }
+
 /* One flame: a square window onto the 36-frame strip, its flat base and sides feathered. */
 .mvp-flame {
   position: absolute;
