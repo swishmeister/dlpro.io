@@ -15,6 +15,7 @@ import {heroMinimapIcon} from '@/lib/hero-portraits';
 import {winRateColor} from '@/lib/win-rate-color';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
 import type {ProPickSample} from '@/lib/pro-picks';
+import {joinRankedStaticFiles, rankedStaticDir} from '@/lib/ranked-static.mjs';
 import {countBanMatches, countRankedMatches, heroTrendRules, rankedInventoryAt, rankHeroes, type HeroTrend, type RankedHero, type RankedMatch, type RankedSnapshot} from '@/lib/ranked';
 
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
@@ -35,6 +36,21 @@ const trendSortOptions = [
 type TrendMetric = typeof trendSortOptions[number]['id'];
 
 type ProHeroMatch = CompetitiveHistoryMatch & {patch: string};
+
+type RankedStaticIndex = Omit<RankedSnapshot, 'matches' | 'bans'> & {files: string[]};
+type RankedStaticPart = Pick<RankedSnapshot, 'matches'> & {bans: NonNullable<RankedSnapshot['bans']>};
+
+/** The ranked snapshot, from the static files the build publishes (see lib/ranked-static.mjs). */
+async function loadRankedSnapshot(signal: AbortSignal): Promise<RankedSnapshot> {
+  const get = async <T,>(name: string) => {
+    const response = await fetch(`/${rankedStaticDir}/${name}`, {signal});
+    if (!response.ok) throw new Error('Ranked snapshot unavailable.');
+    return response.json() as Promise<T>;
+  };
+  const index = await get<RankedStaticIndex>('index.json');
+  const parts = await Promise.all(index.files.map(name => get<RankedStaticPart>(name)));
+  return joinRankedStaticFiles(index, parts) as RankedSnapshot;
+}
 type PatchOption = {id: string; name: string};
 
 function PatchSelect({patches, value, onChange}: {patches: PatchOption[]; value: string; onChange: (patch: string) => void}) {
@@ -307,10 +323,7 @@ export default function TrackedBuilds({hero, proMatches = [], initialPatch}: {
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 
     function refresh() {
-      fetch('/api/ranked', {signal: controller.signal}).then(response => {
-        if (!response.ok) throw new Error('Ranked snapshot unavailable.');
-        return response.json() as Promise<RankedSnapshot>;
-      }).then(data => {
+      loadRankedSnapshot(controller.signal).then(data => {
         if (controller.signal.aborted) return;
         setSnapshot(data);
         setError(false);

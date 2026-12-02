@@ -43,3 +43,6 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# The ranked snapshot published as static files at build time (vite.config.ts)
+/public/data/ranked/

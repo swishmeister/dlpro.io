@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {makeRankedSnapshot, mergeRankedSnapshots, rankedPatches, rankedQuery, trackedRoster, windowSeconds} from '../lib/ranked-collection.mjs';
+import {joinRankedStaticFiles, rankedStaticFiles} from '../lib/ranked-static.mjs';
 import {countRankedMatches, isNewPatch, rankHeroTiers, rankHeroes} from '../lib/ranked.ts';
 
 test('Ranked snapshot tracks each Steam account once and keeps both teammates in a shared game', () => {
@@ -345,4 +346,30 @@ test('The November 30 follow-up shares the November 29 patch window', () => {
   });
   assert.deepEqual(merged.patches, expectedPatches);
   assert.deepEqual(merged.matches.map(({id, patch}) => [id, patch]), [['3', base], ['2', base], ['1', earlier]]);
+});
+
+test('The ranked snapshot is published as static files that rebuild it exactly', () => {
+  const patchA = {id: '2026-11-30T02:04:28Z', name: 'A'}, patchB = {id: '2026-11-26T17:21:48Z', name: 'B'};
+  const empty = {id: '2026-11-05T05:02:30Z', name: 'Empty'};
+  const row = (matchId, accountId, patch, minute) => ({
+    id: `${matchId}-${accountId}`, matchId: String(matchId), accountId, patch,
+    playedAt: new Date(Date.UTC(2026, 11, 1, 0, minute)).toISOString(), padding: 'x'.repeat(4000),
+  });
+  // Enough rows that patch A (about 13 MB) is split into two parts.
+  const matches = [
+    ...Array.from({length: 3300}, (_, i) => row(1000 + i, i % 2 ? 11 : 22, patchA.id, 500 + i)),
+    row(5, 11, patchB.id, 10), row(5, 22, patchB.id, 10),
+  ].sort((a, b) => b.playedAt.localeCompare(a.playedAt) || Number(b.matchId) - Number(a.matchId) || a.accountId - b.accountId);
+  const snapshot = {start: 's', end: 'e', roster: [{id: 11, name: 'A'}], patches: [patchA, patchB, empty], matches, bans: {5: [1, 2], 1000: [3, 4]}};
+
+  const files = rankedStaticFiles(snapshot);
+  const index = JSON.parse(files[0].body);
+  assert.equal(files[0].name, 'index.json');
+  assert.deepEqual(index.files, ['2026-11-30T02-04-28Z.1.json', '2026-11-30T02-04-28Z.2.json', '2026-11-26T17-21-48Z.json']);
+  // The empty older patch isn't offered; the newest patch always is.
+  assert.deepEqual(index.patches, [patchA, patchB]);
+  assert(files.every(file => file.body.length < 11 * 1024 * 1024));
+
+  const parts = files.slice(1).map(file => JSON.parse(file.body));
+  assert.deepEqual(joinRankedStaticFiles(index, parts), {...snapshot, patches: [patchA, patchB]});
 });
