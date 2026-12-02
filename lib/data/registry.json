@@ -13359,7 +13359,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/8",
-      "revision": 32832,
+      "revision": 32864,
       "matchId": "145246988",
       "patch": "2026-11-27",
       "vod": ""
@@ -13427,7 +13427,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/8",
-      "revision": 32832,
+      "revision": 32864,
       "matchId": "145277355",
       "patch": "2026-11-27",
       "vod": ""
@@ -13495,7 +13495,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/8",
-      "revision": 32832,
+      "revision": 32864,
       "matchId": "145277834",
       "patch": "2026-11-27",
       "vod": ""
@@ -13563,7 +13563,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/8",
-      "revision": 32832,
+      "revision": 32864,
       "matchId": "145308147",
       "patch": "2026-11-27",
       "vod": ""
@@ -13631,7 +13631,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/8",
-      "revision": 32832,
+      "revision": 32864,
       "matchId": "145398295",
       "patch": "2026-11-27",
       "vod": ""
@@ -13804,6 +13804,140 @@
             65,
             14,
             13
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "144518053",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-27",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Leviathan",
+      "Lost Whisper"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/05/Group Stage:M1:2026-11-27:Leviathan:Lost Whisper",
+      "bestOf": 2,
+      "teams": [
+        "Leviathan",
+        "Lost Whisper"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05/Group Stage",
+      "revision": 32802,
+      "patch": "2026-11-05",
+      "vod": "https://w.tv/1win_tourney_en/videos/01a21c88-6dd3-700a-bed5-e38d902b0842"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "amber",
+          "picks": [
+            86,
+            6,
+            16,
+            87,
+            20,
+            13
+          ],
+          "bans": [
+            50,
+            63,
+            64
+          ]
+        },
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": [
+            65,
+            4,
+            67,
+            27,
+            76,
+            17
+          ],
+          "bans": [
+            52,
+            72,
+            12
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "145806314",
+    "name": "1win tourney deadlock 05",
+    "date": "2026-11-29",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Kastalia",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05",
+    "series": {
+      "id": "1win tourney deadlock/05:R1M2:2026-11-29:Kastalia:Buff Enjoyers",
+      "bestOf": 3,
+      "teams": [
+        "Kastalia",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/05"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/05",
+      "revision": 32851,
+      "patch": "2026-11-05",
+      "vod": "https://w.tv/1win_tourney_en/videos/01a226d5-eda2-7261-a998-676d8535bea9"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "sapphire",
+          "picks": [
+            65,
+            86,
+            72,
+            80,
+            20,
+            67
+          ],
+          "bans": [
+            69,
+            50,
+            12
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "amber",
+          "picks": [
+            25,
+            6,
+            64,
+            10,
+            76,
+            13
+          ],
+          "bans": [
+            4,
+            63,
+            19
           ]
         }
       ]
