@@ -34,9 +34,9 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
   };
   const snapshot = makeRankedSnapshot({
     rows: [
+      {...base, banned_hero_ids: [7, 12, 0, 'x']},
       base,
-      base,
-      {...base, match_id: 124, start_time: '2026-11-18 01:59:59'},
+      {...base, match_id: 124, start_time: '2026-11-18 01:59:59', banned_hero_ids: [3, 4, 5, 6]},
       {...base, match_id: 125, start_time: end + 1},
       {...base, match_id: 126, match_mode: 'PrivateLobby'},
       {...base, match_id: 127, game_mode: 'StreetBrawl'},
@@ -53,6 +53,8 @@ test('Ranked snapshot tracks each Steam account once and keeps both teammates in
   assert.deepEqual(snapshot.matches.map(match => match.objectiveDamage), [18443, 0]);
   assert(snapshot.matches.every(match => match.topObjectiveDamage === null));
   assert(snapshot.matches.every(match => match.won && match.patch === snapshot.patches[0].id));
+  // Bans are kept only for stored matches; the second read of match 123 has none and doesn't erase the first.
+  assert.deepEqual(snapshot.bans, {123: [7, 12]});
 
   const patchStart = Date.parse('2026-11-17T23:00:00Z') / 1000;
   const fullRoster = [...base.players, ...Array.from({length: 9}, (_, i) => ({
@@ -88,8 +90,8 @@ test('Incremental refresh retains earlier ranked games and replaces overlapping 
   const retained = {...row, id: '121-11', matchId: '121', playedAt: '2026-11-20T00:00:00Z'};
   const newTeammate = {...row, id: '123-22', accountId: 22, won: true, objectiveDamage: 0};
   const refreshed = mergeRankedSnapshots(
-    {matches: [expired, retained, row], patches: [patch]},
-    [{matches: [{...row, won: true, objectiveDamage: null, topObjectiveDamage: null}, newTeammate], patches: [patch]}],
+    {matches: [expired, retained, row], patches: [patch], bans: {122: [1, 2, 3, 4], 121: [5, 6, 7, 8]}},
+    [{matches: [{...row, won: true, objectiveDamage: null, topObjectiveDamage: null}, newTeammate], patches: [patch], bans: {123: [9, 10, 11, 12]}}],
     {
       roster: [{id: 11, name: 'Current alias'}, {id: 22, name: 'Teammate'}],
       patchNotes: [],
@@ -105,6 +107,8 @@ test('Incremental refresh retains earlier ranked games and replaces overlapping 
   assert.deepEqual(refreshed.patches, [patch]);
   assert.deepEqual(refreshed.matches.map(match => match.objectiveDamage), [2048, 0, 2048]);
   assert(refreshed.matches.every(match => match.topObjectiveDamage === 6000));
+  // Bans of the expired match go with it; bans read in either snapshot are kept.
+  assert.deepEqual(refreshed.bans, {123: [9, 10, 11, 12], 121: [5, 6, 7, 8]});
 });
 
 test('The newest published patch is available before any tracked games arrive', () => {
@@ -149,7 +153,7 @@ test('A patch is new until it has 100 unique ranked matches', () => {
   assert.equal(isNewPatch(countRankedMatches(matches, patch)), false);
 });
 
-test('Hero trends use the newest 45% of unique games in each patch and the 35/10/55 weights', () => {
+test('Hero trends use the newest 45% of unique games in each patch for pick rate', () => {
   const heroA = {id: 1, name: 'Hero A', image: ''};
   const heroB = {id: 2, name: 'Hero B', image: ''};
   const heroC = {id: 3, name: 'Hero C', image: ''};
@@ -165,47 +169,82 @@ test('Hero trends use the newest 45% of unique games in each patch and the 35/10
 
   const [recentLeader, overallLeader, otherHero] = rankHeroes(matches);
   assert.equal(recentLeader.hero, heroB);
-  assert.equal(recentLeader.presence, 5 / 12);
+  assert.equal(recentLeader.presence, 5 / 10); // in 5 of the 10 matches
   assert.equal(recentLeader.winRate, 3 / 5);
-  assert.equal(recentLeader.recentPresence, 5 / 7);
-  assert.equal(recentLeader.score, 10 * (5 / 6) + 35 + 33);
+  assert.equal(recentLeader.recentPresence, 1); // in all 5 of the newest 45% of matches
+  // Hero B's 3-2 record is scored with 50 extra games at the sample's 50% win rate: 28 wins in 55.
+  assert.equal(recentLeader.scoredWinRate, 28 / 55);
+  assert.equal(recentLeader.banRate, null);
   assert.equal(overallLeader.hero, heroA);
-  assert.equal(overallLeader.recentPresence, 1 / 7);
-  assert.equal(overallLeader.score, 44.5);
-  assert.equal(otherHero.recentPresence, 1 / 7);
+  assert.equal(overallLeader.recentPresence, 1 / 5);
+  assert.equal(otherHero.recentPresence, 1 / 5);
+  // Scores are centred on 50 for the sample's average hero.
+  assert.ok(Math.abs((recentLeader.score + overallLeader.score + otherHero.score) / 3 - 50) < 1e-9);
 
   const allPatches = rankHeroes([...matches, match(20, heroC, true, 'older')]);
-  assert.equal(allPatches.find(trend => trend.hero === heroC).recentPresence, 1 / 4);
+  assert.equal(allPatches.find(trend => trend.hero === heroC).recentPresence, 2 / 6); // 1 newest match in the older patch joins the 5 in the selected one
   assert.deepEqual(rankHeroes([]), []);
 });
 
-test('Hero tiers follow the score distribution and use separate pick and win-rate cutoffs', () => {
-  const scores = [100, 78, 65, 60, 58, 50, 48, 40, 30, 20, 101, 102];
-  const trends = scores.map((score, index) => {
+test('Hero trends weigh win rate 60%, reward bigger samples, and count bans once enough matches have them', () => {
+  const pick = (matchId, hero, won) => ({matchId: String(matchId), hero, won, patch: 'p', playedAt: new Date(Date.UTC(2026, 10, 1, 0, 0, matchId)).toISOString()});
+  const hero = id => ({id, name: `Hero ${id}`, image: ''});
+  const [steady, streaky, banned, plain] = [1, 2, 3, 4].map(hero);
+  // Steady wins 65 of 100, streaky 7 of 10: the bigger sample earns the higher scored win rate.
+  const picks = [
+    ...Array.from({length: 100}, (_, i) => pick(1000 + i, steady, i < 65)),
+    ...Array.from({length: 10}, (_, i) => pick(100 + i, streaky, i < 7)),
+    ...Array.from({length: 20}, (_, i) => pick(200 + i, banned, i < 10)),
+    ...Array.from({length: 20}, (_, i) => pick(300 + i, plain, i < 10)),
+  ];
+  const trends = rankHeroes(picks);
+  const find = (list, entry) => list.find(trend => trend.hero === entry);
+  assert.ok(find(trends, steady).scoredWinRate > find(trends, streaky).scoredWinRate);
+  assert.equal(find(trends, banned).score, find(trends, plain).score);
+
+  // Win rate outweighs pick rate: the same picks with a better record score higher.
+  const better = rankHeroes(picks.map(entry => entry.hero === banned ? {...entry, won: true} : entry));
+  assert.ok(find(better, banned).score > find(better, plain).score);
+
+  // 19 matches with known bans are not enough; 20 are, and then the often-banned hero ranks higher.
+  const bansFor = count => Object.fromEntries(Array.from({length: count}, (_, i) => [String(1000 + i), [banned.id, 9]]));
+  const few = rankHeroes(picks, bansFor(19));
+  assert.ok(few.every(trend => trend.banRate === null));
+  const enough = rankHeroes(picks, bansFor(20));
+  assert.equal(find(enough, banned).banRate, 1);
+  assert.equal(find(enough, plain).banRate, 0);
+  assert.ok(find(enough, banned).score > find(enough, plain).score);
+});
+
+test('Hero tiers split ranked heroes by rank so every tier is filled', () => {
+  // Hero 21 has too few picks to rank; the rest are scored 100 (best) down to 81.
+  const trends = Array.from({length: 21}, (_, index) => {
     const id = index + 1;
     const hero = {id, name: `Hero ${id}`, image: ''};
-    const games = id === 12 ? 4 : 100;
-    const wins = id === 12 ? 0 : id === 11 ? 44 : 45;
-    return {hero, games, wins, presence: 0.1, recentPresence: 0.1, winRate: wins / games, score};
+    const games = id === 21 ? 4 : 100;
+    return {hero, games, wins: games / 2, presence: 0.1, recentPresence: 0.1, winRate: 0.5, score: 101 - id};
   });
-  const unpicked = {id: 13, name: 'Unpicked hero', image: ''};
+  const unpicked = {id: 30, name: 'Unpicked hero', image: ''};
   const tiers = rankHeroTiers([...trends].reverse(), [trends[0].hero, unpicked, unpicked]);
+  const range = (from, to) => Array.from({length: to - from + 1}, (_, index) => from + index);
 
+  // 20 ranked heroes at 10/20/35/20/15%.
   assert.deepEqual(tiers.map(({tier, heroes}) => [tier, heroes.map(({hero}) => hero.id)]), [
-    ['S', [1]], ['A', [2]], ['B', [3, 4, 5, 6, 7]], ['C', [8, 9, 10]],
-    ['D', [11]], ['F', [13]], ['U', [12]],
+    ['S', [1, 2]], ['A', range(3, 6)], ['B', range(7, 13)], ['C', range(14, 17)],
+    ['D', [18, 19, 20]], ['F', [30]], ['U', [21]],
   ]);
-  assert.deepEqual(tiers.find(({tier}) => tier === 'F').heroes, [{hero: unpicked, games: 0, presence: 0, winRate: null}]);
+  assert.deepEqual(tiers.find(({tier}) => tier === 'F').heroes, [{hero: unpicked, games: 0, presence: 0, winRate: null, banRate: null}]);
   assert.deepEqual(rankHeroTiers([], [unpicked]), []);
+
+  // One runaway leader must not empty the tiers below it.
+  const runaway = rankHeroTiers(trends.map(trend => trend.hero.id === 1 ? {...trend, score: 1000} : trend), []);
+  assert.ok(runaway.slice(0, 5).every(({heroes}) => heroes.length > 0));
 
   const tied = rankHeroTiers(trends.slice(0, 3).map(trend => ({...trend, score: 0.1})), []);
   assert.deepEqual(tied.filter(({heroes}) => heroes.length).map(({tier}) => tier), ['B']);
 
-  const crowdedTop = rankHeroTiers(Array.from({length: 25}, (_, index) => ({
-    ...trends[0], hero: {id: index, name: `Hero ${index}`, image: ''}, score: index < 5 ? 100 : 10,
-  })), []);
-  assert.equal(crowdedTop.find(({tier}) => tier === 'S').heroes.length, 4);
-  assert.equal(crowdedTop.find(({tier}) => tier === 'A').heroes.length, 1);
+  const lowWinRateLeader = rankHeroTiers(trends.map(trend => trend.hero.id === 1 ? {...trend, winRate: 0.4} : trend), []);
+  assert.deepEqual(lowWinRateLeader[0].heroes.map(({hero}) => hero.id), [1, 2]);
 });
 
 test('A small follow-up patch is combined with the patch before it', () => {

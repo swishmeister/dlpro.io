@@ -84,7 +84,9 @@ export default function HeroStats({hero, trends, matches}: {
         <dl className="hero-tier-facts">
           <div><dt>Trend rank</dt><dd>{trend ? `#${rank + 1} of ${trends.length}` : '—'}</dd></div>
           <div><dt>Trend score</dt><dd>{trend ? trend.score.toFixed(1) : '—'}</dd></div>
-          <div><dt>Presence</dt><dd>{percent.format(trend?.presence ?? 0)}</dd></div>
+          <div><dt>Pick rate</dt><dd>{percent.format(trend?.presence ?? 0)}</dd></div>
+          {trends[0]?.banRate != null && <div><dt>Ban rate</dt>
+            <dd>{trend?.banRate == null ? '—' : percent.format(trend.banRate)}</dd></div>}
           <div><dt>Latest {percent.format(heroTrendRules.recentMatchFraction)} of matches</dt>
             <dd>{trend?.recentPresence == null ? '—' : percent.format(trend.recentPresence)}</dd></div>
         </dl>

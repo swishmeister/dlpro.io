@@ -15,12 +15,11 @@ import {heroMinimapIcon} from '@/lib/hero-portraits';
 import {winRateColor} from '@/lib/win-rate-color';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
 import type {ProPickSample} from '@/lib/pro-picks';
-import {countRankedMatches, heroTrendRules, rankedInventoryAt, rankHeroes, type HeroTrend, type RankedHero, type RankedMatch, type RankedSnapshot} from '@/lib/ranked';
+import {countBanMatches, countRankedMatches, heroTrendRules, rankedInventoryAt, rankHeroes, type HeroTrend, type RankedHero, type RankedMatch, type RankedSnapshot} from '@/lib/ranked';
 
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
 const count = new Intl.NumberFormat('en-US');
-const {recentMatchFraction, recentPresenceWeight, overallPresenceWeight, winRateWeight} = heroTrendRules;
-const recentMatchPercent = percent.format(recentMatchFraction);
+const {winRateWeight, pickRateWeight, banRateWeight, winRatePriorGames} = heroTrendRules;
 const windowTime = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York', timeZoneName: 'short',
 });
@@ -31,7 +30,7 @@ const draftedHeroes = Object.entries(draftHeroes).map(([id, hero]) => ({id: Numb
 const trendSortOptions = [
   {id: 'score', label: 'Trending'},
   {id: 'winRate', label: 'Win %'},
-  {id: 'presence', label: 'Presence'},
+  {id: 'presence', label: 'Pick rate'},
 ] as const;
 type TrendMetric = typeof trendSortOptions[number]['id'];
 
@@ -110,7 +109,7 @@ function HeroTrends({trends, limit, patch, matchTotal, onShowMore}: {
     <ol className="ranked-trend-list" id="ranked-trend-list">
       {sorted.slice(0, limit).map((trend, index) => <li key={trend.hero.id}>
         <a className="ranked-trend-row" href={`/heroes/${trend.hero.id}?patch=${encodeURIComponent(patch)}`}
-          aria-label={`View ${trend.hero.name} ranked games, ${trend.games} appearances, ${percent.format(trend.presence)} presence, ${percent.format(trend.winRate)} win rate`}>
+          aria-label={`View ${trend.hero.name} ranked games, ${trend.games} appearances, ${percent.format(trend.presence)} pick rate, ${percent.format(trend.winRate)} win rate`}>
           <span className="ranked-trend-hero">
             <span className="ranked-trend-rank">{index + 1}</span>
             <img className="ranked-minimap-icon" src={heroMinimapIcon(trend.hero.id, trend.hero.image)}
@@ -128,9 +127,10 @@ function HeroTrends({trends, limit, patch, matchTotal, onShowMore}: {
     </button>}
     <details className="ranked-trend-method">
       <summary>How it’s ranked</summary>
-      <p>Trending uses {recentPresenceWeight}% presence in the latest {recentMatchPercent} of matches in each patch,
-        {' '}{overallPresenceWeight}% presence across all selected matches, and {winRateWeight}% win rate.
-        Presence is the share of tracked picks. For scoring, each presence component is scaled to the most-picked hero in its sample.</p>
+      <p>Trending is {winRateWeight}% win rate, {pickRateWeight}% pick rate (weighted toward the newest matches)
+        and {banRateWeight}% ban rate, each compared with the average hero. Win rate is scored as if each hero had
+        {' '}{winRatePriorGames} extra games at the average win rate, so a strong record over many games beats a hot streak.
+        Without enough ban data, pick rate takes ban rate’s share. Pick rate is the share of tracked matches a hero was in.</p>
     </details>
   </aside>;
 }
@@ -172,7 +172,7 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
   onPatchChange: (patch: string) => void;
   matchTypeFilter?: ReactNode;
 }) {
-  const {roster, matches, patches, start, end} = snapshot;
+  const {roster, matches, patches, start, end, bans} = snapshot;
   const {latest, patch} = selectedPatch(patches, patchSelection);
   const [player, setPlayer] = useState('');
   const [heroFilter, setHeroFilter] = useState('');
@@ -183,7 +183,8 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
   const matchCount = countRankedMatches(patchMatches);
   const heroes = [...new Map(matches.map(match => [match.hero.id, match.hero])).values()]
     .sort((a, b) => a.name.localeCompare(b.name));
-  const trends = rankHeroes(patchMatches);
+  const trends = rankHeroes(patchMatches, bans);
+  const banMatchCount = countBanMatches(patchMatches, bans);
   const visibleMatches = patchMatches.filter(match => hero
     ? match.hero.id === hero.id
     : (!player || match.accountId === Number(player)) && (!heroFilter || match.hero.id === Number(heroFilter)));
@@ -207,7 +208,7 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
     {patch === latest && <PatchNotice matchCount={matchCount}/>}
 
     {!hero && view === 'tiers' && <HeroTierList trends={trends} heroes={[...draftedHeroes, ...heroes]}
-      patch={patch} patchSelect={patchSelect} matchTotal={matchCount}/>}
+      patch={patch} patchSelect={patchSelect} matchTotal={matchCount} banMatchTotal={banMatchCount}/>}
     <div className={`ranked-columns ${hero ? 'hero-view' : ''}`} hidden={view === 'tiers'}>
       <section className="ranked-feed" aria-labelledby="ranked-feed-title">
         <header className="ranked-feed-header">

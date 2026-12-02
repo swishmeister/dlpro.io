@@ -2,7 +2,7 @@ import {isApacEvent} from '../lib/pro-collection.mjs';
 import fs from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {
-  makeRankedSnapshot, mergeRankedSnapshots, overlapSeconds, pageSize, rankedPatches, rankedQuery,
+  makeRankedSnapshot, mergeRankedBans, mergeRankedSnapshots, overlapSeconds, pageSize, rankedBans, rankedPatches, rankedQuery,
   rollingWindowSeconds, trackedRoster, windowSeconds,
 } from '../lib/ranked-collection.mjs';
 
@@ -116,7 +116,28 @@ if (previous) {
     ...latest.patches.filter(patch => patch.id === 'unknown'),
   ];
 }
-if (previous && ['roster', 'patches', 'matches'].every(key => JSON.stringify(previous[key]) === JSON.stringify(snapshot[key]))) {
+// The API reads a match's bans some hours after it ends, often after the overlap above has passed it,
+// so matches still missing bans are looked up again by id. The first run after bans were added
+// fills the whole window; later runs only recheck recent matches, since an old empty list stays empty.
+const banRecheckSeconds = 3 * 24 * 60 * 60;
+const banCutoff = previous?.bans === undefined ? 0 : end - banRecheckSeconds;
+const missingBans = [...new Set(snapshot.matches
+  .filter(match => Date.parse(match.playedAt) / 1000 >= banCutoff && !snapshot.bans?.[match.matchId])
+  .map(match => match.matchId))];
+const foundBans = {};
+for (let index = 0; index < missingBans.length; index += 100) {
+  const ids = missingBans.slice(index, index + 100).join(',');
+  const rows = await get(`/v1/matches/metadata?${new URLSearchParams({match_ids: ids, include_info: 'true'})}`);
+  if (!Array.isArray(rows)) throw new Error('Expected a list of matches from Deadlock API.');
+  for (const row of rows) {
+    const banned = rankedBans(row);
+    if (banned) foundBans[String(row.match_id)] = banned;
+  }
+}
+if (missingBans.length) console.log(`Found bans for ${Object.keys(foundBans).length} of ${missingBans.length} matches missing them.`);
+snapshot.bans = mergeRankedBans([snapshot.bans, foundBans], snapshot.matches);
+
+if (previous && ['roster', 'patches', 'matches', 'bans'].every(key => JSON.stringify(previous[key]) === JSON.stringify(snapshot[key]))) {
   console.log('Ranked data is unchanged.');
 } else {
   await fs.writeFile(`${file}.tmp`, JSON.stringify(snapshot) + '\n');
@@ -130,4 +151,5 @@ console.log(JSON.stringify({
   activeAccounts: new Set(appearances.map(match => match.accountId)).size,
   uniqueMatches: new Set(appearances.map(match => match.matchId)).size,
   playerAppearances: appearances.length,
+  matchesWithBans: Object.keys(snapshot.bans).length,
 }, null, 2));

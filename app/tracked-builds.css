@@ -332,17 +332,17 @@
 .ranked-tier-content { padding: 10px; }
 .ranked-tier-heroes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+/* Each card: the hero on top, then a band of equal stat columns pinned to the bottom so rows line up. */
 .ranked-tier-hero {
   display: grid;
-  gap: 8px;
+  grid-template-rows: auto 1fr;
   height: 100%;
-  padding: 7px;
   border: 1px solid var(--ranked-line);
   border-radius: 6px;
   background: #222326;
@@ -350,10 +350,38 @@
   font-variant-numeric: tabular-nums;
 }
 .ranked-tier-hero:hover { background: #292a2d; border-color: var(--tier-color); }
-.ranked-tier-hero-name { display: flex; align-items: center; gap: 7px; font-size: .875rem; line-height: 1.15; }
+.ranked-tier-hero-name { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 9px; font-size: .875rem; line-height: 1.15; }
+.ranked-tier-hero-name > span { min-width: 0; }
+.ranked-tier-hero-name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ranked-tier-hero-name small { display: block; margin-top: 3px; color: var(--ranked-muted); font-size: .75rem; }
-.ranked-tier-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; color: var(--ranked-muted); font-size: .75rem; }
-.ranked-tier-stats strong { display: block; color: var(--white); font-size: .875rem; }
+.ranked-tier-stats {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  align-self: end;
+  margin: 0;
+  border-top: 1px solid var(--ranked-line);
+}
+.ranked-tier-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 2px 8px;
+  text-align: center;
+}
+.ranked-tier-stats > div + div { border-left: 1px solid var(--ranked-line); }
+.ranked-tier-stats dt { color: var(--ranked-muted); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; }
+.ranked-tier-stats dd { margin: 0; color: var(--white); font-size: .875rem; font-weight: 700; }
+.ranked-tier-unpicked {
+  align-self: end;
+  margin: 0;
+  padding: 8px 9px;
+  border-top: 1px solid var(--ranked-line);
+  color: var(--ranked-muted);
+  font-size: .75rem;
+  text-align: center;
+}
 
 .ranked-back { margin-bottom: 12px; }
 .ranked-heading.hero-heading .ranked-portrait { width: 65px; height: 78px; }
@@ -430,7 +458,7 @@
 
 @media (max-width: 500px) {
   .ranked-tier-header .ranked-patch, .ranked-tier-header .ranked-patch select { width: 100%; max-width: none; }
-  .ranked-tier-heroes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr)); }
+  .ranked-tier-heroes { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
   .ranked-heading { align-items: flex-start; flex-direction: column; }
   .ranked-heading p { font-size: .8125rem; }
   .ranked-heading.hero-heading .ranked-portrait { width: 46px; height: 59px; }

@@ -1,8 +1,8 @@
-import ranked from './data/ranked.json';
+import {rankedSnapshot} from './ranked-snapshot';
 import {competitiveHistory} from './competitive-history';
-import type {HeroPick, RankedSnapshot} from './ranked';
+import type {HeroPick} from './ranked';
 
-const {patches} = ranked as RankedSnapshot;
+const {patches} = rankedSnapshot;
 /* Published patches, oldest first; a match belongs to the latest patch published before it. */
 const timeline = patches.filter(patch => patch.id !== 'unknown').sort((a, b) => a.id.localeCompare(b.id));
 

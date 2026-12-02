@@ -1,14 +1,14 @@
-import ranked from './data/ranked.json';
+import {rankedSnapshot} from './ranked-snapshot';
 import {currentPlayerTeam} from './team-rosters';
 import {teamRegion} from './team-region';
 import {primaryAccount, primaryPlayerName} from './player-accounts';
 import {playerNationality, type PlayerNationality} from './player-nationality';
 import {playerTrophies, type Trophy} from './trophies';
 import {playerRank, type PlayerRank} from './player-rank';
-import type {RankedMatch, RankedSnapshot} from './ranked';
+import type {RankedMatch} from './ranked';
 import {competitiveHistory, type CompetitiveHistoryMatch, type HistorySummary} from './competitive-history';
 
-const snapshot = ranked as RankedSnapshot;
+const snapshot = rankedSnapshot;
 const patches = new Map(snapshot.patches.map(patch => [patch.id, patch.name]));
 /* Published patches, oldest first; a match belongs to the latest patch published before it. */
 const patchTimeline = snapshot.patches.filter(patch => patch.id !== 'unknown').sort((a, b) => a.id.localeCompare(b.id));
