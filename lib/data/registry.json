@@ -14264,7 +14264,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/EU",
-      "revision": 32902,
+      "revision": 32907,
       "matchId": "14644504",
       "patch": "2026-11-26"
     },
@@ -14340,7 +14340,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/EU",
-      "revision": 32902,
+      "revision": 32907,
       "matchId": "147674328",
       "patch": "2026-11-26"
     },
@@ -14386,6 +14386,392 @@
           "firstRoundBans": [
             69,
             50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "147697564",
+    "name": "Night Shift #67",
+    "edition": 67,
+    "date": "2026-12-02",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Leviathan",
+      "Kastalia"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/EU",
+    "series": {
+      "id": "Deadlock Night Shift/67/EU:R2M1:2026-12-02:Leviathan:Kastalia",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/67/EU",
+      "revision": 32907,
+      "matchId": "147697564",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            65,
+            10,
+            52,
+            87,
+            18,
+            13
+          ],
+          "bans": [
+            63,
+            86,
+            79
+          ],
+          "firstRoundBans": [
+            63,
+            86
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            4,
+            25,
+            6,
+            80,
+            31,
+            14
+          ],
+          "bans": [
+            69,
+            50,
+            19
+          ],
+          "firstRoundBans": [
+            69,
+            50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "147726071",
+    "name": "Night Shift #67",
+    "edition": 67,
+    "date": "2026-12-02",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 3,
+    "teams": [
+      "Leviathan",
+      "Kastalia"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/EU",
+    "series": {
+      "id": "Deadlock Night Shift/67/EU:R2M1:2026-12-02:Leviathan:Kastalia",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/67/EU",
+      "revision": 32907,
+      "matchId": "147726071",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            65,
+            50,
+            10,
+            52,
+            67,
+            72
+          ],
+          "bans": [
+            63,
+            25,
+            78
+          ],
+          "firstRoundBans": [
+            63,
+            25
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            8,
+            69,
+            6,
+            80,
+            20,
+            79
+          ],
+          "bans": [
+            86,
+            4,
+            19
+          ],
+          "firstRoundBans": [
+            86,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "147754097",
+    "name": "Night Shift #67",
+    "edition": 67,
+    "date": "2026-12-02",
+    "region": "NA",
+    "stage": "Challenger",
+    "game": 1,
+    "teams": [
+      "YFP",
+      "NTMR"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/NA",
+    "series": {
+      "id": "Deadlock Night Shift/67/NA:R1M1:2026-12-02:YFP:NTMR",
+      "bestOf": 1,
+      "teams": [
+        "YFP",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/67/NA",
+      "revision": 32913,
+      "matchId": "147754097",
+      "patch": "2026-11-26",
+      "vod": "",
+      "discrepancies": [
+        "draft"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            4,
+            25,
+            80,
+            15,
+            16,
+            67
+          ],
+          "bans": [
+            86,
+            65,
+            6
+          ],
+          "firstRoundBans": [
+            86,
+            65
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            64,
+            72,
+            85,
+            58,
+            52,
+            14
+          ],
+          "bans": [
+            87,
+            19,
+            63
+          ],
+          "firstRoundBans": [
+            87,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "147787526",
+    "name": "Night Shift #67",
+    "edition": 67,
+    "date": "2026-12-02",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "YFP"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/NA",
+    "series": {
+      "id": "Deadlock Night Shift/67/NA:R2M1:2026-12-02:C9:YFP",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/67/NA",
+      "revision": 32913,
+      "matchId": "147787526",
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            77,
+            6,
+            67,
+            2,
+            50,
+            14
+          ],
+          "bans": [
+            15,
+            52,
+            80
+          ],
+          "firstRoundBans": [
+            15,
+            52
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            65,
+            25,
+            87,
+            10,
+            63,
+            18
+          ],
+          "bans": [
+            86,
+            19,
+            11
+          ],
+          "firstRoundBans": [
+            86,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "147812257",
+    "name": "Night Shift #67",
+    "edition": 67,
+    "date": "2026-12-02",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "YFP"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/NA",
+    "series": {
+      "id": "Deadlock Night Shift/67/NA:R2M1:2026-12-02:C9:YFP",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/67/NA",
+      "revision": 32913,
+      "matchId": "147812257",
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            77,
+            67,
+            14,
+            2,
+            50,
+            27
+          ],
+          "bans": [
+            15,
+            52,
+            65
+          ],
+          "firstRoundBans": [
+            15,
+            52
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            25,
+            6,
+            10,
+            63,
+            16,
+            79
+          ],
+          "bans": [
+            86,
+            19,
+            11
+          ],
+          "firstRoundBans": [
+            86,
+            19
           ]
         }
       ]

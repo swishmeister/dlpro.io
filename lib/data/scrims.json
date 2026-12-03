@@ -850,6 +850,10 @@
           "name": "LaroKashi"
         },
         {
+          "accountId": 185468425,
+          "name": "lekmaluco"
+        },
+        {
           "accountId": 238401462,
           "name": "Machine"
         },
@@ -1470,7 +1474,7 @@
         },
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 25,
@@ -1550,7 +1554,7 @@
         },
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 64,
@@ -1630,7 +1634,7 @@
         },
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 4,
