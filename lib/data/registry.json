@@ -7008,7 +7008,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/3",
-      "revision": 32407,
+      "revision": 32837,
       "matchId": "123734214",
       "patch": "2026-10-20",
       "vod": ""
@@ -7076,7 +7076,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/3",
-      "revision": 32407,
+      "revision": 32837,
       "matchId": "123735336",
       "patch": "2026-10-20",
       "vod": ""
@@ -7144,7 +7144,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/3",
-      "revision": 32407,
+      "revision": 32837,
       "matchId": "123772108",
       "patch": "2026-10-20",
       "vod": ""
@@ -13938,6 +13938,454 @@
             4,
             63,
             19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "112714806",
+    "name": "Night Shift #59",
+    "edition": 59,
+    "date": "2026-10-07",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "New Legacy"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/59/NA",
+    "series": {
+      "id": "Deadlock Night Shift/59/NA:R3M1:2026-10-08:Melee Creeps:New Legacy",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/59/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/59/NA",
+      "revision": 30656,
+      "matchId": "112714806",
+      "patch": "2026-09-29",
+      "vod": "https://youtu.be/kSoLtekXbKk?t=3780",
+      "discrepancies": [
+        "length"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            27,
+            84,
+            67,
+            14,
+            1,
+            19
+          ],
+          "bans": [
+            88,
+            15
+          ],
+          "firstRoundBans": [
+            88,
+            15
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "sapphire",
+          "picks": [
+            65,
+            81,
+            52,
+            77,
+            80,
+            10
+          ],
+          "bans": [
+            79,
+            18
+          ],
+          "firstRoundBans": [
+            79,
+            18
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "119166577",
+    "name": "Deadlocker Roster Royale",
+    "date": "2026-10-17",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "NTMR",
+      "New Legacy"
+    ],
+    "winnerName": "New Legacy",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlocker/Roster_Royale",
+    "series": {
+      "id": "Deadlocker/Roster Royale:R2M3:2026-10-17:Requiem:New Legacy",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlocker/Roster_Royale"
+    },
+    "liquipedia": {
+      "title": "Deadlocker/Roster Royale",
+      "revision": 31419,
+      "matchId": "119166577",
+      "vod": "",
+      "discrepancies": [
+        "draft"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            3,
+            85,
+            52,
+            77,
+            65,
+            18
+          ],
+          "bans": [
+            27,
+            50
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "sapphire",
+          "picks": [
+            14,
+            67,
+            81,
+            19,
+            15,
+            17
+          ],
+          "bans": [
+            88,
+            84
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "141318935",
+    "name": "JAMRAVE #01",
+    "date": "2026-11-21",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Lost Whisper",
+      "Leviathan"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/JAMRAVE/1",
+    "series": {
+      "id": "JAMRAVE/1:R1M1:2026-11-21:Abrahams:Leviathan",
+      "bestOf": 3,
+      "teams": [
+        "Lost Whisper",
+        "Leviathan"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/JAMRAVE/1"
+    },
+    "liquipedia": {
+      "title": "JAMRAVE/1",
+      "revision": 32708,
+      "matchId": "141318935",
+      "patch": "2026-11-05",
+      "discrepancies": [
+        "draft"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lost Whisper",
+          "side": "amber",
+          "picks": [
+            72,
+            79,
+            20,
+            52,
+            7,
+            17
+          ],
+          "bans": [
+            88,
+            14,
+            86
+          ]
+        },
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            6,
+            50,
+            67,
+            19,
+            13,
+            63
+          ],
+          "bans": [
+            4,
+            10,
+            87
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "143684336",
+    "name": "Night Shift #66",
+    "edition": 66,
+    "date": "2026-11-25",
+    "region": "EU",
+    "stage": "Challenger",
+    "game": 1,
+    "teams": [
+      "Buff Enjoyers",
+      "Kastalia"
+    ],
+    "winnerName": "Buff Enjoyers",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/EU",
+    "series": {
+      "id": "Deadlock Night Shift/66/EU:R2M1:2026-11-25:Buff Enjoyers:Kastalia",
+      "bestOf": 1,
+      "teams": [
+        "Buff Enjoyers",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/66/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/66/EU",
+      "revision": 32742,
+      "matchId": "143684336",
+      "patch": "2026-11-05",
+      "vod": "https://youtu.be/VD2mMoDHydA?t=2032",
+      "discrepancies": [
+        "draft"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            12,
+            27,
+            10,
+            88,
+            65,
+            63
+          ],
+          "bans": [
+            4,
+            7,
+            17
+          ],
+          "firstRoundBans": [
+            4,
+            7
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            72,
+            64,
+            11,
+            86,
+            20,
+            14
+          ],
+          "bans": [
+            19,
+            6,
+            80
+          ],
+          "firstRoundBans": [
+            19,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "147644504",
+    "name": "Night Shift #67",
+    "edition": 67,
+    "date": "2026-12-02",
+    "region": "EU",
+    "stage": "Challenger",
+    "game": 1,
+    "teams": [
+      "Buff Enjoyers",
+      "Kastalia"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/EU",
+    "series": {
+      "id": "Deadlock Night Shift/67/EU:R1M1:2026-12-02:Buff Enjoyers:Kastalia",
+      "bestOf": 1,
+      "teams": [
+        "Buff Enjoyers",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/67/EU",
+      "revision": 32898,
+      "matchId": "14644504",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            65,
+            67,
+            10,
+            31,
+            8,
+            18
+          ],
+          "bans": [
+            4,
+            86,
+            78
+          ],
+          "firstRoundBans": [
+            4,
+            86
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            63,
+            25,
+            6,
+            19,
+            17,
+            79
+          ],
+          "bans": [
+            69,
+            50,
+            72
+          ],
+          "firstRoundBans": [
+            69,
+            50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "147674328",
+    "name": "Night Shift #67",
+    "edition": 67,
+    "date": "2026-12-02",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Leviathan",
+      "Kastalia"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/EU",
+    "series": {
+      "id": "Deadlock Night Shift/67/EU:R2M1:2026-12-02:Leviathan:Kastalia",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/67/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/67/EU",
+      "revision": 32898,
+      "matchId": "147674328",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            65,
+            25,
+            10,
+            80,
+            67,
+            31
+          ],
+          "bans": [
+            63,
+            86,
+            19
+          ],
+          "firstRoundBans": [
+            63,
+            86
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            4,
+            6,
+            20,
+            78,
+            17,
+            79
+          ],
+          "bans": [
+            69,
+            50,
+            52
+          ],
+          "firstRoundBans": [
+            69,
+            50
           ]
         }
       ]
