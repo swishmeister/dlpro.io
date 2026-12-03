@@ -4,11 +4,13 @@
   "main": "./worker/index.ts",
   "compatibility_date": "2026-05-15",
   "compatibility_flags": ["nodejs_compat"],
-  // Hourly ranked data refresh: the Worker's scheduled handler starts the GitHub workflow.
+  // Hourly data refreshes: the Worker's scheduled handler starts the GitHub workflows, ranked on the hour
+  // and pro matches and scrims at half past (keep "30 * * * *" in step with competitiveCron in worker/index.ts).
   // The GitHub token is the GITHUB_DISPATCH_TOKEN secret (wrangler secret put GITHUB_DISPATCH_TOKEN).
-  "triggers": {"crons": ["0 * * * *"]},
+  "triggers": {"crons": ["0 * * * *", "30 * * * *"]},
   "vars": {
     "GITHUB_REPO": "swishmeister/dlpro.io",
-    "GITHUB_WORKFLOW": "refresh-matches.yml"
+    "GITHUB_WORKFLOW": "refresh-matches.yml",
+    "GITHUB_COMPETITIVE_WORKFLOW": "refresh-competitive.yml"
   }
 }

@@ -1,5 +1,5 @@
 import type {CSSProperties} from 'react';
-import {ChevronRight, Clock, Crown, ExternalLink, X} from 'lucide-react';
+import {ChevronRight, CircleAlert, Clock, Crown, ExternalLink, X} from 'lucide-react';
 import {heroMinimapIcon, heroPortrait} from '@/lib/hero-portraits';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
 import {EventTierBadge, RegionBadge} from './ArchiveBadges';
@@ -8,9 +8,39 @@ import {MvpPortraitFire} from './MvpFire';
 import {TeamLogo, TeamName} from './TeamIdentity';
 import PlayerNameLink from './PlayerNameLink';
 import {
-  draftHeroCatalog, finalSouls, getSeriesDetails, patrons, teamIndex,
-  type MatchSummary, type SeriesPlayer,
+  draftHeroCatalog, finalSouls, gameCountLabel, getSeriesDetails, missingGameText, patrons, teamIndex,
+  type MatchSummary, type MissingGame, type SeriesPlayer,
 } from './SeriesCard';
+
+/* Liquipedia's hand-entered details that disagreed with the replay; the card shows the replay. */
+const discrepancyText: Record<string, string> = {
+  draft: 'picks', sides: 'sides', length: 'game length',
+};
+function discrepancyNote(game: MatchSummary) {
+  const fields = (game.event.liquipedia?.discrepancies ?? []).map(kind => discrepancyText[kind]).filter(Boolean);
+  if (!fields.length) return null;
+  const list = fields.length > 1 ? `${fields.slice(0, -1).join(', ')} and ${fields.at(-1)}` : fields[0];
+  return `Liquipedia’s ${list} differ from the replay. This card shows the replay.`;
+}
+
+/* A game the bracket records with no replay here: who won it, and why it can't be opened. */
+function MissingGameCard({game, teams}: {game: MissingGame; teams: string[]}) {
+  const winner = teams[game.winner];
+  const advantage = game.reason === 'advantage';
+  return <article className="series-game series-game-missing" aria-label={`Game ${game.game}, ${winner} ${advantage ? 'awarded' : 'wins'}, not archived`}>
+    <span className="series-game-head">
+      <strong>Game {game.game}</strong>
+      <span className="series-game-time">{advantage ? 'Advantage' : 'Not archived'}</span>
+    </span>
+    <span className="series-game-missing-body">
+      <span className="series-side-team">
+        <TeamLogo team={winner}/>
+        <span className="series-side-name"><strong>{winner}</strong><ResultPlate won/></span>
+      </span>
+      <span className="series-game-missing-reason"><CircleAlert size={14} aria-hidden="true"/>{missingGameText[game.reason]}</span>
+    </span>
+  </article>;
+}
 
 const number = new Intl.NumberFormat('en-US');
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
@@ -38,15 +68,23 @@ function ResultPlate({won}: {won: boolean}) {
   return <span className="series-plate" data-won={won}>{won ? 'Victory' : 'Defeat'}</span>;
 }
 
-function Games({games, teams, onOpenGame}: {
+function Games({games, missing, teams, onOpenGame}: {
   games: MatchSummary[];
+  missing: MissingGame[];
   teams: string[];
   onOpenGame: (match: MatchSummary) => void;
 }) {
+  // Archived and missing games together, in game order.
+  const entries = [
+    ...games.map(game => ({number: game.event.game ?? 1, game, missing: undefined})),
+    ...missing.map(entry => ({number: entry.game, game: undefined, missing: entry})),
+  ].sort((a, b) => a.number - b.number);
   return <section className="series-section" aria-labelledby="series-games-title">
     <h3 id="series-games-title" className="sr-only">Games</h3>
     <div className="series-game-cards">
-      {games.map(game => {
+      {entries.map(({game, missing: absent}) => {
+        if (!game) return <MissingGameCard key={`missing-${absent!.game}`} game={absent!} teams={teams}/>;
+        const note = discrepancyNote(game);
         const lineups = teams.map((name, i) => {
           const teamSlot = teamIndex(game, name, i);
           const players = game.players.filter(player => player.team === teamSlot);
@@ -124,6 +162,7 @@ function Games({games, teams, onOpenGame}: {
               </span>
             </span>)}
           </span>
+          {note && <span className="series-game-note"><CircleAlert size={13} aria-hidden="true"/>{note}</span>}
         </button>;
       })}
     </div>
@@ -234,7 +273,7 @@ function SeriesOverview({matches, onOpenGame}: {
   matches: MatchSummary[];
   onOpenGame: (match: MatchSummary) => void;
 }) {
-  const {games, teams, wins, region, stage, series, missingGames} = getSeriesDetails(matches);
+  const {games, teams, wins, region, stage, series, missingGames, missing, advantages} = getSeriesDetails(matches);
   const event = games[0].event;
   const totalDuration = games.reduce((seconds, game) => seconds + game.duration, 0);
   const leader = wins[0] === wins[1] ? null : wins[0] > wins[1] ? 0 : 1;
@@ -265,16 +304,14 @@ function SeriesOverview({matches, onOpenGame}: {
       <p className="series-banner-facts">
         <span className="sr-only">Series score {wins[0]} to {wins[1]}. </span>
         {series && <span>Best of {series.bestOf}</span>}
-        <span>{missingGames
-          ? `${games.length} of ${games.length + missingGames} games archived`
-          : `${games.length} ${games.length === 1 ? 'game' : 'games'}`}</span>
+        <span>{gameCountLabel(games.length, missingGames, advantages)}</span>
         {!missingGames && <span>{durationLabel(totalDuration)} played</span>}
         {event.liquipedia?.patch && <span>Patch {event.liquipedia.patch}</span>}
       </p>
     </header>
     <div className="series-columns">
       <div className="series-main">
-        <Games games={games} teams={teams} onOpenGame={onOpenGame}/>
+        <Games games={games} missing={missing} teams={teams} onOpenGame={onOpenGame}/>
         <GameMvps games={games} teams={teams} onOpenGame={onOpenGame}/>
       </div>
       <aside className="series-side-column" aria-label="Series players">

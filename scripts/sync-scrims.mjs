@@ -5,7 +5,7 @@ import {createTeamIdentity} from '../lib/team-identity.mjs';
 import {isApacEvent} from '../lib/pro-collection.mjs';
 import {reconcileScrims} from '../lib/competitive-classification.mjs';
 import {
-  collectScrims, registeredScrimTeams, scrimLookbackSeconds, scrimPageSize, scrimQuery,
+  collectScrims, mergeDirectoryRosters, registeredScrimTeams, rosterWindowSeconds, scrimLookbackSeconds, scrimPageSize, scrimQuery,
 } from '../lib/scrim-collection.mjs';
 
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
@@ -14,7 +14,7 @@ const detailDirectory = 'public/data/scrims';
 const playersPath = 'lib/data/scrim-players.json';
 const reviewPath = 'lib/data/scrim-review.json';
 const reconcileOnly = process.argv.includes('--reconcile-only');
-const [archive, catalog, directory, official, playerNames, previous, brackets, previousReview, registry] = await Promise.all([
+const [archive, catalog, directory, official, playerNames, previous, brackets, previousReview, registry, spellings] = await Promise.all([
   read('lib/data/events.json'), read('lib/data/catalog.json'),
   read('lib/data/team-directory.json'), read('lib/data/team-official-series.json'), read(playersPath),
   read(output).catch(error => {
@@ -22,6 +22,7 @@ const [archive, catalog, directory, official, playerNames, previous, brackets, p
     return {teams: [], matches: []};
   }),
   read('lib/data/official-brackets.json'), read(reviewPath), read('lib/data/registry.json'),
+  read('lib/data/team-names.json').catch(() => ({})),
 ]);
 
 async function getJson(path, {allowEmpty = false} = {}) {
@@ -44,18 +45,17 @@ async function getJson(path, {allowEmpty = false} = {}) {
   }
 }
 
-const {name: currentTeamName} = createTeamIdentity(directory);
+const {name: currentTeamName} = createTeamIdentity(directory, spellings);
 const apacTeams = new Set(registry.filter(isApacEvent).flatMap(game => game.teams.map(currentTeamName)));
 for (const name of registry.filter(game => !isApacEvent(game)).flatMap(game => game.teams.map(currentTeamName))) apacTeams.delete(name);
-const activeTournamentGames = archive.filter(({event}) => !isApacEvent(event) && /^Night Shift #\d+$/.test(event.name));
-const rosters = new Map(registeredScrimTeams(activeTournamentGames, currentTeamName).map(team => [team.name, team]));
-for (const team of directory) {
-  if (team.roster) rosters.set(team.name, {name: team.name, players: team.roster.filter(player => player.accountId)});
-}
-const teams = [...rosters.values()].sort((first, second) => first.name.localeCompare(second.name));
+const end = Math.floor(Date.now() / 1000);
+// Every team with a recent official game in any non-APAC tournament, not only Night Shift, so EU teams
+// that play 1win, EGB and similar cups are tracked too. Hand-listed players join their directory team.
+const recentOfficialGames = archive.filter(({event, startTime}) => !isApacEvent(event) && startTime >= end - rosterWindowSeconds);
+const teams = mergeDirectoryRosters(registeredScrimTeams(recentOfficialGames, currentTeamName), directory)
+  .filter(team => !apacTeams.has(team.name));
 const accounts = [...new Set(teams.flatMap(team => team.players.map(player => player.accountId)))];
 const rows = [];
-const end = Math.floor(Date.now() / 1000);
 const start = end - scrimLookbackSeconds;
 for (let index = 0; !reconcileOnly && index < accounts.length; index += 40) {
   const group = accounts.slice(index, index + 40);

@@ -7,7 +7,7 @@ import {isApacEvent} from './pro-collection.mjs';
 import {bracketResult} from './competitive-classification.mjs';
 import competitiveGames from './data/competitive-games.json';
 import verifiedSeries from './data/team-official-series.json';
-import type {DraftTeam, MatchSummary} from '@/components/nightshift/SeriesCard';
+import type {DraftTeam, MatchSummary, MissingGameReason} from '@/components/nightshift/SeriesCard';
 
 export type OfficialMatch = MatchSummary & {
   startTime: number;
@@ -42,9 +42,19 @@ const supplemental = verifiedSeries.flatMap(series => {
 });
 
 const bracketsBySeries = new Map(brackets.map(bracket => [bracket.id, bracket]));
+const archivedIds = new Set([...events.map(game => game.id), ...supplemental.map(game => game.id)]);
+type BracketGame = {game: number; winner: number; listedId?: string; matchId?: string; advantage?: boolean; issue?: string};
+/** Why a game the bracket records has no replay here. */
+function missingReason(game: BracketGame): MissingGameReason {
+  if (game.advantage) return 'advantage';
+  if (!game.listedId) return 'no-id';
+  return game.issue === 'rejected' ? 'rejected' : 'unavailable';
+}
 const bracketScores = new Map(brackets.flatMap(bracket => {
   const {wins, finished} = bracketResult(bracket);
-  return finished ? [[bracket.id, {teams: bracket.teams.map(currentTeamName), wins, games: bracket.games.length}] as const] : [];
+  const missing = (bracket.games as BracketGame[]).filter(game => !game.matchId || !archivedIds.has(game.matchId))
+    .map(game => ({game: game.game, winner: game.winner - 1, reason: missingReason(game)}));
+  return finished ? [[bracket.id, {teams: bracket.teams.map(currentTeamName), wins, games: bracket.games.length, missing}] as const] : [];
 }));
 const knownStages = new Map(verifiedSeries.flatMap(series => series.matches.map(id =>
   [id, series.stage.replace(/^(NA|EU) /, '')] as const)));
@@ -56,7 +66,11 @@ const archive: OfficialMatch[] = [
     const teams = identity?.teams.map(currentTeamName);
     const positions = teams && recorded && teams.map(name => recorded.teams.indexOf(name));
     const series = identity && recorded && positions?.length === 2 && positions.every(index => index !== -1)
-      ? {...identity, recordedResult: {wins: positions.map(index => recorded.wins[index]), games: recorded.games}}
+      ? {...identity, recordedResult: {
+        wins: positions.map(index => recorded.wins[index]), games: recorded.games,
+        // Bracket winners are numbered in the bracket's team order; the card lists teams in the series' order.
+        missing: recorded.missing.map(game => ({...game, winner: positions.indexOf(game.winner)})),
+      }}
       : identity;
     const draft = game.event.draft && {teams: game.event.draft.teams.map((team): DraftTeam => ({
       ...team, side: team.side === 'amber' || team.side === 'sapphire' ? team.side : undefined,

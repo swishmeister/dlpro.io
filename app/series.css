@@ -135,6 +135,23 @@
 .series-game-open { margin-inline-start: auto; }
 .series-game:is(:hover, :focus-visible) .series-game-open { color: var(--white); }
 .series-game-sides { display: grid; grid-template-columns: 1fr 1fr; }
+/* A game the bracket records with no replay: dashed and flat, since there is nothing to open. */
+.series-game-missing { border-style: dashed; background: transparent; box-shadow: none; }
+.series-game-missing:is(:hover, :focus-visible) { background: transparent; border-color: #36383c; }
+.series-game-missing-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 12px 14px 12px 16px;
+}
+.series-game-missing-body .series-logo { width: 36px; height: 36px; }
+.series-game-missing-reason,
+.series-game-note { display: inline-flex; align-items: flex-start; gap: 6px; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.series-game-missing-reason { flex: 1 1 260px; }
+.series-game-missing-reason svg,
+.series-game-note svg { flex: none; margin-top: 2px; }
+.series-game-note { display: flex; padding: 7px 14px; border-top: 1px solid #2c2d30; }
 .series-side {
   --side-wash: transparent;
   --side-fade: transparent;

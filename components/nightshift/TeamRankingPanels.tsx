@@ -55,6 +55,6 @@ export function ScrimRankings({standings}: {standings: ScrimStanding[]}) {
       <p className="team-ranking-note">{rated ? `${rated} rated ${rated === 1 ? 'scrim' : 'scrims'} on this patch` : 'No rated scrims on this patch yet.'}</p>
       {teams.length > 0 && <Table teams={teams} scrims/>}
     </section>)}
-    <p className="team-ranking-note">Scrim Elo starts from official Elo at patch release. A scrim counts when both teams field at least four core players.</p>
+    <p className="team-ranking-note">Scrim Elo starts from official Elo at patch release. A scrim counts when both teams field at least three core players.</p>
   </aside>;
 }

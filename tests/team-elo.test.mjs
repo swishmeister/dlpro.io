@@ -44,7 +44,7 @@ test('Scrim Elo starts at the official patch baseline and counts qualifying resu
   const first = match('1', day, 1);
   const last = match('2', day * 9, 0, 6, 6, 'NTMR');
   const {rated, teams} = rateScrimPatch([
-    last, first, first, match('3', day * 9, 0, 3, 6), match('4', day * 9, 0, 6, 6, null),
+    last, first, first, match('3', day * 9, 0, 2, 6), match('4', day * 9, 0, 6, 6, null),
     match('5', day * 10 - 5, 0),
   ], baseline, day * 10);
   assert.equal(rated, 2);

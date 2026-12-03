@@ -1,12 +1,18 @@
 name: Refresh DLPRO pro matches and scrims
 
 on:
+  # The Cloudflare Worker (worker/index.ts) dispatches this every hour at :30, because GitHub skips many
+  # scheduled runs. This schedule stays as a fallback.
   schedule:
     - cron: '47 2,14 * * *'
   workflow_dispatch:
     inputs:
       backfill:
         description: 'Scan every archived tournament since City Never Sleeps'
+        type: boolean
+        default: false
+      unattended:
+        description: 'Deploy only if the data changed (set by the hourly Worker dispatch)'
         type: boolean
         default: false
 
@@ -29,6 +35,17 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # Collect new private lobbies first, so the pro import can recover a bracket game whose Liquipedia
+      # match ID is missing or mistyped in this same run. The scrim step below then reclassifies them.
+      - name: Collect new private lobbies
+        id: lobbies
+        continue-on-error: true
+        run: node scripts/sync-scrims.mjs
+      - name: Restore incomplete lobby collection
+        if: steps.lobbies.outcome == 'failure'
+        run: |
+          git restore -- lib/data/scrims.json lib/data/scrim-review.json lib/data/scrim-players.json lib/data/competitive-games.json public/data/scrims
+          git clean -fd -- lib/data/scrims.json lib/data/scrim-review.json lib/data/scrim-players.json lib/data/competitive-games.json public/data/scrims
       - name: Refresh pro matches
         id: pro
         continue-on-error: true
@@ -49,8 +66,10 @@ jobs:
       - name: Restore incomplete pro import
         if: steps.pro.outcome == 'failure'
         run: |
-          git restore -- lib/data public/data/matches
-          git clean -fd -- lib/data public/data/matches
+          git restore -- lib/data/registry.json lib/data/raw lib/data/profiles.json lib/data/official-brackets.json \
+            lib/data/tournament-prizes.json lib/data/team-names.json lib/data/events.json lib/data/archive-builds.json \
+            lib/data/draft-heroes.json public/data/matches
+          git clean -fd -- lib/data/raw public/data/matches
       - name: Refresh scrims
         id: scrims
         continue-on-error: true

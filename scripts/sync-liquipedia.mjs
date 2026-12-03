@@ -2,16 +2,19 @@ import {readFile, rename, writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {isApacEvent, proArchiveStart, proArchiveStartSeconds, proGameDate, tournamentIndex, wikiTournament} from '../lib/pro-collection.mjs';
 
-import {exactBracketMap} from '../lib/competitive-classification.mjs';
-import {createTeamIdentity} from '../lib/team-identity.mjs';
+import {exactBracketMap, inTournamentWindow} from '../lib/competitive-classification.mjs';
+import {createTeamIdentity, teamSpellings} from '../lib/team-identity.mjs';
+import {mergeDirectoryRosters, registeredScrimTeams, rosterSides} from '../lib/scrim-collection.mjs';
 
 const registryPath = 'lib/data/registry.json';
 const bracketsPath = 'lib/data/official-brackets.json';
 const prizesPath = 'lib/data/tournament-prizes.json';
+const spellingsPath = 'lib/data/team-names.json';
 const readJSON = async path => JSON.parse(await readFile(path, 'utf8'));
-const [registry, catalog, directory, savedBrackets, scrims, review, savedPrizes] = await Promise.all([
+const [registry, catalog, directory, savedBrackets, scrims, review, savedPrizes, archivedGames, savedSpellings] = await Promise.all([
   readJSON(registryPath), readJSON('lib/data/catalog.json'), readJSON('lib/data/team-directory.json'),
   readJSON(bracketsPath), readJSON('lib/data/scrims.json'), readJSON('lib/data/scrim-review.json'), readJSON(prizesPath),
+  readJSON('lib/data/events.json'), readJSON(spellingsPath).catch(() => ({})),
 ]);
 const args = process.argv.slice(2);
 const mode = args[0]?.startsWith('--') ? args.shift() : undefined;
@@ -21,7 +24,11 @@ if (args.length > 1 || (mode && !['--discover', '--backfill', '--brackets-only']
 }
 
 const wiki = 'https://liquipedia.net/deadlock';
-const {name: teamName} = createTeamIdentity(directory);
+const {name: teamName} = createTeamIdentity(directory, savedSpellings);
+// Each account's most recent official team (hand-listed directory players first). When Liquipedia's draft or
+// sides disagree with a replay, these rosters decide whether the replay is still the listed teams' game.
+const accountTeams = new Map(mergeDirectoryRosters(registeredScrimTeams(archivedGames, teamName), directory)
+  .flatMap(team => team.players.map(player => [player.accountId, team.name])));
 const apacTitles = new Set(registry.filter(isApacEvent).flatMap(game => game.liquipedia?.title ? [game.liquipedia.title] : []));
 const apacFamilies = new Set([...apacTitles].flatMap(title => /^([^/]+)\/\d+$/.test(title) ? [title.split('/')[0]] : []));
 const isExcludedTitle = title => isApacEvent({title}) || apacTitles.has(title) || apacFamilies.has(title.split('/')[0]);
@@ -125,8 +132,12 @@ function listedSide(game, team) {
   return correctedSides[game.listedId]?.[team - 1] ?? game.map.get(`team${team}side`)?.toLowerCase();
 }
 
+// A map awarded by bracket advantage (or forfeit) was never played, so it has no replay to find.
+const awardedWithoutPlay = map => [...map].some(([key, value]) => key !== 'vod' && /\b(?:advantage|walkover|forfeit|default win)\b/i.test(value));
+
 function mapIdentity(game) {
   return {
+    ...(awardedWithoutPlay(game.map) ? {advantage: true} : {}),
     game: game.game, winner: game.winner, listedId: game.listedId, matchId: bracketMatchId(game),
     duration: bracketDuration(game), picks: [1, 2].map(team => draftPart(game.map, team, 'h')),
     sides: [1, 2].map(team => {
@@ -144,19 +155,33 @@ function validatedEvent(candidate, id, metadata, archived) {
       !Number.isFinite(raw.duration_s) || raw.duration_s <= 0) throw new Error('Incomplete, aborted, or out-of-range game metadata.');
   const teams = listedTeams.map(name => teamName(seriesOverrides[id]?.[name] ?? name));
   if (teams[0] === teams[1]) throw new Error('Bracket lists the same team on both sides.');
+  // The replay's own lineups: each listed team's side, when both field three rostered players on opposite sides.
+  const roster = rosterSides(raw.players, teams, accountTeams);
+  if (roster && roster[winner - 1] !== raw.winning_team) throw new Error('The listed winner lost this replay.');
+  // Liquipedia's side labels, length and draft are hand-entered and sometimes wrong. When the replay's rosters
+  // confirm the listed teams and winner at the scheduled time, keep the game, trust the replay, and note the
+  // disagreement. Without that confirmation, any disagreement still rejects the listed ID.
+  const confirmed = Boolean(roster) && inTournamentWindow({startTime: raw.start_time}, candidate);
+  const discrepancies = [];
+  const disagree = (kind, message) => {
+    if (!confirmed) throw new Error(message);
+    discrepancies.push(kind);
+  };
   const sideFromWiki = listedSide(candidate, winner);
-  if (sideNames.includes(sideFromWiki) && sideNames[raw.winning_team] !== sideFromWiki) throw new Error('Winning side disagrees with Liquipedia.');
+  if (sideNames.includes(sideFromWiki) && sideNames[raw.winning_team] !== sideFromWiki) disagree('sides', 'Winning side disagrees with Liquipedia.');
   const length = bracketDuration(candidate);
-  if (Number.isFinite(length) && Math.abs(raw.duration_s - length) > 2) {
-    throw new Error('Duration disagrees with Liquipedia.');
-  }
+  if (Number.isFinite(length) && Math.abs(raw.duration_s - length) > 2) disagree('length', 'Duration disagrees with Liquipedia.');
   const draftTeams = teams.map((name, index) => {
     const team = index + 1;
     const side = sideNames[winner === team ? raw.winning_team : 1 - raw.winning_team];
-    const picks = draftPart(map, team, 'h');
+    let picks = draftPart(map, team, 'h');
     const bans = draftPart(map, team, 'b');
     const actual = raw.players.filter(player => player.team === sideNames.indexOf(side)).map(player => player.hero_id);
-    if (actual.length !== 6 || picks?.some(pick => !actual.includes(pick))) throw new Error(`Draft disagrees for ${name}.`);
+    if (actual.length !== 6) throw new Error(`Draft disagrees for ${name}.`);
+    if (picks?.some(pick => !actual.includes(pick))) {
+      disagree('draft', `Draft disagrees for ${name}.`);
+      picks = actual;
+    }
     return {name, side, picks, bans, firstRoundBans: edition && bans?.length >= 2 ? bans.slice(0, 2) : undefined};
   });
   const vod = candidate.vod?.replace(/^(https:\/\/youtu\.be\/[\w-]+)&t=/, '$1?t=');
@@ -165,7 +190,8 @@ function validatedEvent(candidate, id, metadata, archived) {
     date: proGameDate(candidate, raw.start_time), region: candidate.region, stage: candidate.stage, game: candidate.game,
     teams, winnerName: teams[winner - 1], sourceUrl: candidate.sourceUrl,
     series: {id: existingSeries.get(candidate.seriesId) ?? candidate.seriesId, bestOf: candidate.bestOf, teams, sourceUrl: candidate.sourceUrl},
-    liquipedia: {title: candidate.title, revision: candidate.revision, matchId: candidate.listedId, patch: candidate.patch, vod},
+    liquipedia: {title: candidate.title, revision: candidate.revision, matchId: candidate.listedId, patch: candidate.patch, vod,
+      ...(discrepancies.length ? {discrepancies: [...new Set(discrepancies)]} : {})},
     draft: {teams: draftTeams},
   };
 }
@@ -216,6 +242,7 @@ for (const series of incoming) {
     const archive = byId.get(identity.matchId);
     if (archive?.liquipedia?.title && archive.liquipedia.title !== game.title) continue;
     identity.verified = Boolean(archive && (archive.liquipedia?.revision === game.revision || archive.game === game.game));
+    if (!identity.verified && savedMap?.issue && savedMap.listedId === identity.listedId) identity.issue = savedMap.issue;
     bracket.games.push(identity);
     if (identity.matchId) coverage.publishedIds++;
     if (mode === '--brackets-only' || (!mode && !snapshotPath && !archive)) continue;
@@ -257,12 +284,15 @@ for (let index = 0; index < candidates.length; index += 4) {
         if (updated.has(id)) continue;
         identity.matchId = id;
         identity.verified = true;
+        delete identity.issue;
         updated.set(id, event);
         if (!byId.has(id)) newRaw.set(id, metadata);
         return;
       } catch (error) {
         const failures = error.invalidMetadata ? coverage.rejected : coverage.unavailable;
         failures.push({id, event: game.name, reason: error.message});
+        // Shown on the series card: the listed replay is missing, or it doesn't match Liquipedia's result.
+        if (identity.issue !== 'rejected') identity.issue = error.invalidMetadata ? 'rejected' : 'unavailable';
       }
     }
   }));
@@ -277,6 +307,13 @@ const bracketSnapshot = JSON.stringify(brackets) + '\n';
 if (await readFile(bracketsPath, 'utf8') !== bracketSnapshot) await writeJSON(bracketsPath, bracketSnapshot);
 const prizeSnapshot = JSON.stringify(Object.fromEntries([...prizes].sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n';
 if (await readFile(prizesPath, 'utf8') !== prizeSnapshot) await writeJSON(prizesPath, prizeSnapshot);
+// Spellings come from Liquipedia's own names (before this run canonicalised them); saved ones are kept so a
+// team stays merged after every stored copy of its name has been rewritten to one spelling.
+const spellings = {...savedSpellings, ...teamSpellings([
+  ...incoming.flatMap(series => series.teams), ...savedBrackets.flatMap(series => series.teams), ...registry.flatMap(game => game.teams),
+])};
+const spellingSnapshot = JSON.stringify(Object.fromEntries(Object.entries(spellings).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n';
+if (await readFile(spellingsPath, 'utf8').catch(() => '') !== spellingSnapshot) await writeJSON(spellingsPath, spellingSnapshot);
 console.log(`Verified ${newRaw.size} new games and updated ${updated.size - newRaw.size} saved games.`);
 console.log(JSON.stringify(coverage, null, 2));
 

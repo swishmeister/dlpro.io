@@ -29,6 +29,17 @@ export type SeriesPlayer = {
   healing?: number | null;
   mvp?: boolean;
 };
+export type MissingGameReason = 'advantage' | 'no-id' | 'unavailable' | 'rejected';
+/** A game the bracket records but the archive has no replay for: winner is an index into series.teams. */
+export type MissingGame = {game: number; winner: number; reason: MissingGameReason};
+export const missingGameText: Record<MissingGameReason, string> = {
+  advantage: 'Awarded by bracket advantage. No game was played.',
+  'no-id': 'Liquipedia lists no match ID for this game, and its lobby hasn’t turned up in the Deadlock API.',
+  unavailable: 'Liquipedia lists a match ID, but the Deadlock API has no replay for it.',
+  rejected: 'The match ID on Liquipedia points to a different game, so it isn’t shown.',
+};
+export type DraftDiscrepancy = 'draft' | 'sides' | 'length';
+
 export type MatchSummary = {
   id: string;
   duration: number;
@@ -41,8 +52,8 @@ export type MatchSummary = {
     stage: string;
     game?: number;
     teamNames?: Record<number, string>;
-    series?: {id: string; teams: string[]; bestOf: number; sourceUrl: string; recordedResult?: {wins: number[]; games: number}};
-    liquipedia?: {revision: number; patch?: string; vod?: string};
+    series?: {id: string; teams: string[]; bestOf: number; sourceUrl: string; recordedResult?: {wins: number[]; games: number; missing?: MissingGame[]}};
+    liquipedia?: {revision: number; patch?: string; vod?: string; discrepancies?: string[]};
     draft?: {teams: DraftTeam[]};
   };
 };
@@ -58,12 +69,25 @@ export function getSeriesDetails(matches: MatchSummary[]) {
   const first = games[0];
   const {region, stage, series, teamNames} = first.event;
   const teams = series?.teams ?? [teamNames?.[0] ?? 'The Amber Hand', teamNames?.[1] ?? 'The Sapphire Flame'];
-  const missingGames = Math.max(0, (series?.recordedResult?.games ?? 0) - games.length);
-  const wins = missingGames && series?.recordedResult ? series.recordedResult.wins : teams.map((name, index) =>
+  const recorded = series?.recordedResult;
+  const played = new Set(games.map(game => game.event.game ?? 1));
+  const missing = (recorded?.missing ?? []).filter(game => !played.has(game.game) && teams[game.winner]);
+  const unrecorded = Math.max(0, (recorded?.games ?? 0) - games.length);
+  const advantages = missing.filter(game => game.reason === 'advantage').length;
+  // Games that were played but have no replay here; an advantage game was never played.
+  const missingGames = Math.max(0, unrecorded - advantages);
+  const wins = unrecorded && recorded ? recorded.wins : teams.map((name, index) =>
     games.filter(game => game.winner === teamIndex(game, name, index)).length
   );
   const heading = `${teams[0]} vs ${teams[1]} · ${region} ${stage}`;
-  return {games, teams, wins, heading, region, stage, series, missingGames};
+  return {games, teams, wins, heading, region, stage, series, missingGames, missing, advantages};
+}
+
+export function gameCountLabel(archived: number, missingGames: number, advantages: number) {
+  const count = missingGames
+    ? `${archived} of ${archived + missingGames} games archived`
+    : `${archived} ${archived === 1 ? 'game' : 'games'}`;
+  return advantages ? `${count} · ${advantages}-game advantage` : count;
 }
 
 const eventDate = new Intl.DateTimeFormat('en-US', {
@@ -85,10 +109,8 @@ export default function SeriesCard({matches, onOpen, showEvent = false}: {
   onOpen: () => void;
   showEvent?: boolean;
 }) {
-  const {games, teams, wins, heading, region, stage, series, missingGames} = getSeriesDetails(matches);
-  const gameCount = missingGames
-    ? `${games.length} of ${games.length + missingGames} games archived`
-    : `${games.length} ${games.length === 1 ? 'game' : 'games'}`;
+  const {games, teams, wins, heading, region, stage, series, missingGames, advantages} = getSeriesDetails(matches);
+  const gameCount = gameCountLabel(games.length, missingGames, advantages);
 
   return <article className="series-card" aria-label={heading}>
     <button
