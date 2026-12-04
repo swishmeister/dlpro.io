@@ -68,7 +68,7 @@ jobs:
         run: |
           git restore -- lib/data/registry.json lib/data/raw lib/data/profiles.json lib/data/official-brackets.json \
             lib/data/tournament-prizes.json lib/data/team-names.json lib/data/events.json lib/data/archive-builds.json \
-            lib/data/draft-heroes.json public/data/matches
+            lib/data/draft-heroes.json lib/data/upcoming-tournaments.json lib/data/event-brackets.json public/data/matches
           git clean -fd -- lib/data/raw public/data/matches
       - name: Refresh scrims
         id: scrims

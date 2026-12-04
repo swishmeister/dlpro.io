@@ -1,5 +1,6 @@
 /* Tab styling comes from .profile-filters (player-profiles.css). */
-.pro-archive-nav { width: fit-content; margin-bottom: 14px; }
+.pro-archive-nav { width: fit-content; max-width: 100%; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+.pro-archive-nav > a { flex: none; }
 
 .scrim-content {
   display: grid;

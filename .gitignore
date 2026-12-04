@@ -46,3 +46,5 @@ yarn-error.log*
 
 # The ranked snapshot published as static files at build time (vite.config.ts)
 /public/data/ranked/
+# The server's split copy of the ranked snapshot, written at build time (vite.config.ts)
+/lib/data/ranked-server/

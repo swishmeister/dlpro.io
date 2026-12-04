@@ -1,4 +1,4 @@
-import snapshot from '@/lib/data/ranked.json';
+import {rankedSnapshot as snapshot} from '@/lib/ranked-snapshot';
 import catalog from '@/lib/data/catalog.json';
 import {inventoryAt, normalizeMatch} from '@/lib/deadlock.mjs';
 import {apiError, provider} from '@/lib/provider';

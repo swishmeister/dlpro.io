@@ -334,6 +334,27 @@
   }
   .series-mvp-stats > .series-mvp-kda { justify-content: flex-end; }
 }
+/* Its items: the match card's two rows of six. Under the stats on a narrow card, at the right edge once
+   there's room for portrait, name, stats and items in one row (as on a wide match card). */
+.series-mvp-items {
+  --item-icon-size: 37px;
+  --match-item-gap: 2px;
+  position: relative;
+  z-index: 1;
+  grid-column: 2 / -1;
+  justify-self: start;
+  pointer-events: none;
+}
+@container series-mvp-single (max-width: 365px) {
+  .series-mvp-items { --item-icon-size: clamp(22px, 8cqi, 32px); }
+}
+@container series-mvp-single (min-width: 760px) {
+  .series-mvp:has(.series-mvp-items) {
+    grid-template-columns: 85px clamp(140px, 24.5cqi, 234px) minmax(0, 1fr) calc(6 * 37px + 5 * 2px);
+    padding-inline-end: 10px;
+  }
+  .series-mvp-items { grid-column: auto; justify-self: end; }
+}
 /* Hover, as on MVP match cards: the fire grows and brightens and the portrait leans and enlarges. */
 @media (any-hover: hover) {
   .series-mvp:is(:hover, :focus-within) .mvp-portrait-fire { scale: 1.2 1.28; filter: brightness(1.18) saturate(1.25); }

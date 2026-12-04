@@ -287,7 +287,23 @@
 }
 .match-card-event > img { flex: none; object-fit: contain; border-radius: 4px; background: #191a1c; }
 .match-card-event > span { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0; }
-.match-card-event .match-card-kind { background: #423623; color: #f2d7a2; }
+/* Wide pro and scrim cards keep the event to one line (the context gives way, ending in an ellipsis), so
+   their stats sit at the same height on every card, MVP or not, whatever the event's name. Narrow cards
+   let it wrap: one line there would leave no room for the context. (The event sits in the stats' own
+   container, so this asks it, at the width where the stats take their one-row layout.) */
+@container ranked-card-info (min-width: 390px) {
+  .match-card:not(.compact-match-card) .match-card-event > span { flex-wrap: nowrap; overflow: hidden; }
+  .match-card:not(.compact-match-card) .match-card-event > span > * { flex: none; }
+  .match-card:not(.compact-match-card) .match-card-event > span > small {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: normal;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+.match-card[data-kind="pro"] .match-card-kind { background: #423623; color: #f2d7a2; }
 .match-card-event strong { font-size: .82rem; color: #eee4d1; }
 .match-card-event small { font-size: .72rem; color: #c0b6a5; overflow-wrap: anywhere; }
 
@@ -335,12 +351,15 @@
 .match-stat-number[data-leader="true"][data-metric="assists"] { color: #ff8563; }
 .match-kda-divider { color: #92979a; font-weight: 500; }
 
-.match-card[data-kind="ranked"] .match-card-info {
+/* Every full card (and every ranked card) lays its stats out on the ranked card's grid, so K/D/A, Dmg,
+   Obj dmg and Healing fall in the same columns on ranked, pro and scrim cards alike. Pro and scrim cards
+   have no Tier 3 order; its column stays empty so their stats line up with the ranked cards around them. */
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-card-info {
   --tier-icon-size: 25px;
   --tier-icon-gap: 3px;
   container: ranked-card-info / inline-size;
 }
-.match-card[data-kind="ranked"] .match-card-stats { max-width: none; }
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-card-stats { max-width: none; }
 .match-stat-tier { grid-column: 1 / -1; justify-self: end; }
 .match-card-skills { display: flex; align-items: center; flex-wrap: wrap; gap: var(--tier-icon-gap); }
 .match-card-skill {
@@ -735,8 +754,9 @@
     grid-template-columns: var(--card-portrait-width) calc(var(--card-identity-width) - var(--card-portrait-width) - var(--card-column-gap)) minmax(0, 1fr) var(--shop-grid-width) 28px;
     grid-template-areas: "portrait identity info items open";
   }
-  .match-card[data-kind="ranked"] {
-    /* Wide enough for the Ranked and MVP tags with clear space before the souls figure; the stat columns give up the room. */
+  .match-card:not(.compact-match-card) {
+    /* The same identity column on every full card, so their stat columns start at the same place.
+       Wide enough for the Ranked and MVP tags with clear space before the souls figure; the stat columns give up the room. */
     --card-identity-width: clamp(140px, 24.5cqi, 234px);
     --card-column-gap: 7px;
   }
@@ -882,6 +902,9 @@
 }
 
 .match-card[data-kind="scrim"] { border-inline-start: 3px solid #688da6; }
+/* Full pro and scrim cards: their 3px coloured edge is 2px wider than a ranked card's border, so they
+   give those 2px back from the padding and everything inside starts where a ranked card's does. */
+.match-card:is([data-kind="pro"], [data-kind="scrim"]):not(.compact-match-card) { padding-inline-start: 5px; }
 .match-card[data-kind="scrim"] .match-card-kind { background: #273744; color: #c1dced; }
 
 :is(.team-scoreboard-table td[data-metric], .scoreboard-graph-value) .match-stat-number,
@@ -1003,20 +1026,56 @@
 }
 
 /* Ranked match cards: all text, numbers included, in the site's original DM Sans (not the separate
-   numeral font), and stat leaders in the same ink as every other number (they keep their larger size). */
+   numeral font), and stat leaders in the same ink as every other number (they keep their larger size).
+   Full pro and scrim cards colour their stats the same way. */
 .match-card[data-kind="ranked"] { font-family: 'DM Sans', Arial, sans-serif; }
-.match-card[data-kind="ranked"] .match-stat-number[data-leader="true"] { color: inherit; filter: none; }
-/* ...and those numbers are plain: regular weight, with no hairline outline. */
-.match-card[data-kind="ranked"] .match-card-stats > :not(.match-stat-tier) dd,
-.match-card[data-kind="ranked"] .match-card-stats .match-stat-number,
-.match-card[data-kind="ranked"] .match-kda-divider { font-weight: 400; -webkit-text-stroke: 0; text-shadow: none; }
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-stat-number[data-leader="true"] { color: inherit; filter: none; }
+/* ...and those numbers are plain: regular weight, with no hairline outline. Full pro and scrim cards set
+   their stats the same way (in DM Sans too), so their numbers take the same room as a ranked card's. */
+.match-card:is([data-kind="pro"], [data-kind="scrim"]):not(.compact-match-card) .match-card-stats { font-family: 'DM Sans', Arial, sans-serif; }
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-card-stats > :not(.match-stat-tier) dd,
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-card-stats .match-stat-number,
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-kda-divider { font-weight: 400; -webkit-text-stroke: 0; text-shadow: none; }
 /* Ranked cards: a slightly larger K/D/A with deaths in red, and the souls centred beneath it. The pair
    is only as wide as the K/D/A (so the souls centre on it) and sits in the middle of the row's height. */
-.match-card[data-kind="ranked"]:not(.compact-match-card) .match-stat-kda { justify-self: center; width: max-content; justify-content: center; align-items: center; }
-.match-card[data-kind="ranked"]:not(.compact-match-card) .match-stat-kda dd:first-of-type { font-size: 1.1rem; }
-.match-card[data-kind="ranked"] .match-kda-deaths { color: #ff6464; }
+.match-card:not(.compact-match-card) .match-stat-kda { justify-self: center; width: max-content; justify-content: center; align-items: center; }
+.match-card:not(.compact-match-card) .match-stat-kda dd:first-of-type { font-size: 1.1rem; }
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-kda-deaths { color: #ff6464; }
 /* The K/D/A itself is bold (the slashes stay light), and the K/D/A-and-souls pair sits 3px lower,
    which puts the souls level with the Dmg / Obj dmg / Healing labels. */
-.match-card[data-kind="ranked"] .match-card-stats .match-stat-kda dd:first-of-type,
-.match-card[data-kind="ranked"] .match-card-stats .match-stat-kda dd:first-of-type .match-stat-number { font-weight: 700; }
-.match-card[data-kind="ranked"]:not(.compact-match-card) .match-stat-kda { translate: 0 3px; }
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-card-stats .match-stat-kda dd:first-of-type,
+.match-card:is([data-kind="ranked"], :not(.compact-match-card)) .match-card-stats .match-stat-kda dd:first-of-type .match-stat-number { font-weight: 700; }
+.match-card:not(.compact-match-card) .match-stat-kda { translate: 0 3px; }
+
+/* Wide pro and scrim cards: the stats sit in the middle of the card's height, exactly where a ranked
+   card's are, with the event line in the space above them. */
+@container (min-width: 590px) {
+  .match-card:is([data-kind="pro"], [data-kind="scrim"]):not(.compact-match-card) .match-card-info {
+    align-self: stretch;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    row-gap: 0;
+  }
+}
+/* The name column is not the stats' container, so this asks the card list (at the width where the card
+   takes its one-row layout; the event line moves left at about the same width). */
+@container (min-width: 590px) {
+  .match-card:is([data-kind="pro"], [data-kind="scrim"]):not(.compact-match-card) .match-card-name strong { margin-inline-end: 20px; }
+}
+@container ranked-card-info (min-width: 390px) {
+  /* Every full card's stats sit 3px below the middle of the card, ranked, pro and scrim alike. */
+  .match-card:not(.compact-match-card) .match-card-stats { translate: 0 3px; }
+  /* The event line starts 20px left of the stats and stops well short of the items, so a long event
+     name and matchup (which end in an ellipsis) never crowd the item grid. It reaches back over the end
+     of the name column, so the player's name keeps out of that last 20px. */
+  .match-card:is([data-kind="pro"], [data-kind="scrim"]):not(.compact-match-card) .match-card-event {
+    align-self: end;
+    margin-block-end: 3px;
+    margin-inline: -20px 16px;
+  }
+  /* As tall as a ranked card's stats row (set by its Tier 3 order column: icons, a 2px gap, the legend), so
+     the numbers and legends land on the same lines. */
+  .match-card:is([data-kind="pro"], [data-kind="scrim"]):not(.compact-match-card) .match-card-stats {
+    grid-row: 2;
+    grid-auto-rows: minmax(calc(var(--tier-icon-size) + 18px), auto);
+  }
+}

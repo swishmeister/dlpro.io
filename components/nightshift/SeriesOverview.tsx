@@ -1,9 +1,15 @@
-import type {CSSProperties} from 'react';
+'use client';
+
+import {useEffect, useState, type CSSProperties} from 'react';
 import {ChevronRight, CircleAlert, Clock, Crown, ExternalLink, X} from 'lucide-react';
+import {inventoryAt} from '@/lib/deadlock.mjs';
+import type {ShopItem} from './ItemTimeline';
+import {MatchItemGrid} from './MatchCard';
 import {heroMinimapIcon, heroPortrait} from '@/lib/hero-portraits';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
 import {EventTierBadge, RegionBadge} from './ArchiveBadges';
 import Dialog from './Dialog';
+import HeroPriority from './HeroPriority';
 import {MvpPortraitFire} from './MvpFire';
 import {TeamLogo, TeamName} from './TeamIdentity';
 import PlayerNameLink from './PlayerNameLink';
@@ -217,6 +223,29 @@ function Players({games, teams}: {games: MatchSummary[]; teams: string[]}) {
   </>;
 }
 
+/* The MVP's final items, read from the game's saved detail file (the one the match stats open). Empty
+   slots hold the space while it loads; nothing is shown when the file or the player's build is missing. */
+function MvpItems({game, player}: {game: MatchSummary; player: SeriesPlayer}) {
+  const url = game.detailUrl;
+  const [items, setItems] = useState<ShopItem[] | null | undefined>(url ? undefined : null);
+  useEffect(() => {
+    if (!url) return;
+    const controller = new AbortController();
+    fetch(url, {signal: controller.signal})
+      .then(response => response.ok
+        ? response.json() as Promise<{players?: {slot?: number; accountId?: number | null; purchases?: ShopItem[]}[]}>
+        : Promise.reject(new Error(`HTTP ${response.status}`)))
+      .then(detail => {
+        const found = detail.players?.find(entry => player.slot !== undefined ? entry.slot === player.slot : entry.accountId === player.accountId);
+        setItems(found?.purchases ? inventoryAt(found, game.duration) : null);
+      })
+      .catch(() => { if (!controller.signal.aborted) setItems(null); });
+    return () => controller.abort();
+  }, [url, player.slot, player.accountId, game.duration]);
+  if (items === null) return null;
+  return <div className="series-mvp-items" aria-busy={items === undefined || undefined}><MatchItemGrid items={items ?? []}/></div>;
+}
+
 /* The most valuable player of each game, with their line from that game. */
 function GameMvps({games, teams, onOpenGame}: {
   games: MatchSummary[];
@@ -264,6 +293,8 @@ function GameMvps({games, teams, onOpenGame}: {
           <div><dt>Obj dmg</dt><dd>{value(player.objectiveDamage ?? null, compact)}</dd></div>
           <div><dt>Healing</dt><dd>{value(player.healing ?? null, compact)}</dd></div>
         </dl>
+        {/* A lone MVP card has the room for the match card's item grid on its right. */}
+        {mvps.length === 1 && <MvpItems game={game} player={player}/>}
       </li>)}
     </ul>
   </section>;
@@ -313,6 +344,10 @@ function SeriesOverview({matches, onOpenGame}: {
       <div className="series-main">
         <Games games={games} missing={missing} teams={teams} onOpenGame={onOpenGame}/>
         <GameMvps games={games} teams={teams} onOpenGame={onOpenGame}/>
+        <HeroPriority drafts={games.flatMap(game => (game.event.draft?.teams ?? []).map(draft => ({
+          game: game.id, label: `Game ${game.event.game ?? 1}`, team: draft.name,
+          picks: draft.picks, bans: draft.bans, firstRoundBans: draft.firstRoundBans,
+        })))}/>
       </div>
       <aside className="series-side-column" aria-label="Series players">
         <Players games={games} teams={teams}/>

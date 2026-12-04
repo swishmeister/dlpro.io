@@ -7,6 +7,7 @@ import {groupMatches} from '@/lib/deadlock.mjs';
 import {nightShiftStandings} from '@/lib/night-shift-standings';
 import {NightShiftRankings} from '@/components/nightshift/TeamRankingPanels';
 import ProArchiveNav from '@/components/nightshift/ProArchiveNav';
+import {eventLinks} from '@/lib/event-links';
 import SeriesCard, {EventHeading} from '@/components/nightshift/SeriesCard';
 import {SeriesDialog} from '@/components/nightshift/SeriesOverview';
 import Dialog from '@/components/nightshift/Dialog';
@@ -96,7 +97,8 @@ export default function Home(){const [query,setQuery]=useState(''),[region,setRe
  // render's copy of it stays correct.
  const seriesList=useMemo(()=>groups.map(group=>
   <section className="event-group" key={group.key}>
-   <EventHeading name={group.name} date={group.date} nightShift={group.name.startsWith('Night Shift #')} tier={group.matches.find(match => match.event.tier)?.event.tier}/>
+   <EventHeading name={group.name} date={group.date} nightShift={group.name.startsWith('Night Shift #')} tier={group.matches.find(match => match.event.tier)?.event.tier}
+    links={eventLinks(group.matches.map(match => match.event))}/>
    <div className="event-series">
     {group.series.map(([key,games])=>
      <SeriesCard key={key} matches={games} onOpen={()=>openSeries(key)}/>
@@ -107,7 +109,7 @@ export default function Home(){const [query,setQuery]=useState(''),[region,setRe
  function exportImports(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({schemaVersion:2,imports},null,2)],{type:'application/json'}));a.href=u;a.download='nightshift-imports.json';a.click();URL.revokeObjectURL(u)}
  return <div className="app"><main>
  <ProArchiveNav current="night-shift"/>
- <h1 className="sr-only">Pro matches</h1>
+ <h1 className="sr-only">Pro Hub: match results</h1>
  <div className="night-shift-content"><div className="night-shift-archive">
  <div className="collection-tools"><label className="search"><Search size={18}/><input aria-label="Search tournament matches" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search a team, player, hero, or match ID"/></label><label className="select"><select aria-label="Filter by region" value={region} onChange={e=>setRegion(e.target.value)}><option>All regions</option><option>NA</option><option>EU</option><option>SA</option><option>Americas</option><option>International</option></select><ChevronDown size={15}/></label></div><div className="event-groups">
   {seriesList}

@@ -1,5 +1,5 @@
 import ranks from './data/player-ranks.json';
-import ranked from './data/ranked.json';
+import {rankedSnapshot as ranked} from './ranked-snapshot';
 import {primaryAccount} from './player-accounts';
 
 type AccountRank = {badge: number; tier: number; subrank: number; lastMatch: string | null};
@@ -13,7 +13,7 @@ export type PlayerRank = {tier: number; subrank: number; name: string; color: st
 
 /* Every tracked account belonging to a profile (players can have alternate accounts). */
 const accountsByProfile = new Map<number, number[]>();
-for (const {id} of (ranked as {roster: {id: number}[]}).roster) {
+for (const {id} of ranked.roster) {
   const profile = primaryAccount(id);
   accountsByProfile.set(profile, [...accountsByProfile.get(profile) ?? [], id]);
 }

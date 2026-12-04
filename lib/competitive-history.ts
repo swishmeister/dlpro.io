@@ -9,7 +9,8 @@ import type {RankedMatch} from './ranked';
 import {getTopObjectiveDamage} from './deadlock.mjs';
 import {getMatchStatLeaders, leadingStatsFor} from './match-leaders.mjs';
 
-type ArchivedBuild = {healing: number | null; items: RankedMatch['build']['items']};
+/** A competitive player's final build. skills is their Tier 3 order, missing from builds saved before it was. */
+type ArchivedBuild = {healing: number | null; items: RankedMatch['build']['items']; skills?: RankedMatch['build']['skills']};
 type CompetitiveEvent = {
   name: string;
   stage: string;
@@ -35,7 +36,6 @@ export type HistorySummary = {
 export type CompetitiveHistoryMatch = HistorySummary & {
   kind: 'pro' | 'scrim';
   eventTier?: string;
-  scrimRegions?: string[];
   matchId: string;
   accountId: number;
   player: string;
@@ -91,7 +91,7 @@ export const competitiveHistory: CompetitiveHistoryMatch[] = games.flatMap(game 
     if (!Number.isSafeInteger(player.accountId) || player.accountId <= 0) return [];
     return [{
       kind: game.kind, id: `${game.kind}-${game.id}-${player.slot}`, matchId: game.id,
-      eventTier: eventTiers.get(game.id), scrimRegions: scrimsById.get(game.id)?.regions,
+      eventTier: eventTiers.get(game.id),
       event: {...game.event, teamNames: Object.fromEntries(Object.entries(game.event.teamNames).map(([side, name]) => [side, currentTeamName(name)]))},
       detailUrl: game.detailUrl, accountId: player.accountId, player: primaryPlayerName(player.accountId, player.name),
       playedAt: new Date(game.startTime * 1000).toISOString(),

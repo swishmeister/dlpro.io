@@ -1,4 +1,4 @@
-import {rankedSnapshot} from './ranked-snapshot';
+import {rankedBuilds, rankedSnapshot, withBuild, type RankedSummaryMatch} from './ranked-snapshot';
 import {currentPlayerTeam} from './team-rosters';
 import {teamRegion} from './team-region';
 import {primaryAccount, primaryPlayerName} from './player-accounts';
@@ -36,7 +36,9 @@ export type PlayerHistory = History & {team: string | null; region?: string; nat
   patches: {id: string; name: string}[]; matchPatch: Record<string, string>;
 };
 
-const histories = new Map<number, History>();
+/* Ranked matches are kept without builds until a profile is rendered (see lib/ranked-snapshot.ts). */
+type StoredMatch = CompetitiveHistoryMatch | (Omit<Extract<HistoryMatch, {kind: 'ranked'}>, 'match'> & {match: RankedSummaryMatch});
+const histories = new Map<number, Omit<History, 'matches'> & {matches: StoredMatch[]}>();
 for (const {id, name} of snapshot.roster) {
   const account = primaryAccount(id);
   if (!histories.has(account)) histories.set(account, {id: account, name: primaryPlayerName(id, name), matches: []});
@@ -60,12 +62,29 @@ for (const match of competitiveHistory) {
   histories.set(profile.id, profile);
 }
 
-export function getPlayerHistory(id: string): PlayerHistory | undefined {
+function storedHistory(id: string) {
   if (!/^[1-9]\d{0,9}$/.test(id)) return;
   const player = histories.get(primaryAccount(Number(id)));
-  if (player?.matches.length) {
+  return player?.matches.length ? player : undefined;
+}
+
+/** A profile's display name, without loading its matches' builds. */
+export function getPlayerName(id: string) {
+  return storedHistory(id)?.name;
+}
+
+export async function getPlayerHistory(id: string): Promise<PlayerHistory | undefined> {
+  const player = storedHistory(id);
+  if (player) {
     const team = currentPlayerTeam(player.id);
-    const matches = [...player.matches].sort((a, b) => b.playedAt.localeCompare(a.playedAt));
+    // Only this profile's builds are loaded: one module per account it has ranked matches on.
+    const accounts = new Set(player.matches.flatMap(match => match.kind === 'ranked' ? [match.match.accountId] : []));
+    const builds = Object.assign({}, ...await Promise.all([...accounts].map(rankedBuilds)));
+    const matches = player.matches.flatMap((match): HistoryMatch[] => {
+      if (match.kind !== 'ranked') return [match];
+      const full = withBuild(match.match, builds);
+      return full ? [{...match, match: full}] : [];
+    }).sort((a, b) => b.playedAt.localeCompare(a.playedAt));
     const playedRegion = matches.flatMap(match => {
       if (match.kind === 'ranked') return [];
       const region = teamRegion(match.team) ?? match.event.region;

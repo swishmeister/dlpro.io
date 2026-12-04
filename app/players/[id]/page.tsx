@@ -1,18 +1,18 @@
 import {notFound} from 'next/navigation';
 import PlayerProfile from '@/components/nightshift/PlayerProfile';
-import {getPlayerHistory} from '@/lib/player-history';
+import {getPlayerHistory, getPlayerName} from '@/lib/player-history';
 
 type PageProps = {params: Promise<{id: string}>; searchParams: Promise<{hero?: string | string[]; type?: string | string[]}>};
 
 export async function generateMetadata({params}: PageProps) {
   const {id} = await params;
-  const player = getPlayerHistory(id);
-  return {title: player ? `${player.name} · DLPRO` : 'Player unavailable · DLPRO'};
+  const name = getPlayerName(id);
+  return {title: name ? `${name} · DLPRO` : 'Player unavailable · DLPRO'};
 }
 
 export default async function ProfilePage({params, searchParams}: PageProps) {
   const {id} = await params;
-  const player = getPlayerHistory(id);
+  const player = await getPlayerHistory(id);
   if (!player) notFound();
   const {hero, type} = await searchParams;
   const initialHero = typeof hero === 'string' && player.matches.some(match => String(match.hero.id) === hero) ? hero : '';
