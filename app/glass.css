@@ -1,0 +1,59 @@
+/* Dark-glass panels and a per-section scene accent, to sit on the lit backdrop (see .site-backdrop).
+   Loaded last so it can restyle surfaces defined across the other stylesheets. */
+
+/* 2. Scene accent — one colour taken from each section's backdrop, used sparingly. */
+:root { --scene-accent: #c9ccd2; }
+:root:has(.site-backdrop[data-scene="sanguine-street"]) { --scene-accent: #ff7a5c; }
+:root:has(.site-backdrop[data-scene="eclipse-danas"]) { --scene-accent: #e6bf5c; }
+:root:has(.site-backdrop[data-scene="atlas-statue"]) { --scene-accent: #b49cff; }
+:root:has(.site-backdrop[data-scene="baroness-hotel"]) { --scene-accent: #4fe3dc; }
+:root:has(.site-backdrop[data-scene="salt-chalk"]) { --scene-accent: #f2b35a; }
+
+/* 1. Near-black panels with a lit edge: a thin border and top highlight tinted by the accent, a deep drop
+   shadow, and a faint accent glow — dark glass catching the scene's light. */
+:root {
+  --surface: #0e0f11;
+  --panel-edge: color-mix(in srgb, var(--scene-accent) 16%, #ffffff14);
+  --border: var(--panel-edge);
+  --panel-top-light:
+    inset 0 1px 0 color-mix(in srgb, var(--scene-accent) 32%, #ffffff24),
+    0 14px 34px #00000080,
+    0 0 26px color-mix(in srgb, var(--scene-accent) 7%, transparent);
+}
+
+body .section-banner,
+body .ranked-heading {
+  border-color: var(--panel-edge);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--scene-accent) 9%, #0e0f11), #0c0d0f 58%, #101114);
+  box-shadow: var(--panel-top-light);
+}
+body :is(.ranked-trends, .ranked-hero-stats > div, .search, .player-search-input, .select select) {
+  border-color: var(--panel-edge);
+  background-color: #0e0f11;
+}
+body .ranked-hero-stats > div { box-shadow: var(--panel-top-light); }
+
+body .match-card { --card-surface: #0f1012; --card-edge: var(--panel-edge); }
+body .match-card:is(:hover, :focus-within) {
+  --card-surface: #15161a;
+  --card-edge: color-mix(in srgb, var(--scene-accent) 42%, #ffffff1c);
+}
+
+/* Header: near-black bar with an accent-tinted bottom edge; the current section glows in the accent. */
+body .site-header { background: #0a0b0dee; border-bottom: 1px solid var(--panel-edge); }
+body .site-header .main-nav a[aria-current="page"] {
+  color: #fff;
+  border-color: var(--scene-accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--scene-accent) 55%, transparent);
+}
+
+/* Tab groups: the selected tab takes a light tint of the accent. */
+body .profile-filters { background: #0b0c0e; border-color: var(--panel-edge); }
+body .profile-filters :is(button[aria-pressed="true"], a[aria-current="page"]) {
+  background: color-mix(in srgb, var(--scene-accent) 34%, #eceef1);
+  color: #101114;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--scene-accent) 28%, transparent);
+}
+
+/* Keyboard focus rings follow the accent. */
+body :is(button, a, input, select):focus-visible { outline-color: var(--scene-accent); }

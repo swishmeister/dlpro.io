@@ -43,6 +43,8 @@ export type DraftDiscrepancy = 'draft' | 'sides' | 'length';
 export type MatchSummary = {
   id: string;
   duration: number;
+  /** The game's saved detail file (players with their purchases); missing for imported matches. */
+  detailUrl?: string | null;
   winner: number | null;
   players: SeriesPlayer[];
   event: {
@@ -94,25 +96,43 @@ const eventDate = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric',
 });
 
-export function EventHeading({name, date, nightShift, tier}: {name: string; date: string; nightShift: boolean; tier?: string}) {
+/* An event's heading in the archive. With links, it opens the event's page (bracket and results); a day
+   holding two editions (Night Shift NA and EU) gets one link per region. */
+export function EventHeading({name, date, nightShift, tier, links = []}: {
+  name: string; date: string; nightShift: boolean; tier?: string; links?: {href: string; region?: string}[];
+}) {
   return <div className="event-heading event-brand-heading">
     {nightShift && <img src="/branding/night-shift-na.webp" alt=""/>}
     <div>
       <div className="event-date"><CalendarDays size={16}/><time dateTime={date}>{eventDate.format(new Date(`${date}T12:00:00Z`))}</time></div>
-      <div className="event-heading-title"><h2>{name}</h2><EventTierBadge tier={tier}/></div>
+      <div className="event-heading-title">
+        <h2>{links.length === 1 ? <a className="event-heading-link" href={links[0].href} target="_self">{name}</a> : name}</h2>
+        <EventTierBadge tier={tier}/>
+        {links.map(link => <a key={link.href} className="event-page-link" href={link.href} target="_self">
+          {links.length > 1 && link.region ? `${link.region} bracket` : 'Bracket & results'}<ChevronRight size={14} aria-hidden="true"/>
+        </a>)}
+      </div>
     </div>
   </div>;
 }
 
-export default function SeriesCard({matches, onOpen, showEvent = false}: {
+/* Win and loss styling: the winner's score is green and the loser's red, the losing team is dimmed, and an
+   edge marks the result: on the winner's side of a neutral card, or for a team's own page (perspective) green
+   for its wins and red for its losses. A tied series (a Bo2 split) stays neutral. */
+export default function SeriesCard({matches, onOpen, showEvent = false, perspective}: {
   matches: MatchSummary[];
   onOpen: () => void;
   showEvent?: boolean;
+  /** The team whose page the card is on. */
+  perspective?: string;
 }) {
   const {games, teams, wins, heading, region, stage, series, missingGames, advantages} = getSeriesDetails(matches);
   const gameCount = gameCountLabel(games.length, missingGames, advantages);
+  const winner = wins[0] > wins[1] ? 0 : wins[1] > wins[0] ? 1 : null;
+  const side = perspective === undefined ? -1 : teams.indexOf(perspective);
+  const outcome = winner === null ? undefined : side >= 0 ? (side === winner ? 'win' : 'loss') : undefined;
 
-  return <article className="series-card" aria-label={heading}>
+  return <article className="series-card" aria-label={heading} data-winner={winner ?? undefined} data-outcome={outcome}>
     <button
       className="series-toggle match-row-open"
       aria-label={`${heading}, series score ${wins[0]} to ${wins[1]}, ${gameCount}`}
@@ -128,14 +148,14 @@ export default function SeriesCard({matches, onOpen, showEvent = false}: {
       </span>
       <span className="series-matchup">
         {teams.map((name, index) =>
-          <span key={name} className={`series-team series-team-${index}`}>
+          <span key={name} className={`series-team series-team-${index}`} data-result={winner === null ? undefined : winner === index ? 'won' : 'lost'}>
             <strong><TeamName name={name} logo/></strong>
           </span>
         )}
         <span className="series-score">
-          <strong className={wins[0] > wins[1] ? 'score-winner' : ''}>{wins[0]}</strong>
+          <strong className={winner === 0 ? 'score-winner' : winner === 1 ? 'score-loser' : ''}>{wins[0]}</strong>
           <span>–</span>
-          <strong className={wins[1] > wins[0] ? 'score-winner' : ''}>{wins[1]}</strong>
+          <strong className={winner === 1 ? 'score-winner' : winner === 0 ? 'score-loser' : ''}>{wins[1]}</strong>
         </span>
       </span>
   </article>;

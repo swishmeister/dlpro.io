@@ -215,8 +215,18 @@ html { scrollbar-gutter: stable; }
   color: #828385;
 }
 .score-winner {
-  color: #c8efce;
+  color: #3fbf6f;
 }
+.score-loser {
+  color: #e14b4b;
+}
+/* Win and loss: the losing team is dimmed, and an edge marks the result (the winner's side, or the
+   perspective team's win or loss on its own page). */
+.series-team[data-result="lost"] { opacity: .55; }
+.series-card[data-winner="0"] { box-shadow: inset 3px 0 #3fbf6f; }
+.series-card[data-winner="1"] { box-shadow: inset -3px 0 #3fbf6f; }
+.series-card[data-outcome="win"] { box-shadow: inset 3px 0 #3fbf6f; }
+.series-card[data-outcome="loss"] { box-shadow: inset 3px 0 #e14b4b; }
 .series-game-list {
   display: grid;
   gap: 7px;

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {isApacEvent} from '../lib/pro-collection.mjs';
-import {inventoryAt, normalizeMatch} from '../lib/deadlock.mjs';
+import {inventoryAt, normalizeMatch, tierThreeOrder} from '../lib/deadlock.mjs';
 
 const read = path => JSON.parse(fs.readFileSync(path));
 const catalog = read('lib/data/catalog.json');
@@ -23,7 +23,7 @@ for (const event of registry.filter(event => !isApacEvent(event))) {
   if (fs.existsSync(detailPath)) match.fetchedAt = read(detailPath).fetchedAt ?? match.fetchedAt;
   fs.writeFileSync(detailPath, JSON.stringify(match));
   finalBuilds[match.id] = Object.fromEntries(match.players.map(player => [
-    player.slot, {healing: player.healing, items: inventoryAt(player, match.duration).slice(0, 12)},
+    player.slot, {healing: player.healing, items: inventoryAt(player, match.duration).slice(0, 12), skills: tierThreeOrder(player)},
   ]));
   const players = match.players.map(({
     slot, team, name, hero, heroId, image, kills, deaths, assists, damage, objectiveDamage, healing, netWorth, accountId, steamId, mvp,

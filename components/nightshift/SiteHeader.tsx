@@ -4,7 +4,7 @@ import {CalendarDays, ChartNoAxesColumnIncreasing, Crosshair} from 'lucide-react
 import {usePathname} from 'next/navigation';
 
 const sections = [
-  {href: '/pro', name: 'Pro matches', Icon: CalendarDays},
+  {href: '/pro', name: 'Pro Hub', Icon: CalendarDays},
   {href: '/ranked', name: 'Ranked matches', Icon: ChartNoAxesColumnIncreasing},
 ];
 

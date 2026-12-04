@@ -1,4 +1,4 @@
-import ranked from './data/ranked.json';
+import {rankedSnapshot as ranked} from './ranked-snapshot';
 import {getOfficialStandingsAt} from './night-shift-standings';
 import {countRankedMatches} from './ranked';
 import {scrimSnapshot as scrims, type ScrimMatch} from './scrims';

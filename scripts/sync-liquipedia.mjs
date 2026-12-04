@@ -1,6 +1,6 @@
 import {readFile, rename, writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
-import {isApacEvent, proArchiveStart, proArchiveStartSeconds, proGameDate, tournamentIndex, wikiTournament} from '../lib/pro-collection.mjs';
+import {inPortalScope, isApacEvent, portalTournaments, wikiStructure, proArchiveStart, proArchiveStartSeconds, proGameDate, tournamentIndex, wikiTournament} from '../lib/pro-collection.mjs';
 
 import {exactBracketMap, inTournamentWindow} from '../lib/competitive-classification.mjs';
 import {createTeamIdentity, teamSpellings} from '../lib/team-identity.mjs';
@@ -10,6 +10,8 @@ const registryPath = 'lib/data/registry.json';
 const bracketsPath = 'lib/data/official-brackets.json';
 const prizesPath = 'lib/data/tournament-prizes.json';
 const spellingsPath = 'lib/data/team-names.json';
+const upcomingPath = 'lib/data/upcoming-tournaments.json';
+const structuresPath = 'lib/data/event-brackets.json';
 const readJSON = async path => JSON.parse(await readFile(path, 'utf8'));
 const [registry, catalog, directory, savedBrackets, scrims, review, savedPrizes, archivedGames, savedSpellings] = await Promise.all([
   readJSON(registryPath), readJSON('lib/data/catalog.json'), readJSON('lib/data/team-directory.json'),
@@ -101,7 +103,15 @@ if (snapshotPath) {
 } else {
   const index = await wikiJson({action: 'parse', page: 'Recent Tournament Results', prop: 'text', format: 'json', formatversion: '2'});
   if (typeof index.parse?.text !== 'string') throw new Error('Liquipedia tournament index is unavailable.');
-  const titles = new Set([...tournamentIndex(index.parse.text), ...recentEditions(58, ['NA', 'EU']),
+  // Portal:Tournaments lists upcoming and ongoing events: saved for the Pro Hub's Upcoming tab, and read here
+  // so their brackets (and so their scheduled series) are kept as soon as Liquipedia lists the teams.
+  const portal = await wikiJson({action: 'parse', page: 'Portal:Tournaments', prop: 'text', format: 'json', formatversion: '2'});
+  if (typeof portal.parse?.text !== 'string') throw new Error('Liquipedia tournament portal is unavailable.');
+  const scheduled = [...new Map(portalTournaments(portal.parse.text).filter(inPortalScope)
+    .map(({status, ...tournament}) => [tournament.title, tournament])).values()]
+    .sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
+  await writeJSON(upcomingPath, `${JSON.stringify(scheduled, null, 2)}\n`);
+  const titles = new Set([...tournamentIndex(index.parse.text), ...scheduled.map(tournament => tournament.title), ...recentEditions(58, ['NA', 'EU']),
     'JAMRAVE/1', '1win tourney deadlock/05', 'BUBCUP/2026/October',
     'EGB Deadlock Cup/2', 'EGB Deadlock Cup/1']);
   if (historical) for (const game of registry) if (game.liquipedia?.title) titles.add(game.liquipedia.title);
@@ -113,6 +123,21 @@ for (const page of pagesByTitle.values()) {
   for (const stage of wikiTournament(page).stages) stageParents.set(stage, page.title);
 }
 if (!snapshotPath) await readRevisions([...stageParents.keys()].filter(title => !pagesByTitle.has(title)));
+
+// Each tournament's bracket layouts (brackets, match lists, group standings), so event pages can draw them
+// before teams are known. Pages read this run replace their tournament's saved layouts; the rest are kept.
+const structures = await readJSON(structuresPath).catch(() => ({}));
+const readStructures = new Map();
+for (const page of pagesByTitle.values()) {
+  const stages = wikiStructure(page);
+  if (!stages.length) continue;
+  const parent = stageParents.get(page.title) ?? page.title.replace(/\/(group stage|playoffs|results|(?:open |closed )?qualifiers?)$/i, '');
+  readStructures.set(parent, [...readStructures.get(parent) ?? [], {page: page.title, stages}]);
+}
+const firstDay = ({stages}) => stages.flatMap(stage => [...stage.rounds?.flatMap(round => round.matches) ?? [], ...stage.matches ?? []])
+  .map(match => match.date ?? '9999').sort()[0] ?? '9999';
+for (const [parent, pages] of readStructures) structures[parent] = pages.sort((a, b) => firstDay(a).localeCompare(firstDay(b)) || a.page.localeCompare(b.page));
+await writeJSON(structuresPath, `${JSON.stringify(Object.fromEntries(Object.entries(structures).sort(([a], [b]) => a.localeCompare(b))))}\n`);
 
 function draftPart(fields, team, group) {
   const keys = [...fields.keys()].filter(key => new RegExp(`^t${team}${group}\\d+$`).test(key) && fields.get(key))

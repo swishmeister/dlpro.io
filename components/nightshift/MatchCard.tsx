@@ -11,7 +11,7 @@ import InlineMatchScoreboard, {type MatchDetailSource} from './InlineMatchScoreb
 import PlayerNameLink from './PlayerNameLink';
 import CopyBuildButton from './CopyBuildButton';
 import MatchStatNumber from './MatchStatNumber';
-import {EventTierBadge, RegionBadge} from './ArchiveBadges';
+import {EventTierBadge} from './ArchiveBadges';
 import {MvpPortraitFire} from './MvpFire';
 
 const compact = new Intl.NumberFormat('en-US', {notation: 'compact', maximumFractionDigits: 1});
@@ -45,7 +45,9 @@ type MatchCardProps = {
   compact?: boolean;
   detailSource?: MatchDetailSource;
   details: {kind: 'ranked'; skills: RankedSkill[]} | {
-    kind: 'pro' | 'scrim'; event: string; context: string; logo?: string; tier?: string; regions?: string[];
+    kind: 'pro' | 'scrim'; event: string; context: string; logo?: string; tier?: string;
+    /** Tier 3 order, when the saved build has it. */
+    skills?: RankedSkill[];
   };
   onOpen?: () => void;
 };
@@ -53,6 +55,17 @@ type MatchCardProps = {
 export function MatchOutcome({won}: {won: boolean | null}) {
   const outcome = won === null ? 'unscored' : won ? 'win' : 'loss';
   return <span className={`match-outcome ${outcome}`}>{won === null ? 'Unscored' : won ? 'Win' : 'Loss'}</span>;
+}
+
+/** A match card's final items: two rows of six, with empty slots drawn for the rest. */
+export function MatchItemGrid({items}: {items: ShopItem[]}) {
+  return <div className="match-card-item-grid" role="group" aria-label="Final items">
+    {Array.from({length: 12}, (_, index) => {
+      const item = items[index];
+      return item ? <ItemTile item={item} key={index} iconOnly hoverTitle={false}/>
+        : <span key={index} className="match-card-empty-item" aria-hidden="true"/>;
+    })}
+  </div>;
 }
 
 function TierThreeOrder({skills}: {skills: RankedSkill[]}) {
@@ -135,7 +148,10 @@ export default function MatchCard({
         </div>
         <div className="match-card-result">
           {compactCard || won === null ? <MatchOutcome won={won}/>
-            : details.kind === 'ranked' && <span className="match-card-tags"><span className="match-card-kind">Ranked</span>{mvp && <span className="match-card-mvp match-card-mvp-tag" title="Most valuable player"><Crown size={12} aria-hidden="true"/>MVP</span>}</span>}
+            : <span className="match-card-tags">
+              <span className="match-card-kind">{details.kind === 'ranked' ? 'Ranked' : details.kind === 'scrim' ? 'Scrimmage' : 'Pro match'}</span>
+              {mvp && <span className="match-card-mvp match-card-mvp-tag" title="Most valuable player"><Crown size={12} aria-hidden="true"/>MVP</span>}
+            </span>}
           {!compactCard && <span>{matchDate && <><time dateTime={playedAt}>{matchDate}</time> · </>}{clock(duration)}</span>}
         </div>
       </div>
@@ -143,12 +159,10 @@ export default function MatchCard({
         {!compactCard && (details.kind !== 'ranked'
           ? <div className="match-card-event">
             {details.logo && <img src={details.logo} alt="" width={24} height={24} loading="lazy"/>}
+            {/* The Pro match / Scrimmage and MVP tags sit under the hero name, as on ranked cards. */}
             <span>
-              <span className="match-card-kind">{details.kind === 'scrim' ? 'Scrimmage' : 'Pro match'}</span>
-              {mvp && <span className="match-card-mvp match-card-mvp-tag" title="Most valuable player"><Crown size={12} aria-hidden="true"/>MVP</span>}
               {details.event && <><strong>{details.event}</strong><EventTierBadge tier={details.tier}/></>}
-              {details.regions?.map(region => <RegionBadge key={region} region={region}/>)}
-              <small>{details.context}</small>
+              <small title={details.context}>{details.context}</small>
             </span>
           </div>
           : null)}
@@ -178,17 +192,11 @@ export default function MatchCard({
               </MatchStatNumber>
             </dd>
           </div>)}
-          {details.kind === 'ranked' && <TierThreeOrder skills={details.skills}/>}
+          {details.skills && <TierThreeOrder skills={details.skills}/>}
         </dl>
       </div>
       <div className="match-card-items">
-        {items ? <div className="match-card-item-grid" role="group" aria-label="Final items">
-          {Array.from({length: 12}, (_, index) => {
-            const item = items[index];
-            return item ? <ItemTile item={item} key={index} iconOnly hoverTitle={false}/>
-              : <span key={index} className="match-card-empty-item" aria-hidden="true"/>;
-          })}
-        </div> : <span className="match-card-muted">Build unavailable</span>}
+        {items ? <MatchItemGrid items={items}/> : <span className="match-card-muted">Build unavailable</span>}
       </div>
       <div className="match-card-actions">
         {!detailSource && <button className="match-card-open" type="button" aria-haspopup="dialog" title="Player details"

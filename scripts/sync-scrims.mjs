@@ -1,6 +1,6 @@
 import {mkdir, readFile, rename, writeFile} from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
-import {inventoryAt, normalizeMatch} from '../lib/deadlock.mjs';
+import {inventoryAt, normalizeMatch, tierThreeOrder} from '../lib/deadlock.mjs';
 import {createTeamIdentity} from '../lib/team-identity.mjs';
 import {isApacEvent} from '../lib/pro-collection.mjs';
 import {reconcileScrims} from '../lib/competitive-classification.mjs';
@@ -176,7 +176,7 @@ const competitive = [...details.values()].flatMap(({detail}) => {
     const {slot, team, accountId, name, heroId, hero, image, kills, deaths, assists, netWorth, damage, healing, objectiveDamage, mvp} = player;
     return {
       slot, team, accountId, name, heroId, hero, image, kills, deaths, assists, netWorth, damage, healing, objectiveDamage, mvp,
-      build: {healing, items: inventoryAt({purchases}, duration).slice(0, 12)},
+      build: {healing, items: inventoryAt({purchases}, duration).slice(0, 12), skills: tierThreeOrder(player)},
     };
   });
   return [{kind: entry ? 'pro' : 'scrim', id, startTime, duration, winner, event, detailUrl: `/data/scrims/${id}.json`, players}];
