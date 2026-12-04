@@ -11,6 +11,30 @@
     "prizePoolUsd": 11000,
     "format": "online"
   },
+  "1win tourney deadlock/06": {
+    "prizePoolUsd": 11000,
+    "format": "online"
+  },
+  "1win tourney deadlock/07": {
+    "prizePoolUsd": 11000,
+    "format": "online"
+  },
+  "1win tourney deadlock/08": {
+    "prizePoolUsd": 11000,
+    "format": "online"
+  },
+  "1win tourney deadlock/09": {
+    "prizePoolUsd": 11000,
+    "format": "online"
+  },
+  "1win tourney deadlock/10": {
+    "prizePoolUsd": 11000,
+    "format": "online"
+  },
+  "1win tourney deadlock/11": {
+    "prizePoolUsd": 11000,
+    "format": "online"
+  },
   "BUBCUP/2026/October": {
     "prizePoolUsd": 300,
     "format": "online"
@@ -136,6 +160,10 @@
     "format": "online"
   },
   "EGB Deadlock Cup/8": {
+    "prizePoolUsd": 300,
+    "format": "online"
+  },
+  "EGB Deadlock Cup/9": {
     "prizePoolUsd": 300,
     "format": "online"
   },
