@@ -416,10 +416,6 @@
         {
           "accountId": 1518208043,
           "name": "tv/amber0k"
-        },
-        {
-          "accountId": 924889838,
-          "name": "веап"
         }
       ]
     },
@@ -449,6 +445,14 @@
         {
           "accountId": 410753481,
           "name": "Snaps"
+        },
+        {
+          "accountId": 81112976,
+          "name": "Teveon"
+        },
+        {
+          "accountId": 924889838,
+          "name": "веап"
         }
       ]
     },
@@ -827,6 +831,35 @@
       ]
     },
     {
+      "name": "NormPacik",
+      "players": [
+        {
+          "accountId": 991044819,
+          "name": "odyssey"
+        },
+        {
+          "accountId": 1217656449,
+          "name": "qweqlee"
+        },
+        {
+          "accountId": 841017990,
+          "name": "smurfin"
+        },
+        {
+          "accountId": 1526032320,
+          "name": "solis"
+        },
+        {
+          "accountId": 1109581544,
+          "name": "tears"
+        },
+        {
+          "accountId": 1025424848,
+          "name": "TWOONEGOLD"
+        }
+      ]
+    },
+    {
       "name": "NTMR",
       "players": [
         {
@@ -930,10 +963,6 @@
         {
           "accountId": 824534918,
           "name": "sxb"
-        },
-        {
-          "accountId": 1025424848,
-          "name": "TWOONEGOLD"
         },
         {
           "accountId": 384529372,
@@ -1267,6 +1296,326 @@
   ],
   "matches": [
     {
+      "id": "149185301",
+      "startTime": 1796492492,
+      "duration": 1177,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "Kastalia",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 8,
+              "name": "McGinnis",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/engineer_card.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            }
+          ]
+        },
+        {
+          "name": "Leviathan",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 81,
+              "name": "Celeste",
+              "image": "/heroes/81.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "149185037",
+      "startTime": 1796492456,
+      "duration": 1666,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "NTMR",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 16,
+              "name": "Calico",
+              "image": "/heroes/16.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            },
+            {
+              "id": 78,
+              "name": "Deadman Danny",
+              "image": "/heroes/78.webp"
+            },
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "149180662",
+      "startTime": 1796491836,
+      "duration": 1026,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "ludomani",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 3,
+              "name": "Vindicta",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 84,
+              "name": "Rat King",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "149173127",
+      "startTime": 1796490764,
+      "duration": 1642,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "AI Agents",
+          "registeredPlayers": 3,
+          "heroes": [
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 12,
+              "name": "Kelvin",
+              "image": "/heroes/12.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 76,
+              "name": "Graves",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_card.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "149158986",
       "startTime": 1796488728,
       "duration": 1304,
@@ -1514,7 +1863,7 @@
       "sides": [
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 31,
@@ -1581,86 +1930,6 @@
               "id": 10,
               "name": "Paradox",
               "image": "/heroes/10.webp"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "149142608",
-      "startTime": 1796486361,
-      "duration": 1235,
-      "winner": 0,
-      "sides": [
-        {
-          "name": "Echo Team",
-          "registeredPlayers": 4,
-          "heroes": [
-            {
-              "id": 25,
-              "name": "Warden",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
-            },
-            {
-              "id": 18,
-              "name": "Mo & Krill",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
-            },
-            {
-              "id": 20,
-              "name": "Ivy",
-              "image": "/heroes/20.webp"
-            },
-            {
-              "id": 10,
-              "name": "Paradox",
-              "image": "/heroes/10.webp"
-            },
-            {
-              "id": 86,
-              "name": "Violet",
-              "image": "/heroes/86.webp"
-            },
-            {
-              "id": 19,
-              "name": "Shiv",
-              "image": "/heroes/19.webp"
-            }
-          ]
-        },
-        {
-          "name": "Riffraff",
-          "registeredPlayers": 3,
-          "heroes": [
-            {
-              "id": 64,
-              "name": "Drifter",
-              "image": "/heroes/64.webp"
-            },
-            {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
-            },
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
-              "id": 4,
-              "name": "Lady Geist",
-              "image": "/heroes/4.webp"
-            },
-            {
-              "id": 67,
-              "name": "Paige",
-              "image": "/heroes/67.webp"
-            },
-            {
-              "id": 72,
-              "name": "Billy",
-              "image": "/heroes/72.webp"
             }
           ]
         }
@@ -1790,7 +2059,7 @@
         },
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 63,
@@ -2621,6 +2890,86 @@
               "id": 76,
               "name": "Graves",
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_card.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "149045765",
+      "startTime": 1796470772,
+      "duration": 1127,
+      "winner": 1,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            },
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            },
+            {
+              "id": 35,
+              "name": "Viscous",
+              "image": "/heroes/35.webp"
+            }
+          ]
+        },
+        {
+          "name": "NormPacik",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            },
+            {
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
             }
           ]
         }
@@ -4154,7 +4503,7 @@
       "sides": [
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 17,
@@ -4270,7 +4619,7 @@
         },
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 19,
@@ -4474,7 +4823,7 @@
       "sides": [
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 65,
@@ -4874,7 +5223,7 @@
       "sides": [
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 52,
@@ -4954,7 +5303,7 @@
       "sides": [
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 18,
@@ -5617,14 +5966,14 @@
               "image": "/heroes/79.webp"
             },
             {
-              "id": 25,
-              "name": "Warden",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
-            },
-            {
               "id": 50,
               "name": "Pocket",
               "image": "/heroes/50.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
             }
           ]
         },
@@ -5643,14 +5992,14 @@
               "image": "/heroes/67.webp"
             },
             {
-              "id": 4,
-              "name": "Lady Geist",
-              "image": "/heroes/4.webp"
-            },
-            {
               "id": 1,
               "name": "Infernus",
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
             },
             {
               "id": 86,
@@ -6030,7 +6379,7 @@
         },
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 65,
@@ -6074,7 +6423,7 @@
       "sides": [
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 76,
@@ -6190,7 +6539,7 @@
         },
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 65,
@@ -9114,7 +9463,7 @@
       "sides": [
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 13,
@@ -9310,7 +9659,7 @@
         },
         {
           "name": "EVIL COMP",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 6,
