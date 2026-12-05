@@ -1267,6 +1267,246 @@
   ],
   "matches": [
     {
+      "id": "149055372",
+      "startTime": 1796472675,
+      "duration": 844,
+      "winner": 1,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 3,
+              "name": "Vindicta",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 84,
+              "name": "Rat King",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            }
+          ]
+        },
+        {
+          "name": "AI Agents",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            },
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "149055261",
+      "startTime": 1796472655,
+      "duration": 1513,
+      "winner": 1,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 84,
+              "name": "Rat King",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+            },
+            {
+              "id": 78,
+              "name": "Deadman Danny",
+              "image": "/heroes/78.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            }
+          ]
+        },
+        {
+          "name": "Riffraff",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 1,
+              "name": "Infernus",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "149053455",
+      "startTime": 1796472316,
+      "duration": 1730,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "MOIRAI",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 88,
+              "name": "Baba",
+              "image": "/heroes/88.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            }
+          ]
+        },
+        {
+          "name": "aquamarine",
+          "registeredPlayers": 3,
+          "heroes": [
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
+            },
+            {
+              "id": 8,
+              "name": "McGinnis",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/engineer_card.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "149049250",
       "startTime": 1796471492,
       "duration": 1073,
@@ -1581,6 +1821,86 @@
               "id": 87,
               "name": "Nurse Harrow",
               "image": "/heroes/87.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "149033845",
+      "startTime": 1796468267,
+      "duration": 896,
+      "winner": 1,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            }
+          ]
+        },
+        {
+          "name": "Riffraff",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 1,
+              "name": "Infernus",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 16,
+              "name": "Calico",
+              "image": "/heroes/16.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
             }
           ]
         }
