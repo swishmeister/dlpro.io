@@ -9,6 +9,7 @@ type Env = {
   GITHUB_WORKFLOW?: string;
   GITHUB_COMPETITIVE_WORKFLOW?: string;
   GITHUB_DISPATCH_TOKEN?: string;
+  RATE_LIMITER?: {limit(options: {key: string}): Promise<{success: boolean}>};
 };
 type ScheduledController = {cron: string; scheduledTime: number};
 type Context = {waitUntil(promise: Promise<unknown>): void};
@@ -42,8 +43,24 @@ async function dispatchRefresh(env: Env, cron: string) {
   }
 }
 
+/* Turn away visitors sending too many requests (see "ratelimits" in wrangler.jsonc) before any page
+   rendering, so floods cost almost no CPU. Counts are per Cloudflare location and approximate. */
+async function handleFetch(request: Request, env: Env, ctx: Context) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (env.RATE_LIMITER && ip) {
+    const {success} = await env.RATE_LIMITER.limit({key: ip});
+    if (!success) {
+      return new Response("Too many requests. Please wait a few seconds and try again.", {
+        status: 429,
+        headers: {"Content-Type": "text/plain; charset=utf-8", "Retry-After": "10", "Cache-Control": "no-store"},
+      });
+    }
+  }
+  return handler.fetch(request, env, ctx);
+}
+
 export default {
-  fetch: handler.fetch,
+  fetch: handleFetch,
   scheduled(controller: ScheduledController, env: Env, ctx: Context) {
     ctx.waitUntil(dispatchRefresh(env, controller.cron));
   },
