@@ -14805,7 +14805,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 32970,
+      "revision": 32972,
       "matchId": "149171986",
       "patch": "2026-11-27",
       "vod": ""
@@ -14844,6 +14844,210 @@
             25,
             50,
             72
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "149192860",
+    "name": "EGB Deadlock Cup #9",
+    "date": "2026-12-05",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "NormPacik",
+      "Echo Team"
+    ],
+    "winnerName": "Echo Team",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9",
+    "series": {
+      "id": "EGB Deadlock Cup/9:R3M1:2026-12-05:NormPacik:Echo Team",
+      "bestOf": 1,
+      "teams": [
+        "NormPacik",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/9",
+      "revision": 32972,
+      "matchId": "149192860",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NormPacik",
+          "side": "sapphire",
+          "picks": [
+            63,
+            19,
+            67,
+            52,
+            18,
+            4
+          ],
+          "bans": [
+            14,
+            60,
+            86
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            25,
+            10,
+            20,
+            13,
+            72,
+            87
+          ],
+          "bans": [
+            17,
+            31,
+            65
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "149228321",
+    "name": "EGB Deadlock Cup #9",
+    "date": "2026-12-05",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "First Blood",
+      "EVIL COMP"
+    ],
+    "winnerName": "EVIL COMP",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9",
+    "series": {
+      "id": "EGB Deadlock Cup/9:R1M3:2026-12-05:First Blood:EVIL COMP",
+      "bestOf": 1,
+      "teams": [
+        "First Blood",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/9",
+      "revision": 32972,
+      "matchId": "149228321",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "First Blood",
+          "side": "sapphire",
+          "picks": [
+            52,
+            15,
+            72,
+            79,
+            17,
+            8
+          ],
+          "bans": [
+            86,
+            63,
+            11
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            65,
+            50,
+            6,
+            14,
+            69,
+            18
+          ],
+          "bans": [
+            25,
+            4,
+            67
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "149255470",
+    "name": "EGB Deadlock Cup #9",
+    "date": "2026-12-05",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "EVIL COMP",
+      "ludomani"
+    ],
+    "winnerName": "ludomani",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9",
+    "series": {
+      "id": "EGB Deadlock Cup/9:R2M1:2026-12-05:EVIL COMP:ludomani",
+      "bestOf": 1,
+      "teams": [
+        "EVIL COMP",
+        "ludomani"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/9",
+      "revision": 32972,
+      "matchId": "149255470",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            65,
+            52,
+            6,
+            17,
+            64,
+            11
+          ],
+          "bans": [
+            25,
+            4,
+            67
+          ]
+        },
+        {
+          "name": "ludomani",
+          "side": "sapphire",
+          "picks": [
+            86,
+            50,
+            72,
+            14,
+            19,
+            66
+          ],
+          "bans": [
+            63,
+            69,
+            31
           ]
         }
       ]
