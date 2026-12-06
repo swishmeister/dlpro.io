@@ -1329,6 +1329,86 @@
   ],
   "matches": [
     {
+      "id": "149927578",
+      "startTime": 1796591757,
+      "duration": 2434,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "The Lightning",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 20,
+              "name": "Ivy",
+              "image": "/heroes/20.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "149856733",
       "startTime": 1796584135,
       "duration": 1822,
@@ -10299,19 +10379,9 @@
           "registeredPlayers": 6,
           "heroes": [
             {
-              "id": 65,
-              "name": "Venator",
-              "image": "/heroes/65.webp"
-            },
-            {
-              "id": 67,
-              "name": "Paige",
-              "image": "/heroes/67.webp"
-            },
-            {
-              "id": 15,
-              "name": "Bebop",
-              "image": "/heroes/15.webp"
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
             },
             {
               "id": 1,
@@ -10319,14 +10389,24 @@
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
             },
             {
-              "id": 27,
-              "name": "Yamato",
-              "image": "/heroes/27.webp"
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
             },
             {
               "id": 6,
               "name": "Abrams",
               "image": "/heroes/6.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
             }
           ]
         },
@@ -10334,6 +10414,21 @@
           "name": null,
           "registeredPlayers": 0,
           "heroes": [
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            },
+            {
+              "id": 3,
+              "name": "Vindicta",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
             {
               "id": 19,
               "name": "Shiv",
@@ -10345,24 +10440,9 @@
               "image": "/heroes/72.webp"
             },
             {
-              "id": 79,
-              "name": "Rem",
-              "image": "/heroes/79.webp"
-            },
-            {
               "id": 50,
               "name": "Pocket",
               "image": "/heroes/50.webp"
-            },
-            {
-              "id": 25,
-              "name": "Warden",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
-            },
-            {
-              "id": 3,
-              "name": "Vindicta",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
             }
           ]
         }
