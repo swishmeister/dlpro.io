@@ -1329,6 +1329,86 @@
   ],
   "matches": [
     {
+      "id": "149720813",
+      "startTime": 1796566509,
+      "duration": 2674,
+      "winner": 0,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 81,
+              "name": "Celeste",
+              "image": "/heroes/81.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
+            },
+            {
+              "id": 88,
+              "name": "Baba",
+              "image": "/heroes/88.webp"
+            },
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            }
+          ]
+        },
+        {
+          "name": "AI Agents",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "149704950",
       "startTime": 1796564067,
       "duration": 1285,
@@ -1979,6 +2059,11 @@
           "registeredPlayers": 0,
           "heroes": [
             {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
               "id": 1,
               "name": "Infernus",
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
@@ -1989,9 +2074,9 @@
               "image": "/heroes/15.webp"
             },
             {
-              "id": 84,
-              "name": "Rat King",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+              "id": 76,
+              "name": "Graves",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_card.webp"
             },
             {
               "id": 13,
@@ -1999,14 +2084,9 @@
               "image": "/heroes/13.webp"
             },
             {
-              "id": 76,
-              "name": "Graves",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_card.webp"
-            },
-            {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
+              "id": 84,
+              "name": "Rat King",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
             }
           ]
         },
@@ -2015,19 +2095,14 @@
           "registeredPlayers": 6,
           "heroes": [
             {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
               "id": 17,
               "name": "Grey Talon",
               "image": "/heroes/17.webp"
-            },
-            {
-              "id": 65,
-              "name": "Venator",
-              "image": "/heroes/65.webp"
-            },
-            {
-              "id": 18,
-              "name": "Mo & Krill",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
             },
             {
               "id": 72,
@@ -2035,14 +2110,19 @@
               "image": "/heroes/72.webp"
             },
             {
-              "id": 50,
-              "name": "Pocket",
-              "image": "/heroes/50.webp"
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
             },
             {
               "id": 79,
               "name": "Rem",
               "image": "/heroes/79.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
             }
           ]
         }
