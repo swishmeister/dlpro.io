@@ -6139,6 +6139,11 @@
           "registeredPlayers": 0,
           "heroes": [
             {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
               "id": 13,
               "name": "Haze",
               "image": "/heroes/13.webp"
@@ -6152,11 +6157,6 @@
               "id": 67,
               "name": "Paige",
               "image": "/heroes/67.webp"
-            },
-            {
-              "id": 4,
-              "name": "Lady Geist",
-              "image": "/heroes/4.webp"
             },
             {
               "id": 35,
@@ -6859,6 +6859,26 @@
           "registeredPlayers": 5,
           "heroes": [
             {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
               "id": 65,
               "name": "Venator",
               "image": "/heroes/65.webp"
@@ -6867,26 +6887,6 @@
               "id": 19,
               "name": "Shiv",
               "image": "/heroes/19.webp"
-            },
-            {
-              "id": 13,
-              "name": "Haze",
-              "image": "/heroes/13.webp"
-            },
-            {
-              "id": 72,
-              "name": "Billy",
-              "image": "/heroes/72.webp"
-            },
-            {
-              "id": 11,
-              "name": "Dynamo",
-              "image": "/heroes/11.webp"
-            },
-            {
-              "id": 69,
-              "name": "The Doorman",
-              "image": "/heroes/69.webp"
             }
           ]
         },
@@ -6894,26 +6894,6 @@
           "name": null,
           "registeredPlayers": 0,
           "heroes": [
-            {
-              "id": 87,
-              "name": "Nurse Harrow",
-              "image": "/heroes/87.webp"
-            },
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
-              "id": 4,
-              "name": "Lady Geist",
-              "image": "/heroes/4.webp"
-            },
-            {
-              "id": 18,
-              "name": "Mo & Krill",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
-            },
             {
               "id": 67,
               "name": "Paige",
@@ -6923,6 +6903,26 @@
               "id": 14,
               "name": "Holliday",
               "image": "/heroes/14.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
             }
           ]
         }
