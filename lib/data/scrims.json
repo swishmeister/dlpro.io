@@ -1409,6 +1409,86 @@
       ]
     },
     {
+      "id": "150051749",
+      "startTime": 1796607259,
+      "duration": 1596,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "Vanguard Gaming",
+          "registeredPlayers": 3,
+          "heroes": [
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            }
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "149996669",
       "startTime": 1796599917,
       "duration": 1397,
