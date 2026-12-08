@@ -8,6 +8,7 @@ import ProArchiveNav from '@/components/nightshift/ProArchiveNav';
 import {TeamLogo} from '@/components/nightshift/TeamIdentity';
 import {dateRange, EventMark, startsIn} from '@/components/nightshift/UpcomingTournaments';
 import {currentTime} from '@/lib/clock';
+import {eventSlug} from '@/lib/event-links';
 import {eventStatus, eventStructure, eventTitle, eventWinner, findEvent, listedSeries} from '@/lib/events';
 import {official} from '@/lib/pro-archive';
 import {teamSlug} from '@/lib/team-brand';
@@ -24,6 +25,16 @@ export const dynamic = 'force-dynamic';
 const statusLabels = {upcoming: 'Upcoming', ongoing: 'Live', completed: 'Completed'} as const;
 const year = (date: string) => date.slice(0, 4);
 
+/** A Night Shift edition's NA and EU pages, for the region switch (an edition runs in both regions). */
+function nightShiftRegions(title: string) {
+  const edition = /^(.*\/)(NA|EU)$/i.exec(title);
+  if (!edition) return [];
+  return ['NA', 'EU'].flatMap(region => {
+    const sibling = findEvent(eventSlug(edition[1] + region));
+    return sibling ? [{region, href: `/pro/events/${sibling.slug}`, current: region === edition[2].toUpperCase()}] : [];
+  });
+}
+
 /* An event page: what the tournament is (tier, dates, prize pool, regions), who is in it, and its series
    stage by stage, from results to what is still to be played. */
 export default async function EventPage({params}: PageProps) {
@@ -33,6 +44,7 @@ export default async function EventPage({params}: PageProps) {
   const status = eventStatus(event, now);
   const winner = status === 'completed' ? eventWinner(event) : undefined;
   const series = listedSeries(event, now);
+  const regionPages = event.weekly ? nightShiftRegions(event.title) : [];
   // Drawn bracket and groups when the sync has the event's format; otherwise the list of its series.
   const stages = eventStructure(event.title);
   // Under a drawn bracket, the series list keeps to what has been played (the results), stage by stage.
@@ -67,6 +79,9 @@ export default async function EventPage({params}: PageProps) {
         <div><dt>Teams</dt><dd>{event.participants ?? '–'}</dd></div>
       </dl>
       <a className="event-source" href={event.url} target="_blank" rel="noreferrer">Liquipedia<ExternalLink size={13} aria-hidden="true"/></a>
+      {regionPages.length > 1 && <nav className="event-region-switch" aria-label="Night Shift region">
+        {regionPages.map(page => <a key={page.region} href={page.href} target="_self" aria-current={page.current ? 'page' : undefined}>{page.region}</a>)}
+      </nav>}
     </header>
     {stages.length > 0 ? <EventBracket stages={stages} now={now} results={played} games={games}/>
       : <div className="event-body">

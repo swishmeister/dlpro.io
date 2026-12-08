@@ -1,15 +1,17 @@
 'use client';
 
 import PatchNotice from './PatchNotice';
+import SelectMenu from './SelectMenu';
 
-import {useEffect, useState, type ReactNode} from 'react';
-import {ArrowDown, ArrowUp, ChevronDown, TrendingUp} from 'lucide-react';
+import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
+import {ArrowDown, ArrowUp, ChevronDown, ChevronUp, X} from 'lucide-react';
 import type {CompetitiveHistoryMatch} from '@/lib/competitive-history';
 import CompetitiveMatchCard from './CompetitiveMatchCard';
+import MultiSelect, {TierMultiSelect} from './MultiSelect';
+import {inProFilter, kindOptions, noProFilter, proFilterActive, regionOptions, type MatchKind, type ProFilter, type ProGame} from '@/lib/draft-filters';
 import HeroStats from './HeroStats';
 import HeroTierList from './HeroTierList';
 import MatchCard from './MatchCard';
-import NameFilter from './NameFilter';
 import draftHeroes from '@/lib/data/draft-heroes.json';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import {winRateColor} from '@/lib/win-rate-color';
@@ -35,7 +37,8 @@ const trendSortOptions = [
 ] as const;
 type TrendMetric = typeof trendSortOptions[number]['id'];
 
-type ProHeroMatch = CompetitiveHistoryMatch & {patch: string};
+/** game: an official match's tournament, tier and region (scrims have none). */
+type ProHeroMatch = CompetitiveHistoryMatch & {patch: string; game?: ProGame};
 
 type RankedStaticIndex = Omit<RankedSnapshot, 'matches' | 'bans'> & {files: string[]};
 type RankedStaticPart = Pick<RankedSnapshot, 'matches'> & {bans: NonNullable<RankedSnapshot['bans']>};
@@ -54,12 +57,10 @@ async function loadRankedSnapshot(signal: AbortSignal): Promise<RankedSnapshot> 
 type PatchOption = {id: string; name: string};
 
 function PatchSelect({patches, value, onChange}: {patches: PatchOption[]; value: string; onChange: (patch: string) => void}) {
-  return <label className="ranked-patch"><span>Patch</span><span className="select">
-    <select aria-label="Patch by published update date" value={value} onChange={event => onChange(event.target.value)}>
-      <option value="">All patches</option>
-      {patches.map(option => <option value={option.id} key={option.id}>{option.name}</option>)}
-    </select><ChevronDown size={15} aria-hidden="true"/>
-  </span></label>;
+  return <div className="ranked-patch"><span>Patch</span>
+    <SelectMenu className="multi-select-wide ranked-patch-menu" label="Patch by published update date" value={value} onChange={onChange}
+      options={[{value: '', label: 'All patches'}, ...patches.map(option => ({value: option.id, label: option.name}))]}/>
+  </div>;
 }
 
 /** The chosen patch if it is on offer, otherwise the newest patch ('' means all patches). */
@@ -83,33 +84,64 @@ function BuildFeed({matches}: {matches: RankedMatch[]}) {
   </div>;
 }
 
-function HeroTrends({trends, limit, patch, matchTotal, onShowMore}: {
+/** Wheel scrolling inside the element eases toward where the wheel points instead of jumping a notch at a time.
+    The scrollbar, keys and touch keep the browser's own scrolling; with reduced motion the wheel does too. */
+function useSmoothWheel<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // position is kept as a fraction, since scrollTop rounds and small steps would never arrive.
+    let position = 0, target = 0, frame = 0, last = 0;
+    const step = (now: number) => {
+      target = Math.min(target, element.scrollHeight - element.clientHeight);
+      // About a fifth of the way there each 60Hz frame, the same pace at any refresh rate.
+      position += (target - position) * (1 - Math.pow(0.78, (now - last) / (1000 / 60)));
+      last = now;
+      if (Math.abs(target - position) < 0.5) { element.scrollTop = target; frame = 0; return; }
+      element.scrollTop = position;
+      frame = requestAnimationFrame(step);
+    };
+    const wheel = (event: WheelEvent) => {
+      const max = element.scrollHeight - element.clientHeight;
+      if (event.ctrlKey || max <= 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      event.preventDefault();
+      if (!frame) { position = target = element.scrollTop; last = performance.now(); frame = requestAnimationFrame(step); }
+      const lines = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? element.clientHeight : 1;
+      target = Math.max(0, Math.min(max, target + event.deltaY * lines));
+    };
+    element.addEventListener('wheel', wheel, {passive: false});
+    return () => { element.removeEventListener('wheel', wheel); cancelAnimationFrame(frame); };
+  }, []);
+  return ref;
+}
+
+function HeroTrends({trends, rows, patch, matchTotal, onGrow, onShrink}: {
   trends: HeroTrend[];
-  limit: number;
+  /** How many rows tall the list is; every hero is in it, and it scrolls past that height. */
+  rows: number;
   patch: string;
   matchTotal: number;
-  onShowMore: () => void;
+  onGrow: () => void;
+  onShrink: () => void;
 }) {
+  const visible = Math.min(rows, trends.length);
+  const more = Math.min(heroesPerPage, trends.length - visible);
+  const grown = visible > heroesPerPage;
+  const list = useSmoothWheel<HTMLOListElement>();
   const [sort, setSort] = useState<{metric: TrendMetric; ascending: boolean}>({metric: 'score', ascending: false});
   const sorted = sort.metric === 'score' ? trends : [...trends].sort((a, b) =>
     (a[sort.metric] - b[sort.metric]) * (sort.ascending ? 1 : -1));
-  const remaining = Math.min(heroesPerPage, trends.length - limit);
   const sortBy = (metric: TrendMetric) => setSort(current => ({
     metric, ascending: current.metric === metric && !current.ascending,
   }));
 
   return <aside className="ranked-trends" aria-labelledby="ranked-trends-title">
     <header>
-      <div className="ranked-section-icon" aria-hidden="true"><TrendingUp size={20}/></div>
-      <div><h2 id="ranked-trends-title">Hero trends</h2><p>{count.format(matchTotal)} ranked {matchTotal === 1 ? 'match' : 'matches'}</p></div>
-      <label className="select ranked-trend-sort">
-        <select aria-label="Sort hero trends" value={sort.metric} onChange={event => {
-          const option = trendSortOptions.find(option => option.id === event.target.value);
-          if (option) setSort({metric: option.id, ascending: false});
-        }}>
-          {trendSortOptions.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
-        </select><ChevronDown size={13} aria-hidden="true"/>
-      </label>
+      <div><h2 id="ranked-trends-title">Trending</h2><p>{count.format(matchTotal)} ranked {matchTotal === 1 ? 'match' : 'matches'}</p></div>
+      <SelectMenu className="ranked-trend-sort" label="Sort hero trends" value={sort.metric}
+        options={trendSortOptions.map(option => ({value: option.id, label: option.label}))}
+        onChange={metric => setSort({metric, ascending: false})}/>
     </header>
     <div className="ranked-trend-columns">
       <span/>
@@ -122,8 +154,8 @@ function HeroTrends({trends, limit, patch, matchTotal, onShowMore}: {
         </button>;
       })}
     </div>
-    <ol className="ranked-trend-list" id="ranked-trend-list">
-      {sorted.slice(0, limit).map((trend, index) => <li key={trend.hero.id}>
+    <ol className="ranked-trend-list" id="ranked-trend-list" ref={list} style={{'--trend-rows': visible} as CSSProperties}>
+      {sorted.map((trend, index) => <li key={trend.hero.id}>
         <a className="ranked-trend-row" href={`/heroes/${trend.hero.id}?patch=${encodeURIComponent(patch)}`}
           aria-label={`View ${trend.hero.name} ranked games, ${trend.games} appearances, ${percent.format(trend.presence)} pick rate, ${percent.format(trend.winRate)} win rate`}>
           <span className="ranked-trend-hero">
@@ -137,10 +169,18 @@ function HeroTrends({trends, limit, patch, matchTotal, onShowMore}: {
         </a>
       </li>)}
     </ol>
-    {remaining > 0 && <button type="button" className="secondary ranked-more-button"
-      aria-controls="ranked-trend-list" onClick={onShowMore}>
-      Show {remaining} more {remaining === 1 ? 'hero' : 'heroes'}
-    </button>}
+    {/* Bare arrows centred under the list: down makes the box taller by up to ten rows (gone once every hero fits);
+        up, there once the box has grown, makes it ten rows shorter, down to the starting ten. */}
+    {(more > 0 || grown) && <div className="ranked-trend-resize">
+      {grown && <button type="button" className="ranked-trend-more" aria-controls="ranked-trend-list" onClick={onShrink}
+        aria-label="Show fewer heroes" title="Show fewer heroes">
+        <ChevronUp size={22} aria-hidden="true"/>
+      </button>}
+      {more > 0 && <button type="button" className="ranked-trend-more" aria-controls="ranked-trend-list" onClick={onGrow}
+        aria-label={`Show ${more} more ${more === 1 ? 'hero' : 'heroes'}`} title={`Show ${more} more ${more === 1 ? 'hero' : 'heroes'}`}>
+        <ChevronDown size={22} aria-hidden="true"/>
+      </button>}
+    </div>}
     <details className="ranked-trend-method">
       <summary>How it’s ranked</summary>
       <p>Trending is {winRateWeight}% win rate, {pickRateWeight}% pick rate (weighted toward the newest matches)
@@ -188,9 +228,8 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
   onPatchChange: (patch: string) => void;
   matchTypeFilter?: ReactNode;
 }) {
-  const {roster, matches, patches, start, end, bans} = snapshot;
+  const {matches, patches, start, end, bans} = snapshot;
   const {latest, patch} = selectedPatch(patches, patchSelection);
-  const [player, setPlayer] = useState('');
   const [heroFilter, setHeroFilter] = useState('');
   const [view, setView] = useState<'games' | 'trends' | 'tiers'>('games');
   const [limit, setLimit] = useState(cardsPerPage);
@@ -203,7 +242,7 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
   const banMatchCount = countBanMatches(patchMatches, bans);
   const visibleMatches = patchMatches.filter(match => hero
     ? match.hero.id === hero.id
-    : (!player || match.accountId === Number(player)) && (!heroFilter || match.hero.id === Number(heroFilter)));
+    : (!heroFilter || match.hero.id === Number(heroFilter)));
 
   const patchSelect = <PatchSelect patches={patches} value={patch} onChange={value => {
     onPatchChange(value);
@@ -230,14 +269,14 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
         <header className="ranked-feed-header">
           {hero
             ? <h1 id="ranked-feed-title" className="ranked-hero-title" title={`Imported matches · ${windowTime.formatRange(new Date(start), new Date(end))}`}>
-              <img className="ranked-portrait" src={hero.image} alt=""/>{hero.name} matches
+              <img className="ranked-portrait ranked-hero-icon" src={heroMinimapIcon(hero.id, hero.image)} alt=""/>{hero.name} matches
             </h1>
             : <h2 id="ranked-feed-title">Match results</h2>}
           {hero && <div className="ranked-filters">{patchSelect}</div>}
           {!hero && <div className="ranked-filters">
-            <NameFilter label="Player" allLabel="All players" choices={roster} value={player}
-              onChange={value => {setPlayer(value); setLimit(cardsPerPage);}}/>
-            <NameFilter label="Hero" allLabel="All heroes" choices={heroes.map(entry => ({...entry, icon: heroMinimapIcon(entry.id, entry.image)}))} value={heroFilter}
+            <SelectMenu className="multi-select-wide hero-select-menu" label="Filter matches by hero" value={heroFilter}
+              options={[{value: '', label: 'All heroes'}, ...[...heroes].sort((a, b) => a.name.localeCompare(b.name))
+                .map(entry => ({value: String(entry.id), label: entry.name, icon: heroMinimapIcon(entry.id, entry.image)}))]}
               onChange={value => {setHeroFilter(value); setLimit(cardsPerPage);}}/>
             {patchSelect}
           </div>}
@@ -252,15 +291,17 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
         <HeroStats hero={hero} trends={trends} matches={patchMatches}/>
         <HeroPlayers matches={visibleMatches} heroId={hero.id} matchType="ranked"/>
       </div> : <HeroTrends trends={trends}
-        limit={trendLimit} patch={patch} matchTotal={matchCount}
-        onShowMore={() => setTrendLimit(current => current + heroesPerPage)}/>}
+        rows={trendLimit} patch={patch} matchTotal={matchCount}
+        onGrow={() => setTrendLimit(current => current + heroesPerPage)}
+        onShrink={() => setTrendLimit(current => Math.max(heroesPerPage, Math.min(current, trends.length) - heroesPerPage))}/>}
     </div>
   </section>;
 }
 
-/** The Pro tab of a hero page: the same layout, patch filter and stat panels as the ranked view,
-    fed by official matches and scrimmages. */
-function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPatchChange, matchTypeFilter}: {
+/** The Pro tab of a hero page: the same layout and stat panels as the ranked view, fed by official matches and
+    scrimmages, with one row of filters: patch, match type, and Draft Stats' region, tier, tournament and team,
+    each taking any mix of choices. Region, tier and tournament only narrow official matches (scrims have none). */
+function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPatchChange, filter, onFilterChange, matchTypeFilter}: {
   hero: RankedHero;
   matches: ProHeroMatch[];
   /** Every hero's pro picks, for the tier and pick-rate panels; null while it loads. */
@@ -268,6 +309,8 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   rankedPatches: PatchOption[];
   patchSelection?: string;
   onPatchChange: (patch: string) => void;
+  filter: ProFilter;
+  onFilterChange: (filter: ProFilter) => void;
   matchTypeFilter: ReactNode;
 }) {
   const [limit, setLimit] = useState(cardsPerPage);
@@ -275,21 +318,77 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   const patches = [...new Map([...rankedPatches, ...sample?.patches ?? []].map(option => [option.id, option])).values()]
     .sort((a, b) => Number(a.id === 'unknown') - Number(b.id === 'unknown') || b.id.localeCompare(a.id));
   const {patch} = selectedPatch(patches, patchSelection);
-  const visibleMatches = patch ? matches.filter(match => match.patch === patch) : matches;
-  const picks = sample && (patch ? sample.picks.filter(pick => pick.patch === patch) : sample.picks);
+  const inPatch = patch ? matches.filter(match => match.patch === patch) : matches;
+
+  // Each filter's choices and game counts come from the hero's matches under the filters before it, so a list only
+  // offers what's there. Tournaments and teams the earlier filters have since ruled out are dropped from the choice.
+  const games = (list: ProHeroMatch[]) => new Set(list.map(match => match.matchId)).size;
+  const countBy = (list: ProHeroMatch[], key: (match: ProHeroMatch) => string) => {
+    const groups = new Map<string, ProHeroMatch[]>();
+    for (const match of list) groups.set(key(match), [...groups.get(key(match)) ?? [], match]);
+    return new Map([...groups].map(([id, entries]) => [id, games(entries)]));
+  };
+  const official = (match: ProHeroMatch) => match.kind === 'pro' && match.game ? match.game : undefined;
+  const byKind = inPatch.filter(match => !filter.kinds || filter.kinds.includes(match.kind));
+  const officials = byKind.filter(official);
+  const byRegion = byKind.filter(match => match.kind === 'scrim' || !filter.regions || filter.regions.includes(official(match)?.region ?? '\0'));
+  const byTier = byRegion.filter(match => match.kind === 'scrim' || !filter.tiers || filter.tiers.includes(official(match)?.tier ?? '\0'));
+  const eventCounts = countBy(byTier.filter(official), match => match.game!.event);
+  const kept = (selected: string[] | null, ids: string[]) => {
+    if (!selected?.length) return selected;
+    const still = selected.filter(id => ids.includes(id));
+    return still.length ? still : null;
+  };
+  const events = kept(filter.events, [...eventCounts.keys()]);
+  const byEvent = byTier.filter(match => match.kind === 'scrim' || !events || events.includes(official(match)?.event ?? '\0'));
+  const teamCounts = countBy(byEvent, match => match.team);
+  const teamIds = [...teamCounts.keys()].sort((a, b) => a.localeCompare(b));
+  const shown: ProFilter = {...filter, events, teams: kept(filter.teams, teamIds)};
+
+  const visibleMatches = inPatch.filter(match => inProFilter(match.kind, match.game, match.team, shown));
+  const picks = sample && sample.picks.filter(pick => (!patch || pick.patch === patch)
+    && inProFilter(sample.games[pick.matchId] ? 'pro' : 'scrim', sample.games[pick.matchId], pick.team, shown));
+  const kindCounts = countBy(inPatch, match => match.kind);
+  const regionCounts = countBy(officials, match => match.game!.region);
+  const tierCounts = Object.fromEntries(countBy(byRegion.filter(official), match => match.game!.tier));
+  const change = (next: Partial<ProFilter>) => {onFilterChange({...shown, ...next}); setLimit(cardsPerPage);};
+  const tournamentOnly = Boolean(shown.regions || shown.tiers || shown.events);
+  // Region, tier and tournament only narrow official matches, so they're hidden while only scrims are chosen.
+  const officialFilters = !shown.kinds || shown.kinds.includes('pro');
 
   return <section className="ranked-workspace">
     <div className="ranked-columns hero-view">
       <section className="ranked-feed" aria-labelledby="ranked-feed-title">
         <header className="ranked-feed-header">
           <h1 id="ranked-feed-title" className="ranked-hero-title">
-            <img className="ranked-portrait" src={hero.image} alt=""/>{hero.name} matches
+            <img className="ranked-portrait ranked-hero-icon" src={heroMinimapIcon(hero.id, hero.image)} alt=""/>{hero.name} matches
           </h1>
-          <div className="ranked-filters">
-            <PatchSelect patches={patches} value={patch} onChange={value => {onPatchChange(value); setLimit(cardsPerPage);}}/>
-          </div>
           {matchTypeFilter}
         </header>
+        <div className="ranked-filters hero-pro-filters" role="group" aria-label="Pro match filters">
+          <PatchSelect patches={patches} value={patch} onChange={value => {onPatchChange(value); setLimit(cardsPerPage);}}/>
+          <MultiSelect label="Filter by officials and scrims" noun={['match type', 'match types']} selected={shown.kinds}
+            summary={!shown.kinds ? 'Officials & scrims' : undefined}
+            options={kindOptions.map(option => ({...option, count: kindCounts.get(option.id) ?? 0}))}
+            onChange={kinds => change({kinds: kinds as MatchKind[] | null})}/>
+          {officialFilters && <>
+          <MultiSelect label="Filter official matches by region" noun={['region', 'regions']} selected={shown.regions}
+            options={regionOptions.map(option => ({...option, count: regionCounts.get(option.id) ?? 0}))}
+            onChange={regions => change({regions})}/>
+          <TierMultiSelect label="Filter official matches by tournament tier" selected={shown.tiers} counts={tierCounts}
+            onChange={tiers => change({tiers})}/>
+          <MultiSelect className="multi-select-wide" label="Filter official matches by tournament" noun={['tournament', 'tournaments']}
+            selected={shown.events} options={[...eventCounts].map(([id, count]) => ({id, label: id, count}))}
+            onChange={chosen => change({events: chosen})}/>
+          </>}
+          <MultiSelect className="multi-select-wide" label="Filter pro matches by team" noun={['team', 'teams']} selected={shown.teams}
+            options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))} onChange={teams => change({teams})}/>
+          <button type="button" className="draft-clear" onClick={() => change(noProFilter)} disabled={!proFilterActive(shown)}>
+            <X size={14} aria-hidden="true"/>Clear filters
+          </button>
+        </div>
+        {tournamentOnly && officialFilters && (!shown.kinds || shown.kinds.includes('scrim')) &&
+          <p className="hero-pro-filter-note">Region, tier and tournament filters apply to official matches. Scrims have none.</p>}
         {visibleMatches.length > 0
           ? <div className="ranked-game-list match-card-list">
             {visibleMatches.slice(0, limit).map(match => <CompetitiveMatchCard key={match.id} game={match}/>)}
@@ -306,13 +405,17 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   </section>;
 }
 
-export default function TrackedBuilds({hero, proMatches = [], initialPatch}: {
+export default function TrackedBuilds({hero, proMatches = [], initialPatch, initialMatchType = 'ranked', initialProFilter = noProFilter}: {
   hero?: RankedHero;
   proMatches?: ProHeroMatch[];
   initialPatch?: string;
+  initialMatchType?: 'ranked' | 'pro';
+  /** The Pro tab's tournament filters from the page address (Draft Stats links set them). */
+  initialProFilter?: ProFilter;
 }) {
-  const [matchType, setMatchType] = useState<'ranked' | 'pro'>('ranked');
+  const [matchType, setMatchType] = useState<'ranked' | 'pro'>(initialMatchType);
   const [patch, setPatch] = useState(initialPatch);
+  const [proFilter, setProFilter] = useState(initialProFilter);
   const [snapshot, setSnapshot] = useState<RankedSnapshot | null>(null);
   const [proSample, setProSample] = useState<ProPickSample | null>(null);
   const [error, setError] = useState(false);
@@ -359,7 +462,7 @@ export default function TrackedBuilds({hero, proMatches = [], initialPatch}: {
   </div>;
   if (hero && matchType === 'pro') {
     return <ProHeroFeed hero={hero} matches={proMatches} sample={proSample} rankedPatches={snapshot?.patches ?? []}
-      patchSelection={patch} onPatchChange={setPatch} matchTypeFilter={matchTypeFilter}/>;
+      patchSelection={patch} onPatchChange={setPatch} filter={proFilter} onFilterChange={setProFilter} matchTypeFilter={matchTypeFilter}/>;
   }
   if (snapshot) return <RankedFeed snapshot={snapshot} hero={hero} patchSelection={patch} onPatchChange={setPatch} matchTypeFilter={matchTypeFilter}/>;
   return <section className="ranked-empty" role="status">

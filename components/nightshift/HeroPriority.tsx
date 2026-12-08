@@ -3,6 +3,7 @@
 import {useState, type CSSProperties} from 'react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import {draftHeroCatalog} from './SeriesCard';
+import SelectMenu from './SelectMenu';
 
 /* Hero priority: every hero drafted, grouped by how often it was picked or banned, with one dot per pick or
    ban (coloured by kind, labelled with the game and team). Used in a series' details and on Draft Stats,
@@ -45,7 +46,7 @@ function boardRows(dots: Map<number, Dot[]>, compact: boolean) {
   return {size, most, rows: [...rows].sort(([a], [b]) => b - a).map(([slot, row]) => ({slot, ...row}))};
 }
 
-export default function HeroPriority({drafts, roster = [], title = 'Hero priority', team: chosenTeam, heading = true, compact = false}: {
+export default function HeroPriority({drafts, roster = [], title = 'Hero priority', team: chosenTeam, heading = true, compact = false, heroHref}: {
   drafts: PriorityDraft[];
   /** Heroes to list even when no one drafted them (a 0 row). */
   roster?: PriorityHero[];
@@ -56,6 +57,8 @@ export default function HeroPriority({drafts, roster = [], title = 'Hero priorit
   heading?: boolean;
   /** Draft Stats: hero cards as wide as their dots, smaller dots and ranges of counts when there are many games. */
   compact?: boolean;
+  /** Where each hero card links (Draft Stats: the hero's pro matches under the same filters); plain cards without it. */
+  heroHref?: (heroId: number) => string;
 }) {
   const [ownTeam, setTeam] = useState('');
   // Dot kinds switched off from the legend: their dots leave the board, and the counts and rows follow.
@@ -97,12 +100,10 @@ export default function HeroPriority({drafts, roster = [], title = 'Hero priorit
         <p className="muted">One dot per pick or ban.</p>
       </div> : <span/>}
       <div className="hero-priority-filters">
-        {chosenTeam === undefined && teams.length > 1 && <label className="draft-team-label">Team
-          <select value={team} onChange={event => setTeam(event.target.value)}>
-            <option value="">{teams.length === 2 ? 'Both teams' : 'All teams'}</option>
-            {teams.map(name => <option key={name} value={name}>{name}</option>)}
-          </select>
-        </label>}
+        {chosenTeam === undefined && teams.length > 1 && <div className="draft-team-label">Team
+          <SelectMenu label="Show this team's drafts" value={team} onChange={setTeam}
+            options={[{value: '', label: teams.length === 2 ? 'Both teams' : 'All teams'}, ...teams.map(name => ({value: name, label: name}))]}/>
+        </div>}
       </div>
     </div>}
     {!drafted && !roster.length ? <p className="empty-state">No Liquipedia draft data is linked for these games.</p> : <>
@@ -126,7 +127,7 @@ export default function HeroPriority({drafts, roster = [], title = 'Hero priorit
               const list = dots.get(hero.id) ?? [];
               const picked = list.filter(dot => dot.kind === 'pick').length;
               const summary = `${hero.name}, ${picked} picks, ${list.length - picked} bans`;
-              return <li className="priority-hero" key={hero.id} aria-label={summary} title={summary.replaceAll(', ', ' · ')}>
+              const card = <>
                 {hero.icon && <img className="priority-icon" src={hero.icon} alt="" loading="lazy"/>}
                 <div className="priority-hero-detail">
                   <strong>{hero.name}</strong>
@@ -134,7 +135,14 @@ export default function HeroPriority({drafts, roster = [], title = 'Hero priorit
                     {list.map(({kind, label}, index) => <i className={`priority-dot ${kind}`} key={index} title={label} role="img" aria-label={label}/>)}
                   </div>}
                 </div>
-              </li>;
+              </>;
+              const hint = summary.replaceAll(', ', ' · ');
+              return heroHref
+                ? <li className="priority-hero-item" key={hero.id}>
+                  <a className="priority-hero" href={heroHref(hero.id)} target="_self" aria-label={`${summary}. Open ${hero.name}'s pro matches`}
+                    title={`${hint}\nOpen ${hero.name}'s pro matches`}>{card}</a>
+                </li>
+                : <li className="priority-hero" key={hero.id} aria-label={summary} title={hint}>{card}</li>;
             })}</ul>
           </li>)}
       </ol>

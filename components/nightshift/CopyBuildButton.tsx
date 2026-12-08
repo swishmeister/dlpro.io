@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {Check, CircleAlert, ClipboardCopy} from 'lucide-react';
+import {Check, CircleAlert, ClipboardCopy, X} from 'lucide-react';
 import {makeDeadlockBuildCode, type BuildAbilityStep, type BuildHistory, type BuildIdentity, type BuildPurchase} from '@/lib/deadlock-build-code';
 
 export type BuildCodeSource = BuildHistory | {url: string; accountId: number};
@@ -26,7 +26,8 @@ function ManualBuildCode({code, onClose}: {code: string; onClose: () => void}) {
 
   return <dialog className="build-code-dialog" ref={dialog} aria-label="Deadlock build code" onClose={onClose}
     onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
-    <h3>Copy build code</h3>
+    <h3 className="build-code-title">Copy build code</h3>
+    <button className="icon-button dialog-close" type="button" aria-label="Close build code" onClick={() => dialog.current?.close()}><X size={22}/></button>
     <p>Copy the selected code, then choose Paste Build in Deadlock’s build editor.</p>
     <textarea ref={field} aria-label="Build code" value={code} readOnly onFocus={event => event.currentTarget.select()}/>
     <button className="secondary" type="button" onClick={() => dialog.current?.close()}>Done</button>

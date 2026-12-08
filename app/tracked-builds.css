@@ -121,6 +121,8 @@
 /* Hero pages: the hero's portrait and name title the match list (no heading bar). */
 .ranked-hero-title { display: flex; align-items: center; gap: 10px; font: 650 1.9rem/1.1 var(--font-display); }
 .ranked-hero-title .ranked-portrait { width: 44px; height: 52px; }
+/* The hero's minimap icon: square and transparent, so no portrait frame. */
+.ranked-hero-title .ranked-hero-icon { width: 48px; height: 48px; object-fit: contain; object-position: center; border: 0; border-radius: 0; background: none; }
 /* In the filter row the patch picker drops its visible "Patch" label (the select keeps its
    accessible name) so it lines up with the player and hero filters. */
 .ranked-filters .ranked-patch > span:first-child { display: none; }
@@ -327,7 +329,7 @@
   border-radius: 7px 0 0 7px;
   background: color-mix(in srgb, var(--tier-color) 12%, transparent);
   color: var(--tier-color);
-  font: 700 2rem/1 var(--font-display);
+  font: 700 2rem/1 var(--font-condensed);
 }
 .ranked-tier-content { padding: 10px; }
 .ranked-tier-heroes {
@@ -414,7 +416,7 @@
   border-radius: 7px;
   background: color-mix(in srgb, var(--tier-color, #bdc1ca) 12%, transparent);
   color: var(--tier-color, #bdc1ca);
-  font: 700 2.4rem/1 var(--font-display);
+  font: 700 2.4rem/1 var(--font-condensed);
 }
 .hero-tier-facts { display: grid; gap: 4px; margin: 0; }
 .hero-tier-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -422,24 +424,28 @@
 .hero-tier-facts dd { margin: 0; font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hero-tier-body .hero-stat-note { grid-column: 1 / -1; }
 
-/* Picks by day: a calendar of day boxes, greener the larger the share of that day's matches with the hero. */
-.hero-pick-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-.hero-pick-weekday { color: var(--ranked-muted); font-size: .66rem; text-align: center; }
+/* Picks by day: a calendar of squares, weekdays across the top and a row per week, styled like GitHub's
+   contribution graph. Days without the hero are a grey a little lighter than the panel; four greens split every
+   hero's picked days into equal groups by pick rate (HeroStats.tsx), so a shade means the same on every hero. */
+.hero-pick-scroll { container-type: inline-size; }
+/* Squares fill the panel's width, up to 22px. */
+.hero-pick-graph {
+  --cell: clamp(11px, calc((100cqw - 34px) / 7 - 3px), 22px);
+  position: relative; display: grid; grid-template-columns: auto repeat(7, var(--cell)); grid-auto-rows: var(--cell); gap: 3px; width: max-content;
+}
+.hero-pick-weekday { color: var(--ranked-muted); font-size: .66rem; line-height: 1; text-align: center; align-self: end; padding-bottom: 2px; }
+.hero-pick-graph > .hero-pick-weekday { grid-row: 1; height: auto; }
+.hero-pick-month { padding-right: 6px; color: var(--ranked-muted); font-size: .66rem; line-height: var(--cell); white-space: nowrap; }
 .hero-pick-day,
-.hero-pick-legend i {
-  border-radius: 4px;
-  background: color-mix(in srgb, #3fa76b var(--heat, 0%), #2a2b2e);
-}
-.hero-pick-day {
-  display: grid;
-  place-items: center;
-  height: 26px;
-  color: #eceded;
-  font-size: .7rem;
-  font-variant-numeric: tabular-nums;
-}
-.hero-pick-day[data-played="false"] { background: none; box-shadow: inset 0 0 0 1px #2c2d30; color: #77797d; }
-.hero-pick-day[data-month-start] { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.hero-pick-legend i { border-radius: 2px; background: #2a2b2e; }
+.hero-pick-day { width: var(--cell); height: var(--cell); }
+.hero-pick-day[data-active] { outline: 1px solid #e3e4e6; outline-offset: 0; }
+/* The hover popup: small white text on a grey chip, 6px above the square under the pointer. */
+.hero-pick-tooltip { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 6px)); white-space: nowrap; pointer-events: none; padding: 4px 8px; border: 1px solid #4a4b4f; border-radius: 5px; background: #3a3b3f; color: #fff; font-size: .7rem; font-weight: 600; line-height: 1.2; box-shadow: 0 4px 14px #0008; }
+.hero-pick-day[data-heat="1"], .hero-pick-legend i[data-heat="1"] { background: #0e4429; }
+.hero-pick-day[data-heat="2"], .hero-pick-legend i[data-heat="2"] { background: #006d32; }
+.hero-pick-day[data-heat="3"], .hero-pick-legend i[data-heat="3"] { background: #26a641; }
+.hero-pick-day[data-heat="4"], .hero-pick-legend i[data-heat="4"] { background: #39d353; }
 .hero-pick-legend { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--ranked-muted); font-size: .7rem; }
 .hero-pick-legend > span:last-child { display: flex; align-items: center; gap: 3px; }
 .hero-pick-legend i { width: 11px; height: 11px; border-radius: 3px; }
@@ -464,3 +470,40 @@
   .ranked-heading.hero-heading .ranked-portrait { width: 46px; height: 59px; }
   .ranked-feed-header { align-items: flex-start; flex-direction: column; }
 }
+
+/* Hero page Pro tab: the Draft Stats filters, on a row under the header. */
+.hero-pro-filters { flex-wrap: wrap; align-items: center; margin: 0 0 10px; }
+.hero-pro-filter-note { margin: -4px 0 10px; color: var(--ranked-muted); font-size: .76rem; }
+/* Hero trends: no outline around the panel. */
+body .ranked-trends { border: 1px solid #2a2b2f; } /* a subtle edge, a little lighter than the box */
+/* Hero trends rows: no outline, at rest or on hover (hover just lightens the row). */
+.ranked-trend-row, .ranked-trend-row:is(:hover, :focus-visible) { border-color: transparent; }
+/* ...and no background of their own; hover still lightens the row. */
+.ranked-trend-row { background: none; }
+.ranked-trend-row:is(:hover, :focus-visible) { background: #2e3034; }
+/* Trending: a touch darker than the dropdown menus (#232427). */
+body .ranked-trends { background-color: #191a1c; } /* the site top bar's colour */
+/* "Trending" and its match count start where the rank numbers do (the rows' 6px padding plus their 1px border). */
+.ranked-trends > header > div:first-child { padding-left: 7px; }
+/* Trending's "show more": a centred down arrow with no box, lighter on hover. */
+/* The up and down arrows sit side by side, centred, under the Trending list. */
+.ranked-trend-resize { display: flex; justify-content: center; gap: 0; margin-top: 6px; }
+.ranked-trend-more {
+  display: grid; place-items: center; width: 28px; padding: 4px 0; border: 0; background: none;
+  color: #8f9195; cursor: pointer; transition: color 140ms ease-out;
+}
+.ranked-trend-more:is(:hover, :focus-visible) { color: var(--white); }
+/* The Trending list is --trend-rows rows tall (ten, and the down arrow adds ten at a time) and scrolls through
+   the rest of the heroes inside that height. */
+.ranked-trends .ranked-trend-list {
+  max-height: calc(var(--trend-rows, 10) * 43px + (var(--trend-rows, 10) - 1) * 4px); overflow-y: auto; overscroll-behavior: contain;
+  /* The scrollbar sits in the box's right padding (always reserved), so the rows keep their full width and stay lined
+     up with the column headings whether or not it shows. */
+  scrollbar-gutter: stable; margin-right: -16px;
+  /* The arrows grow and shrink the box smoothly but quickly. */
+  transition: max-height 260ms cubic-bezier(0.33, 0, 0.2, 1);
+}
+/* Right padding as wide as the list's scrollbar, so the bar sits inside the box with its own space at the edge;
+   more room above the heading. */
+body .ranked-trends { padding-right: 16px; padding-top: 18px; }
+@media (prefers-reduced-motion: reduce) { .ranked-trends .ranked-trend-list { transition: none; } }

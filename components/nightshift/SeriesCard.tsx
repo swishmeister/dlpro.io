@@ -96,21 +96,19 @@ const eventDate = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric',
 });
 
-/* An event's heading in the archive. With links, it opens the event's page (bracket and results); a day
-   holding two editions (Night Shift NA and EU) gets one link per region. */
+/* An event's heading in the archive. The event name opens the event's page (bracket and results); on a day
+   holding two editions (Night Shift NA and EU) it opens NA, and the event page switches between the regions. */
 export function EventHeading({name, date, nightShift, tier, links = []}: {
   name: string; date: string; nightShift: boolean; tier?: string; links?: {href: string; region?: string}[];
 }) {
+  const link = links.find(entry => entry.region === 'NA') ?? links[0];
   return <div className="event-heading event-brand-heading">
     {nightShift && <img src="/branding/night-shift-na.webp" alt=""/>}
     <div>
       <div className="event-date"><CalendarDays size={16}/><time dateTime={date}>{eventDate.format(new Date(`${date}T12:00:00Z`))}</time></div>
       <div className="event-heading-title">
-        <h2>{links.length === 1 ? <a className="event-heading-link" href={links[0].href} target="_self">{name}</a> : name}</h2>
+        <h2>{link ? <a className="event-heading-link" href={link.href} target="_self">{name}</a> : name}</h2>
         <EventTierBadge tier={tier}/>
-        {links.map(link => <a key={link.href} className="event-page-link" href={link.href} target="_self">
-          {links.length > 1 && link.region ? `${link.region} bracket` : 'Bracket & results'}<ChevronRight size={14} aria-hidden="true"/>
-        </a>)}
       </div>
     </div>
   </div>;

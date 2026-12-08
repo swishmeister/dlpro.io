@@ -1,17 +1,18 @@
 'use client';
 import {useState,useEffect,useLayoutEffect,useMemo} from 'react';
-import {CalendarDays,Search,ChevronDown,X,Download} from 'lucide-react';
+import {CalendarDays,Search,Download} from 'lucide-react';
 import {official as events} from '@/lib/pro-archive';
 import {teamBrand} from '@/lib/team-brand';
 import {groupMatches} from '@/lib/deadlock.mjs';
 import {nightShiftStandings} from '@/lib/night-shift-standings';
 import {NightShiftRankings} from '@/components/nightshift/TeamRankingPanels';
+import SelectMenu from '@/components/nightshift/SelectMenu';
 import ProArchiveNav from '@/components/nightshift/ProArchiveNav';
 import {eventLinks} from '@/lib/event-links';
 import SeriesCard, {EventHeading} from '@/components/nightshift/SeriesCard';
 import {SeriesDialog} from '@/components/nightshift/SeriesOverview';
 import Dialog from '@/components/nightshift/Dialog';
-import {PlayerDetails, Scoreboard} from '@/components/nightshift/ArchiveMatchDetails';
+import {PlayerDetails, Scoreboard, matchTitle} from '@/components/nightshift/ArchiveMatchDetails';
 type M=any;type P=any;
 type EventGroup = {key: string; date: string; name: string; matches: M[]};
 type MatchLoad = {status: 'loading'} | {status: 'error'; message: string};
@@ -111,17 +112,13 @@ export default function Home(){const [query,setQuery]=useState(''),[region,setRe
  <ProArchiveNav current="night-shift"/>
  <h1 className="sr-only">Pro Hub: match results</h1>
  <div className="night-shift-content"><div className="night-shift-archive">
- <div className="collection-tools"><label className="search"><Search size={18}/><input aria-label="Search tournament matches" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search a team, player, hero, or match ID"/></label><label className="select"><select aria-label="Filter by region" value={region} onChange={e=>setRegion(e.target.value)}><option>All regions</option><option>NA</option><option>EU</option><option>SA</option><option>Americas</option><option>International</option></select><ChevronDown size={15}/></label></div><div className="event-groups">
+ <div className="collection-tools"><label className="search"><Search size={18}/><input aria-label="Search tournament matches" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search a team, player, hero, or match ID"/></label><SelectMenu label="Filter by region" value={region} onChange={setRegion} options={['All regions','NA','EU','SA','Americas','International'].map(value=>({value,label:value}))}/></div><div className="event-groups">
   {seriesList}
  </div>{!groups.length&&<div className="empty-state">No matches found. Try a different search or region.</div>}<div className="archive-note"><CalendarDays size={16}/><p>Events are grouped by their recorded date.</p></div>
  </div><NightShiftRankings standings={nightShiftStandings}/></div>
  <footer><span>DLPRO <b>Independent Deadlock analysis</b></span><div>{imports.length>0&&<button onClick={exportImports}><Download size={13}/>Export imports</button>}<a href="https://api.deadlock-api.com/docs" target="_blank" rel="noreferrer">Deadlock API</a><span>Game assets © Valve</span></div></footer></main>
  {activeSeries.length>0&&<SeriesDialog key={expandedSeries} matches={activeSeries} onClose={closeArchiveDetails} onOpenGame={openMatch}/>}
- {selectedGame&&<Dialog key={selectedGame.id} label="Match details" layered className="match-detail-dialog" onClose={closeGame}>
-  <div className="match-dialog-nav">
-   <button className="secondary" onClick={closeGame}>Back to series</button>
-   <button className="icon-button" aria-label="Close match details" onClick={closeGame}><X size={22}/></button>
-  </div>
+ {selectedGame&&<Dialog key={selectedGame.id} label="Match details" layered className="match-detail-dialog" title={detail ? matchTitle(detail) : 'Match details'} onClose={closeGame}>
   {detail ? <Scoreboard match={detail} onPlayer={(slot:number)=>setPlayer({match:detail,slot})}/> :
    <div className="load-state" role="status">
     {load?.status==='error' ? <>
@@ -131,7 +128,7 @@ export default function Home(){const [query,setQuery]=useState(''),[region,setRe
    </div>}
  </Dialog>}
  {player&&<Dialog label="Player match details" layered wide onClose={closePlayer}>
-  <PlayerDetails key={player.match.id} match={player.match} initialSlot={player.slot} onClose={closePlayer} onBack={closePlayer}/>
+  <PlayerDetails key={player.match.id} match={player.match} initialSlot={player.slot} onClose={closePlayer}/>
  </Dialog>}
  </div>
 }

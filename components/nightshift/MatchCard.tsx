@@ -104,11 +104,20 @@ export default function MatchCard({
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({top: window.scrollY + bounds.top - top, behavior: reduceMotion ? 'instant' : 'smooth'});
   }, []);
+  /* The page scrolls once to centre the opened details: when the scoreboard is ready, or after a moment on the
+     loading message if it's slow. Centring again when it loaded made the page stop and start, a visible bounce. */
+  const centered = useRef(false);
+  const centerOnce = useCallback(() => {
+    if (centered.current) return;
+    centered.current = true;
+    centerDetails();
+  }, [centerDetails]);
   useEffect(() => {
     if (!expanded) return;
-    const frame = requestAnimationFrame(centerDetails);
-    return () => cancelAnimationFrame(frame);
-  }, [expanded, centerDetails]);
+    centered.current = false;
+    const slow = setTimeout(centerOnce, 350);
+    return () => clearTimeout(slow);
+  }, [expanded, centerOnce]);
   const toggleDetails = () => setExpanded(current => !current);
   const outcome = won === null ? 'unscored' : won ? 'win' : 'loss';
   const portrait = heroPortrait(hero.id, hero.image, won);
@@ -214,7 +223,7 @@ export default function MatchCard({
       </div>
     </article>
     {detailSource && <div ref={panel} id={panelId} className="match-inline-scoreboard" hidden={!expanded}>
-      {expanded && <InlineMatchScoreboard source={detailSource} onReady={centerDetails}/>}
+      {expanded && <InlineMatchScoreboard source={detailSource} onReady={centerOnce}/>}
     </div>}
   </div>;
 }

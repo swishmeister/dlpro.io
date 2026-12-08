@@ -1,17 +1,16 @@
 'use client';
 
-import {useEffect, useMemo, useRef, useState, type CSSProperties} from 'react';
-import {ChevronDown, CircleDot, Table2, X} from 'lucide-react';
+import {useMemo, useState, type CSSProperties} from 'react';
+import {CircleDot, Table2, X} from 'lucide-react';
+import {draftHeroHref, regionOptions, type DraftFilter} from '@/lib/draft-filters';
+import MultiSelect, {TierMultiSelect} from './MultiSelect';
 import type {DraftGame, DraftHero} from '@/lib/draft-stats';
 import HeroPriority from './HeroPriority';
 
 type Row = {hero: DraftHero; picked: number; picks: number; wins: number; scored: number; banned: number; present: number};
 type SortKey = 'hero' | 'pick' | 'ban' | 'presence' | 'win';
 const percent = (value: number, total: number) => total ? `${(value * 100 / total).toFixed(1)}%` : '—';
-/** Tournament tiers to filter by; games from events without a tier sit under Unrated. */
-const tierOptions = [{id: 'S', label: 'S'}, {id: 'A', label: 'A'}, {id: 'B', label: 'B'}, {id: 'C', label: 'C'}, {id: 'D', label: 'D'}, {id: '', label: 'Unrated'}];
 const defaultTiers = ['A', 'B'];
-const regions = [{id: '', label: 'All regions'}, {id: 'NA', label: 'NA'}, {id: 'EU', label: 'EU'}, {id: 'International', label: 'International'}];
 
 /* Per hero, over the games shown: picks (a game counts once even if both teams took the hero), bans,
    presence (picked or banned in the game) and win rate when picked (each team's pick scored on its own). */
@@ -45,75 +44,69 @@ const sorters: Record<SortKey, (a: Row, b: Row) => number> = {
   win: (a, b) => (b.scored ? b.wins / b.scored : -1) - (a.scored ? a.wins / a.scored : -1) || b.scored - a.scored,
 };
 
-/* Tournament tiers as a dropdown of checkboxes (any mix of tiers), each with its game count. */
-function TierSelect({selected, counts, onToggle}: {selected: string[]; counts: Record<string, number>; onToggle: (tier: string) => void}) {
-  const menu = useRef<HTMLDetailsElement>(null);
-  // Closes on a click or focus outside it, or Escape.
-  useEffect(() => {
-    const close = (event: Event) => {
-      if (menu.current?.open && !menu.current.contains(event.target as Node)) menu.current.open = false;
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && menu.current?.open) { menu.current.open = false; menu.current.querySelector('summary')?.focus(); }
-    };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('focusin', close);
-    document.addEventListener('keydown', escape);
-    return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('focusin', close);
-      document.removeEventListener('keydown', escape);
-    };
-  }, []);
-  const chosen = tierOptions.filter(option => selected.includes(option.id));
-  const summary = !chosen.length ? 'No tiers' : chosen.length === tierOptions.length ? 'All tiers'
-    : `${chosen.map(option => option.label).join(', ')}${chosen.every(option => option.id) ? '-tier' : ''}`;
-  return <details className="select draft-tier-select" ref={menu}>
-    <summary aria-label={`Filter drafts by tournament tier: ${summary}`}>{summary}<ChevronDown size={15} aria-hidden="true"/></summary>
-    <fieldset>
-      <legend className="sr-only">Tournament tiers</legend>
-      {tierOptions.map(option => <label key={option.label}>
-        <input type="checkbox" checked={selected.includes(option.id)} onChange={() => onToggle(option.id)}/>
-        <span className="archive-badge event-tier-badge" data-tier={option.id || undefined}>{option.id ? `${option.label}-tier` : option.label}</span>
-        <small>{counts[option.id] ?? 0} {counts[option.id] === 1 ? 'game' : 'games'}</small>
-      </label>)}
-    </fieldset>
-  </details>;
+/** The default view: the newest patch, A- and B-tier events. Opened for a series, every filter but the series is open. */
+export function defaultDraftFilter(patches: {id: string}[], series?: string[]): DraftFilter {
+  return series?.length
+    ? {patches: null, regions: null, tiers: null, events: null, series, teams: null}
+    : {patches: patches[0] ? [patches[0].id] : null, regions: null, tiers: defaultTiers, events: null, series: null, teams: null};
 }
 
-export default function DraftStats({games, heroes, patches}: {
+/** Clearing shows everything: every patch, region, tier, tournament, series and team. */
+const allDrafts: DraftFilter = {patches: null, regions: null, tiers: null, events: null, series: null, teams: null};
+
+/** A choice later filters have ruled out is dropped; if none of it is left, that filter goes back to all. */
+const kept = (selected: string[] | null, ids: string[]) => {
+  if (!selected?.length) return selected;
+  const still = selected.filter(id => ids.includes(id));
+  return still.length ? still : null;
+};
+const countBy = (games: DraftGame[], key: (game: DraftGame) => string) => {
+  const counts = new Map<string, number>();
+  for (const game of games) counts.set(key(game), (counts.get(key(game)) ?? 0) + 1);
+  return counts;
+};
+
+export default function DraftStats({games, heroes, patches, initialSeries}: {
   games: DraftGame[]; heroes: DraftHero[]; patches: {id: string; name: string}[];
+  /** Series ids from the page address (a series' "Draft stats" button): the page opens on just those series. */
+  initialSeries?: string[];
 }) {
-  const [patch, setPatch] = useState(patches[0]?.id ?? '');
-  const [region, setRegion] = useState('');
-  const [tiers, setTiers] = useState<string[]>(defaultTiers);
-  const [event, setEvent] = useState('');
-  const toggleTier = (tier: string) => setTiers(current => current.includes(tier) ? current.filter(entry => entry !== tier) : [...current, tier]);
-  const inScope = useMemo(() => games.filter(game => (!patch || game.patch === patch) && (!region || game.region === region)), [games, patch, region]);
+  const [filter, setFilter] = useState<DraftFilter>(() => defaultDraftFilter(patches, initialSeries));
   const [sort, setSort] = useState<SortKey>('presence');
   const [view, setView] = useState<'table' | 'priority'>('priority');
-  const [team, setTeam] = useState('');
-  const inTiers = useMemo(() => inScope.filter(game => tiers.includes(game.tier)), [inScope, tiers]);
-  // Tournaments within the patch, region and tiers chosen, newest first (the games come newest first).
-  const events = useMemo(() => [...new Set(inTiers.map(game => game.event))], [inTiers]);
-  // A tournament chosen before the other filters changed drops back to all tournaments if it's out of scope.
-  const shownEvent = events.includes(event) ? event : '';
-  const shown = useMemo(() => shownEvent ? inTiers.filter(game => game.event === shownEvent) : inTiers, [inTiers, shownEvent]);
+
+  // Each filter's choices and game counts come from the games under the filters before it, so a list only offers
+  // what's there: patch, region, tier, tournament, series, then team.
+  const inPatch = useMemo(() => games.filter(game => !filter.patches || filter.patches.includes(game.patch)), [games, filter.patches]);
+  const inRegion = useMemo(() => inPatch.filter(game => !filter.regions || filter.regions.includes(game.region)), [inPatch, filter.regions]);
+  const inTiers = useMemo(() => inRegion.filter(game => !filter.tiers || filter.tiers.includes(game.tier)), [inRegion, filter.tiers]);
+  const eventCounts = useMemo(() => countBy(inTiers, game => game.event), [inTiers]);
+  const events = kept(filter.events, [...eventCounts.keys()]);
+  const inEvents = useMemo(() => inTiers.filter(game => !events || events.includes(game.event)), [inTiers, events]);
+  const seriesCounts = useMemo(() => countBy(inEvents, game => game.series), [inEvents]);
+  const seriesLabels = new Map(inEvents.map(game => [game.series, `${game.seriesLabel} · ${game.event}`]));
+  const series = kept(filter.series, [...seriesCounts.keys()]);
+  const shown = useMemo(() => inEvents.filter(game => !series || series.includes(game.series)), [inEvents, series]);
+  const teamCounts = new Map<string, number>();
+  for (const game of shown) for (const side of game.sides) teamCounts.set(side.team, (teamCounts.get(side.team) ?? 0) + 1);
+  const teamIds = [...teamCounts.keys()].sort((a, b) => a.localeCompare(b));
+  const current: DraftFilter = {...filter, events, series, teams: kept(filter.teams, teamIds)};
+  const change = (next: Partial<DraftFilter>) => setFilter({...current, ...next});
+
   const rows = useMemo(() => heroRows(shown, heroes).sort((a, b) => sorters[sort](a, b) || sorters.presence(a, b) || sorters.hero(a, b)),
     [shown, heroes, sort]);
   const absent = rows.filter(row => !row.present).length;
-  const teams = useMemo(() => [...new Set(shown.flatMap(game => game.sides.map(side => side.team)))].sort((a, b) => a.localeCompare(b)), [shown]);
-  // A team picked before the other filters changed drops back to all teams if it has no games left.
-  const shownTeam = teams.includes(team) ? team : '';
-  /** Clearing shows everything: every patch, region, tier, tournament and team. */
-  const filtered = patch !== '' || region !== '' || tiers.length !== tierOptions.length || shownEvent !== '' || shownTeam !== '';
-  const clearFilters = () => {
-    setPatch(''); setRegion(''); setTiers(tierOptions.map(option => option.id)); setEvent(''); setTeam('');
-  };
-  const tierCounts = Object.fromEntries(tierOptions.map(option => [option.id, inScope.filter(game => game.tier === option.id).length]));
+  const filtered = Object.values(current).some(value => value !== null);
+  /** A hero's page, opened on its Pro tab with the filters in view (the team only applies to the priority board). */
+  const heroHref = (heroId: number) => draftHeroHref(heroId, {...current, teams: view === 'priority' ? current.teams : null},
+    [...new Set(shown.map(game => game.event))]);
   const header = (key: SortKey, label: string, title?: string) => <th scope="col" aria-sort={sort === key ? (key === 'hero' ? 'ascending' : 'descending') : undefined}>
     <button type="button" onClick={() => setSort(key)} title={title ?? `Sort by ${label.toLowerCase()}`} aria-pressed={sort === key}>{label}</button>
   </th>;
+  const patchCounts = countBy(games, game => game.patch);
+  const regionCounts = countBy(inPatch, game => game.region);
+  const drafts = shown.flatMap(game => game.sides.filter(side => !current.teams || current.teams.includes(side.team))
+    .map(side => ({game: game.id, label: game.label, ...side})));
 
   return <section className="draft-stats" aria-labelledby="draft-stats-title">
     <header className="draft-stats-head">
@@ -123,35 +116,24 @@ export default function DraftStats({games, heroes, patches}: {
           {shown.length > 0 && absent > 0 && <> · {absent} {absent === 1 ? 'hero' : 'heroes'} never picked or banned</>}</p>
       </div>
       <div className="ranked-filters draft-filters">
-        <label className="select">
-          <select aria-label="Filter drafts by patch" value={patch} onChange={event => setPatch(event.target.value)}>
-            <option value="">All patches</option>
-            {patches.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
-          </select>
-          <ChevronDown size={15} aria-hidden="true"/>
-        </label>
-        <label className="select">
-          <select aria-label="Filter drafts by region" value={region} onChange={event => setRegion(event.target.value)}>
-            {regions.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
-          </select>
-          <ChevronDown size={15} aria-hidden="true"/>
-        </label>
-        <TierSelect selected={tiers} counts={tierCounts} onToggle={toggleTier}/>
-        <label className="select draft-event-select">
-          <select aria-label="Filter drafts by tournament" value={shownEvent} onChange={change => setEvent(change.target.value)}>
-            <option value="">All tournaments</option>
-            {events.map(name => <option key={name} value={name}>{name}</option>)}
-          </select>
-          <ChevronDown size={15} aria-hidden="true"/>
-        </label>
-        {view === 'priority' && teams.length > 1 && <label className="select">
-          <select aria-label="Show one team's drafts" value={shownTeam} onChange={event => setTeam(event.target.value)}>
-            <option value="">All teams</option>
-            {teams.map(name => <option key={name} value={name}>{name}</option>)}
-          </select>
-          <ChevronDown size={15} aria-hidden="true"/>
-        </label>}
-        <button type="button" className="draft-clear" onClick={clearFilters} disabled={!filtered}>
+        <MultiSelect className="multi-select-wide" label="Filter drafts by patch" noun={['patch', 'patches']} selected={current.patches}
+          options={patches.map(option => ({id: option.id, label: option.name, count: patchCounts.get(option.id) ?? 0}))}
+          onChange={patches => change({patches})}/>
+        <MultiSelect label="Filter drafts by region" noun={['region', 'regions']} selected={current.regions}
+          options={regionOptions.map(option => ({...option, count: regionCounts.get(option.id) ?? 0}))} onChange={regions => change({regions})}/>
+        <TierMultiSelect label="Filter drafts by tournament tier" selected={current.tiers}
+          counts={Object.fromEntries(countBy(inRegion, game => game.tier))} onChange={tiers => change({tiers})}/>
+        <MultiSelect className="multi-select-wide" label="Filter drafts by tournament" noun={['tournament', 'tournaments']} selected={current.events}
+          options={[...eventCounts].map(([id, count]) => ({id, label: id, count}))} onChange={chosen => change({events: chosen})}/>
+        {/* Series only once tournaments are chosen, or when the other filters leave a single tournament, or a series is
+            already picked (a series' "Draft stats" button), so the list stays short. */}
+        {Boolean(current.events?.length || eventCounts.size === 1 || current.series) && <MultiSelect className="multi-select-wide" label="Filter drafts by series"
+          noun={['series', 'series']} selected={current.series}
+          options={[...seriesCounts].map(([id, count]) => ({id, label: seriesLabels.get(id) ?? id, count}))} onChange={chosen => change({series: chosen})}/>}
+        {view === 'priority' && teamIds.length > 1 && <MultiSelect className="multi-select-wide" label="Show these teams' drafts"
+          noun={['team', 'teams']} selected={current.teams} options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))}
+          onChange={teams => change({teams})}/>}
+        <button type="button" className="draft-clear" onClick={() => setFilter(allDrafts)} disabled={!filtered}>
           <X size={14} aria-hidden="true"/>Clear filters
         </button>
         <div className="rank-history-views draft-views" role="group" aria-label="Draft stats view">
@@ -160,8 +142,7 @@ export default function DraftStats({games, heroes, patches}: {
         </div>
       </div>
     </header>
-    {view === 'priority' && shown.length > 0 ? <HeroPriority roster={heroes} team={shownTeam} heading={false} compact
-      drafts={shown.flatMap(game => game.sides.map(side => ({game: game.id, label: game.label, ...side})))}/>
+    {view === 'priority' && shown.length > 0 ? <HeroPriority roster={heroes} team="" heading={false} compact heroHref={heroHref} drafts={drafts}/>
     : shown.length ? <div className="draft-table-wrap"><table className="draft-table">
       <thead><tr>
         {header('hero', 'Hero')}
@@ -171,7 +152,7 @@ export default function DraftStats({games, heroes, patches}: {
         {header('win', 'Win rate', 'Sort by win rate when picked')}
       </tr></thead>
       <tbody>{rows.map(row => <tr key={row.hero.id} data-absent={!row.present || undefined}>
-        <th scope="row"><a href={`/heroes/${row.hero.id}`} target="_self"><img src={row.hero.icon} alt="" loading="lazy"/>{row.hero.name}</a></th>
+        <th scope="row"><a href={heroHref(row.hero.id)} target="_self"><img src={row.hero.icon} alt="" loading="lazy"/>{row.hero.name}</a></th>
         <td><strong>{percent(row.picked, shown.length)}</strong><small>{row.picked}</small></td>
         <td><strong>{percent(row.banned, shown.length)}</strong><small>{row.banned}</small></td>
         <td className="draft-presence" style={{'--presence': `${shown.length ? row.present * 100 / shown.length : 0}%`} as CSSProperties}>
@@ -180,7 +161,7 @@ export default function DraftStats({games, heroes, patches}: {
         <td><strong>{percent(row.wins, row.scored)}</strong><small>{row.scored ? `${row.wins}–${row.scored - row.wins}` : '—'}</small></td>
       </tr>)}</tbody>
     </table></div>
-      : <p className="empty-state">No drafted games for this patch, region and tier.</p>}
+      : <p className="empty-state">No drafted games for these filters.</p>}
     {view === 'table' && <p className="archive-note">Rates are out of all games shown. Win rate counts each team that picked the hero. Dimmed heroes weren&apos;t picked or banned in these games.</p>}
   </section>;
 }

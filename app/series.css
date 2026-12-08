@@ -5,10 +5,9 @@
   --series-win: #2f8455;
   --series-loss: #a8323f;
   width: min(1240px, 100%);
-  padding: 12px;
+  padding: 0 18px 18px;
   background: var(--bg);
 }
-.series-dialog .series-dialog-close { top: 22px; right: 22px; z-index: 2; }
 
 .series-plate {
   display: inline-block;
@@ -53,6 +52,11 @@
 }
 .series-banner-event { padding-inline: 44px; }
 .series-banner-event strong { color: var(--white); font-size: .9rem; }
+/* The tournament: its logo and name in the match cards' tournament colour, linking to the event page. */
+.series-banner-event-name { display: inline-flex; align-items: center; gap: 6px; }
+.series-banner-event-name strong { color: #eee4d1; }
+.series-banner-event-name img { flex: none; object-fit: contain; border-radius: 4px; background: #191a1c; }
+a.series-banner-event-name:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .series-banner-matchup {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -65,13 +69,13 @@
 .series-banner-team .series-logo { width: clamp(44px, 7vw, 72px); height: clamp(44px, 7vw, 72px); }
 .series-banner-name { display: grid; justify-items: start; gap: 5px; min-width: 0; }
 .series-banner-team[data-side="0"] .series-banner-name { justify-items: end; }
-.series-banner-name .team-name-link { color: var(--white); font: 650 clamp(1.25rem, 3vw, 2.1rem)/1.05 var(--font-display); }
+.series-banner-name .team-name-link { color: var(--white); font: 650 clamp(1.25rem, 3vw, 2.1rem)/1.05 var(--font-condensed); }
 .series-banner-score {
   display: flex;
   align-items: center;
   gap: 10px;
   color: #8f9195;
-  font: 700 clamp(2.2rem, 6vw, 3.4rem)/1 var(--font-display);
+  font: 700 clamp(2.2rem, 6vw, 3.4rem)/1 var(--font-condensed);
   font-variant-numeric: tabular-nums;
 }
 .series-banner-score [data-lead] { color: var(--white); }
@@ -101,6 +105,19 @@
 
 .series-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
 .series-section-head h3 { margin: 0; font: 600 1.65rem/1.15 var(--font-display); }
+/* The series's hero draft opens in Draft Stats, filtered to this series. */
+.series-draft-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px;
+  border: 1px solid var(--border); border-radius: 8px; background: #1f2022; color: var(--white);
+}
+.series-draft-link > span:first-child { display: grid; gap: 2px; }
+.series-draft-link small { color: var(--muted); font-size: .78rem; }
+.series-draft-link-action {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid #3a3b3d; border-radius: 6px;
+  font-size: .82rem; font-weight: 700; white-space: nowrap;
+}
+.series-draft-link:hover { border-color: #4a4b4d; background: #252628; }
+.series-draft-link:hover .series-draft-link-action { border-color: #55575b; background: #2b2c2e; }
 .series-source-link { display: inline-flex; align-items: center; gap: 4px; }
 .series-source-link:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
 .series-empty,
@@ -242,14 +259,15 @@
 .series-team-panel thead th { color: var(--muted); font-size: .72rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .series-team-panel thead abbr { text-decoration: none; }
 .series-team-panel tbody th { color: var(--white); font-size: .84rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
-.series-player-name { display: inline-block; max-width: calc(100% - 26px); overflow: hidden; vertical-align: middle; text-overflow: ellipsis; }
+/* Room below the name so a profile link's hover underline isn't clipped by the ellipsis overflow. */
+.series-player-name { display: inline-block; max-width: calc(100% - 26px); overflow: hidden; padding-bottom: 3px; margin-bottom: -3px; vertical-align: middle; text-overflow: ellipsis; }
+.series-player-name .player-profile-link { text-underline-offset: 2px; }
 .series-team-panel tbody td { font-size: .8rem; }
 .series-team-panel tbody tr:last-child > * { border-bottom: 0; }
 /* Hovering a player lights up their row. */
-.series-team-panel tbody tr { transition: background-color 140ms ease-out, box-shadow 140ms ease-out; }
-.series-team-panel tbody tr:hover { background: #ffffff0d; box-shadow: inset 0 0 16px #ffffff14, inset 2px 0 var(--scene-accent, #c9ccd2); }
-.series-team-panel tbody tr:hover th { text-shadow: 0 0 10px #ffffff80; }
-.series-team-panel tbody tr:hover .series-hero-icon { filter: drop-shadow(0 0 5px #ffffff66); }
+/* Row hover as in the tier list and Draft Stats: a slightly lighter row, and the hero icons lift (below). */
+.series-team-panel tbody tr { transition: background-color 140ms ease-out; }
+.series-team-panel tbody tr:hover { background: #232426; }
 .series-mvp-mark { display: inline-flex; align-items: center; gap: 2px; margin-inline-start: 5px; vertical-align: middle; color: #5fe9c8; font-size: .7rem; font-weight: 700; }
 
 /* Game MVPs: one card per game with the MVP match card's teal edge, glow and portrait fire
@@ -370,8 +388,7 @@
   .series-columns { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .dialog.series-dialog { padding: 8px; }
-  .series-dialog .series-dialog-close { top: 14px; right: 14px; }
+  .dialog.series-dialog { padding: 0 8px 8px; }
   .series-banner { padding: 12px 10px; }
   .series-banner-team,
   .series-banner-team[data-side="0"] { flex-direction: column; gap: 6px; text-align: center; }
@@ -392,5 +409,76 @@
 
 @media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
   .series-hero-icon { transform: rotate(-2deg); transition: transform 180ms ease; }
-  .series-team-panel tbody tr:hover .series-hero-icon { transform: translateY(-2px) rotate(0deg) scale(1.06); }
+  .series-team-panel tbody tr:hover .series-hero-icon { transform: translateY(-3px) rotate(0deg) scale(1.06); }
 }
+/* The title bar spans the dialog's side padding, so its title sits 20px in like the other popups. */
+.series-dialog > .dialog-titlebar { margin-inline: -18px; }
+@media (max-width: 680px) { .series-dialog > .dialog-titlebar { margin-inline: -8px; } }
+
+/* No outlines or win/loss washes on the series window's boxes: the winner is marked by the green edge the
+   match results cards use, on the winning team's side (left for the first team, right for the second). */
+.dialog.series-dialog :is(.series-banner, .series-game, .series-team-panel, .series-draft-link) {
+  border: 0;
+  box-shadow: none;
+}
+.dialog.series-dialog .series-banner { background: var(--surface); }
+.dialog.series-dialog .series-side,
+.dialog.series-dialog .series-side[data-side="1"] { background: none; }
+.dialog.series-dialog .series-banner[data-leader="0"],
+.dialog.series-dialog .series-game[data-winner="0"] { box-shadow: inset 3px 0 #3fbf6f; }
+.dialog.series-dialog .series-banner[data-leader="1"],
+.dialog.series-dialog .series-game[data-winner="1"] { box-shadow: inset -3px 0 #3fbf6f; }
+.dialog.series-dialog .series-game-missing { background: var(--surface); }
+
+/* "Game 1", its length and "Match stats" sit above the game's box, not inside it; the whole thing still opens the game. */
+.dialog.series-dialog .series-game,
+.dialog.series-dialog .series-game:is(:hover, :focus-visible),
+.dialog.series-dialog .series-game[data-winner] { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+.dialog.series-dialog .series-game-head { padding: 2px 2px 7px; border-bottom: 0; }
+.dialog.series-dialog :is(.series-game-box, .series-game-missing-body) {
+  display: block; overflow: hidden; border-radius: 7px; background: var(--surface);
+  transition: background-color 160ms ease-out;
+}
+.dialog.series-dialog .series-game-missing-body { display: flex; }
+.dialog.series-dialog .series-game:is(:hover, :focus-visible) .series-game-box { background: #232426; }
+.dialog.series-dialog .series-game[data-winner="0"] .series-game-box { box-shadow: inset 3px 0 #3fbf6f; }
+.dialog.series-dialog .series-game[data-winner="1"] .series-game-box { box-shadow: inset -3px 0 #3fbf6f; }
+.dialog.series-dialog .series-game-cards { gap: 14px; }
+/* The note that Liquipedia's picks or bans differ from the replay sits under the game's box, not inside it. */
+.dialog.series-dialog .series-game-note { padding: 7px 2px 0; border-top: 0; }
+/* "Game 1" and "Game MVPs" use the title bar's "Series overview" type: the body font, 15px bold. */
+.dialog.series-dialog :is(.series-game-head strong, .series-section-head h3) {
+  font: 700 15px/1.2 var(--font-body);
+  color: var(--white);
+}
+
+/* A one-game series' lone MVP card sets its stats like a ranked match card: DM Sans, regular-weight numbers
+   with the K/D/A bold (deaths in red) and the souls centred under it, the same column widths, and, once the
+   items share its row, the same gaps between the columns as a wide ranked card. */
+.series-mvp-deaths { font-weight: inherit; }
+.series-mvp-cards[data-single] .series-mvp-stats { font-family: 'DM Sans', Arial, sans-serif; gap: 3px 7px; }
+.series-mvp-cards[data-single] .series-mvp-stats dt { font-size: .75rem; }
+.series-mvp-cards[data-single] .series-mvp-stats dd { font-size: .88rem; font-weight: 400; }
+.series-mvp-cards[data-single] .series-mvp-kda { justify-self: center; width: max-content; align-items: center; justify-content: center; translate: 0 3px; }
+.series-mvp-cards[data-single] .series-mvp-kda dd:first-of-type { font-size: 1.1rem; font-weight: 700; }
+.series-mvp-cards[data-single] .series-mvp-kda dd:first-of-type > span { font-weight: 400; }
+.series-mvp-cards[data-single] .series-mvp-deaths { color: #ff6464; }
+.series-mvp-cards[data-single] .series-mvp-stats dd.series-mvp-souls { font-size: .8rem; }
+@container series-mvp-single (min-width: 480px) {
+  .series-mvp-cards[data-single] .series-mvp-stats { gap: 3px 7px; translate: 0 3px; }
+}
+@container series-mvp-single (min-width: 760px) {
+  .series-mvp-cards[data-single] .series-mvp-stats {
+    /* A wide ranked card's columns and the ~19px it ends up leaving between them. */
+    grid-template-columns: 6.6rem 2.75rem 3.3rem 3.1rem;
+    justify-content: start;
+    column-gap: 19px;
+  }
+}
+/* Row height and label gap as on a ranked card (its Tier 3 row: icons plus legend), with each column packed
+   to the bottom, so the numbers sit on one line and the souls level with Dmg / Obj dmg / Healing. */
+.series-mvp-cards[data-single] .series-mvp-stats { grid-auto-rows: calc(25px + 18px); }
+.series-mvp-cards[data-single] .series-mvp-stats > div:not(.series-mvp-kda) { gap: 2px; justify-content: flex-start; }
+.series-mvp-cards[data-single] .series-mvp-stats dd { line-height: 1.25rem; }
+.series-mvp-cards[data-single] .series-mvp-stats :is(dt, dd.series-mvp-souls) { line-height: 1.05rem; }
+.series-team-panel tbody tr[data-opens] { cursor: pointer; }

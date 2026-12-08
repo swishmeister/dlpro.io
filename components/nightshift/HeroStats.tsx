@@ -1,4 +1,6 @@
-import type {CSSProperties} from 'react';
+'use client';
+
+import {useState, type PointerEvent} from 'react';
 import {heroTierRules, heroTrendRules, rankHeroTiers, type HeroPick, type HeroTrend, type RankedHero} from '@/lib/ranked';
 
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
@@ -6,7 +8,8 @@ const count = new Intl.NumberFormat('en-US');
 const oneDecimal = new Intl.NumberFormat('en-US', {maximumFractionDigits: 1});
 const dayParts = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'});
 const dayLabel = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
-const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const weekdays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const monthLabel = new Intl.DateTimeFormat('en-US', {month: 'short', timeZone: 'UTC'});
 const dayLength = 24 * 60 * 60 * 1000;
 const tierNotes: Record<string, string> = {
   F: 'Not picked in this patch',
@@ -19,16 +22,42 @@ function dayKey(playedAt: string) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-/** One entry per calendar day from the first to the last tracked match: matches played and how many had this hero. */
-function pickDays(matches: readonly HeroPick[], heroId: number) {
-  const days = new Map<string, {matches: Set<string>; picks: Set<string>}>();
+type MatchDays = Map<string, {matches: Set<string>; heroes: Map<number, Set<string>>}>;
+
+/** Each day's matches played and, per hero, the matches it was picked in. */
+function matchDays(matches: readonly HeroPick[]) {
+  const days: MatchDays = new Map();
   for (const match of matches) {
     const key = dayKey(match.playedAt);
-    const day = days.get(key) ?? {matches: new Set(), picks: new Set()};
+    const day = days.get(key) ?? {matches: new Set(), heroes: new Map()};
     day.matches.add(match.matchId);
-    if (match.hero.id === heroId) day.picks.add(match.matchId);
+    const picks = day.heroes.get(match.hero.id) ?? new Set();
+    picks.add(match.matchId);
+    day.heroes.set(match.hero.id, picks);
     days.set(key, day);
   }
+  return days;
+}
+
+/** Greens in the pick graph (app/tracked-builds.css), besides the grey of days without the hero: five colours in all. */
+const heatLevels = 4;
+
+/** Cut points that split every hero's picked days into equal-sized groups by pick rate, one group per shade. Shading
+ *  against all heroes' days shows where a day sits in the whole hero pool, not only against this hero's best day. */
+function heatBreaks(days: MatchDays) {
+  const rates = [...days.values()].flatMap(day => [...day.heroes.values()].map(picks => picks.size / day.matches.size))
+    .sort((a, b) => a - b);
+  if (!rates.length) return [];
+  return Array.from({length: heatLevels - 1}, (_, index) => rates[Math.floor(rates.length * (index + 1) / heatLevels)]);
+}
+
+/** The shade for a pick rate: 0 when unpicked, then 1 to heatLevels by the cut points above. */
+function heatLevel(rate: number, breaks: readonly number[]) {
+  return rate > 0 ? 1 + breaks.filter(limit => rate >= limit).length : 0;
+}
+
+/** One entry per calendar day from the first to the last tracked match: matches played and how many had this hero. */
+function pickDays(days: MatchDays, heroId: number) {
   const keys = [...days.keys()].sort();
   if (!keys.length) return [];
   const calendar = [];
@@ -36,10 +65,47 @@ function pickDays(matches: readonly HeroPick[], heroId: number) {
     const date = new Date(time);
     const day = days.get(date.toISOString().slice(0, 10));
     const played = day?.matches.size ?? 0;
-    const picks = day?.picks.size ?? 0;
+    const picks = day?.heroes.get(heroId)?.size ?? 0;
     calendar.push({date, played, picks, rate: played ? picks / played : 0});
   }
   return calendar;
+}
+
+/** Picks by day: a calendar with the weekdays across the top and a row per week, one square per day. Each square's
+    green comes from the day's pick rate against every hero's days; hovering shows the hero's games that day. */
+function PickGraph({days, breaks}: {days: ReturnType<typeof pickDays>; breaks: readonly number[]}) {
+  // The square under the pointer and where its popup sits. One popup for the whole graph follows the pointer from
+  // square to square, so moving onto a neighbour (even at its very edge) switches straight to it.
+  const [hovered, setHovered] = useState<{index: number; left: number; top: number} | null>(null);
+  const lead = days[0].date.getUTCDay();
+  const place = (index: number) => ({column: (lead + index) % 7 + 2, row: Math.floor((lead + index) / 7) + 2});
+  // A month label beside the week its first tracked day falls in.
+  const months = days.flatMap((day, index) => index === 0 || day.date.getUTCDate() === 1
+    ? [{row: place(index).row, label: monthLabel.format(day.date)}] : []);
+  const labels = months.filter((month, index) => !months[index + 1] || months[index + 1].row !== month.row);
+  const labelFor = ({date, picks}: (typeof days)[number]) => `${count.format(picks)} ${picks === 1 ? 'game' : 'games'} on ${dayLabel.format(date)}`;
+  const hover = (event: PointerEvent<HTMLDivElement>) => {
+    const square = (event.target as HTMLElement).closest<HTMLElement>('.hero-pick-day');
+    if (!square) return; // In the gaps between squares the popup stays on the last one.
+    const index = Number(square.dataset.index);
+    if (hovered?.index !== index) {
+      setHovered({index, left: square.offsetLeft + square.offsetWidth / 2, top: square.offsetTop});
+    }
+  };
+
+  return <div className="hero-pick-scroll">
+    <div className="hero-pick-graph" onPointerMove={hover} onPointerLeave={() => setHovered(null)}>
+      {weekdays.map((day, index) => <span className="hero-pick-weekday" key={index} style={{gridColumn: index + 2, gridRow: 1}} aria-hidden="true">{day}</span>)}
+      {labels.map(({row, label}) => <span className="hero-pick-month" key={row} style={{gridColumn: 1, gridRow: row}} aria-hidden="true">{label}</span>)}
+      {days.map((day, index) => {
+        const {column, row} = place(index);
+        return <span className="hero-pick-day" key={day.date.getTime()} role="img" aria-label={labelFor(day)} data-index={index}
+          data-heat={heatLevel(day.rate, breaks)} data-active={hovered?.index === index || undefined} style={{gridColumn: column, gridRow: row}}/>;
+      })}
+      {hovered && days[hovered.index] && <span className="hero-pick-tooltip" aria-hidden="true"
+        style={{left: hovered.left, top: hovered.top}}>{labelFor(days[hovered.index])}</span>}
+    </div>
+  </div>;
 }
 
 export default function HeroStats({hero, trends, matches}: {
@@ -54,8 +120,14 @@ export default function HeroStats({hero, trends, matches}: {
   const games = trend?.games ?? 0;
   const wins = trend?.wins ?? 0;
   const tier = rankHeroTiers(trends, [hero]).find(group => group.heroes.some(entry => entry.hero.id === hero.id))?.tier;
-  const days = pickDays(matches, hero.id);
-  const peak = Math.max(0, ...days.map(day => day.rate));
+  const allDays = matchDays(matches);
+  const days = pickDays(allDays, hero.id);
+  const breaks = heatBreaks(allDays);
+  const legend = Array.from({length: heatLevels}, (_, index) => {
+    const low = index ? breaks[index - 1] : 0, high = breaks[index];
+    return high == null ? `${percent.format(low)} or more`
+      : index ? `${percent.format(low)} to under ${percent.format(high)}` : `Under ${percent.format(high)}`;
+  });
 
   return <>
     <section className="hero-stat profile-panel" aria-labelledby="hero-stat-games">
@@ -98,27 +170,12 @@ export default function HeroStats({hero, trends, matches}: {
       <h2 id="hero-stat-picks">Picks by day</h2>
       <div className="hero-stat-body">
         {days.length ? <>
-          <div className="hero-pick-calendar">
-            {weekdays.map(day => <span className="hero-pick-weekday" key={day} aria-hidden="true">{day[0]}</span>)}
-            {days.map(({date, played, picks, rate}, index) => {
-              const label = `${dayLabel.format(date)}: ${played
-                ? `picked in ${count.format(picks)} of ${count.format(played)} ${played === 1 ? 'match' : 'matches'} (${percent.format(rate)})`
-                : 'no matches tracked'}`;
-              // The faintest picked day still reads as picked; the busiest day is the full colour.
-              const heat = picks && peak ? 20 + 80 * rate / peak : 0;
-              return <span className="hero-pick-day" key={date.getTime()} role="img" aria-label={label} title={label}
-                data-played={played > 0} data-month-start={date.getUTCDate() === 1 || undefined}
-                style={{'--heat': `${heat.toFixed(0)}%`, gridColumnStart: index === 0 ? date.getUTCDay() + 1 : undefined} as CSSProperties}>
-                {date.getUTCDate()}
-              </span>;
-            })}
-          </div>
+          <PickGraph days={days} breaks={breaks}/>
           <div className="hero-pick-legend">
             <span>{dayLabel.format(days[0].date)} – {dayLabel.format(days.at(-1)!.date)}</span>
-            <span aria-hidden="true">Less<i style={{'--heat': '0%'} as CSSProperties}/><i style={{'--heat': '35%'} as CSSProperties}/>
-              <i style={{'--heat': '65%'} as CSSProperties}/><i style={{'--heat': '100%'} as CSSProperties}/>More</span>
+            <span aria-hidden="true">Less<i data-heat={0} title="0 games"/>
+              {legend.map((range, index) => <i key={index} data-heat={index + 1} title={range}/>)}More</span>
           </div>
-          <p className="hero-stat-note">Colour shows the share of each day’s matches with {hero.name}.</p>
         </> : <p className="hero-stat-note">No tracked games for this selection.</p>}
       </div>
     </section>

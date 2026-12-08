@@ -443,16 +443,24 @@
 .match-card-copy[data-copy-error="true"], .build-code-copy[data-copy-error="true"] { color: #f0b5c5; }
 .build-code-copy { display: inline-flex; align-items: center; gap: 7px; }
 .build-code-dialog {
+  position: relative;
   width: min(460px, calc(100% - 32px));
   margin: auto;
-  padding: 18px;
-  border: 1px solid #4a4b4d;
-  border-radius: 8px;
+  padding: 0 20px 20px;
+  border: 0;
+  border-radius: 16px;
   background: #1c1d1f;
   color: #e6e7e9;
 }
 .build-code-dialog::backdrop { background: #08070dcc; }
-.build-code-dialog p { margin: 7px 0 10px; font-size: .875rem; }
+/* Title bar like the other popups: the title 20px in, level with the × centred 24px from the top and right. */
+.build-code-dialog .build-code-title { display: flex; align-items: center; min-height: 48px; padding-right: 36px; font-size: 15px; }
+.build-code-dialog .dialog-close {
+  position: absolute; top: 9px; right: 9px; width: 30px; height: 30px;
+  border: 0; border-radius: 7px; background: none; color: #a4a5a7;
+}
+.build-code-dialog .dialog-close:hover { background: none; color: var(--white); }
+.build-code-dialog p { margin: 0 0 10px; font-size: .875rem; }
 .build-code-dialog textarea {
   display: block;
   width: 100%;
@@ -727,13 +735,20 @@
   .match-card { transition: background-color 160ms ease-out, border-color 160ms ease-out; }
   .team-scoreboard-icon,
   .ranked-minimap-icon,
+  .draft-stats .priority-icon,
+  .draft-table th img,
   .profile-hero-list .ranked-portrait {
     transform: rotate(-2deg);
     transition: transform 180ms ease;
   }
+  /* The whole player row (or graph bar) lifts the hero icon, not just the icon's own cell. */
+  .team-scoreboard-table tbody tr:hover .team-scoreboard-icon,
+  .scoreboard-graph-row:hover .team-scoreboard-icon,
   .team-scoreboard-player:hover .team-scoreboard-icon,
   .ranked-trend-row:hover .ranked-minimap-icon,
   .ranked-tier-hero:hover .ranked-minimap-icon,
+  .draft-stats .priority-hero:is(:hover, :focus-visible) .priority-icon,
+  .draft-table tr:hover th img,
   .profile-hero-list li:hover .ranked-portrait {
     transform: translateY(-3px) rotate(0deg) scale(1.06);
   }
@@ -777,13 +792,11 @@
   --archive-stat-columns: minmax(0, 1.27fr) repeat(4, minmax(0, 1fr));
 }
 .archive-match-side .match-card-list { container-type: normal; gap: 5px; }
-.match-detail-dialog .match-dialog-nav { padding: 5px 14px; }
-.match-detail-dialog .match-dialog-nav .secondary { padding: 5px 11px; }
-.match-detail-dialog .match-overview { padding: 9px 14px; }
-.match-detail-dialog .overview-heading { margin-bottom: 7px; }
-.match-detail-dialog .overview-heading .eyebrow { margin-bottom: 3px; }
+/* No divider line along the top of the scoreboard. */
+.match-detail-dialog .match-overview { border-top: 0; }
+/* 6px more of the panel around the scoreboard on every side. */
+.match-detail-dialog .match-overview { padding: 2px 20px 15px; }
 .match-detail-dialog .overview-footer { margin-top: 10px; flex-wrap: wrap; }
-.match-detail-dialog .archive-scoreboard-heading > .eyebrow { font-size: 11px; margin-top: 0; }
 .archive-match-team {
   display: flex;
   align-items: center;
@@ -889,16 +902,7 @@
 }
 
 @media (min-width: 1020px) and (min-height: 680px) and (max-height: 800px) {
-  .match-detail-dialog:has(.archive-match-teams) .match-dialog-nav {
-    position: absolute;
-    inset: 0 0 auto;
-    pointer-events: none;
-    background: none;
-    border-bottom: 0;
-    padding-block: 8px;
-  }
-  .match-detail-dialog .match-dialog-nav > button { pointer-events: auto; }
-  .match-detail-dialog .overview-heading { min-height: 36px; padding-inline: 128px 48px; }
+  .match-detail-dialog .overview-heading { min-height: 30px; }
 }
 
 .match-card[data-kind="scrim"] { border-inline-start: 3px solid #688da6; }
@@ -1079,3 +1083,13 @@
     grid-auto-rows: minmax(calc(var(--tier-icon-size) + 18px), auto);
   }
 }
+/* The code box scrolls with the popups' thin, rounded, trackless scrollbar. */
+.build-code-dialog textarea::-webkit-scrollbar { width: 14px; background: transparent; }
+.build-code-dialog textarea::-webkit-scrollbar-track { background: transparent; margin: 4px 0; }
+.build-code-dialog textarea::-webkit-scrollbar-thumb { border: 4px solid transparent; border-radius: 7px; background: #3f4045; background-clip: padding-box; }
+.build-code-dialog textarea::-webkit-scrollbar-thumb:hover { background-color: #55565c; }
+.build-code-dialog textarea::-webkit-scrollbar-button, .dialog::-webkit-scrollbar-button { display: none; }
+.build-code-dialog textarea { resize: none; }
+.build-code-dialog textarea::-webkit-scrollbar-corner { background: transparent; }
+/* The match popup is one darker grey throughout: its pinned title bar matches the scoreboard behind it. */
+.dialog.match-detail-dialog { background: #17181a; }

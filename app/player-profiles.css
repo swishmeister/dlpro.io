@@ -76,7 +76,7 @@ body::before {
 }
 .site-header .brand { color: #f6f6f7; gap: 9px; margin: 0; flex: none; }
 .site-header .brand svg { color: #c4c7cc; }
-.site-header .brand strong { font: 750 1.5rem/1 var(--font-display); letter-spacing: .08em; }
+.site-header .brand strong { font: 750 1.5rem/1 var(--font-condensed); letter-spacing: .08em; }
 .site-header .brand strong span { color: #b0b3b9; }
 .site-header .main-nav { padding: 0; gap: 7px; border: 0; border-radius: 0; background: transparent; width: auto; }
 .site-header .main-nav a {
@@ -121,7 +121,7 @@ main { max-width: 1440px; padding-top: 18px; }
   letter-spacing: .12em;
 }
 .section-banner-count { display: grid; text-align: right; gap: 4px; flex: none; }
-.section-banner-count strong { font: 650 2.45rem/1 var(--font-display); }
+.section-banner-count strong { font: 650 2.45rem/1 var(--font-condensed); }
 .section-banner-count span { font-size: .76rem; color: var(--muted); }
 .player-profile-link { color: inherit; text-underline-offset: 4px; }
 .player-profile-link:hover, .player-profile-link:focus-visible { color: #fff; text-decoration: underline; }
@@ -271,6 +271,7 @@ main { max-width: 1440px; padding-top: 18px; }
 .profile-rank img { width: 30px; height: 30px; object-fit: contain; margin: -4px -2px; }
 .profile-rank strong { color: var(--rank-color, var(--white)); font-size: 1rem; }
 .profile-patch select { min-height: 34px; padding-block: 5px; background: #191a1c; font-size: .82rem; }
+.multi-select.profile-patch summary { font-size: .82rem; }
 .profile-tabs {
   display: flex;
   gap: 28px;
@@ -373,3 +374,34 @@ main { max-width: 1440px; padding-top: 18px; }
   .profile-sidebar { grid-template-columns: 1fr; }
   .profile-history { padding-inline: 7px; }
 }
+
+/* The Filters menu: a button beside the standard filters that opens a panel of the advanced ones, one labelled
+   row each, with the active count on the button. */
+.filter-menu { position: relative; }
+.filter-menu > summary {
+  display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 5px 11px; border: 1px solid #3a3b3d; border-radius: 6px;
+  background: #191a1c; color: #c2c3c5; font-size: 14px; white-space: nowrap; cursor: pointer; list-style: none;
+}
+.filter-menu > summary::-webkit-details-marker { display: none; }
+.filter-menu > summary:hover, .filter-menu[open] > summary { border-color: #55575b; color: var(--white); }
+.filter-menu > summary > svg:last-child { color: #a1a2a4; transition: transform 150ms ease; }
+.filter-menu[open] > summary > svg:last-child { transform: rotate(180deg); }
+.filter-menu-count {
+  display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: #5fe9c8; color: #0f1513; font-size: .72rem; font-weight: 700;
+}
+.filter-menu-panel {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: grid; gap: 8px; width: 330px; padding: 12px;
+  border: 1px solid #2e2f33; border-radius: 8px; background: #232427; box-shadow: 0 14px 34px #000a;
+}
+.filter-menu-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 10px; }
+.filter-menu-row > span { color: var(--muted); font-size: .8rem; }
+.filter-menu-row .multi-select summary { max-width: none; }
+.filter-menu-row .multi-select { display: block; min-width: 0; }
+.filter-menu-row .multi-select summary { width: 100%; }
+.filter-menu-row .multi-select fieldset { right: 0; min-width: 100%; }
+.filter-menu-clear { justify-self: end; margin-top: 2px; }
+/* The patch menu opens leftward from its right edge, wide enough for patch names and counts on one line. */
+.multi-select.profile-patch fieldset { right: 0; left: auto; min-width: 340px; }
+.multi-select.profile-patch fieldset label > span { white-space: nowrap; font-size: .86rem; }
+.multi-select fieldset small { white-space: nowrap; }

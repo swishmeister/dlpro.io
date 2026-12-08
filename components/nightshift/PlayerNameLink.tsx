@@ -10,6 +10,12 @@ const trackedAccounts = new Set([
   ...Object.keys(scrimPlayers).map(Number),
 ].flatMap(account => account ? [primaryAccount(account)] : []));
 
+/** The player's profile address, or null when they have no profile here. */
+export function playerProfileHref(accountId?: number | null) {
+  const account = accountId ? primaryAccount(accountId) : null;
+  return account && trackedAccounts.has(account) ? `/players/${account}` : null;
+}
+
 export default function PlayerNameLink({accountId, name, className, onClick}: {
   accountId?: number | null;
   name: string;

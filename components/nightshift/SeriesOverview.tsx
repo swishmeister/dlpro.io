@@ -1,18 +1,19 @@
 'use client';
 
 import {useEffect, useState, type CSSProperties} from 'react';
-import {ChevronRight, CircleAlert, Clock, Crown, ExternalLink, X} from 'lucide-react';
+import {ChevronRight, CircleAlert, CircleDot, Clock, Crown, ExternalLink} from 'lucide-react';
 import {inventoryAt} from '@/lib/deadlock.mjs';
 import type {ShopItem} from './ItemTimeline';
 import {MatchItemGrid} from './MatchCard';
 import {heroMinimapIcon, heroPortrait} from '@/lib/hero-portraits';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
 import {EventTierBadge, RegionBadge} from './ArchiveBadges';
+import {eventLinks} from '@/lib/event-links';
+import {tournamentLogo} from '@/lib/tournament';
 import Dialog from './Dialog';
-import HeroPriority from './HeroPriority';
 import {MvpPortraitFire} from './MvpFire';
 import {TeamLogo, TeamName} from './TeamIdentity';
-import PlayerNameLink from './PlayerNameLink';
+import PlayerNameLink, {playerProfileHref} from './PlayerNameLink';
 import {
   draftHeroCatalog, finalSouls, gameCountLabel, getSeriesDetails, missingGameText, patrons, teamIndex,
   type MatchSummary, type MissingGame, type SeriesPlayer,
@@ -112,6 +113,7 @@ function Games({games, missing, teams, onOpenGame}: {
         return <button
           key={game.id}
           className="series-game"
+          data-winner={lineups.findIndex(team => team.won) >= 0 && game.winner !== null ? lineups.findIndex(team => team.won) : undefined}
           aria-label={`Game ${game.event.game ?? 1}, ${summary}, ${winner ? winner + ' wins' : 'no winner'}, ${duration}`}
           aria-description={[
             ...lineups.map(team => [
@@ -129,6 +131,7 @@ function Games({games, missing, teams, onOpenGame}: {
             <span className="series-game-time"><Clock size={13} aria-hidden="true"/>{duration}</span>
             <span className="series-game-open">Match stats<ChevronRight size={15} aria-hidden="true"/></span>
           </span>
+          <span className="series-game-box">
           <span className="series-game-sides">
             {lineups.map((team, index) => <span className="series-side" data-side={index} key={team.name}
               data-won={game.winner === null ? undefined : team.won}>
@@ -168,6 +171,7 @@ function Games({games, missing, teams, onOpenGame}: {
               </span>
             </span>)}
           </span>
+          </span>
           {note && <span className="series-game-note"><CircleAlert size={13} aria-hidden="true"/>{note}</span>}
         </button>;
       })}
@@ -203,7 +207,20 @@ function Players({games, teams}: {games: MatchSummary[]; teams: string[]}) {
           <tbody>{rows.map(entries => {
             const player = first(entries);
             const mvps = entries.filter(entry => entry?.mvp).length;
-            return <tr key={player.accountId ?? player.name}>
+            // The row (outside the name link) opens the player's profile on this series' games, and on their
+            // hero when they played just one.
+            const profile = playerProfileHref(player.accountId);
+            const played = entries.flatMap((entry, gameIndex) => entry ? [games[gameIndex]] : []);
+            const heroIds = new Set(entries.flatMap(entry => entry ? [entry.heroId] : []));
+            const query = new URLSearchParams({type: 'pro'});
+            if (heroIds.size === 1) query.set('hero', String([...heroIds][0]));
+            for (const game of played) query.append('match', game.id);
+            return <tr key={player.accountId ?? player.name} data-opens={profile ? true : undefined}
+              title={profile ? `${primaryPlayerName(player.accountId, player.name)}'s profile: this series` : undefined}
+              onClick={profile ? event => {
+                if ((event.target as Element).closest('a')) return;
+                window.location.assign(`${profile}?${query}`);
+              } : undefined}>
               <th scope="row">
                 <span className="series-player-name"><PlayerNameLink accountId={player.accountId} name={player.name}/></span>
                 {mvps > 0 && <span className="series-mvp-mark" title={`Game MVP${mvps > 1 ? ` in ${mvps} games` : ''}`}>
@@ -262,7 +279,7 @@ function GameMvps({games, teams, onOpenGame}: {
   if (!mvps.length) return null;
 
   return <section className="series-section" aria-labelledby="series-mvps-title">
-    <header className="series-section-head"><h3 id="series-mvps-title">Game MVPs</h3></header>
+    <header className="series-section-head"><h3 id="series-mvps-title">{mvps.length === 1 ? 'Game MVP' : 'Game MVPs'}</h3></header>
     <ul className="series-mvp-cards" data-single={mvps.length === 1 || undefined}>
       {mvps.map(({game, player, portrait, team}) => <li className="series-mvp" key={game.id}>
         {/* The whole card opens the game; the player's name stays its own link above it. */}
@@ -285,7 +302,7 @@ function GameMvps({games, teams, onOpenGame}: {
         <dl className="series-mvp-stats">
           <div className="series-mvp-kda">
             <dt className="sr-only">K / D / A</dt>
-            <dd>{value(player.kills)} <span>/</span> {value(player.deaths ?? null)} <span>/</span> {value(player.assists ?? null)}</dd>
+            <dd>{value(player.kills)} <span>/</span> <b className="series-mvp-deaths">{value(player.deaths ?? null)}</b> <span>/</span> {value(player.assists ?? null)}</dd>
             <dt className="sr-only">Net worth</dt>
             <dd className="series-mvp-souls"><span className="match-souls-icon" aria-hidden="true"/>{value(player.netWorth ?? null, compact)}</dd>
           </div>
@@ -306,6 +323,10 @@ function SeriesOverview({matches, onOpenGame}: {
 }) {
   const {games, teams, wins, region, stage, series, missingGames, missing, advantages} = getSeriesDetails(matches);
   const event = games[0].event;
+  const eventLink = eventLinks(games.map(game => game.event))[0];
+  const eventLogo = tournamentLogo(event.name);
+  // The series's picks and bans open in Draft Stats, filtered to this series, when Liquipedia lists its drafts.
+  const drafted = games.some(game => game.event.draft?.teams?.some(team => team.picks?.length));
   const totalDuration = games.reduce((seconds, game) => seconds + game.duration, 0);
   const leader = wins[0] === wins[1] ? null : wins[0] > wins[1] ? 0 : 1;
   const team = (index: number) => <div className="series-banner-team" data-side={index}>
@@ -319,7 +340,11 @@ function SeriesOverview({matches, onOpenGame}: {
   return <>
     <header className="series-banner" data-leader={leader ?? undefined}>
       <p className="series-banner-event">
-        <strong>{event.name}</strong>
+        {eventLink
+          ? <a className="series-banner-event-name" href={eventLink.href} target="_self">
+            {eventLogo && <img src={eventLogo} alt="" width={22} height={22}/>}<strong>{event.name}</strong>
+          </a>
+          : <span className="series-banner-event-name">{eventLogo && <img src={eventLogo} alt="" width={22} height={22}/>}<strong>{event.name}</strong></span>}
         <EventTierBadge tier={event.tier}/>
         <RegionBadge region={region}/>
         <span>{stage}</span>
@@ -344,10 +369,10 @@ function SeriesOverview({matches, onOpenGame}: {
       <div className="series-main">
         <Games games={games} missing={missing} teams={teams} onOpenGame={onOpenGame}/>
         <GameMvps games={games} teams={teams} onOpenGame={onOpenGame}/>
-        <HeroPriority drafts={games.flatMap(game => (game.event.draft?.teams ?? []).map(draft => ({
-          game: game.id, label: `Game ${game.event.game ?? 1}`, team: draft.name,
-          picks: draft.picks, bans: draft.bans, firstRoundBans: draft.firstRoundBans,
-        })))}/>
+        {drafted && <a className="series-draft-link" href={`/pro/drafts?series=${encodeURIComponent(series?.id ?? games[0].id)}`} target="_self">
+          <span><strong>Hero draft</strong><small>Picks and bans for this series in Draft Stats</small></span>
+          <span className="series-draft-link-action"><CircleDot size={14} aria-hidden="true"/>Draft stats<ChevronRight size={15} aria-hidden="true"/></span>
+        </a>}
       </div>
       <aside className="series-side-column" aria-label="Series players">
         <Players games={games} teams={teams}/>
@@ -366,8 +391,7 @@ export function SeriesDialog({matches, onClose, onOpenGame}: {
   onClose: () => void;
   onOpenGame: (match: MatchSummary) => void;
 }) {
-  return <Dialog label="Series overview" className="series-dialog" onClose={onClose}>
-    <button className="icon-button series-dialog-close" aria-label="Close series" onClick={onClose}><X size={22}/></button>
+  return <Dialog label="Series" title="Series overview" className="series-dialog" onClose={onClose}>
     <SeriesOverview matches={matches} onOpenGame={onOpenGame}/>
   </Dialog>;
 }

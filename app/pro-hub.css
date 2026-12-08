@@ -116,7 +116,7 @@
 .ranking-row { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .ranking-row-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ranking-team-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.ranking-rank { min-width: 2.6rem; color: var(--muted); font: 600 1.35rem/1 var(--font-display); }
+.ranking-rank { min-width: 2.6rem; color: var(--muted); font: 600 1.35rem/1 var(--font-condensed); }
 .ranking-team-heading .series-logo { flex: none; width: 36px; height: 36px; }
 .ranking-team-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
 .ranking-team-name > a { color: var(--white); font-size: 1.15rem; font-weight: 650; }
@@ -196,7 +196,7 @@
 .ranking-details-head p { margin-top: 3px; color: var(--muted); font-size: .82rem; }
 .ranking-details-stats { display: flex; gap: 24px; margin: 0 0 0 auto; }
 .ranking-details-stats dt { color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.ranking-details-stats dd { margin: 2px 0 0; font: 600 1.45rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.ranking-details-stats dd { margin: 2px 0 0; font: 600 1.45rem/1 var(--font-condensed); font-variant-numeric: tabular-nums; }
 .ranking-details { margin-top: 10px; }
 .ranking-details { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .ranking-details h2 { margin-bottom: 8px; font: 600 1.3rem/1.2 var(--font-display); }
@@ -268,7 +268,7 @@
   white-space: nowrap;
 }
 .rank-chart-tooltip[data-below] { transform: translate(-50%, 12px); }
-.rank-chart-tooltip strong { color: var(--white); font: 600 1.05rem/1.1 var(--font-display); }
+.rank-chart-tooltip strong { color: var(--white); font: 600 1.05rem/1.1 var(--font-condensed); }
 .rank-chart-tooltip span { color: #c9cacc; font-size: .76rem; }
 .rank-chart-tooltip small { color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
 .ranking-match-total { color: var(--white); text-align: center; font-variant-numeric: tabular-nums; }
@@ -431,7 +431,7 @@
 .tb-block > h2 { font: 600 1.45rem/1.1 var(--font-display); }
 .tb-tbd { color: #75767a; font-style: italic; font-weight: 500; }
 
-.tb-bracket { display: grid; gap: 22px; overflow-x: auto; padding-bottom: 6px; scrollbar-color: #4a4b4d transparent; scrollbar-width: thin; }
+.tb-bracket { display: grid; gap: 22px; overflow-x: auto; padding-bottom: 6px; }
 .tb-section { display: grid; gap: 8px; width: max-content; }
 .tb-section > h4 { color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .tb-columns { --tb-gap: 52px; display: flex; gap: var(--tb-gap); }
@@ -495,6 +495,11 @@
 }
 
 /* Archive event headings (Match Results, team pages) open the event's page. */
+/* Night Shift event pages: switch between the edition's NA and EU brackets. */
+.event-region-switch { display: inline-flex; flex: none; align-self: flex-start; gap: 2px; margin: 0; padding: 3px; border: 1px solid var(--border); border-radius: 7px; background: #161719; }
+.event-region-switch a { padding: 4px 12px; border-radius: 5px; color: #a4a5a7; font-size: .78rem; font-weight: 700; }
+.event-region-switch a:hover { color: var(--white); }
+.event-region-switch a[aria-current="page"] { background: #e3e4e6; color: #151618; }
 .event-heading-link { color: inherit; }
 .event-heading-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .event-page-link { display: inline-flex; align-items: center; gap: 3px; padding: 3px 6px 3px 9px; border: 1px solid var(--border); border-radius: 5px; color: #c9cacc; font-size: .74rem; font-weight: 700; }
@@ -545,23 +550,30 @@ button.tb-day-score:hover, button.event-match-score:hover { background: #2f3134;
 .priority-hero img.priority-icon { width: 34px; height: 34px; object-fit: contain; object-position: center; border-radius: 0; }
 
 
-/* Draft Stats tier filter: a dropdown like the patch and region selects, a checkbox per tier (A and B to start). */
-.draft-tier-select { position: relative; }
-.draft-tier-select summary {
+/* Multi-select dropdowns (MultiSelect.tsx): like the patch and region selects, with a checkbox per choice. Draft Stats'
+   tier filter and the hero page Pro tab's filters. */
+.multi-select { position: relative; }
+.multi-select summary {
   display: flex; align-items: center; min-height: 34px; padding: 5px 35px 5px 13px; border: 1px solid #3a3b3d; border-radius: 6px;
   background: #191a1c; color: #c2c3c5; font-size: 14px; white-space: nowrap; cursor: pointer; list-style: none;
 }
-.draft-tier-select summary::-webkit-details-marker { display: none; }
-.draft-tier-select summary:hover, .draft-tier-select[open] summary { border-color: #55575b; }
-.draft-tier-select summary:focus-visible { outline: 2px solid #c9cacc; outline-offset: 3px; }
-.draft-tier-select fieldset {
+.multi-select summary::-webkit-details-marker { display: none; }
+.multi-select summary:hover, .multi-select[open] summary { border-color: #55575b; }
+.multi-select summary:focus-visible { outline: 2px solid #c9cacc; outline-offset: 3px; }
+.multi-select fieldset {
   position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; display: grid; gap: 2px; min-width: 200px; margin: 0; padding: 6px;
   border: 1px solid #3a3b3d; border-radius: 8px; background: #1c1d1f; box-shadow: 0 12px 32px #000a;
 }
-.draft-tier-select fieldset label { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 5px; cursor: pointer; }
-.draft-tier-select fieldset label:hover { background: #2b2c2e; }
-.draft-tier-select input { accent-color: #5fe9c8; width: 15px; height: 15px; margin: 0; }
-.draft-tier-select fieldset small { margin-left: auto; color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.multi-select fieldset label { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 5px; cursor: pointer; }
+.multi-select fieldset label:hover { background: #2b2c2e; }
+.multi-select input { accent-color: #5fe9c8; width: 15px; height: 15px; margin: 0; }
+.multi-select fieldset { max-height: min(60vh, 420px); overflow-y: auto; }
+.multi-select .multi-select-all { border-bottom: 1px solid #2c2d30; border-radius: 5px 5px 0 0; margin-bottom: 2px; color: #eceded; font-weight: 600; }
+.multi-select-wide fieldset { min-width: 260px; }
+.multi-select-wide summary { max-width: 220px; }
+.multi-select summary { overflow: hidden; text-overflow: ellipsis; }
+.multi-select-empty { margin: 4px 8px; color: var(--muted); font-size: .8rem; }
+.multi-select fieldset small { margin-left: auto; color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
 
 /* Draft Stats shows the board larger than a series' details do. */
 .draft-stats .hero-priority { margin-top: 6px; }
@@ -584,6 +596,11 @@ button.tb-day-score:hover, button.event-match-score:hover { background: #2f3134;
 .draft-stats .priority-hero-detail { gap: 7px; }
 .draft-stats .priority-hero-detail strong { font-size: .98rem; }
 .draft-stats .priority-dots { gap: 5px; }
+/* Linked hero cards open the hero's pro matches under the same filters. */
+.priority-hero-item { display: grid; }
+a.priority-hero { color: inherit; text-decoration: none; transition: background-color .12s ease, box-shadow .12s ease; }
+a.priority-hero:hover { background: #2b2c2f; box-shadow: inset 0 0 0 1px #3a3b3f; }
+a.priority-hero:focus-visible { outline: 2px solid var(--ranked-accent, #7fb4ff); outline-offset: 2px; }
 
 /* Draft Stats: the title, then one row of filters with the Table / Hero priority switch at its right edge. */
 .draft-stats-head { flex-direction: column; align-items: stretch; }
@@ -606,3 +623,5 @@ button.tb-day-score:hover, button.event-match-score:hover { background: #2f3134;
 .priority-legend-toggle:focus-visible { outline: 2px solid #c9cacc; outline-offset: 1px; }
 .priority-legend-toggle[aria-pressed="false"] { color: var(--muted); opacity: .5; text-decoration: line-through; }
 .priority-legend-toggle[aria-pressed="false"] .priority-dot { background: #6b6c70; }
+/* Long choices (series, tournaments) end in an ellipsis before the arrow. */
+.multi-select-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

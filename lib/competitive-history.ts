@@ -17,6 +17,8 @@ type CompetitiveEvent = {
   region?: string;
   game?: number;
   teamNames: Record<number, string>;
+  /** The series the game belongs to (official games). */
+  series?: {id: string; teams?: string[]};
 };
 
 export type HistorySummary = {

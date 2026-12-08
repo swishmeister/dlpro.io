@@ -1,7 +1,7 @@
 'use client';
 
 import {useState, type CSSProperties} from 'react';
-import {ChevronDown} from 'lucide-react';
+import {X} from 'lucide-react';
 import type {HistoryMatch, PlayerHistory} from '@/lib/player-history';
 import {rankedInventoryAt} from '@/lib/ranked';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
@@ -9,6 +9,9 @@ import {NationalityFlags, RegionBadge} from './ArchiveBadges';
 import CompetitiveMatchCard from './CompetitiveMatchCard';
 import MatchCard from './MatchCard';
 import NameFilter from './NameFilter';
+import MultiSelect, {TierMultiSelect} from './MultiSelect';
+import FilterMenu, {FilterMenuRow} from './FilterMenu';
+import {kindOptions, noProFilter, regionOptions, type MatchKind, type ProFilter} from '@/lib/draft-filters';
 import {TeamName} from './TeamIdentity';
 
 const pageSize = 20;
@@ -21,6 +24,21 @@ const filters = [
   {id: 'pro', label: 'Pro'},
 ] as const;
 type MatchFilter = typeof filters[number]['id'];
+type ProMatch = Exclude<HistoryMatch, {kind: 'ranked'}>;
+/** The Pro tab's filters: the hero page's pro filters plus series (series ids; official games only). */
+type ProfileProFilter = ProFilter & {series: string[] | null};
+const seriesId = (match: ProMatch) => match.event.series?.id ?? match.matchId;
+/** A choice later filters have ruled out is dropped; if none of it is left, that filter goes back to all. */
+const kept = (selected: string[] | null, ids: string[]) => {
+  if (!selected?.length) return selected;
+  const still = selected.filter(id => ids.includes(id));
+  return still.length ? still : null;
+};
+const countBy = (list: ProMatch[], key: (match: ProMatch) => string) => {
+  const counts = new Map<string, number>();
+  for (const match of list) counts.set(key(match), (counts.get(key(match)) ?? 0) + 1);
+  return counts;
+};
 function heroHistory(matches: HistoryMatch[]) {
   const heroes = new Map<number, {hero: HistoryMatch['hero']; games: number; wins: number; scored: number}>();
   for (const {hero, won} of matches) {
@@ -80,12 +98,16 @@ function HistoryCard({game, player}: {game: HistoryMatch; player: string}) {
     items={rankedInventoryAt(game.match)}/>;
 }
 
-export default function PlayerProfile({player, initialHero, initialType}: {
+export default function PlayerProfile({player, initialHero, initialType, initialSeries = null}: {
   player: PlayerHistory; initialHero: string; initialType: MatchFilter;
+  /** Series ids the Pro tab opens on (from a series' player list). */
+  initialSeries?: string[] | null;
 }) {
+  const [proFilter, setProFilter] = useState<ProfileProFilter>({...noProFilter, series: initialSeries});
   const [filter, setFilter] = useState<MatchFilter>(initialType);
   const [hero, setHero] = useState(initialHero);
-  const [patch, setPatch] = useState('');
+  /** Chosen patches; null for all. */
+  const [patches, setPatches] = useState<string[] | null>(null);
   const [limit, setLimit] = useState(pageSize);
   const [showAllTrophies, setShowAllTrophies] = useState(false);
   const {matches, rank} = player;
@@ -96,8 +118,34 @@ export default function PlayerProfile({player, initialHero, initialType}: {
     .sort((a, b) => a.name.localeCompare(b.name));
   const heroName = heroChoices.find(choice => String(choice.id) === hero)?.name;
   const filtered = {all: matches, ranked, pro};
-  const games = filtered[filter].filter(match =>
-    (!hero || String(match.hero.id) === hero) && (!patch || player.matchPatch[match.id] === patch));
+  const inHeroAndPatch = (match: HistoryMatch) => (!hero || String(match.hero.id) === hero) && (!patches || patches.includes(player.matchPatch[match.id]));
+
+  // Pro tab filters, each offering only what the ones before it leave: match type, region, tier, tournament, series,
+  // team. Region, tier and tournament only narrow official games (scrims have none); a chosen series shows just its games.
+  const proBase = pro.filter(inHeroAndPatch) as ProMatch[];
+  const isOfficial = (match: ProMatch) => match.kind === 'pro';
+  const byKind = proBase.filter(match => !proFilter.kinds || proFilter.kinds.includes(match.kind));
+  const regionCounts = countBy(byKind.filter(isOfficial), match => match.event.region ?? '');
+  const byRegion = byKind.filter(match => !isOfficial(match) || !proFilter.regions || proFilter.regions.includes(match.event.region ?? ''));
+  const tierCounts = Object.fromEntries(countBy(byRegion.filter(isOfficial), match => match.eventTier ?? ''));
+  const byTier = byRegion.filter(match => !isOfficial(match) || !proFilter.tiers || proFilter.tiers.includes(match.eventTier ?? ''));
+  const eventCounts = countBy(byTier.filter(isOfficial), match => match.event.name);
+  const events = kept(proFilter.events, [...eventCounts.keys()]);
+  const byEvent = byTier.filter(match => !isOfficial(match) || !events || events.includes(match.event.name));
+  const seriesCounts = countBy(byEvent.filter(isOfficial), seriesId);
+  const seriesLabels = new Map(byEvent.filter(isOfficial).map(match => [seriesId(match),
+    `${(match.event.series?.teams ?? [match.team, match.opponent]).join(' vs ')} · ${match.event.stage} · ${match.event.name}`]));
+  const series = kept(proFilter.series, [...seriesCounts.keys()]);
+  const bySeries = byEvent.filter(match => !series || (isOfficial(match) && series.includes(seriesId(match))));
+  const teamCounts = countBy(bySeries, match => match.team);
+  const teamIds = [...teamCounts.keys()].sort((a, b) => a.localeCompare(b));
+  const shownPro: ProfileProFilter = {...proFilter, events, series, teams: kept(proFilter.teams, teamIds)};
+  const proGames = bySeries.filter(match => !shownPro.teams || shownPro.teams.includes(match.team));
+  const changePro = (next: Partial<ProfileProFilter>) => {setProFilter({...shownPro, ...next}); reset();};
+  const officialFilters = !shownPro.kinds || shownPro.kinds.includes('pro');
+  const proActive = Object.values(shownPro).filter(value => value !== null).length;
+
+  const games = filter === 'pro' ? proGames : filtered[filter].filter(inHeroAndPatch);
   const trophies = showAllTrophies ? player.trophies : player.trophies.slice(0, trophyChips);
   const reset = () => setLimit(pageSize);
   return <main className="player-profile">
@@ -148,16 +196,53 @@ export default function PlayerProfile({player, initialHero, initialType}: {
               setHero(value);
               reset();
             }}/>
-            <label className="select profile-patch">
-              <select aria-label="Filter matches by patch" value={patch} onChange={event => {
-                setPatch(event.target.value);
+            {/* Any mix of patches, each with this tab's game count for the chosen hero. */}
+            <MultiSelect className="multi-select-wide profile-patch" label="Filter matches by patch" noun={['patch', 'patches']} selected={patches}
+              options={player.patches.map(option => ({id: option.id, label: option.name,
+                count: filtered[filter].filter(match => (!hero || String(match.hero.id) === hero) && player.matchPatch[match.id] === option.id).length}))}
+              onChange={chosen => {
+                setPatches(chosen);
                 reset();
-              }}>
-                <option value="">All patches</option>
-                {player.patches.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
-              </select>
-              <ChevronDown size={15} aria-hidden="true"/>
-            </label>
+              }}/>
+            {/* Hero and patch always show; the pro filters sit in the Filters menu on the Pro tab. */}
+            {filter === 'pro' && <FilterMenu active={proActive}>
+              <FilterMenuRow label="Match type">
+                <MultiSelect label="Filter by officials and scrims" noun={['match type', 'match types']} selected={shownPro.kinds}
+                  summary={!shownPro.kinds ? 'Officials & scrims' : undefined}
+                  options={kindOptions.map(option => ({...option, count: countBy(proBase, match => match.kind).get(option.id) ?? 0}))}
+                  onChange={kinds => changePro({kinds: kinds as MatchKind[] | null})}/>
+              </FilterMenuRow>
+              {officialFilters && <>
+                <FilterMenuRow label="Region">
+                  <MultiSelect label="Filter official matches by region" noun={['region', 'regions']} selected={shownPro.regions}
+                    options={regionOptions.map(option => ({...option, count: regionCounts.get(option.id) ?? 0}))}
+                    onChange={regions => changePro({regions})}/>
+                </FilterMenuRow>
+                <FilterMenuRow label="Tier">
+                  <TierMultiSelect label="Filter official matches by tournament tier" selected={shownPro.tiers} counts={tierCounts}
+                    onChange={tiers => changePro({tiers})}/>
+                </FilterMenuRow>
+                <FilterMenuRow label="Tournament">
+                  <MultiSelect className="multi-select-wide" label="Filter official matches by tournament" noun={['tournament', 'tournaments']}
+                    selected={shownPro.events} options={[...eventCounts].map(([id, count]) => ({id, label: id, count}))}
+                    onChange={chosen => changePro({events: chosen})}/>
+                </FilterMenuRow>
+                {/* Series once tournaments are chosen, when only one tournament is left, or when a series is already chosen. */}
+                {Boolean(shownPro.events?.length || eventCounts.size === 1 || shownPro.series) && <FilterMenuRow label="Series">
+                  <MultiSelect className="multi-select-wide" label="Filter official matches by series" noun={['series', 'series']}
+                    selected={shownPro.series} options={[...seriesCounts].map(([id, count]) => ({id, label: seriesLabels.get(id) ?? id, count}))}
+                    onChange={chosen => changePro({series: chosen})}/>
+                </FilterMenuRow>}
+              </>}
+              {teamIds.length > 1 && <FilterMenuRow label="Team">
+                <MultiSelect className="multi-select-wide" label="Filter pro matches by team" noun={['team', 'teams']}
+                  selected={shownPro.teams} options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))}
+                  onChange={teams => changePro({teams})}/>
+              </FilterMenuRow>}
+              <button type="button" className="draft-clear filter-menu-clear" onClick={() => changePro({...noProFilter, series: null})} disabled={!proActive}>
+                <X size={14} aria-hidden="true"/>Clear filters
+              </button>
+            </FilterMenu>}
           </div>
         </header>
         {games.length
@@ -166,7 +251,7 @@ export default function PlayerProfile({player, initialHero, initialType}: {
               <HistoryCard game={game} player={player.name}/>
             </li>)}
           </ul>
-          : <p className="empty-state">No matching {filter === 'all' ? '' : `${filter} `}matches{heroName ? ` for ${heroName}` : ''}{patch ? ' on this patch' : ''}.</p>}
+          : <p className="empty-state">No matching {filter === 'all' ? '' : `${filter} `}matches{heroName ? ` for ${heroName}` : ''}{patches ? ` on ${patches.length === 1 ? 'this patch' : 'these patches'}` : ''}.</p>}
         {limit < games.length && <button className="secondary ranked-more-button" type="button" onClick={() => setLimit(limit + pageSize)}>Show more matches</button>}
       </section>
     </div>

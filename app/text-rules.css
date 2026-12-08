@@ -65,3 +65,64 @@ body { overflow-wrap: break-word; }
 .region-tag,
 .match-outcome,
 .match-card-stats dt { white-space: nowrap; }
+
+/* Every dropdown menu shares the Filters menu's colours: a slightly lighter grey panel (#232427) with a subtle
+   outline (#2e2f33) and soft shadow; hovered and active rows a step lighter. Covers the multi-select menus, the
+   hero and name search lists, the tier list's "How it works" panel and native select lists. */
+:root { --menu-bg: #232427; --menu-line: #2e2f33; --menu-hover: #2d2e32; --menu-shadow: 0 14px 34px #000a; }
+.filter-menu-panel,
+.multi-select fieldset,
+.name-filter-options,
+.ranked-tier-method-panel {
+  border: 1px solid var(--menu-line);
+  border-radius: 8px;
+  background: var(--menu-bg);
+  box-shadow: var(--menu-shadow);
+}
+.multi-select fieldset label:hover,
+.name-filter-options [data-active="true"] { background: var(--menu-hover); }
+.multi-select .multi-select-all { border-bottom-color: var(--menu-line); }
+select option, select optgroup { background: var(--menu-bg); color: #e6e7e9; }
+
+/* Every scrollbar on the site, the page's included, is the popups' one: a thin, rounded grey thumb with no
+   track or arrows, inset 4px from the ends (popups inset theirs further, clear of the title bar). Chrome only
+   honours these when scrollbar-color is unset, so nothing else should set it. Firefox gets its thin equivalent. */
+::-webkit-scrollbar { width: 16px; height: 14px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; margin: 4px; }
+::-webkit-scrollbar-thumb { border: 4px solid transparent; border-radius: 7px; background: #3f4045; background-clip: padding-box; }
+/* Vertical thumbs keep 2px more room on their right, off the edge of the box or window. Their right corners round
+   2px more to match, so the visible thumb (inside the clear border) is still an even 6px pill. */
+::-webkit-scrollbar-thumb:vertical { border-right-width: 6px; border-radius: 7px 9px 9px 7px / 7px; }
+::-webkit-scrollbar-thumb:hover { background-color: #55565c; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: #3f4045 transparent; }
+}
+
+/* Single-choice dropdowns (SelectMenu.tsx): the multi-select button and menu, the chosen row marked by a check
+   and brighter text. Sized per place to match the native selects they replaced. */
+.select-menu fieldset label { color: #c9cacc; }
+.select-menu fieldset label[data-selected] { color: var(--white); font-weight: 600; }
+.select-menu fieldset label > svg { position: static; transform: none; flex: none; margin-left: auto; color: #5fe9c8; pointer-events: none; }
+.select-menu fieldset label:has(input:focus-visible) { outline: 2px solid #c9cacc; outline-offset: -2px; }
+.select-menu fieldset label > span { white-space: nowrap; }
+/* Ranked page and hero pages: the patch menu. */
+.ranked-patch .select-menu summary { min-width: 10.5rem; background: #161719; }
+.ranked-filters .ranked-patch .select-menu summary { font-size: .82rem; }
+.ranked-patch-menu fieldset { min-width: 100%; }
+/* Hero trends sort: small, at the panel's right edge, its menu opening leftward. */
+.ranked-trend-sort summary { min-height: 30px; padding: 4px 24px 4px 8px; font-size: .76rem; }
+.ranked-trend-sort summary > svg { right: 7px; }
+.ranked-trend-sort fieldset { right: 0; left: auto; min-width: 150px; font-size: .82rem; }
+/* Player details: the player switcher at the toolbar's right edge. */
+.player-select-menu fieldset { right: 0; left: auto; min-width: 100%; }
+.player-select-menu summary { min-width: 13rem; }
+/* Hero priority's team choice and the souls/damage sample time: compact. */
+.draft-team-label .select-menu summary, .sample-controls .select-menu summary { min-height: 30px; padding-block: 4px; font-size: .82rem; }
+.draft-team-label .select-menu fieldset { right: 0; left: auto; }
+/* Hero dropdown (Ranked page): each hero's minimap icon before its name, on the button and in the menu. */
+.select-menu-icon { flex: none; width: 22px; height: 22px; object-fit: contain; }
+.select-menu summary .select-menu-icon { width: 20px; height: 20px; margin-right: 6px; }
+.hero-select-menu summary { min-width: 9.5rem; font-size: .82rem; }
+.hero-select-menu fieldset { min-width: 220px; font-size: .82rem; }

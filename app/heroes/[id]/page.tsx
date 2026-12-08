@@ -2,10 +2,12 @@ import {notFound} from 'next/navigation';
 import TrackedBuilds from '@/components/nightshift/TrackedBuilds';
 import {getCompetitiveHeroMatches} from '@/lib/competitive-history';
 import {heroes} from '@/lib/data/catalog.json';
-import {patchAt} from '@/lib/pro-picks';
+import {readProFilter} from '@/lib/draft-filters';
+import {patchAt, proGames} from '@/lib/pro-picks';
 import type {RankedHero} from '@/lib/ranked';
 
-type PageProps = {params: Promise<{id: string}>; searchParams: Promise<{patch?: string | string[]}>};
+type SearchParams = Record<string, string | string[] | undefined>;
+type PageProps = {params: Promise<{id: string}>; searchParams: Promise<SearchParams>};
 const catalog: Readonly<Record<string, RankedHero | undefined>> = heroes;
 
 function getHero(id: string) {
@@ -20,7 +22,11 @@ export async function generateMetadata({params}: PageProps) {
 export default async function HeroPage({params, searchParams}: PageProps) {
   const hero = getHero((await params).id);
   if (!hero) notFound();
-  const {patch} = await searchParams;
-  return <main><TrackedBuilds key={hero.id} hero={hero} initialPatch={typeof patch === 'string' ? patch : undefined}
-    proMatches={getCompetitiveHeroMatches(hero.id).map(match => ({...match, patch: patchAt(match.playedAt)}))}/></main>;
+  const query = await searchParams;
+  const patch = typeof query.patch === 'string' ? query.patch : undefined;
+  // Each pro match carries its tournament, tier and region for the Pro tab's filters (scrims have none).
+  const proMatches = getCompetitiveHeroMatches(hero.id)
+    .map(match => ({...match, patch: patchAt(match.playedAt), game: match.kind === 'pro' ? proGames[match.matchId] : undefined}));
+  return <main><TrackedBuilds key={hero.id} hero={hero} initialPatch={patch} initialMatchType={query.type === 'pro' ? 'pro' : 'ranked'}
+    initialProFilter={readProFilter(query)} proMatches={proMatches}/></main>;
 }

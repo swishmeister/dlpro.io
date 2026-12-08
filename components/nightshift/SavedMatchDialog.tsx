@@ -1,8 +1,7 @@
 'use client';
 
 import {useEffect, useState, type ComponentProps} from 'react';
-import {X} from 'lucide-react';
-import {PlayerDetails, Scoreboard} from './ArchiveMatchDetails';
+import {PlayerDetails, Scoreboard, matchTitle} from './ArchiveMatchDetails';
 import Dialog from './Dialog';
 
 export type SavedMatch = {
@@ -51,11 +50,7 @@ export default function SavedMatchDialog({match, onClose, layered = false}: {mat
   }, [match, retry]);
 
   return <>
-    <Dialog label={label} className="match-detail-dialog" layered={layered} onClose={onClose}>
-      <div className="match-dialog-nav">
-        <button className="secondary" type="button" onClick={onClose}>{layered ? 'Back to series' : 'Back to matches'}</button>
-        <button className="icon-button" type="button" aria-label={`Close ${label.toLowerCase()}`} onClick={onClose}><X size={22}/></button>
-      </div>
+    <Dialog label={label} title={detail ? matchTitle(detail) : label} className="match-detail-dialog" layered={layered} onClose={onClose}>
       {detail ? <Scoreboard match={detail} onPlayer={setPlayerSlot}/> : <div className="load-state" role="status">
         {error ? <>{error}<button type="button" onClick={() => {
           setError(null);
@@ -64,7 +59,7 @@ export default function SavedMatchDialog({match, onClose, layered = false}: {mat
       </div>}
     </Dialog>
     {detail && playerSlot !== null && <Dialog label="Player match details" layered wide onClose={() => setPlayerSlot(null)}>
-      <PlayerDetails match={detail} initialSlot={playerSlot} onClose={() => setPlayerSlot(null)} onBack={() => setPlayerSlot(null)}/>
+      <PlayerDetails match={detail} initialSlot={playerSlot} onClose={() => setPlayerSlot(null)}/>
     </Dialog>}
   </>;
 }

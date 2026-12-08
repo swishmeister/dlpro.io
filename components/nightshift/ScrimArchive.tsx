@@ -1,10 +1,11 @@
 'use client';
 
 import {useState} from 'react';
-import {CalendarDays, ChevronDown, ChevronRight} from 'lucide-react';
+import {CalendarDays, ChevronRight} from 'lucide-react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import type {ScrimPatch} from '@/lib/scrim-standings';
 import {ScrimRankings} from './TeamRankingPanels';
+import SelectMenu from './SelectMenu';
 import PatchNotice from './PatchNotice';
 import type {ScrimMatch, ScrimSide, ScrimTeam} from '@/lib/scrims';
 import SavedMatchDialog, {type SavedMatch} from './SavedMatchDialog';
@@ -41,7 +42,7 @@ function Side({side, won}: {side: ScrimSide; won: boolean}) {
 export function ScrimCard({match, onOpen, showType}: {
   match: ScrimMatch; onOpen: (match: SavedMatch) => void; showType?: boolean;
 }) {
-  return <article className="scrim-game">
+  return <article className="scrim-game" data-winner={match.winner === 0 || match.winner === 1 ? match.winner : undefined}>
     <button type="button" className="match-row-open" aria-haspopup="dialog"
       aria-label={`View ${match.sides.map(side => side.name ?? 'Opponents').join(' vs ')} scrim #${match.id}`}
       onClick={() => onOpen({url: `/data/scrims/${match.id}.json`, kind: 'scrim', teams: match.sides.map(side => side.name)})}/>
@@ -105,27 +106,12 @@ export default function ScrimArchive({teams, patches, rankedMatchCount, teamRegi
     <div className="scrim-content">
       <div>
         <div className="scrim-filters">
-          <label className="select">
-            <select aria-label="Filter scrims by patch" value={patch.id} onChange={event => setPatchId(event.target.value)}>
-              {patches.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
-            </select>
-            <ChevronDown size={15} aria-hidden="true"/>
-          </label>
-          <label className="select">
-            <select aria-label="Filter scrims by region" value={region} onChange={event => changeRegion(event.target.value)}>
-              <option value="">All regions</option>
-              <option value="NA">NA</option>
-              <option value="EU">EU</option>
-            </select>
-            <ChevronDown size={15} aria-hidden="true"/>
-          </label>
-          <label className="select">
-            <select aria-label="Filter scrims by team" value={team} onChange={event => setTeam(event.target.value)}>
-              <option value="">All teams</option>
-              {visibleTeams.map(roster => <option key={roster.name} value={roster.name}>{roster.name}</option>)}
-            </select>
-            <ChevronDown size={15} aria-hidden="true"/>
-          </label>
+          <SelectMenu className="multi-select-wide" label="Filter scrims by patch" value={patch.id} onChange={setPatchId}
+            options={patches.map(option => ({value: option.id, label: option.name}))}/>
+          <SelectMenu label="Filter scrims by region" value={region} onChange={changeRegion}
+            options={[{value: '', label: 'All regions'}, {value: 'NA', label: 'NA'}, {value: 'EU', label: 'EU'}]}/>
+          <SelectMenu className="multi-select-wide" label="Filter scrims by team" value={team} onChange={setTeam}
+            options={[{value: '', label: 'All teams'}, ...visibleTeams.map(roster => ({value: roster.name, label: roster.name}))]}/>
         </div>
         <ScrimGames matches={visibleMatches} onOpen={setSelected}/>
         {!visibleMatches.length && <p className="empty-state">No qualifying scrims {team && `for ${team} `}on this patch.</p>}
