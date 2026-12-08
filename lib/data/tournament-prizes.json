@@ -135,6 +135,10 @@
     "prizePoolUsd": 1000,
     "format": "online"
   },
+  "EGB Deadlock Cup/10": {
+    "prizePoolUsd": 300,
+    "format": "online"
+  },
   "EGB Deadlock Cup/2": {
     "prizePoolUsd": 200,
     "format": "online"

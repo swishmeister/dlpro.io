@@ -11717,7 +11717,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit/Open Qualifier",
-      "revision": 32634,
+      "revision": 32977,
       "matchId": "136170454",
       "vod": ""
     },
@@ -11776,7 +11776,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit/Open Qualifier",
-      "revision": 32634,
+      "revision": 32977,
       "matchId": "136196929",
       "vod": ""
     },
@@ -11828,7 +11828,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit/Open Qualifier",
-      "revision": 32634,
+      "revision": 32977,
       "matchId": "136240848",
       "vod": ""
     },
@@ -11880,7 +11880,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit/Open Qualifier",
-      "revision": 32634,
+      "revision": 32977,
       "matchId": "136274559",
       "vod": ""
     },
@@ -11932,7 +11932,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit",
-      "revision": 32633,
+      "revision": 32976,
       "matchId": "137389657",
       "vod": ""
     },
@@ -11991,7 +11991,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit",
-      "revision": 32633,
+      "revision": 32976,
       "matchId": "137428906",
       "vod": ""
     },
@@ -12050,7 +12050,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit",
-      "revision": 32633,
+      "revision": 32976,
       "matchId": "137459944",
       "vod": ""
     },
@@ -12109,7 +12109,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit",
-      "revision": 32633,
+      "revision": 32976,
       "matchId": "137495447",
       "vod": ""
     },
@@ -12168,7 +12168,7 @@
     },
     "liquipedia": {
       "title": "Deadlock AR/Bear Pit",
-      "revision": 32633,
+      "revision": 32976,
       "matchId": "137525577",
       "vod": ""
     },
@@ -14264,7 +14264,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/EU",
-      "revision": 32934,
+      "revision": 32952,
       "matchId": "14644504",
       "patch": "2026-11-26",
       "vod": "https://youtu.be/9AKCOCZK5xQ?t=1478"
@@ -14341,7 +14341,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/EU",
-      "revision": 32934,
+      "revision": 32952,
       "matchId": "147674328",
       "patch": "2026-11-26",
       "vod": "https://youtu.be/r-IUFG3Mo9M?t=1095"
@@ -14418,7 +14418,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/EU",
-      "revision": 32934,
+      "revision": 32952,
       "matchId": "147697564",
       "patch": "2026-11-26",
       "vod": "https://youtu.be/r-IUFG3Mo9M?t=4125"
@@ -14495,7 +14495,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/EU",
-      "revision": 32934,
+      "revision": 32952,
       "matchId": "147726071",
       "patch": "2026-11-26",
       "vod": "https://youtu.be/r-IUFG3Mo9Mt=7970"
@@ -14572,7 +14572,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/NA",
-      "revision": 32936,
+      "revision": 32951,
       "matchId": "147754097",
       "patch": "2026-11-26",
       "vod": "https://youtu.be/eHfYUDrJiAg?t=1180",
@@ -14652,7 +14652,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/NA",
-      "revision": 32936,
+      "revision": 32951,
       "matchId": "147787526",
       "patch": "2026-11-26",
       "vod": "https://youtu.be/J5XMx1BtN_E?t=1603"
@@ -14729,7 +14729,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/67/NA",
-      "revision": 32936,
+      "revision": 32951,
       "matchId": "147812257",
       "patch": "2026-11-26",
       "vod": "https://youtu.be/J5XMx1BtN_E?t=4362"
@@ -14776,6 +14776,565 @@
           "firstRoundBans": [
             86,
             19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "149171986",
+    "name": "EGB Deadlock Cup #9",
+    "date": "2026-12-05",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "NormPacik",
+      "EVIL COMP"
+    ],
+    "winnerName": "NormPacik",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9",
+    "series": {
+      "id": "EGB Deadlock Cup/9:R1M1:2026-12-05:NormPacik:EVIL COMP",
+      "bestOf": 1,
+      "teams": [
+        "NormPacik",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/9",
+      "revision": 32973,
+      "matchId": "149171986",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NormPacik",
+          "side": "sapphire",
+          "picks": [
+            65,
+            31,
+            67,
+            17,
+            18,
+            81
+          ],
+          "bans": [
+            63,
+            14,
+            79
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            86,
+            52,
+            6,
+            19,
+            64,
+            10
+          ],
+          "bans": [
+            25,
+            50,
+            72
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "149192860",
+    "name": "EGB Deadlock Cup #9",
+    "date": "2026-12-05",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "NormPacik",
+      "Echo Team"
+    ],
+    "winnerName": "Echo Team",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9",
+    "series": {
+      "id": "EGB Deadlock Cup/9:R3M1:2026-12-05:NormPacik:Echo Team",
+      "bestOf": 1,
+      "teams": [
+        "NormPacik",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/9",
+      "revision": 32973,
+      "matchId": "149192860",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NormPacik",
+          "side": "sapphire",
+          "picks": [
+            63,
+            19,
+            67,
+            52,
+            18,
+            4
+          ],
+          "bans": [
+            14,
+            60,
+            86
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            25,
+            10,
+            20,
+            13,
+            72,
+            87
+          ],
+          "bans": [
+            17,
+            31,
+            65
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "149228321",
+    "name": "EGB Deadlock Cup #9",
+    "date": "2026-12-05",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "First Blood",
+      "EVIL COMP"
+    ],
+    "winnerName": "EVIL COMP",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9",
+    "series": {
+      "id": "EGB Deadlock Cup/9:R1M3:2026-12-05:First Blood:EVIL COMP",
+      "bestOf": 1,
+      "teams": [
+        "First Blood",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/9",
+      "revision": 32973,
+      "matchId": "149228321",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "First Blood",
+          "side": "sapphire",
+          "picks": [
+            52,
+            15,
+            72,
+            79,
+            17,
+            8
+          ],
+          "bans": [
+            86,
+            63,
+            11
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            65,
+            50,
+            6,
+            14,
+            69,
+            18
+          ],
+          "bans": [
+            25,
+            4,
+            67
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "149255470",
+    "name": "EGB Deadlock Cup #9",
+    "date": "2026-12-05",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "EVIL COMP",
+      "ludomani"
+    ],
+    "winnerName": "ludomani",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9",
+    "series": {
+      "id": "EGB Deadlock Cup/9:R2M1:2026-12-05:EVIL COMP:ludomani",
+      "bestOf": 1,
+      "teams": [
+        "EVIL COMP",
+        "ludomani"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/9"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/9",
+      "revision": 32973,
+      "matchId": "149255470",
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            65,
+            52,
+            6,
+            17,
+            64,
+            11
+          ],
+          "bans": [
+            25,
+            4,
+            67
+          ]
+        },
+        {
+          "name": "ludomani",
+          "side": "sapphire",
+          "picks": [
+            86,
+            50,
+            72,
+            14,
+            19,
+            66
+          ],
+          "bans": [
+            63,
+            69,
+            31
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150631450",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "NA",
+    "stage": "Qualifier",
+    "game": 1,
+    "teams": [
+      "NTMR",
+      "New Legacy"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA",
+    "series": {
+      "id": "Deadlock Night Shift/68/NA:R1M1:2026-12-07:NTMR:New Legacy",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/NA",
+      "revision": 33044,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "sapphire",
+          "picks": [
+            65,
+            10,
+            52,
+            31,
+            2,
+            87
+          ],
+          "bans": [
+            86,
+            14,
+            15
+          ],
+          "firstRoundBans": [
+            86,
+            14
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "amber",
+          "picks": [
+            19,
+            6,
+            50,
+            67,
+            77,
+            13
+          ],
+          "bans": [
+            25,
+            4,
+            63
+          ],
+          "firstRoundBans": [
+            25,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150654016",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "NA",
+    "stage": "Qualifier",
+    "game": 2,
+    "teams": [
+      "NTMR",
+      "New Legacy"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA",
+    "series": {
+      "id": "Deadlock Night Shift/68/NA:R1M1:2026-12-07:NTMR:New Legacy",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/NA",
+      "revision": 33044,
+      "matchId": "150654016",
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            2,
+            63,
+            10,
+            27,
+            65,
+            87
+          ],
+          "bans": [
+            14,
+            15,
+            85
+          ],
+          "firstRoundBans": [
+            14,
+            15
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "sapphire",
+          "picks": [
+            52,
+            6,
+            69,
+            19,
+            4,
+            31
+          ],
+          "bans": [
+            25,
+            50,
+            86
+          ],
+          "firstRoundBans": [
+            25,
+            50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150879871",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-08",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "mischief",
+      "EVIL COMP"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M4:2026-12-08:Mischief:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "mischief",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33046,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "mischief",
+          "side": "amber",
+          "picks": [
+            6,
+            72,
+            4,
+            52,
+            85,
+            50
+          ],
+          "bans": [
+            63,
+            14,
+            67
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "sapphire",
+          "picks": [
+            65,
+            31,
+            18,
+            79,
+            10,
+            11
+          ],
+          "bans": [
+            86,
+            25,
+            17
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150895544",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-08",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "mischief",
+      "EVIL COMP"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M4:2026-12-08:Mischief:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "mischief",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33046,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "mischief",
+          "side": "amber",
+          "picks": [
+            6,
+            4,
+            50,
+            14,
+            79,
+            80
+          ],
+          "bans": [
+            63,
+            72,
+            67
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "sapphire",
+          "picks": [
+            65,
+            31,
+            19,
+            17,
+            18,
+            69
+          ],
+          "bans": [
+            86,
+            25,
+            85
           ]
         }
       ]
