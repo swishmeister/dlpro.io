@@ -713,16 +713,8 @@
       "name": "ludomani",
       "players": [
         {
-          "accountId": 1673876903,
-          "name": "apacycle"
-        },
-        {
           "accountId": 452340799,
           "name": "daz"
-        },
-        {
-          "accountId": 969113214,
-          "name": "Dorian"
         },
         {
           "accountId": 1878213870,
@@ -774,6 +766,14 @@
     {
       "name": "mischief",
       "players": [
+        {
+          "accountId": 1673876903,
+          "name": "apacycle"
+        },
+        {
+          "accountId": 969113214,
+          "name": "Dorian"
+        },
         {
           "accountId": 1009703898,
           "name": "freemok"
@@ -1328,6 +1328,86 @@
     }
   ],
   "matches": [
+    {
+      "id": "150890752",
+      "startTime": 1796749489,
+      "duration": 1819,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "AI Agents",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            },
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            }
+          ]
+        },
+        {
+          "name": "The Sopranos",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 12,
+              "name": "Kelvin",
+              "image": "/heroes/12.webp"
+            },
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "150872812",
       "startTime": 1796746682,
@@ -6376,7 +6456,7 @@
       "sides": [
         {
           "name": "ludomani",
-          "registeredPlayers": 5,
+          "registeredPlayers": 3,
           "heroes": [
             {
               "id": 3,

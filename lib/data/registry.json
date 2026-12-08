@@ -15078,7 +15078,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33027,
+      "revision": 33044,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15154,7 +15154,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33027,
+      "revision": 33044,
       "matchId": "150654016",
       "patch": "2026-11-26",
       "vod": ""
@@ -15201,6 +15201,140 @@
           "firstRoundBans": [
             25,
             50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150879871",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-08",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "mischief",
+      "EVIL COMP"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M4:2026-12-08:Mischief:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "mischief",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33046,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "mischief",
+          "side": "amber",
+          "picks": [
+            6,
+            72,
+            4,
+            52,
+            85,
+            50
+          ],
+          "bans": [
+            63,
+            14,
+            67
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "sapphire",
+          "picks": [
+            65,
+            31,
+            18,
+            79,
+            10,
+            11
+          ],
+          "bans": [
+            86,
+            25,
+            17
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150895544",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-08",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "mischief",
+      "EVIL COMP"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M4:2026-12-08:Mischief:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "mischief",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33046,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "mischief",
+          "side": "amber",
+          "picks": [
+            6,
+            4,
+            50,
+            14,
+            79,
+            80
+          ],
+          "bans": [
+            63,
+            72,
+            67
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "sapphire",
+          "picks": [
+            65,
+            31,
+            19,
+            17,
+            18,
+            69
+          ],
+          "bans": [
+            86,
+            25,
+            85
           ]
         }
       ]
