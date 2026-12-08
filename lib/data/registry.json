@@ -15052,5 +15052,158 @@
         }
       ]
     }
+  },
+  {
+    "id": "150631450",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "NA",
+    "stage": "Qualifier",
+    "game": 1,
+    "teams": [
+      "NTMR",
+      "New Legacy"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA",
+    "series": {
+      "id": "Deadlock Night Shift/68/NA:R1M1:2026-12-07:NTMR:New Legacy",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/NA",
+      "revision": 33013,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "sapphire",
+          "picks": [
+            65,
+            10,
+            52,
+            31,
+            2,
+            87
+          ],
+          "bans": [
+            86,
+            14,
+            15
+          ],
+          "firstRoundBans": [
+            86,
+            14
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "amber",
+          "picks": [
+            19,
+            6,
+            50,
+            67,
+            77,
+            13
+          ],
+          "bans": [
+            25,
+            4,
+            63
+          ],
+          "firstRoundBans": [
+            25,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150654016",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "NA",
+    "stage": "Qualifier",
+    "game": 2,
+    "teams": [
+      "NTMR",
+      "New Legacy"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA",
+    "series": {
+      "id": "Deadlock Night Shift/68/NA:R1M1:2026-12-07:NTMR:New Legacy",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/NA",
+      "revision": 33013,
+      "matchId": "150654016",
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            2,
+            63,
+            10,
+            27,
+            65,
+            87
+          ],
+          "bans": [
+            14,
+            15,
+            85
+          ],
+          "firstRoundBans": [
+            14,
+            15
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "sapphire",
+          "picks": [
+            52,
+            6,
+            69,
+            19,
+            4,
+            31
+          ],
+          "bans": [
+            25,
+            50,
+            86
+          ],
+          "firstRoundBans": [
+            25,
+            50
+          ]
+        }
+      ]
+    }
   }
 ]

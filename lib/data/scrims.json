@@ -841,6 +841,10 @@
           "name": "Parzelion"
         },
         {
+          "accountId": 1841436897,
+          "name": "toy for yoshi"
+        },
+        {
           "accountId": 889536589,
           "name": "Venial"
         }
@@ -1243,10 +1247,6 @@
           "name": "rocaine"
         },
         {
-          "accountId": 1841436897,
-          "name": "toy for yoshi"
-        },
-        {
           "accountId": 225764206,
           "name": "YFP braeden"
         },
@@ -1372,7 +1372,7 @@
         },
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 72,
@@ -1416,7 +1416,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 31,
@@ -1649,6 +1649,86 @@
       ]
     },
     {
+      "id": "150531375",
+      "startTime": 1796686525,
+      "duration": 1514,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "Cloud9",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            }
+          ]
+        },
+        {
+          "name": "YFP",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 16,
+              "name": "Calico",
+              "image": "/heroes/16.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "150531235",
       "startTime": 1796686503,
       "duration": 1704,
@@ -1723,6 +1803,86 @@
               "id": 87,
               "name": "Nurse Harrow",
               "image": "/heroes/87.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "150523657",
+      "startTime": 1796685429,
+      "duration": 857,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "Cloud9",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            }
+          ]
+        },
+        {
+          "name": "YFP",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 16,
+              "name": "Calico",
+              "image": "/heroes/16.webp"
             }
           ]
         }
@@ -2536,7 +2696,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 10,
@@ -2652,7 +2812,7 @@
         },
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 13,
@@ -4972,7 +5132,7 @@
         },
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 52,
@@ -5016,7 +5176,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 31,
@@ -8536,7 +8696,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 1,
@@ -8696,7 +8856,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 31,
@@ -9052,7 +9212,7 @@
         },
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 4,
@@ -9176,7 +9336,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 31,
@@ -10056,7 +10216,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 19,
@@ -10172,7 +10332,7 @@
         },
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 31,
@@ -10216,7 +10376,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 4,
@@ -11976,7 +12136,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 19,
@@ -12056,7 +12216,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 16,
@@ -12412,7 +12572,7 @@
         },
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 25,
@@ -12456,7 +12616,7 @@
       "sides": [
         {
           "name": "New Legacy",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 65,
