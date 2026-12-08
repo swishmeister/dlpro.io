@@ -57,16 +57,32 @@ const stageParents = new Map();
 const historical = mode === '--backfill';
 const coverage = {sourcePages: 0, publishedIds: 0, withoutIds: 0, unavailable: [], rejected: []};
 
+// Liquipedia's API terms: at most one request every 2 seconds, and one action=parse request every 30 seconds.
 let afterWikiRequest = 0;
+let afterWikiParse = 0;
+// A rate limit (429) or a busy server (503) is waited out and retried, honouring Retry-After when it is given:
+// the runners share IP addresses, so the hourly import sometimes meets a limit someone else ran into.
+const wikiRetryWaits = [30_000, 60_000, 120_000];
 async function wikiJson(query) {
   const contact = process.env.LIQUIPEDIA_CONTACT;
   if (!contact) throw new Error('Set LIQUIPEDIA_CONTACT to a project contact before requesting the Liquipedia API.');
-  await delay(Math.max(0, afterWikiRequest - Date.now()));
-  const response = await fetch(`${wiki}/api.php?${new URLSearchParams(query)}`, {
-    headers: {'User-Agent': `DLPRO/1.0 (${contact})`, 'Accept-Encoding': 'gzip'},
-    signal: AbortSignal.timeout(35_000),
-  });
-  afterWikiRequest = Date.now() + 2100;
+  let response;
+  for (let attempt = 0; ; attempt++) {
+    await delay(Math.max(0, afterWikiRequest - Date.now(), query.action === 'parse' ? afterWikiParse - Date.now() : 0));
+    response = await fetch(`${wiki}/api.php?${new URLSearchParams(query)}`, {
+      headers: {'User-Agent': `DLPRO/1.0 (${contact})`, 'Accept-Encoding': 'gzip'},
+      signal: AbortSignal.timeout(35_000),
+    });
+    afterWikiRequest = Date.now() + 2100;
+    if (query.action === 'parse') afterWikiParse = Date.now() + 30_500;
+    if (![429, 503].includes(response.status) || attempt >= wikiRetryWaits.length) break;
+    const retryAfter = response.headers.get('Retry-After');
+    const asked = /^\d+$/.test(retryAfter ?? '') ? Number(retryAfter) * 1000 : Date.parse(retryAfter ?? '') - Date.now();
+    const wait = Number.isFinite(asked) && asked > 0 ? Math.min(asked, 300_000) : wikiRetryWaits[attempt];
+    await response.body?.cancel();
+    console.warn(`Liquipedia API returned HTTP ${response.status}; retrying in ${Math.round(wait / 1000)} s.`);
+    afterWikiRequest = Math.max(afterWikiRequest, Date.now() + wait);
+  }
   if (!response.ok) throw new Error(`Liquipedia API returned HTTP ${response.status}.`);
   const result = await response.json();
   if (result.error) throw new Error(result.error.info ?? 'Liquipedia API request failed.');
