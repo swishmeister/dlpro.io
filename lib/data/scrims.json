@@ -1329,6 +1329,86 @@
   ],
   "matches": [
     {
+      "id": "150872812",
+      "startTime": 1796746682,
+      "duration": 1655,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "The Sopranos",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 8,
+              "name": "McGinnis",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/engineer_card.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            }
+          ]
+        },
+        {
+          "name": "AI Agents",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "150855907",
       "startTime": 1796743921,
       "duration": 1973,
