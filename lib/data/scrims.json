@@ -378,10 +378,6 @@
           "name": "3"
         },
         {
-          "accountId": 906119781,
-          "name": "4Xxs fy"
-        },
-        {
           "accountId": 987493690,
           "name": "Dexter"
         },
@@ -783,6 +779,10 @@
           "name": "monster"
         },
         {
+          "accountId": 180076228,
+          "name": "SEVERAL"
+        },
+        {
           "accountId": 912304652,
           "name": "SURGERY"
         },
@@ -795,6 +795,10 @@
     {
       "name": "MOIRAI",
       "players": [
+        {
+          "accountId": 906119781,
+          "name": "4Xxs fy"
+        },
         {
           "accountId": 134364971,
           "name": "Cast"
@@ -818,6 +822,10 @@
         {
           "accountId": 1020460618,
           "name": "Nortax"
+        },
+        {
+          "accountId": 761396715,
+          "name": "The_magnificent_deadlock"
         }
       ]
     },
@@ -2616,7 +2624,7 @@
       "sides": [
         {
           "name": "MOIRAI",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 64,
@@ -2812,7 +2820,7 @@
         },
         {
           "name": "MOIRAI",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 14,
@@ -4332,7 +4340,7 @@
         },
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 31,
@@ -4812,7 +4820,7 @@
         },
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 15,
@@ -4972,7 +4980,7 @@
         },
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 79,
@@ -5932,7 +5940,7 @@
         },
         {
           "name": "Echo Team",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 65,
@@ -6056,7 +6064,7 @@
       "sides": [
         {
           "name": "Echo Team",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 65,
@@ -6776,7 +6784,7 @@
       "sides": [
         {
           "name": "Echo Team",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 72,
@@ -7336,7 +7344,7 @@
       "sides": [
         {
           "name": "Echo Team",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 25,
@@ -7976,7 +7984,7 @@
       "sides": [
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 72,
@@ -8652,7 +8660,7 @@
         },
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 77,
@@ -9932,7 +9940,7 @@
         },
         {
           "name": "Echo Team",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 1,
@@ -10012,7 +10020,7 @@
         },
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 87,
@@ -10056,7 +10064,7 @@
       "sides": [
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 77,
@@ -10172,7 +10180,7 @@
         },
         {
           "name": "Echo Team",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 15,
@@ -10332,7 +10340,7 @@
         },
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 14,
@@ -11176,7 +11184,7 @@
       "sides": [
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 72,
@@ -12056,7 +12064,7 @@
       "sides": [
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 72,
@@ -12172,7 +12180,7 @@
         },
         {
           "name": "MOIRAI",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 19,
