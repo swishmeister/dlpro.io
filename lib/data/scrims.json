@@ -1337,6 +1337,86 @@
   ],
   "matches": [
     {
+      "id": "151164476",
+      "startTime": 1796787559,
+      "duration": 1628,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "New Legacy",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 3,
+              "name": "Vindicta",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
+            },
+            {
+              "id": 84,
+              "name": "Rat King",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            }
+          ]
+        },
+        {
+          "name": "Vanguard Gaming",
+          "registeredPlayers": 3,
+          "heroes": [
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "150920613",
       "startTime": 1796753847,
       "duration": 1534,
@@ -6547,16 +6627,6 @@
           "registeredPlayers": 3,
           "heroes": [
             {
-              "id": 3,
-              "name": "Vindicta",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
-            },
-            {
-              "id": 14,
-              "name": "Holliday",
-              "image": "/heroes/14.webp"
-            },
-            {
               "id": 6,
               "name": "Abrams",
               "image": "/heroes/6.webp"
@@ -6567,14 +6637,24 @@
               "image": "/heroes/13.webp"
             },
             {
+              "id": 84,
+              "name": "Rat King",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+            },
+            {
               "id": 27,
               "name": "Yamato",
               "image": "/heroes/27.webp"
             },
             {
-              "id": 84,
-              "name": "Rat King",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 3,
+              "name": "Vindicta",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
             }
           ]
         },
@@ -6582,16 +6662,6 @@
           "name": null,
           "registeredPlayers": 0,
           "heroes": [
-            {
-              "id": 15,
-              "name": "Bebop",
-              "image": "/heroes/15.webp"
-            },
-            {
-              "id": 10,
-              "name": "Paradox",
-              "image": "/heroes/10.webp"
-            },
             {
               "id": 50,
               "name": "Pocket",
@@ -6606,6 +6676,16 @@
               "id": 31,
               "name": "Lash",
               "image": "/heroes/31.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
             },
             {
               "id": 52,
@@ -8067,24 +8147,14 @@
           "registeredPlayers": 6,
           "heroes": [
             {
-              "id": 72,
-              "name": "Billy",
-              "image": "/heroes/72.webp"
-            },
-            {
-              "id": 87,
-              "name": "Nurse Harrow",
-              "image": "/heroes/87.webp"
-            },
-            {
-              "id": 77,
-              "name": "Apollo",
-              "image": "/heroes/77.webp"
-            },
-            {
               "id": 25,
               "name": "Warden",
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
             },
             {
               "id": 88,
@@ -8095,6 +8165,16 @@
               "id": 14,
               "name": "Holliday",
               "image": "/heroes/14.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
             }
           ]
         },
@@ -8103,19 +8183,14 @@
           "registeredPlayers": 3,
           "heroes": [
             {
-              "id": 19,
-              "name": "Shiv",
-              "image": "/heroes/19.webp"
-            },
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
               "id": 4,
               "name": "Lady Geist",
               "image": "/heroes/4.webp"
+            },
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
             },
             {
               "id": 69,
@@ -8123,9 +8198,14 @@
               "image": "/heroes/69.webp"
             },
             {
-              "id": 63,
-              "name": "Mina",
-              "image": "/heroes/63.webp"
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
             },
             {
               "id": 8,
@@ -9427,19 +9507,9 @@
           "registeredPlayers": 4,
           "heroes": [
             {
-              "id": 79,
-              "name": "Rem",
-              "image": "/heroes/79.webp"
-            },
-            {
               "id": 15,
               "name": "Bebop",
               "image": "/heroes/15.webp"
-            },
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
             },
             {
               "id": 63,
@@ -9447,14 +9517,24 @@
               "image": "/heroes/63.webp"
             },
             {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
             },
             {
               "id": 65,
               "name": "Venator",
               "image": "/heroes/65.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
             }
           ]
         },
@@ -9463,9 +9543,9 @@
           "registeredPlayers": 0,
           "heroes": [
             {
-              "id": 1,
-              "name": "Infernus",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
             },
             {
               "id": 50,
@@ -9478,19 +9558,19 @@
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
             },
             {
-              "id": 87,
-              "name": "Nurse Harrow",
-              "image": "/heroes/87.webp"
-            },
-            {
-              "id": 14,
-              "name": "Holliday",
-              "image": "/heroes/14.webp"
+              "id": 1,
+              "name": "Infernus",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
             },
             {
               "id": 72,
               "name": "Billy",
               "image": "/heroes/72.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
             }
           ]
         }
