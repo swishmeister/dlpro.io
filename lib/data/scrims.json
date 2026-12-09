@@ -85,10 +85,6 @@
         {
           "accountId": 1557303666,
           "name": "Ayrien"
-        },
-        {
-          "accountId": 914913299,
-          "name": "Mayonese"
         }
       ]
     },
@@ -526,6 +522,10 @@
           "name": "kapten"
         },
         {
+          "accountId": 914913299,
+          "name": "Mayonese"
+        },
+        {
           "accountId": 1840902834,
           "name": "oses/```````````````````````"
         },
@@ -777,6 +777,10 @@
         {
           "accountId": 1009703898,
           "name": "freemok"
+        },
+        {
+          "accountId": 1710092569,
+          "name": "lneaoaw"
         },
         {
           "accountId": 217021090,
@@ -5901,6 +5905,86 @@
       ]
     },
     {
+      "id": "149454137",
+      "startTime": 1796524396,
+      "duration": 1109,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "Cloud9",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            }
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 16,
+              "name": "Calico",
+              "image": "/heroes/16.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "149439088",
       "startTime": 1796522493,
       "duration": 1728,
@@ -8583,8 +8667,8 @@
           ]
         },
         {
-          "name": "aquamarine",
-          "registeredPlayers": 3,
+          "name": null,
+          "registeredPlayers": 0,
           "heroes": [
             {
               "id": 4,
@@ -11827,8 +11911,8 @@
       "winner": 0,
       "sides": [
         {
-          "name": "aquamarine",
-          "registeredPlayers": 3,
+          "name": null,
+          "registeredPlayers": 0,
           "heroes": [
             {
               "id": 79,
@@ -11907,8 +11991,8 @@
       "winner": 0,
       "sides": [
         {
-          "name": "aquamarine",
-          "registeredPlayers": 3,
+          "name": null,
+          "registeredPlayers": 0,
           "heroes": [
             {
               "id": 87,

@@ -15230,7 +15230,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15297,7 +15297,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15364,7 +15364,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15431,7 +15431,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15498,7 +15498,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15565,7 +15565,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15632,7 +15632,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15699,7 +15699,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15766,7 +15766,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15833,7 +15833,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15900,7 +15900,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15967,7 +15967,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33079,
+      "revision": 33081,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -16005,6 +16005,73 @@
             88,
             86,
             67
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151389269",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Kastalia",
+      "mischief"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M4:2026-12-09:Kastalia:mischief",
+      "bestOf": 2,
+      "teams": [
+        "Kastalia",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33081,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            4,
+            10,
+            31,
+            80,
+            18,
+            69
+          ],
+          "bans": [
+            50,
+            86,
+            67
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            65,
+            25,
+            72,
+            79,
+            19,
+            77
+          ],
+          "bans": [
+            6,
+            63,
+            11
           ]
         }
       ]
