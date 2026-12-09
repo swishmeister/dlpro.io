@@ -15230,7 +15230,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15297,7 +15297,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15364,7 +15364,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15431,7 +15431,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15498,7 +15498,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15565,7 +15565,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15632,7 +15632,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15699,7 +15699,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15766,7 +15766,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15833,7 +15833,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33073,
+      "revision": 33079,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15871,6 +15871,140 @@
             25,
             4,
             14
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151355084",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "MOIRAI",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Buff Enjoyers",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M3:2026-12-09:MOIRAI:Buff Enjoyers",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33079,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "amber",
+          "picks": [
+            65,
+            14,
+            72,
+            67,
+            80,
+            15
+          ],
+          "bans": [
+            86,
+            50,
+            6
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            25,
+            31,
+            69,
+            17,
+            85,
+            18
+          ],
+          "bans": [
+            88,
+            4,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151368541",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "MOIRAI",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Buff Enjoyers",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M3:2026-12-09:MOIRAI:Buff Enjoyers",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33079,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "sapphire",
+          "picks": [
+            31,
+            52,
+            72,
+            79,
+            8,
+            76
+          ],
+          "bans": [
+            25,
+            65,
+            85
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "amber",
+          "picks": [
+            4,
+            63,
+            69,
+            6,
+            17,
+            64
+          ],
+          "bans": [
+            88,
+            86,
+            67
           ]
         }
       ]
