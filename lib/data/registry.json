@@ -15230,7 +15230,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33056,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15297,7 +15297,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33056,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15364,7 +15364,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33056,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15431,7 +15431,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33056,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15498,7 +15498,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33056,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15536,6 +15536,73 @@
             88,
             25,
             67
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150944760",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-08",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "MOIRAI",
+      "EVIL COMP"
+    ],
+    "winnerName": "MOIRAI",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M5:2026-12-08:MOIRAI:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33056,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "sapphire",
+          "picks": [
+            14,
+            63,
+            6,
+            79,
+            13,
+            76
+          ],
+          "bans": [
+            86,
+            65,
+            19
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            72,
+            31,
+            4,
+            67,
+            10,
+            64
+          ],
+          "bans": [
+            88,
+            25,
+            69
           ]
         }
       ]
