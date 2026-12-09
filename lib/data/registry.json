@@ -15230,7 +15230,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33069,
+      "revision": 33072,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15297,7 +15297,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33069,
+      "revision": 33072,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15364,7 +15364,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33069,
+      "revision": 33072,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15431,7 +15431,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33069,
+      "revision": 33072,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15498,7 +15498,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33069,
+      "revision": 33072,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15565,7 +15565,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33069,
+      "revision": 33072,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15603,6 +15603,140 @@
             88,
             25,
             69
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151322980",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "MOIRAI",
+      "Lost Whisper"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M2:2026-12-09:MOIRAI:Lost Whisper",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "Lost Whisper"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33072,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "amber",
+          "picks": [
+            25,
+            14,
+            72,
+            87,
+            77,
+            76
+          ],
+          "bans": [
+            65,
+            86,
+            52
+          ]
+        },
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": [
+            4,
+            31,
+            10,
+            17,
+            6,
+            79
+          ],
+          "bans": [
+            63,
+            88,
+            50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151333741",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "MOIRAI",
+      "Lost Whisper"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M2:2026-12-09:MOIRAI:Lost Whisper",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "Lost Whisper"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33072,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "sapphire",
+          "picks": [
+            10,
+            4,
+            72,
+            79,
+            13,
+            77
+          ],
+          "bans": [
+            65,
+            25,
+            6
+          ]
+        },
+        {
+          "name": "Lost Whisper",
+          "side": "amber",
+          "picks": [
+            31,
+            14,
+            50,
+            80,
+            52,
+            64
+          ],
+          "bans": [
+            88,
+            86,
+            63
           ]
         }
       ]

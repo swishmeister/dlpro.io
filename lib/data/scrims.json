@@ -89,10 +89,6 @@
         {
           "accountId": 914913299,
           "name": "Mayonese"
-        },
-        {
-          "accountId": 1045169707,
-          "name": "sai"
         }
       ]
     },
@@ -665,6 +661,10 @@
         {
           "accountId": 185598645,
           "name": "lorence"
+        },
+        {
+          "accountId": 1045169707,
+          "name": "sai"
         },
         {
           "accountId": 1055638874,
@@ -4340,7 +4340,7 @@
         },
         {
           "name": "Lost Whisper",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 14,
@@ -4784,7 +4784,7 @@
       "sides": [
         {
           "name": "Lost Whisper",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 87,
@@ -4980,7 +4980,7 @@
         },
         {
           "name": "Lost Whisper",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 25,
@@ -7504,7 +7504,7 @@
       "sides": [
         {
           "name": "Lost Whisper",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 87,
@@ -11380,7 +11380,7 @@
         },
         {
           "name": "Lost Whisper",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 25,
@@ -11700,7 +11700,7 @@
         },
         {
           "name": "Lost Whisper",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 17,
@@ -11780,7 +11780,7 @@
         },
         {
           "name": "Lost Whisper",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 64,
