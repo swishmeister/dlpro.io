@@ -1337,6 +1337,86 @@
   ],
   "matches": [
     {
+      "id": "150920613",
+      "startTime": 1796753847,
+      "duration": 1534,
+      "winner": 1,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            }
+          ]
+        },
+        {
+          "name": "The Sopranos",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 16,
+              "name": "Calico",
+              "image": "/heroes/16.webp"
+            },
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "150890752",
       "startTime": 1796749489,
       "duration": 1819,
@@ -4067,14 +4147,14 @@
           "registeredPlayers": 5,
           "heroes": [
             {
-              "id": 78,
-              "name": "Deadman Danny",
-              "image": "/heroes/78.webp"
-            },
-            {
               "id": 65,
               "name": "Venator",
               "image": "/heroes/65.webp"
+            },
+            {
+              "id": 78,
+              "name": "Deadman Danny",
+              "image": "/heroes/78.webp"
             },
             {
               "id": 25,
@@ -4103,24 +4183,19 @@
           "registeredPlayers": 0,
           "heroes": [
             {
-              "id": 52,
-              "name": "Mirage",
-              "image": "/heroes/52.webp"
-            },
-            {
               "id": 72,
               "name": "Billy",
               "image": "/heroes/72.webp"
             },
             {
-              "id": 69,
-              "name": "The Doorman",
-              "image": "/heroes/69.webp"
-            },
-            {
               "id": 60,
               "name": "Sinclair",
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
+            },
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
             },
             {
               "id": 8,
@@ -4131,6 +4206,11 @@
               "id": 1,
               "name": "Infernus",
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
             }
           ]
         }
