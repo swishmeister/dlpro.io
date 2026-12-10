@@ -120,11 +120,11 @@
     "format": "online"
   },
   "Deadlock Night Shift/68/EU": {
-    "prizePoolUsd": 1000,
+    "prizePoolUsd": 1025,
     "format": "online"
   },
   "Deadlock Night Shift/68/NA": {
-    "prizePoolUsd": 1000,
+    "prizePoolUsd": 1025,
     "format": "online"
   },
   "Deadlock Night Shift/69/EU": {
@@ -132,6 +132,14 @@
     "format": "online"
   },
   "Deadlock Night Shift/69/NA": {
+    "prizePoolUsd": 1000,
+    "format": "online"
+  },
+  "Deadlock Night Shift/70/EU": {
+    "prizePoolUsd": 1000,
+    "format": "online"
+  },
+  "Deadlock Night Shift/70/NA": {
     "prizePoolUsd": 1000,
     "format": "online"
   },

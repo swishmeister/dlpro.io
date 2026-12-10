@@ -15078,7 +15078,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33101,
+      "revision": 33117,
       "matchId": "150631450",
       "patch": "2026-11-26"
     },
@@ -15154,7 +15154,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33101,
+      "revision": 33117,
       "matchId": "150654016",
       "patch": "2026-11-26"
     },
@@ -15229,7 +15229,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15296,7 +15296,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15363,7 +15363,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15430,7 +15430,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15497,7 +15497,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15564,7 +15564,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15631,7 +15631,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15698,7 +15698,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15765,7 +15765,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15832,7 +15832,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15899,7 +15899,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15966,7 +15966,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -16033,7 +16033,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -16100,7 +16100,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33082,
+      "revision": 33121,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -16168,9 +16168,10 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/EU",
-      "revision": 33094,
+      "revision": 33118,
       "matchId": "151515556",
       "patch": "2026-11-26",
+      "vod": "https://youtu.be/3xFt1o3Az4k?t=1481",
       "discrepancies": [
         "length"
       ]
@@ -16247,9 +16248,10 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/EU",
-      "revision": 33094,
+      "revision": 33118,
       "matchId": "151543724",
-      "patch": "2026-11-26"
+      "patch": "2026-11-26",
+      "vod": "https://youtu.be/TxbSN4d-jMU?t=926"
     },
     "draft": {
       "teams": [
@@ -16323,9 +16325,10 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/EU",
-      "revision": 33094,
+      "revision": 33118,
       "matchId": "151564134",
-      "patch": "2026-11-26"
+      "patch": "2026-11-26",
+      "vod": "https://youtu.be/TxbSN4d-jMU?t=3687"
     },
     "draft": {
       "teams": [
@@ -16399,9 +16402,10 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33101,
+      "revision": 33117,
       "matchId": "151593353",
-      "patch": "2026-11-26"
+      "patch": "2026-11-26",
+      "vod": "https://youtu.be/JYDIAT0bfrs?t=1390"
     },
     "draft": {
       "teams": [
@@ -16475,9 +16479,10 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33101,
+      "revision": 33117,
       "matchId": "151622057",
-      "patch": "2026-11-26"
+      "patch": "2026-11-26",
+      "vod": "https://youtu.be/LpVqUd27Agc?t=1076"
     },
     "draft": {
       "teams": [
@@ -16551,9 +16556,10 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33101,
+      "revision": 33117,
       "matchId": "151652821",
-      "patch": "2026-11-26"
+      "patch": "2026-11-26",
+      "vod": "https://youtu.be/LpVqUd27Agc?t=4710"
     },
     "draft": {
       "teams": [
