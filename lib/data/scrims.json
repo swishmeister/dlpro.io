@@ -4395,6 +4395,26 @@
           "registeredPlayers": 0,
           "heroes": [
             {
+              "id": 20,
+              "name": "Ivy",
+              "image": "/heroes/20.webp"
+            },
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
               "id": 63,
               "name": "Mina",
               "image": "/heroes/63.webp"
@@ -4403,26 +4423,6 @@
               "id": 65,
               "name": "Venator",
               "image": "/heroes/65.webp"
-            },
-            {
-              "id": 15,
-              "name": "Bebop",
-              "image": "/heroes/15.webp"
-            },
-            {
-              "id": 85,
-              "name": "Solomon",
-              "image": "/heroes/85.webp"
-            },
-            {
-              "id": 77,
-              "name": "Apollo",
-              "image": "/heroes/77.webp"
-            },
-            {
-              "id": 20,
-              "name": "Ivy",
-              "image": "/heroes/20.webp"
             }
           ]
         },
@@ -4431,24 +4431,24 @@
           "registeredPlayers": 5,
           "heroes": [
             {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
               "id": 69,
               "name": "The Doorman",
               "image": "/heroes/69.webp"
             },
             {
-              "id": 4,
-              "name": "Lady Geist",
-              "image": "/heroes/4.webp"
-            },
-            {
               "id": 13,
               "name": "Haze",
               "image": "/heroes/13.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
             },
             {
               "id": 10,
