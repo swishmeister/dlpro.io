@@ -15078,7 +15078,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33090,
+      "revision": 33101,
       "matchId": "150631450",
       "patch": "2026-11-26"
     },
@@ -15154,7 +15154,7 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33090,
+      "revision": 33101,
       "matchId": "150654016",
       "patch": "2026-11-26"
     },
@@ -16138,6 +16138,465 @@
             63,
             6,
             79
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151515556",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Challenger",
+    "game": 1,
+    "teams": [
+      "Kastalia",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Buff Enjoyers",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/EU",
+    "series": {
+      "id": "Deadlock Night Shift/68/EU:R2M1:2026-12-09:Kastalia:Buff Enjoyers",
+      "bestOf": 1,
+      "teams": [
+        "Kastalia",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/EU",
+      "revision": 33094,
+      "matchId": "151515556",
+      "patch": "2026-11-26",
+      "discrepancies": [
+        "length"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            63,
+            6,
+            80,
+            10,
+            14,
+            11
+          ],
+          "bans": [
+            50,
+            86,
+            85
+          ],
+          "firstRoundBans": [
+            50,
+            86
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            4,
+            25,
+            69,
+            17,
+            18,
+            79
+          ],
+          "bans": [
+            31,
+            65,
+            67
+          ],
+          "firstRoundBans": [
+            31,
+            65
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151543724",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Leviathan",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/EU",
+    "series": {
+      "id": "Deadlock Night Shift/68/EU:R3M1:2026-12-09:Leviathan:Buff Enjoyers",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/EU",
+      "revision": 33094,
+      "matchId": "151543724",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            4,
+            50,
+            52,
+            72,
+            15,
+            79
+          ],
+          "bans": [
+            85,
+            69,
+            18
+          ],
+          "firstRoundBans": [
+            85,
+            69
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "amber",
+          "picks": [
+            86,
+            31,
+            17,
+            6,
+            25,
+            88
+          ],
+          "bans": [
+            65,
+            63,
+            67
+          ],
+          "firstRoundBans": [
+            65,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151564134",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Leviathan",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/EU",
+    "series": {
+      "id": "Deadlock Night Shift/68/EU:R3M1:2026-12-09:Leviathan:Buff Enjoyers",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/EU",
+      "revision": 33094,
+      "matchId": "151564134",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            4,
+            50,
+            52,
+            18,
+            79,
+            15
+          ],
+          "bans": [
+            69,
+            85,
+            11
+          ],
+          "firstRoundBans": [
+            69,
+            85
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "amber",
+          "picks": [
+            86,
+            31,
+            10,
+            6,
+            17,
+            7
+          ],
+          "bans": [
+            65,
+            63,
+            67
+          ],
+          "firstRoundBans": [
+            65,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151593353",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "NA",
+    "stage": "Challenger",
+    "game": 1,
+    "teams": [
+      "YFP",
+      "NTMR"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA",
+    "series": {
+      "id": "Deadlock Night Shift/68/NA:R2M1:2026-12-09:YFP:NTMR",
+      "bestOf": 1,
+      "teams": [
+        "YFP",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/NA",
+      "revision": 33101,
+      "matchId": "151593353",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            4,
+            80,
+            2,
+            19,
+            67,
+            52
+          ],
+          "bans": [
+            87,
+            14,
+            63
+          ],
+          "firstRoundBans": [
+            87,
+            14
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            25,
+            65,
+            60,
+            1,
+            86,
+            31
+          ],
+          "bans": [
+            15,
+            10,
+            85
+          ],
+          "firstRoundBans": [
+            15,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151622057",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "YFP"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA",
+    "series": {
+      "id": "Deadlock Night Shift/68/NA:R3M1:2026-12-09:C9:YFP",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/NA",
+      "revision": 33101,
+      "matchId": "151622057",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "sapphire",
+          "picks": [
+            67,
+            65,
+            50,
+            27,
+            69,
+            8
+          ],
+          "bans": [
+            15,
+            52,
+            80
+          ],
+          "firstRoundBans": [
+            15,
+            52
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "amber",
+          "picks": [
+            77,
+            25,
+            14,
+            2,
+            6,
+            85
+          ],
+          "bans": [
+            86,
+            19,
+            10
+          ],
+          "firstRoundBans": [
+            86,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151652821",
+    "name": "Night Shift #68",
+    "edition": 68,
+    "date": "2026-12-09",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "YFP"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA",
+    "series": {
+      "id": "Deadlock Night Shift/68/NA:R3M1:2026-12-09:C9:YFP",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/68/NA",
+      "revision": 33101,
+      "matchId": "151652821",
+      "patch": "2026-11-26"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            52,
+            6,
+            10,
+            79,
+            50,
+            4
+          ],
+          "bans": [
+            86,
+            15,
+            85
+          ],
+          "firstRoundBans": [
+            86,
+            15
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            77,
+            25,
+            14,
+            2,
+            11,
+            80
+          ],
+          "bans": [
+            19,
+            67,
+            87
+          ],
+          "firstRoundBans": [
+            19,
+            67
           ]
         }
       ]
