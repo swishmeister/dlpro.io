@@ -1,11 +1,12 @@
 'use client';
 
+import {Table2, X} from 'lucide-react';
 import {useMemo, useState, type CSSProperties} from 'react';
-import {CircleDot, Table2, X} from 'lucide-react';
 import {draftHeroHref, regionOptions, type DraftFilter} from '@/lib/draft-filters';
 import MultiSelect, {TierMultiSelect} from './MultiSelect';
 import type {DraftGame, DraftHero} from '@/lib/draft-stats';
 import HeroPriority from './HeroPriority';
+import FilterMenu, {FilterMenuRow} from './FilterMenu';
 
 type Row = {hero: DraftHero; picked: number; picks: number; wins: number; scored: number; banned: number; present: number};
 type SortKey = 'hero' | 'pick' | 'ban' | 'presence' | 'win';
@@ -51,8 +52,6 @@ export function defaultDraftFilter(patches: {id: string}[], series?: string[]): 
     : {patches: patches[0] ? [patches[0].id] : null, regions: null, tiers: defaultTiers, events: null, series: null, teams: null};
 }
 
-/** Clearing shows everything: every patch, region, tier, tournament, series and team. */
-const allDrafts: DraftFilter = {patches: null, regions: null, tiers: null, events: null, series: null, teams: null};
 
 /** A choice later filters have ruled out is dropped; if none of it is left, that filter goes back to all. */
 const kept = (selected: string[] | null, ids: string[]) => {
@@ -96,7 +95,9 @@ export default function DraftStats({games, heroes, patches, initialSeries}: {
   const rows = useMemo(() => heroRows(shown, heroes).sort((a, b) => sorters[sort](a, b) || sorters.presence(a, b) || sorters.hero(a, b)),
     [shown, heroes, sort]);
   const absent = rows.filter(row => !row.present).length;
-  const filtered = Object.values(current).some(value => value !== null);
+  // Reset goes back to the default view (the newest patch, A- and B-tier events); the badge counts what differs from it.
+  const defaults = defaultDraftFilter(patches);
+  const active = (Object.keys(current) as (keyof DraftFilter)[]).filter(key => String(current[key]) !== String(defaults[key])).length;
   /** A hero's page, opened on its Pro tab with the filters in view (the team only applies to the priority board). */
   const heroHref = (heroId: number) => draftHeroHref(heroId, {...current, teams: view === 'priority' ? current.teams : null},
     [...new Set(shown.map(game => game.event))]);
@@ -108,6 +109,48 @@ export default function DraftStats({games, heroes, patches, initialSeries}: {
   const drafts = shown.flatMap(game => game.sides.filter(side => !current.teams || current.teams.includes(side.team))
     .map(side => ({game: game.id, label: game.label, ...side})));
 
+  const priority = view === 'priority' && shown.length > 0;
+  const controls = <div className="ranked-filters draft-filters">
+    <div className="rank-history-views draft-views" role="group" aria-label="Draft stats view">
+      <button type="button" aria-pressed={view === 'priority'} onClick={() => setView('priority')}>Hero priority</button>
+      <button type="button" aria-pressed={view === 'table'} onClick={() => setView('table')}><Table2 size={14} aria-hidden="true"/>Table</button>
+    </div>
+    <FilterMenu active={active}>
+      <FilterMenuRow label="Patch">
+        <MultiSelect className="multi-select-wide patch-filter" label="Filter drafts by patch" noun={['patch', 'patches']} selected={current.patches}
+          options={patches.map(option => ({id: option.id, label: option.name, count: patchCounts.get(option.id) ?? 0}))}
+          onChange={patches => change({patches})}/>
+      </FilterMenuRow>
+      <FilterMenuRow label="Region">
+        <MultiSelect label="Filter drafts by region" noun={['region', 'regions']} selected={current.regions}
+          options={regionOptions.map(option => ({...option, count: regionCounts.get(option.id) ?? 0}))} onChange={regions => change({regions})}/>
+      </FilterMenuRow>
+      <FilterMenuRow label="Tier">
+        <TierMultiSelect label="Filter drafts by tournament tier" selected={current.tiers}
+          counts={Object.fromEntries(countBy(inRegion, game => game.tier))} onChange={tiers => change({tiers})}/>
+      </FilterMenuRow>
+      <FilterMenuRow label="Tournament">
+        <MultiSelect className="multi-select-wide compact-filter" label="Filter drafts by tournament" noun={['tournament', 'tournaments']} selected={current.events}
+          options={[...eventCounts].map(([id, count]) => ({id, label: id, count}))} onChange={chosen => change({events: chosen})}/>
+      </FilterMenuRow>
+      {/* Series only once tournaments are chosen, or when the other filters leave a single tournament, or a series is
+          already picked (a series' "Draft stats" button), so the list stays short. */}
+      {Boolean(current.events?.length || eventCounts.size === 1 || current.series) && <FilterMenuRow label="Series">
+        <MultiSelect className="multi-select-wide" label="Filter drafts by series"
+          noun={['series', 'series']} selected={current.series}
+          options={[...seriesCounts].map(([id, count]) => ({id, label: seriesLabels.get(id) ?? id, count}))} onChange={chosen => change({series: chosen})}/>
+      </FilterMenuRow>}
+      {view === 'priority' && teamIds.length > 1 && <FilterMenuRow label="Team">
+        <MultiSelect className="multi-select-wide" label="Show these teams' drafts"
+          noun={['team', 'teams']} selected={current.teams} options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))}
+          onChange={teams => change({teams})}/>
+      </FilterMenuRow>}
+      <button type="button" className="draft-clear filter-menu-clear" onClick={() => setFilter(defaults)} disabled={!active}>
+        <X size={14} aria-hidden="true"/>Reset filters
+      </button>
+    </FilterMenu>
+  </div>;
+
   return <section className="draft-stats" aria-labelledby="draft-stats-title">
     <header className="draft-stats-head">
       <div>
@@ -115,34 +158,11 @@ export default function DraftStats({games, heroes, patches, initialSeries}: {
         <p>{shown.length} official {shown.length === 1 ? 'game' : 'games'} with full drafts · picks and bans from Liquipedia
           {shown.length > 0 && absent > 0 && <> · {absent} {absent === 1 ? 'hero' : 'heroes'} never picked or banned</>}</p>
       </div>
-      <div className="ranked-filters draft-filters">
-        <MultiSelect className="multi-select-wide" label="Filter drafts by patch" noun={['patch', 'patches']} selected={current.patches}
-          options={patches.map(option => ({id: option.id, label: option.name, count: patchCounts.get(option.id) ?? 0}))}
-          onChange={patches => change({patches})}/>
-        <MultiSelect label="Filter drafts by region" noun={['region', 'regions']} selected={current.regions}
-          options={regionOptions.map(option => ({...option, count: regionCounts.get(option.id) ?? 0}))} onChange={regions => change({regions})}/>
-        <TierMultiSelect label="Filter drafts by tournament tier" selected={current.tiers}
-          counts={Object.fromEntries(countBy(inRegion, game => game.tier))} onChange={tiers => change({tiers})}/>
-        <MultiSelect className="multi-select-wide" label="Filter drafts by tournament" noun={['tournament', 'tournaments']} selected={current.events}
-          options={[...eventCounts].map(([id, count]) => ({id, label: id, count}))} onChange={chosen => change({events: chosen})}/>
-        {/* Series only once tournaments are chosen, or when the other filters leave a single tournament, or a series is
-            already picked (a series' "Draft stats" button), so the list stays short. */}
-        {Boolean(current.events?.length || eventCounts.size === 1 || current.series) && <MultiSelect className="multi-select-wide" label="Filter drafts by series"
-          noun={['series', 'series']} selected={current.series}
-          options={[...seriesCounts].map(([id, count]) => ({id, label: seriesLabels.get(id) ?? id, count}))} onChange={chosen => change({series: chosen})}/>}
-        {view === 'priority' && teamIds.length > 1 && <MultiSelect className="multi-select-wide" label="Show these teams' drafts"
-          noun={['team', 'teams']} selected={current.teams} options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))}
-          onChange={teams => change({teams})}/>}
-        <button type="button" className="draft-clear" onClick={() => setFilter(allDrafts)} disabled={!filtered}>
-          <X size={14} aria-hidden="true"/>Clear filters
-        </button>
-        <div className="rank-history-views draft-views" role="group" aria-label="Draft stats view">
-          <button type="button" aria-pressed={view === 'table'} onClick={() => setView('table')}><Table2 size={14} aria-hidden="true"/>Table</button>
-          <button type="button" aria-pressed={view === 'priority'} onClick={() => setView('priority')}><CircleDot size={14} aria-hidden="true"/>Hero priority</button>
-        </div>
-      </div>
     </header>
-    {view === 'priority' && shown.length > 0 ? <HeroPriority roster={heroes} team="" heading={false} compact heroHref={heroHref} drafts={drafts}/>
+    {/* The table view keeps the switch and Filters on a line of their own, where the priority view puts its legend, so
+        they don't move when the view changes. */}
+    {!priority && <div className="priority-toolbar draft-table-toolbar">{controls}</div>}
+    {priority ? <HeroPriority roster={heroes} team="" heading={false} compact heroHref={heroHref} drafts={drafts} controls={controls}/>
     : shown.length ? <div className="draft-table-wrap"><table className="draft-table">
       <thead><tr>
         {header('hero', 'Hero')}

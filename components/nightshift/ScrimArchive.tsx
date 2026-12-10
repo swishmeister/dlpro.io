@@ -1,11 +1,15 @@
 'use client';
 
-import {useState} from 'react';
-import {CalendarDays, ChevronRight} from 'lucide-react';
+import {ChevronRight, X} from 'lucide-react';
+import {useMemo, useState} from 'react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import type {ScrimPatch} from '@/lib/scrim-standings';
 import {ScrimRankings} from './TeamRankingPanels';
 import SelectMenu from './SelectMenu';
+import MultiSelect from './MultiSelect';
+import FilterMenu, {FilterMenuRow} from './FilterMenu';
+import {combinedScrimStandings} from '@/lib/scrim-combine';
+import type {ScrimRatingContext} from '@/lib/scrim-standings';
 import PatchNotice from './PatchNotice';
 import type {ScrimMatch, ScrimSide, ScrimTeam} from '@/lib/scrims';
 import SavedMatchDialog, {type SavedMatch} from './SavedMatchDialog';
@@ -73,7 +77,7 @@ export function ScrimGames({matches, onOpen}: {matches: ScrimMatch[]; onOpen: (m
   }
   return <>
         {[...grouped].map(([date, games]) => <section className="scrim-day" key={date}>
-          <h2><CalendarDays size={16} aria-hidden="true"/>{date}</h2>
+          <h2>{date}</h2>
           <ul className="scrim-games">
             {games.map(match => <li key={match.id}><ScrimCard match={match} onOpen={onOpen}/></li>)}
           </ul>
@@ -81,19 +85,25 @@ export function ScrimGames({matches, onOpen}: {matches: ScrimMatch[]; onOpen: (m
   </>;
 }
 
-export default function ScrimArchive({teams, patches, rankedMatchCount, teamRegions}: {
+export default function ScrimArchive({teams, patches, rankedMatchCount, teamRegions, context}: {
   teams: ScrimTeam[]; patches: ScrimPatch[]; rankedMatchCount: number; teamRegions: Record<string, string | undefined>;
+  context: ScrimRatingContext;
 }) {
   const [team, setTeam] = useState('');
   const [region, setRegion] = useState('');
-  const [patchId, setPatchId] = useState('');
-  const [selected, setSelected] = useState<SavedMatch | null>(null);
   const latest = patches[0];
-  const patch = patches.find(option => option.id === patchId) ?? latest;
+  // Patches: any mix, the newest by default (null is every patch).
+  const defaultPatches = [latest.id];
+  const [patchIds, setPatchIds] = useState<string[] | null>(defaultPatches);
+  const [selected, setSelected] = useState<SavedMatch | null>(null);
+  const chosen = patches.filter(option => !patchIds || patchIds.includes(option.id));
   const visibleTeams = teams.filter(({name}) => !region || teamRegions[name] === region);
-  const visibleMatches = patch.matches.filter(match =>
+  const standings = useMemo(() => combinedScrimStandings(patches.filter(option => !patchIds || patchIds.includes(option.id)), context),
+    [patches, patchIds, context]);
+  const visibleMatches = chosen.flatMap(option => option.matches).sort((a, b) => b.startTime - a.startTime).filter(match =>
     (!region || match.regions.includes(region)) &&
     (!team || match.sides.some(side => side.name === team)));
+  const active = Number(String(patchIds) !== String(defaultPatches)) + Number(Boolean(region)) + Number(Boolean(team));
   const changeRegion = (selected: string) => {
     setRegion(selected);
     if (team && selected && teamRegions[team] !== selected) setTeam('');
@@ -102,21 +112,33 @@ export default function ScrimArchive({teams, patches, rankedMatchCount, teamRegi
   return <main className="scrim-archive">
     <ProArchiveNav current="scrims"/>
     <h1 className="sr-only">Scrims</h1>
-    {patch === latest && patch.id !== 'unknown' && <PatchNotice matchCount={rankedMatchCount}/>}
+    {chosen.length === 1 && chosen[0] === latest && latest.id !== 'unknown' && <PatchNotice matchCount={rankedMatchCount}/>}
     <div className="scrim-content">
       <div>
         <div className="scrim-filters">
-          <SelectMenu className="multi-select-wide" label="Filter scrims by patch" value={patch.id} onChange={setPatchId}
-            options={patches.map(option => ({value: option.id, label: option.name}))}/>
-          <SelectMenu label="Filter scrims by region" value={region} onChange={changeRegion}
-            options={[{value: '', label: 'All regions'}, {value: 'NA', label: 'NA'}, {value: 'EU', label: 'EU'}]}/>
-          <SelectMenu className="multi-select-wide" label="Filter scrims by team" value={team} onChange={setTeam}
-            options={[{value: '', label: 'All teams'}, ...visibleTeams.map(roster => ({value: roster.name, label: roster.name}))]}/>
+          <FilterMenu active={active}>
+            <FilterMenuRow label="Patch">
+              <MultiSelect className="multi-select-wide patch-filter" label="Filter scrims by patch" noun={['patch', 'patches']} selected={patchIds}
+                options={patches.map(option => ({id: option.id, label: option.name, count: option.matches.length}))} onChange={setPatchIds}/>
+            </FilterMenuRow>
+            <FilterMenuRow label="Region">
+              <SelectMenu label="Filter scrims by region" value={region} onChange={changeRegion}
+                options={[{value: '', label: 'All regions'}, {value: 'NA', label: 'NA'}, {value: 'EU', label: 'EU'}]}/>
+            </FilterMenuRow>
+            <FilterMenuRow label="Team">
+              <SelectMenu className="multi-select-wide" label="Filter scrims by team" value={team} onChange={setTeam}
+                options={[{value: '', label: 'All teams'}, ...visibleTeams.map(roster => ({value: roster.name, label: roster.name}))]}/>
+            </FilterMenuRow>
+            <button type="button" className="draft-clear filter-menu-clear" disabled={!active}
+              onClick={() => {setPatchIds(defaultPatches); setRegion(''); setTeam('');}}>
+              <X size={14} aria-hidden="true"/>Reset filters
+            </button>
+          </FilterMenu>
         </div>
         <ScrimGames matches={visibleMatches} onOpen={setSelected}/>
-        {!visibleMatches.length && <p className="empty-state">No qualifying scrims {team && `for ${team} `}on this patch.</p>}
+        {!visibleMatches.length && <p className="empty-state">No qualifying scrims {team && `for ${team} `}on {chosen.length === 1 ? 'this patch' : 'these patches'}.</p>}
       </div>
-      <ScrimRankings standings={patch.standings.filter(standing => !region || standing.region === region)}/>
+      <ScrimRankings standings={standings.filter(standing => !region || standing.region === region)}/>
     </div>
     {selected && <SavedMatchDialog match={selected} onClose={() => setSelected(null)}/>}
   </main>;

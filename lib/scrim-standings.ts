@@ -43,10 +43,19 @@ export function getScrimPatchArchive(now = Date.now() / 1000) {
   const archive = [...published, unknown].filter((patch, index) => index === 0 || byPatch.has(patch.id))
     .map(({id, name, start}) => {
       const matches = byPatch.get(id) ?? [];
-      return {id, name, matches, standings: scrimStandings(matches, start, now)};
+      // Official ratings at the patch's start, so standings over several patches can be replayed from the earliest.
+      const baseline = getOfficialStandingsAt(start).standings.map(({region, teams, provisional}) => ({
+        region, teams: [...teams, ...provisional].map(({name, rating}) => ({name, rating})),
+      }));
+      return {id, name, start, matches, standings: scrimStandings(matches, start, now), baseline};
     });
-  return {patches: archive, rankedMatchCount: countRankedMatches(ranked.matches, archive[0].id)};
+  // Each scrim team's current name and region, for replaying standings in the browser.
+  const sideNames = new Set(scrims.matches.flatMap(match => match.sides.flatMap(side => side.name ? [side.name] : [])));
+  const teams = Object.fromEntries([...sideNames].map(name => [name, {name: currentTeamName(name), region: teamRegion(name) ?? null}]));
+  return {patches: archive, rankedMatchCount: countRankedMatches(ranked.matches, archive[0].id),
+    context: {teams, tracked: [...trackedTeams], now}};
 }
 
 export type ScrimStanding = ReturnType<typeof scrimStandings>[number];
 export type ScrimPatch = ReturnType<typeof getScrimPatchArchive>['patches'][number];
+export type ScrimRatingContext = ReturnType<typeof getScrimPatchArchive>['context'];

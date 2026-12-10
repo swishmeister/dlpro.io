@@ -1,7 +1,7 @@
 'use client';
 
-import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {Check, CircleAlert, ClipboardCopy, X} from 'lucide-react';
+import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {makeDeadlockBuildCode, type BuildAbilityStep, type BuildHistory, type BuildIdentity, type BuildPurchase} from '@/lib/deadlock-build-code';
 
 export type BuildCodeSource = BuildHistory | {url: string; accountId: number};
@@ -83,7 +83,7 @@ export default function CopyBuildButton({identity, source, iconOnly = false}: {
     <button type="button" className={iconOnly ? 'match-card-copy' : 'secondary build-code-copy'} onClick={copy}
       title={status || 'Copy build code'} aria-label={iconOnly ? `Copy ${identity.playerName}’s ${identity.heroName} build code` : undefined}
       data-copied={copied} data-copy-error={failed} disabled={copying}>
-      <Icon size={16} aria-hidden="true"/>
+      {iconOnly && <Icon size={16} aria-hidden="true"/>}
       {!iconOnly && (copying ? 'Preparing code…' : copied ? 'Copied' : failed ? 'Retry copy' : 'Copy build code')}
     </button>
     <span role="status" className="sr-only">{status}</span>

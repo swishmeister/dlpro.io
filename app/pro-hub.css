@@ -290,34 +290,37 @@
 .draft-stats-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
 .draft-stats-head h2 { font: 600 1.85rem/1.1 var(--font-display); }
 .draft-stats-head p { margin-top: 4px; color: var(--muted); font-size: .85rem; }
-.draft-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+/* The table sits on the tier list rows' background (.ranked-tier-row, as on Meta Analysis), without an outline. */
+.draft-table-wrap { overflow-x: auto; border-radius: 7px; background: #17181a; }
 .draft-table { min-width: 560px; }
-.draft-table th, .draft-table td { padding: 7px 14px; }
+/* Spacing and type as the Meta Analysis table (.meta-table): one line per row, each count beside its rate. */
+.draft-table tbody th, .draft-table td { padding: 7px 10px; border-bottom: 1px solid #26272a; }
+.draft-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
 .draft-table thead th { padding: 0; }
 .draft-table thead th button {
   width: 100%;
-  padding: 11px 14px;
-  color: var(--muted);
-  font-size: .74rem;
-  font-weight: 600;
-  letter-spacing: .04em;
+  padding: 12px 10px;
+  color: #919294;
+  font-size: 11px;
+  letter-spacing: .6px;
   text-align: inherit;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .draft-table thead th button:hover,
 .draft-table thead th button[aria-pressed="true"] { color: var(--white); }
 .draft-table thead th button[aria-pressed="true"]::after { content: ' ▾'; }
 .draft-table thead th:first-child button[aria-pressed="true"]::after { content: ' ▴'; }
 .draft-table :is(thead th, td):not(:first-child) { text-align: right; }
-.draft-table tbody th { padding-block: 5px; }
-.draft-table tbody th a { display: flex; align-items: center; gap: 10px; color: var(--white); font-size: .9rem; font-weight: 600; letter-spacing: 0; }
-.draft-table tbody th a:hover { color: #fff; text-decoration: underline; }
-.draft-table tbody th img { width: 30px; height: 30px; object-fit: contain; }
-.draft-table td strong { display: block; color: var(--white); font-size: .92rem; font-variant-numeric: tabular-nums; }
-.draft-table td small { display: block; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.draft-table tbody th a { display: flex; align-items: center; gap: 10px; color: var(--white); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.draft-table tbody th a:hover { color: var(--accent); }
+.draft-table tbody th img { width: 28px; height: 28px; object-fit: contain; }
+.draft-table td { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.draft-table td strong { color: var(--white); font-weight: 400; }
+.draft-table td small { margin-left: 6px; color: var(--muted); font-size: 12px; }
 /* Presence also as a bar behind the figure, so the most contested heroes stand out down the list. */
 .draft-presence { background: linear-gradient(to left, #5fe9c826 var(--presence), transparent var(--presence)); }
-.draft-table tbody tr:hover { background: #232426; }
+.draft-table tbody tr:hover { background: #1f2023; }
 .ranking-details > section > h2 { display: flex; align-items: center; min-height: 30px; margin-bottom: 8px; }
 
 /* Upcoming: the tournaments under way, then the ones coming up. */
@@ -359,6 +362,9 @@
   .upcoming-tournament-fact { display: none; }
 }
 .upcoming-tournaments-empty { color: var(--muted); font-size: .85rem; }
+/* Finished tournaments: quieter rows, with the winner in place of the series count. */
+.upcoming-tournament[data-status="completed"] .event-mark { opacity: .75; }
+.upcoming-tournament[data-status="completed"] .upcoming-tournament-fact:nth-last-of-type(1) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Event pages. */
 .event-head {
@@ -580,8 +586,9 @@ button.tb-day-score:hover, button.event-match-score:hover { background: #2f3134;
 .draft-stats .hero-priority h3 { font: 600 1.35rem/1.1 var(--font-display); }
 .draft-stats .priority-legend { font-size: .9rem; }
 .draft-stats .priority-dot { width: 11px; height: 11px; flex-basis: 11px; }
-.draft-stats .priority-row { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 10px; }
-.draft-stats .priority-count { font-size: 2.1rem; }
+/* Rows as the tier list rows on Meta Analysis (.ranked-tier-row): their background, no outline or divider. */
+.draft-stats .priority-row { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 10px; border: 0; background: #17181a; }
+.draft-stats .priority-count { border: 0; font-size: 2.1rem; }
 .draft-stats .priority-heroes { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
 
 /* Compact board (Draft Stats): dots stack in lines of --per-line (8, more as the filtered period gets longer), and the
@@ -602,10 +609,17 @@ a.priority-hero { color: inherit; text-decoration: none; transition: background-
 a.priority-hero:hover { background: #2b2c2f; box-shadow: inset 0 0 0 1px #3a3b3f; }
 a.priority-hero:focus-visible { outline: 2px solid var(--ranked-accent, #7fb4ff); outline-offset: 2px; }
 
-/* Draft Stats: the title, then one row of filters with the Table / Hero priority switch at its right edge. */
+/* Draft Stats: the title, then the Table / Hero priority switch and Filters together at the right: on the dot legend's
+   line in the priority view, under the title in the table view. */
 .draft-stats-head { flex-direction: column; align-items: stretch; }
-.draft-filters { flex-wrap: wrap; align-items: center; width: 100%; }
-.draft-filters .draft-views { margin-left: auto; }
+.draft-filters { flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; }
+.draft-filters > .filter-menu { margin-left: 0; }
+.priority-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 13px 0 6px; }
+.priority-toolbar .priority-legend { margin: 0; }
+.draft-stats .priority-toolbar { margin-top: 0; }
+/* In the table view the toolbar stands where the priority board's would (.draft-stats .hero-priority's margin). */
+.draft-stats .draft-table-toolbar { justify-content: flex-end; margin-top: 6px; }
+.draft-stats .priority-note { margin: 2px 0 8px; font-size: .75rem; }
 .draft-event-select select { max-width: 240px; }
 .draft-clear {
   display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 5px 11px; border: 1px solid #3a3b3d; border-radius: 6px;

@@ -48,3 +48,6 @@ yarn-error.log*
 /public/data/ranked/
 # The server's split copy of the ranked snapshot, written at build time (vite.config.ts)
 /lib/data/ranked-server/
+
+# tesseract.js language data, downloaded by scripts/stream-match-id.mjs
+*.traineddata

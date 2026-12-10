@@ -482,3 +482,16 @@ a.series-banner-event-name:hover strong { text-decoration: underline; text-under
 .series-mvp-cards[data-single] .series-mvp-stats dd { line-height: 1.25rem; }
 .series-mvp-cards[data-single] .series-mvp-stats :is(dt, dd.series-mvp-souls) { line-height: 1.05rem; }
 .series-team-panel tbody tr[data-opens] { cursor: pointer; }
+
+/* The live series popup is the series overview (SeriesOverview's live game): its banner says which game is
+   on and links the stream, and the game being played has a red outline (grey once it ends). */
+.series-banner-facts > .series-banner-live:not(.sr-only) { background: #a8323f; color: #fff; }
+.series-banner-watch { display: inline-flex; align-items: center; gap: 4px; color: #dcdde0; font-size: .74rem; font-weight: 600; }
+.series-banner-watch:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.dialog.series-dialog .series-game-live .series-game-box { box-shadow: 0 0 0 2px #d2414f, 0 0 24px #d2414f33; }
+.dialog.series-dialog .series-game-live[data-phase="ended"] .series-game-box { box-shadow: 0 0 0 1px #55575c; }
+.series-game-live .series-game-head .upcoming-live { animation: live-pulse 2s ease-in-out infinite; }
+@keyframes live-pulse { 50% { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .series-game-live .series-game-head .upcoming-live { animation: none; } }
+/* The live scoreboard window's title: the Live / Final tag beside the game. */
+.match-detail-dialog .dialog-title :is(.upcoming-live, .event-status) { margin-left: 6px; vertical-align: middle; }

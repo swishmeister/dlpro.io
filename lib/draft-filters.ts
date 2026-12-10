@@ -33,9 +33,9 @@ export function proFilterActive(filter: ProFilter) {
 }
 
 /** The hero page link for a hero in the Draft Stats view: its Pro tab, officials only, with the same filters. The hero
-    page picks one patch (all of them when several are chosen here) and has no series filter (the tournaments stand in). */
+    page gets the same patches and has no series filter (the tournaments stand in). */
 export function draftHeroHref(heroId: number, filter: DraftFilter, seriesEvents: string[] = []) {
-  const query = new URLSearchParams({type: 'pro', patch: filter.patches?.length === 1 ? filter.patches[0] : '', kind: 'pro'});
+  const query = new URLSearchParams({type: 'pro', patch: filter.patches?.join(',') ?? '', kind: 'pro'});
   for (const region of filter.regions ?? []) query.append('region', region);
   if (filter.regions?.length === 0) query.set('region', 'none');
   if (filter.tiers) query.set('tier', filter.tiers.map(tier => tier || 'unrated').join(',') || 'none');

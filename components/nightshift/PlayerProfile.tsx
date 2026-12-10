@@ -106,8 +106,10 @@ export default function PlayerProfile({player, initialHero, initialType, initial
   const [proFilter, setProFilter] = useState<ProfileProFilter>({...noProFilter, series: initialSeries});
   const [filter, setFilter] = useState<MatchFilter>(initialType);
   const [hero, setHero] = useState(initialHero);
-  /** Chosen patches; null for all. */
-  const [patches, setPatches] = useState<string[] | null>(null);
+  /** Chosen patches; null for all. The current patch (first in the list) by default. */
+  const defaultPatches = player.patches[0] ? [player.patches[0].id] : null;
+  // Opened on a series (from a series' player list), every patch shows, so the series' games aren't hidden.
+  const [patches, setPatches] = useState<string[] | null>(initialSeries?.length ? null : defaultPatches);
   const [limit, setLimit] = useState(pageSize);
   const [showAllTrophies, setShowAllTrophies] = useState(false);
   const {matches, rank} = player;
@@ -144,6 +146,7 @@ export default function PlayerProfile({player, initialHero, initialType, initial
   const changePro = (next: Partial<ProfileProFilter>) => {setProFilter({...shownPro, ...next}); reset();};
   const officialFilters = !shownPro.kinds || shownPro.kinds.includes('pro');
   const proActive = Object.values(shownPro).filter(value => value !== null).length;
+  const active = Number(Boolean(hero)) + Number(String(patches) !== String(defaultPatches)) + (filter === 'pro' ? proActive : 0);
 
   const games = filter === 'pro' ? proGames : filtered[filter].filter(inHeroAndPatch);
   const trophies = showAllTrophies ? player.trophies : player.trophies.slice(0, trophyChips);
@@ -192,20 +195,25 @@ export default function PlayerProfile({player, initialHero, initialType, initial
         <header className="profile-history-header">
           <div><h2 id="profile-history-title">Match history</h2><p>{games.length} {games.length === 1 ? 'match' : 'matches'} · newest first</p></div>
           <div className="ranked-filters">
-            <NameFilter label="Hero" allLabel="All heroes" choices={heroChoices} value={hero} onChange={value => {
-              setHero(value);
-              reset();
-            }}/>
-            {/* Any mix of patches, each with this tab's game count for the chosen hero. */}
-            <MultiSelect className="multi-select-wide profile-patch" label="Filter matches by patch" noun={['patch', 'patches']} selected={patches}
-              options={player.patches.map(option => ({id: option.id, label: option.name,
-                count: filtered[filter].filter(match => (!hero || String(match.hero.id) === hero) && player.matchPatch[match.id] === option.id).length}))}
-              onChange={chosen => {
-                setPatches(chosen);
-                reset();
-              }}/>
-            {/* Hero and patch always show; the pro filters sit in the Filters menu on the Pro tab. */}
-            {filter === 'pro' && <FilterMenu active={proActive}>
+            {/* Hero and patch on every tab; the pro filters join them on the Pro tab. */}
+            <FilterMenu active={active}>
+              <FilterMenuRow label="Hero">
+                <NameFilter label="Hero" allLabel="All heroes" choices={heroChoices} value={hero} onChange={value => {
+                  setHero(value);
+                  reset();
+                }}/>
+              </FilterMenuRow>
+              <FilterMenuRow label="Patch">
+                {/* Any mix of patches, each with this tab's game count for the chosen hero. */}
+                <MultiSelect className="multi-select-wide profile-patch patch-filter" label="Filter matches by patch" noun={['patch', 'patches']} selected={patches}
+                  options={player.patches.map(option => ({id: option.id, label: option.name,
+                    count: filtered[filter].filter(match => (!hero || String(match.hero.id) === hero) && player.matchPatch[match.id] === option.id).length}))}
+                  onChange={chosen => {
+                    setPatches(chosen);
+                    reset();
+                  }}/>
+              </FilterMenuRow>
+              {filter === 'pro' && <>
               <FilterMenuRow label="Match type">
                 <MultiSelect label="Filter by officials and scrims" noun={['match type', 'match types']} selected={shownPro.kinds}
                   summary={!shownPro.kinds ? 'Officials & scrims' : undefined}
@@ -223,7 +231,7 @@ export default function PlayerProfile({player, initialHero, initialType, initial
                     onChange={tiers => changePro({tiers})}/>
                 </FilterMenuRow>
                 <FilterMenuRow label="Tournament">
-                  <MultiSelect className="multi-select-wide" label="Filter official matches by tournament" noun={['tournament', 'tournaments']}
+                  <MultiSelect className="multi-select-wide compact-filter" label="Filter official matches by tournament" noun={['tournament', 'tournaments']}
                     selected={shownPro.events} options={[...eventCounts].map(([id, count]) => ({id, label: id, count}))}
                     onChange={chosen => changePro({events: chosen})}/>
                 </FilterMenuRow>
@@ -239,10 +247,15 @@ export default function PlayerProfile({player, initialHero, initialType, initial
                   selected={shownPro.teams} options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))}
                   onChange={teams => changePro({teams})}/>
               </FilterMenuRow>}
-              <button type="button" className="draft-clear filter-menu-clear" onClick={() => changePro({...noProFilter, series: null})} disabled={!proActive}>
-                <X size={14} aria-hidden="true"/>Clear filters
+              </>}
+              <button type="button" className="draft-clear filter-menu-clear" disabled={!active} onClick={() => {
+                setHero('');
+                setPatches(defaultPatches);
+                changePro({...noProFilter, series: null});
+              }}>
+                <X size={14} aria-hidden="true"/>Reset filters
               </button>
-            </FilterMenu>}
+            </FilterMenu>
           </div>
         </header>
         {games.length

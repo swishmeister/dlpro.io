@@ -1,4 +1,4 @@
-import {CalendarDays, ChevronRight} from 'lucide-react';
+import {ChevronRight} from 'lucide-react';
 import {TeamName} from './TeamIdentity';
 import {EventTierBadge} from './ArchiveBadges';
 export {TeamLogo} from './TeamIdentity';
@@ -105,7 +105,7 @@ export function EventHeading({name, date, nightShift, tier, links = []}: {
   return <div className="event-heading event-brand-heading">
     {nightShift && <img src="/branding/night-shift-na.webp" alt=""/>}
     <div>
-      <div className="event-date"><CalendarDays size={16}/><time dateTime={date}>{eventDate.format(new Date(`${date}T12:00:00Z`))}</time></div>
+      <div className="event-date"><time dateTime={date}>{eventDate.format(new Date(`${date}T12:00:00Z`))}</time></div>
       <div className="event-heading-title">
         <h2>{link ? <a className="event-heading-link" href={link.href} target="_self">{name}</a> : name}</h2>
         <EventTierBadge tier={tier}/>

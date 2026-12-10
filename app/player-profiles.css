@@ -405,3 +405,13 @@ main { max-width: 1440px; padding-top: 18px; }
 .multi-select.profile-patch fieldset { right: 0; left: auto; min-width: 340px; }
 .multi-select.profile-patch fieldset label > span { white-space: nowrap; font-size: .86rem; }
 .multi-select fieldset small { white-space: nowrap; }
+
+/* Site rule: a section with more than one filter keeps them all in the Filters menu, at the section's top right. */
+:is(.ranked-feed-header, .ranked-tier-header, .profile-history-header, .draft-filters) > .filter-menu,
+.profile-history-header .ranked-filters { margin-left: auto; }
+.scrim-filters { justify-content: flex-end; }
+
+/* Patch and tournament filters: smaller option text and a wider menu, opening leftward, so each name fits on one line. */
+.multi-select:is(.patch-filter, .compact-filter) fieldset { right: 0; left: auto; min-width: 340px; }
+.multi-select:is(.patch-filter, .compact-filter) fieldset label > span { font-size: .78rem; line-height: 1.3; white-space: nowrap; }
+.multi-select:is(.patch-filter, .compact-filter) fieldset small { font-size: .7rem; }

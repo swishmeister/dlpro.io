@@ -19,7 +19,9 @@ function patchAt(playedAt: string) {
 }
 function matchPatches(matches: HistoryMatch[]) {
   const matchPatch: Record<string, string> = {};
-  const used = new Set<string>();
+  // The current patch is always offered, as the patch filter's default.
+  const current = patchTimeline.at(-1)?.id;
+  const used = new Set<string>(current ? [current] : []);
   for (const match of matches) {
     const id = patchAt(match.playedAt);
     if (!id) continue;

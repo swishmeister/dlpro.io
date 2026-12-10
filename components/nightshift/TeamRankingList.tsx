@@ -1,4 +1,4 @@
-import {ChevronDown, Trophy} from 'lucide-react';
+import {ChevronDown} from 'lucide-react';
 import {teamSlug} from '@/lib/team-brand';
 import type {RankedTeam} from '@/lib/team-ranking-history';
 import {NationalityFlags} from './ArchiveBadges';
@@ -24,7 +24,7 @@ function TeamHeading({team}: {team: RankedTeam}) {
     <span className="ranking-team-name">
       <strong>{team.name}</strong>
       <small>({points.format(team.rating)} Elo · {team.wins}–{team.losses})</small>
-      {team.champion && <span className="ranking-champion" title="Reigning Night Shift champion"><Trophy size={12} aria-hidden="true"/>Champion</span>}
+      {team.champion && <span className="ranking-champion" title="Reigning Night Shift champion">Champion</span>}
     </span>
   </div>;
 }

@@ -1,6 +1,6 @@
+import {ArrowLeft, ExternalLink} from 'lucide-react';
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {ArrowLeft, ExternalLink, Trophy} from 'lucide-react';
 import {EventTierBadge, RegionBadge} from '@/components/nightshift/ArchiveBadges';
 import EventBracket from '@/components/nightshift/EventBracket';
 import EventSeriesList from '@/components/nightshift/EventSeriesList';
@@ -9,7 +9,9 @@ import {TeamLogo} from '@/components/nightshift/TeamIdentity';
 import {dateRange, EventMark, startsIn} from '@/components/nightshift/UpcomingTournaments';
 import {currentTime} from '@/lib/clock';
 import {eventSlug} from '@/lib/event-links';
-import {eventStatus, eventStructure, eventTitle, eventWinner, findEvent, listedSeries} from '@/lib/events';
+import {eventStatus, eventStructure, eventTitle, eventWinner, findEvent, listedSeries, seriesLive} from '@/lib/events';
+import {liveListing} from '@/lib/live-listing';
+import {streamFor} from '@/lib/live-streams';
 import {official} from '@/lib/pro-archive';
 import {teamSlug} from '@/lib/team-brand';
 
@@ -45,6 +47,8 @@ export default async function EventPage({params}: PageProps) {
   const winner = status === 'completed' ? eventWinner(event) : undefined;
   const series = listedSeries(event, now);
   const regionPages = event.weekly ? nightShiftRegions(event.title) : [];
+  // Only Night Shift is tracked live: its series being played open the live series popup.
+  const live = streamFor(event) ? await Promise.all(series.filter(entry => seriesLive(entry, now)).map(entry => liveListing(event, entry))) : [];
   // Drawn bracket and groups when the sync has the event's format; otherwise the list of its series.
   const stages = eventStructure(event.title);
   // Under a drawn bracket, the series list keeps to what has been played (the results), stage by stage.
@@ -69,7 +73,7 @@ export default async function EventPage({params}: PageProps) {
           {event.regions.map(region => <RegionBadge key={region} region={region}/>)}
           <span className="event-status" data-status={status}>{statusLabels[status]}</span>
         </div>
-        {winner && <p className="event-winner"><Trophy size={15} aria-hidden="true"/>Won by
+        {winner && <p className="event-winner">Won by
           <TeamLogo team={winner}/><a href={`/teams/${teamSlug(winner)}`} target="_self">{winner}</a></p>}
         {status === 'upcoming' && <p className="event-countdown">{startsIn(event.start, now)}</p>}
       </div>
@@ -83,11 +87,12 @@ export default async function EventPage({params}: PageProps) {
         {regionPages.map(page => <a key={page.region} href={page.href} target="_self" aria-current={page.current ? 'page' : undefined}>{page.region}</a>)}
       </nav>}
     </header>
-    {stages.length > 0 ? <EventBracket stages={stages} now={now} results={played} games={games}/>
+    {stages.length > 0 ? <EventBracket stages={stages} now={now} results={played} games={games}
+      live={live}/>
       : <div className="event-body">
         <section aria-labelledby="event-matches">
           <h2 id="event-matches">Matches</h2>
-          {series.length ? <EventSeriesList series={series} now={now}/>
+          {series.length ? <EventSeriesList series={series} now={now} live={live}/>
             : <p className="empty-state upcoming-empty">No series listed yet. They appear once Liquipedia lists both teams in the bracket.</p>}
         </section>
       </div>}

@@ -1,4 +1,3 @@
-import {Trophy} from 'lucide-react';
 import type {NightShiftStanding} from '@/lib/night-shift-standings';
 import type {ScrimStanding} from '@/lib/scrim-standings';
 import {minimumProSeries} from '@/lib/team-elo.mjs';
@@ -36,7 +35,7 @@ export function NightShiftRankings({standings}: {standings: NightShiftStanding[]
       aria-labelledby={`standings-${region}`}>
       <h2 id={`standings-${region}`}>{region} Pro rankings</h2>
       {champion ? <div className="champion-summary gold-banner">
-        <span className="champion-label"><Trophy size={14} aria-hidden="true"/> Reigning champion</span>
+        <span className="champion-label">Reigning champion</span>
         <strong><TeamName name={champion.name} logo/></strong>
         <span><a href={champion.url} target="_blank" rel="noreferrer">Night Shift #{champion.edition}</a>
           {champion.streak > 1 ? ` · ${champion.streak} titles in a row` : ' · 1 title'}</span>

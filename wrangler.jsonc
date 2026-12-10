@@ -7,12 +7,24 @@
   // Hourly data refreshes: the Worker's scheduled handler starts the GitHub workflows, ranked on the hour
   // and pro matches and scrims at half past (keep "30 * * * *" in step with competitiveCron in worker/index.ts).
   // The GitHub token is the GITHUB_DISPATCH_TOKEN secret (wrangler secret put GITHUB_DISPATCH_TOKEN).
+  // "* * * * *" (liveCron) checks each minute whether a Night Shift series has reached its start time, and
+  // starts the stream watcher workflow if so (dispatchLiveWatch).
+  // Parked: add "* * * * *" back to turn live watching on.
   "triggers": {"crons": ["0 * * * *", "30 * * * *"]},
   "vars": {
     "GITHUB_REPO": "swishmeister/dlpro.io",
     "GITHUB_WORKFLOW": "refresh-matches.yml",
-    "GITHUB_COMPETITIVE_WORKFLOW": "refresh-competitive.yml"
+    "GITHUB_COMPETITIVE_WORKFLOW": "refresh-competitive.yml",
+    "GITHUB_LIVE_WORKFLOW": "live-watch.yml"
   },
+  // Live series' in-game match IDs, posted by the stream watcher (scripts/stream-match-id.mjs --publish) to
+  // /api/live and read by the live series popup; see lib/live-match.ts. The namespace was made with
+  // "npx wrangler kv namespace create LIVE_MATCHES". The watcher's publish token is the LIVE_PUBLISH_TOKEN
+  // secret (wrangler secret put LIVE_PUBLISH_TOKEN), with the same value as the GitHub secret of that name.
+  // Parked until the deploy token has Workers KV Storage: Edit; uncomment to turn live watching on.
+  // "kv_namespaces": [
+  //   {"binding": "LIVE_MATCHES", "id": "ef63c125a2184144ad91ecdc7b47c022"}
+  // ],
   // Per-visitor request limit, keyed by IP in worker/index.ts. Static files are served before the Worker
   // runs and don't count; pages, link prefetches and API calls do. period must be 10 or 60 seconds.
   "ratelimits": [

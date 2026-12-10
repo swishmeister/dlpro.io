@@ -1,10 +1,10 @@
 'use client';
 
 import {createContext, useContext, useState, useSyncExternalStore, type MouseEvent} from 'react';
-import {ChartColumn} from 'lucide-react';
 import type {BracketStage, EventSeries, EventStage, MatchlistStage, StageMatch, StandingsStage} from '@/lib/events';
 import type {OfficialMatch} from '@/lib/pro-archive';
 import EventSeriesList from './EventSeriesList';
+import {LiveSeriesDialog, type LiveListing} from './LiveSeries';
 import SavedMatchDialog, {type SavedMatch} from './SavedMatchDialog';
 import {SeriesDialog} from './SeriesOverview';
 import {teamSlug} from '@/lib/team-brand';
@@ -79,7 +79,7 @@ function MatchCard({match, zone, now}: {match: StageMatch; zone: string; now: nu
       <span className="tb-match-format">
         Bo{match.bestOf}
         {open && <button type="button" className="tb-stats" onClick={open}
-          aria-label={`Match stats: ${match.teams[0]} vs ${match.teams[1]}`}><ChartColumn size={13} aria-hidden="true"/>Stats</button>}
+          aria-label={`Match stats: ${match.teams[0]} vs ${match.teams[1]}`}>Stats</button>}
       </span>
     </div>
     <Slot match={match} side={0} now={now}/>
@@ -288,17 +288,24 @@ function gamesOf(match: StageMatch, results: EventSeries[], games: OfficialMatch
   return !match.date && ids.size === 1 ? between : [];
 }
 
-export default function EventBracket({stages, now, note = true, results = [], games = []}: {
+export default function EventBracket({stages, now, note = true, results = [], games = [], live = []}: {
   stages: EventStage[]; now: number; note?: boolean;
   /** Played series, listed under the stage they belong to. */
   results?: EventSeries[];
   /** The event's archived games, for match stats. */
   games?: OfficialMatch[];
+  /** Series being played now, tracked live (Night Shift): their matches open the live series popup. */
+  live?: LiveListing[];
 }) {
   const [series, setSeries] = useState<OfficialMatch[] | null>(null);
   const [openGame, setOpenGame] = useState<SavedMatch | null>(null);
   const opener = (found: OfficialMatch[]) => found.length ? () => setSeries([...found].sort((a, b) => a.startTime - b.startTime)) : undefined;
-  const statsFor = (match: StageMatch) => opener(gamesOf(match, results, games));
+  const [liveOpen, setLiveOpen] = useState<LiveListing | null>(null);
+  const liveSeries = (match: StageMatch) => isLive(match, now) && live.find(entry => pairKey(entry.series.teams) === pairKey(match.teams));
+  const statsFor = (match: StageMatch) => {
+    const playing = liveSeries(match);
+    return playing ? () => setLiveOpen(playing) : opener(gamesOf(match, results, games));
+  };
   const resultStats = (entry: EventSeries) => opener(games.filter(game => game.event.series?.id === entry.id));
   const zone = useTimeZone();
   const list = blocks(stages);
@@ -326,7 +333,7 @@ export default function EventBracket({stages, now, note = true, results = [], ga
     {results.length > 0 && <div className="event-body">
       <section aria-labelledby="event-matches">
         <h2 id="event-matches">Results</h2>
-        {stageResults.length ? <EventSeriesList series={stageResults} now={now} stats={resultStats}/>
+        {stageResults.length ? <EventSeriesList series={stageResults} now={now} stats={resultStats} live={live}/>
           : <p className="empty-state upcoming-empty">No results from the {label(index)} yet.</p>}
       </section>
     </div>}
@@ -335,6 +342,7 @@ export default function EventBracket({stages, now, note = true, results = [], ga
       const found = series.find(entry => entry.id === match.id);
       if (found) setOpenGame({kind: 'official', url: found.detailUrl, event: found.event});
     }}/>}
+    {liveOpen && <LiveSeriesDialog entry={liveOpen} onClose={() => setLiveOpen(null)}/>}
     {openGame && <SavedMatchDialog match={openGame} layered={Boolean(series)} onClose={() => setOpenGame(null)}/>}
   </div></StatsContext>;
 }

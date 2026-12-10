@@ -1,6 +1,17 @@
-import PlayerSearch from '@/components/nightshift/PlayerSearch';
-import {listPlayerHistories} from '@/lib/player-history';
+import HomeBoxes from '@/components/nightshift/HomeBoxes';
+import {currentTime} from '@/lib/clock';
+import {homeData} from '@/lib/home-boxes';
+import {liveListingFor} from '@/lib/live-listing';
+import './home.css';
 
-export default function HomePage() {
-  return <PlayerSearch players={listPlayerHistories()}/>;
+// The featured match, results and rankings depend on the time of the request.
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const now = currentTime();
+  const data = homeData(now);
+  // A Night Shift series being played opens its live series overview.
+  const featured = data.featuredMatch;
+  const live = featured?.live && featured.liveStats ? await liveListingFor(featured.series.id) : null;
+  return <HomeBoxes data={data} now={now} live={live}/>;
 }

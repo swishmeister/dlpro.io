@@ -5,6 +5,7 @@ const tabs = [
   {key: 'scrims', href: '/pro/scrims', label: 'Scrims'},
   {key: 'rankings', href: '/pro/rankings', label: 'Rankings'},
   {key: 'drafts', href: '/pro/drafts', label: 'Draft Stats'},
+  {key: 'meta', href: '/pro/meta', label: 'Meta Analysis'},
 ] as const;
 
 export type ProHubTab = typeof tabs[number]['key'];

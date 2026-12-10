@@ -115,12 +115,20 @@ export function eventStatus(event: ProEvent, now: number): EventStatus {
 }
 
 export const findEvent = (slug: string) => allEvents.find(event => event.slug === slug);
+/** Every tournament with a page, for the site search. */
+export const listEvents = () => allEvents;
 
 /** Events still to finish, soonest first: those under way, then the ones coming up. */
 export function eventsAhead(now: number) {
   return allEvents.map(event => ({event, status: eventStatus(event, now)}))
     .filter(({status}) => status !== 'completed')
     .sort((a, b) => Number(b.status === 'ongoing') - Number(a.status === 'ongoing') || a.event.start.localeCompare(b.event.start));
+}
+
+/** The tournaments that have finished, most recently ended first. */
+export function eventsPast(now: number) {
+  return allEvents.filter(event => eventStatus(event, now) === 'completed')
+    .sort((a, b) => b.end.localeCompare(a.end) || b.start.localeCompare(a.start));
 }
 
 /** The team that won the event's final, once it has been played. */

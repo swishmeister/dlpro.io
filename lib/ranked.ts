@@ -119,6 +119,8 @@ export type HeroTrend = {
   scoredWinRate: number;
   /** Share of the sample's matches with known bans in which this hero was banned; null when too few have bans. */
   banRate: number | null;
+  /** Matches that banned this hero (0 when bans don't count). */
+  bans: number;
   /** 50 is an average hero in the sample; every 10 points is one standard deviation better. */
   score: number;
 };
@@ -152,6 +154,28 @@ export const heroTrendRules = {
   recentPickShare: 0.75,
   /** Ban rate counts only when at least this many of the sample's matches have known bans. */
   minimumBanMatches: 20,
+  /** Whether heroes that were banned but never picked are ranked too, and bans count toward a hero's
+      appearances for the tier list's minimum. */
+  countBans: false,
+  /** The tier for heroes nobody picked: F (a verdict) or U (unranked: no games to judge them by). */
+  unpickedTier: 'F' as 'F' | 'U',
+  /** Appearances a hero needs to be ranked into a tier (picks, plus bans when they count). */
+  minimumPicks: heroTierRules.minimumPicks,
+};
+export type HeroTrendRules = typeof heroTrendRules;
+
+/* Pro play: bans are the clearest sign of what teams fear, so ban rate counts most. Pro samples are small,
+   so win rate (the noisiest part) counts least, and bans count from fewer games. A hero banned every
+   game but never picked still ranks. */
+export const proTrendRules: HeroTrendRules = {
+  ...heroTrendRules,
+  banRateWeight: 50,
+  pickRateWeight: 30,
+  winRateWeight: 20,
+  minimumBanMatches: 10,
+  countBans: true,
+  unpickedTier: 'U',
+  minimumPicks: 3,
 };
 
 /** The tier for a hero whose rank, as a share of the ranked heroes from best (0) to worst (1), is `position`. */
@@ -164,11 +188,15 @@ function tierAt(position: number): RankedHeroTier {
   return 'D';
 }
 
-export function rankHeroTiers(trends: readonly HeroTrend[], roster: readonly RankedHero[]): HeroTierGroup[] {
+export function rankHeroTiers(trends: readonly HeroTrend[], roster: readonly RankedHero[],
+  rules: Pick<HeroTrendRules, 'countBans' | 'unpickedTier' | 'minimumPicks'> = heroTrendRules): HeroTierGroup[] {
   if (!trends.length) return [];
 
-  const {minimumPicks} = heroTierRules;
-  const ranked = trends.filter(({games}) => games >= minimumPicks).sort(compareHeroTrends);
+  const {minimumPicks} = rules;
+  const appearances = ({games, bans}: HeroTrend) => games + (rules.countBans ? bans : 0);
+  // With unpicked heroes unranked, a hero needs at least one pick to rank, however often it was banned.
+  const rankable = (trend: HeroTrend) => appearances(trend) >= minimumPicks && (rules.unpickedTier === 'F' || trend.games > 0);
+  const ranked = trends.filter(rankable).sort(compareHeroTrends);
   const groups: Record<RankedHeroTier, HeroTrend[]> = {S: [], A: [], B: [], C: [], D: []};
 
   // Tiers follow each hero's rank, so every tier is filled whenever enough heroes are ranked.
@@ -186,10 +214,12 @@ export function rankHeroTiers(trends: readonly HeroTrend[], roster: readonly Ran
   const unpickedHeroes = [...unpicked.values()].sort((a, b) => a.name.localeCompare(b.name))
     .map(hero => ({hero, games: 0, presence: 0, winRate: null, banRate: null}));
 
+  const unranked = trends.filter(trend => !rankable(trend)).sort(compareHeroTrends);
   return [
     ...rankedHeroTiers.map(tier => ({tier, heroes: groups[tier]})),
-    {tier: 'F', heroes: unpickedHeroes},
-    {tier: 'U', heroes: trends.filter(({games}) => games < minimumPicks).sort(compareHeroTrends)},
+    ...rules.unpickedTier === 'U'
+      ? [{tier: 'U' as const, heroes: [...unranked, ...unpickedHeroes]}]
+      : [{tier: 'F' as const, heroes: unpickedHeroes}, {tier: 'U' as const, heroes: unranked}],
   ];
 }
 
@@ -216,9 +246,11 @@ export function countBanMatches(matches: readonly Pick<HeroPick, 'matchId'>[], b
   return new Set(matches.map(match => match.matchId).filter(id => bans[id])).size;
 }
 
-export function rankHeroes(matches: readonly HeroPick[], bans: RankedBans = {}): HeroTrend[] {
+/** roster names heroes that were only banned, when the rules count them. */
+export function rankHeroes(matches: readonly HeroPick[], bans: RankedBans = {}, rules: HeroTrendRules = heroTrendRules,
+  roster: readonly RankedHero[] = []): HeroTrend[] {
   const {recentMatchFraction, recentPickShare, winRateWeight, pickRateWeight, banRateWeight,
-    winRatePriorGames, minimumBanMatches} = heroTrendRules;
+    winRatePriorGames, minimumBanMatches, countBans} = rules;
   const gamesByPatch = new Map<string, Map<string, number>>();
   for (const {patch, matchId, playedAt} of matches) {
     const games = gamesByPatch.get(patch) ?? new Map<string, number>();
@@ -246,15 +278,22 @@ export function rankHeroes(matches: readonly HeroPick[], bans: RankedBans = {}):
     totals.set(match.hero.id, sample);
   }
 
-  if (totals.size === 0) return [];
-  const samples = [...totals.values()];
-  const averageWinRate = samples.reduce((sum, sample) => sum + sample.wins, 0) / matches.length;
-
   // Ban rate: of the sample's matches whose bans are known, the share that banned each hero.
   const banMatchIds = [...matchIds].filter(id => bans[id]);
   const banCounts = new Map<number, number>();
   for (const id of banMatchIds) for (const heroId of new Set(bans[id])) banCounts.set(heroId, (banCounts.get(heroId) ?? 0) + 1);
   const useBans = banMatchIds.length >= minimumBanMatches;
+  if (countBans && useBans) {
+    const named = new Map(roster.map(hero => [hero.id, hero]));
+    for (const heroId of banCounts.keys()) {
+      const hero = named.get(heroId);
+      if (hero && !totals.has(heroId)) totals.set(heroId, {hero, games: 0, wins: 0, recentGames: 0});
+    }
+  }
+
+  if (totals.size === 0) return [];
+  const samples = [...totals.values()];
+  const averageWinRate = samples.reduce((sum, sample) => sum + sample.wins, 0) / matches.length;
 
   const rows = samples.map(({hero, games, wins, recentGames}) => {
     // Pick rate: the share of the sample's matches the hero was in (in 100 of 200 matches is 50%).
@@ -262,7 +301,8 @@ export function rankHeroes(matches: readonly HeroPick[], bans: RankedBans = {}):
     const recentPresence = recentMatchIds.size ? recentGames / recentMatchIds.size : 0;
     return {
       hero, games, wins, presence, recentPresence,
-      winRate: wins / games,
+      winRate: games ? wins / games : 0,
+      bans: useBans ? banCounts.get(hero.id) ?? 0 : 0,
       scoredWinRate: (wins + winRatePriorGames * averageWinRate) / (games + winRatePriorGames),
       banRate: useBans ? (banCounts.get(hero.id) ?? 0) / banMatchIds.length : null,
       pickRate: recentPickShare * recentPresence + (1 - recentPickShare) * presence,
@@ -276,8 +316,8 @@ export function rankHeroes(matches: readonly HeroPick[], bans: RankedBans = {}):
   const banWeight = useBans ? banRateWeight : 0;
   const totalWeight = winRateWeight + pickWeight + banWeight;
 
-  return rows.map(({hero, games, wins, presence, recentPresence, winRate, scoredWinRate, banRate}, index) => ({
-    hero, games, wins, presence, recentPresence, winRate, scoredWinRate, banRate,
+  return rows.map(({hero, games, wins, presence, recentPresence, winRate, scoredWinRate, banRate, bans}, index) => ({
+    hero, games, wins, presence, recentPresence, winRate, scoredWinRate, banRate, bans,
     score: 50 + 10 * (winRateWeight * winScores[index] + pickWeight * pickScores[index] + banWeight * banScores[index]) / totalWeight,
   })).sort(compareHeroTrends);
 }

@@ -8,7 +8,8 @@ import {ArrowDown, ArrowUp, ChevronDown, ChevronUp, X} from 'lucide-react';
 import type {CompetitiveHistoryMatch} from '@/lib/competitive-history';
 import CompetitiveMatchCard from './CompetitiveMatchCard';
 import MultiSelect, {TierMultiSelect} from './MultiSelect';
-import {inProFilter, kindOptions, noProFilter, proFilterActive, regionOptions, type MatchKind, type ProFilter, type ProGame} from '@/lib/draft-filters';
+import FilterMenu, {FilterMenuRow} from './FilterMenu';
+import {inProFilter, kindOptions, noProFilter, regionOptions, type MatchKind, type ProFilter, type ProGame} from '@/lib/draft-filters';
 import HeroStats from './HeroStats';
 import HeroTierList from './HeroTierList';
 import MatchCard from './MatchCard';
@@ -56,18 +57,31 @@ async function loadRankedSnapshot(signal: AbortSignal): Promise<RankedSnapshot> 
 }
 type PatchOption = {id: string; name: string};
 
-function PatchSelect({patches, value, onChange}: {patches: PatchOption[]; value: string; onChange: (patch: string) => void}) {
-  return <div className="ranked-patch"><span>Patch</span>
-    <SelectMenu className="multi-select-wide ranked-patch-menu" label="Patch by published update date" value={value} onChange={onChange}
-      options={[{value: '', label: 'All patches'}, ...patches.map(option => ({value: option.id, label: option.name}))]}/>
-  </div>;
+/** A patch selection: any mix of patch ids, null for every patch, undefined for the default (the newest patch). */
+type PatchSelection = string[] | null | undefined;
+
+/** The patch filter: any mix of patches, by published update date. */
+function PatchMultiSelect({patches, value, onChange}: {patches: PatchOption[]; value: string[] | null; onChange: (patches: string[] | null) => void}) {
+  return <MultiSelect className="multi-select-wide ranked-patch-menu patch-filter" label="Filter by patch (published update date)" noun={['patch', 'patches']}
+    selected={value} options={patches.map(option => ({id: option.id, label: option.name}))} onChange={onChange}/>;
 }
 
-/** The chosen patch if it is on offer, otherwise the newest patch ('' means all patches). */
-function selectedPatch(patches: PatchOption[], selection: string | undefined) {
+/** The chosen patches that are on offer; the newest patch by default, or when none of the chosen ones are offered. */
+function selectedPatch(patches: PatchOption[], selection: PatchSelection) {
   const latest = patches.find(option => option.id !== 'unknown')?.id;
-  return {latest, patch: selection === '' || patches.some(option => option.id === selection) ? selection ?? '' : latest ?? ''};
+  const fallback = latest ? [latest] : null;
+  if (selection === undefined) return {latest, chosen: fallback};
+  if (selection === null || !selection.length) return {latest, chosen: selection};
+  const offered = selection.filter(id => patches.some(option => option.id === id));
+  return {latest, chosen: offered.length ? offered : fallback};
 }
+/** A patch selection as the hero pages' ?patch= value: ids joined by commas, '' for every patch. */
+const patchParam = (chosen: string[] | null) => chosen?.join(',') ?? '';
+/** The ?patch= value back to a selection: '' is every patch, a missing value the default. */
+export function readPatchParam(value: string | undefined): PatchSelection {
+  return value === undefined ? undefined : value === '' ? null : value.split(',');
+}
+const inPatches = (chosen: string[] | null, patch: string) => !chosen || chosen.includes(patch);
 
 function BuildFeed({matches}: {matches: RankedMatch[]}) {
   if (!matches.length) return <div className="ranked-empty"><strong>No matching games</strong><p>Try a different patch or filter.</p></div>;
@@ -224,17 +238,18 @@ function HeroPlayers({matches, heroId, matchType}: {
 function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFilter}: {
   snapshot: RankedSnapshot;
   hero?: RankedHero;
-  patchSelection?: string;
-  onPatchChange: (patch: string) => void;
+  patchSelection: PatchSelection;
+  onPatchChange: (patches: string[] | null) => void;
   matchTypeFilter?: ReactNode;
 }) {
   const {matches, patches, start, end, bans} = snapshot;
-  const {latest, patch} = selectedPatch(patches, patchSelection);
+  const {latest, chosen} = selectedPatch(patches, patchSelection);
+  const patch = patchParam(chosen);
   const [heroFilter, setHeroFilter] = useState('');
   const [view, setView] = useState<'games' | 'trends' | 'tiers'>('games');
   const [limit, setLimit] = useState(cardsPerPage);
   const [trendLimit, setTrendLimit] = useState(heroesPerPage);
-  const patchMatches = patch ? matches.filter(match => match.patch === patch) : matches;
+  const patchMatches = chosen ? matches.filter(match => chosen.includes(match.patch)) : matches;
   const matchCount = countRankedMatches(patchMatches);
   const heroes = [...new Map(matches.map(match => [match.hero.id, match.hero])).values()]
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -244,11 +259,16 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
     ? match.hero.id === hero.id
     : (!heroFilter || match.hero.id === Number(heroFilter)));
 
-  const patchSelect = <PatchSelect patches={patches} value={patch} onChange={value => {
+  const changePatches = (value: string[] | null) => {
     onPatchChange(value);
     setLimit(cardsPerPage);
     setTrendLimit(heroesPerPage);
-  }}/>;
+  };
+  const patchSelect = <div className="ranked-patch"><span>Patch</span>
+    <PatchMultiSelect patches={patches} value={chosen} onChange={changePatches}/>
+  </div>;
+  const defaultPatches = latest ? [latest] : null;
+  const activeFilters = Number(String(chosen) !== String(defaultPatches)) + Number(Boolean(heroFilter));
 
   return <section className="ranked-workspace" data-ranked-view={view}>
     {!hero && <>
@@ -260,7 +280,7 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
       </nav>
     </>}
 
-    {patch === latest && <PatchNotice matchCount={matchCount}/>}
+    {chosen?.length === 1 && chosen[0] === latest && <PatchNotice matchCount={matchCount}/>}
 
     {!hero && view === 'tiers' && <HeroTierList trends={trends} heroes={[...draftedHeroes, ...heroes]}
       patch={patch} patchSelect={patchSelect} matchTotal={matchCount} banMatchTotal={banMatchCount}/>}
@@ -273,13 +293,19 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
             </h1>
             : <h2 id="ranked-feed-title">Match results</h2>}
           {hero && <div className="ranked-filters">{patchSelect}</div>}
-          {!hero && <div className="ranked-filters">
-            <SelectMenu className="multi-select-wide hero-select-menu" label="Filter matches by hero" value={heroFilter}
-              options={[{value: '', label: 'All heroes'}, ...[...heroes].sort((a, b) => a.name.localeCompare(b.name))
-                .map(entry => ({value: String(entry.id), label: entry.name, icon: heroMinimapIcon(entry.id, entry.image)}))]}
-              onChange={value => {setHeroFilter(value); setLimit(cardsPerPage);}}/>
-            {patchSelect}
-          </div>}
+          {!hero && <FilterMenu active={activeFilters}>
+            <FilterMenuRow label="Hero">
+              <SelectMenu className="multi-select-wide hero-select-menu" label="Filter matches by hero" value={heroFilter}
+                options={[{value: '', label: 'All heroes'}, ...[...heroes].sort((a, b) => a.name.localeCompare(b.name))
+                  .map(entry => ({value: String(entry.id), label: entry.name, icon: heroMinimapIcon(entry.id, entry.image)}))]}
+                onChange={value => {setHeroFilter(value); setLimit(cardsPerPage);}}/>
+            </FilterMenuRow>
+            <FilterMenuRow label="Patch"><PatchMultiSelect patches={patches} value={chosen} onChange={changePatches}/></FilterMenuRow>
+            <button type="button" className="draft-clear filter-menu-clear" disabled={!activeFilters}
+              onClick={() => {setHeroFilter(''); changePatches(defaultPatches);}}>
+              <X size={14} aria-hidden="true"/>Reset filters
+            </button>
+          </FilterMenu>}
           {matchTypeFilter}
         </header>
         <BuildFeed matches={visibleMatches.slice(0, limit)}/>
@@ -307,8 +333,8 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   /** Every hero's pro picks, for the tier and pick-rate panels; null while it loads. */
   sample: ProPickSample | null;
   rankedPatches: PatchOption[];
-  patchSelection?: string;
-  onPatchChange: (patch: string) => void;
+  patchSelection: PatchSelection;
+  onPatchChange: (patches: string[] | null) => void;
   filter: ProFilter;
   onFilterChange: (filter: ProFilter) => void;
   matchTypeFilter: ReactNode;
@@ -317,8 +343,9 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   // The ranked tab's patches plus any that only have pro matches, newest first.
   const patches = [...new Map([...rankedPatches, ...sample?.patches ?? []].map(option => [option.id, option])).values()]
     .sort((a, b) => Number(a.id === 'unknown') - Number(b.id === 'unknown') || b.id.localeCompare(a.id));
-  const {patch} = selectedPatch(patches, patchSelection);
-  const inPatch = patch ? matches.filter(match => match.patch === patch) : matches;
+  const {latest, chosen} = selectedPatch(patches, patchSelection);
+  const defaultPatches = latest ? [latest] : null;
+  const inPatch = matches.filter(match => inPatches(chosen, match.patch));
 
   // Each filter's choices and game counts come from the hero's matches under the filters before it, so a list only
   // offers what's there. Tournaments and teams the earlier filters have since ruled out are dropped from the choice.
@@ -346,7 +373,7 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   const shown: ProFilter = {...filter, events, teams: kept(filter.teams, teamIds)};
 
   const visibleMatches = inPatch.filter(match => inProFilter(match.kind, match.game, match.team, shown));
-  const picks = sample && sample.picks.filter(pick => (!patch || pick.patch === patch)
+  const picks = sample && sample.picks.filter(pick => inPatches(chosen, pick.patch)
     && inProFilter(sample.games[pick.matchId] ? 'pro' : 'scrim', sample.games[pick.matchId], pick.team, shown));
   const kindCounts = countBy(inPatch, match => match.kind);
   const regionCounts = countBy(officials, match => match.game!.region);
@@ -355,6 +382,7 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   const tournamentOnly = Boolean(shown.regions || shown.tiers || shown.events);
   // Region, tier and tournament only narrow official matches, so they're hidden while only scrims are chosen.
   const officialFilters = !shown.kinds || shown.kinds.includes('pro');
+  const activeFilters = Object.values(shown).filter(value => value !== null).length + Number(String(chosen) !== String(defaultPatches));
 
   return <section className="ranked-workspace">
     <div className="ranked-columns hero-view">
@@ -364,29 +392,42 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
             <img className="ranked-portrait ranked-hero-icon" src={heroMinimapIcon(hero.id, hero.image)} alt=""/>{hero.name} matches
           </h1>
           {matchTypeFilter}
+          <FilterMenu active={activeFilters}>
+            <FilterMenuRow label="Patch">
+              <PatchMultiSelect patches={patches} value={chosen} onChange={value => {onPatchChange(value); setLimit(cardsPerPage);}}/>
+            </FilterMenuRow>
+            <FilterMenuRow label="Match type">
+              <MultiSelect label="Filter by officials and scrims" noun={['match type', 'match types']} selected={shown.kinds}
+                summary={!shown.kinds ? 'Officials & scrims' : undefined}
+                options={kindOptions.map(option => ({...option, count: kindCounts.get(option.id) ?? 0}))}
+                onChange={kinds => change({kinds: kinds as MatchKind[] | null})}/>
+            </FilterMenuRow>
+            {officialFilters && <>
+              <FilterMenuRow label="Region">
+                <MultiSelect label="Filter official matches by region" noun={['region', 'regions']} selected={shown.regions}
+                  options={regionOptions.map(option => ({...option, count: regionCounts.get(option.id) ?? 0}))}
+                  onChange={regions => change({regions})}/>
+              </FilterMenuRow>
+              <FilterMenuRow label="Tier">
+                <TierMultiSelect label="Filter official matches by tournament tier" selected={shown.tiers} counts={tierCounts}
+                  onChange={tiers => change({tiers})}/>
+              </FilterMenuRow>
+              <FilterMenuRow label="Tournament">
+                <MultiSelect className="multi-select-wide compact-filter" label="Filter official matches by tournament" noun={['tournament', 'tournaments']}
+                  selected={shown.events} options={[...eventCounts].map(([id, count]) => ({id, label: id, count}))}
+                  onChange={events => change({events})}/>
+              </FilterMenuRow>
+            </>}
+            <FilterMenuRow label="Team">
+              <MultiSelect className="multi-select-wide" label="Filter pro matches by team" noun={['team', 'teams']} selected={shown.teams}
+                options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))} onChange={teams => change({teams})}/>
+            </FilterMenuRow>
+            <button type="button" className="draft-clear filter-menu-clear" disabled={!activeFilters}
+              onClick={() => {change(noProFilter); onPatchChange(defaultPatches);}}>
+              <X size={14} aria-hidden="true"/>Reset filters
+            </button>
+          </FilterMenu>
         </header>
-        <div className="ranked-filters hero-pro-filters" role="group" aria-label="Pro match filters">
-          <PatchSelect patches={patches} value={patch} onChange={value => {onPatchChange(value); setLimit(cardsPerPage);}}/>
-          <MultiSelect label="Filter by officials and scrims" noun={['match type', 'match types']} selected={shown.kinds}
-            summary={!shown.kinds ? 'Officials & scrims' : undefined}
-            options={kindOptions.map(option => ({...option, count: kindCounts.get(option.id) ?? 0}))}
-            onChange={kinds => change({kinds: kinds as MatchKind[] | null})}/>
-          {officialFilters && <>
-          <MultiSelect label="Filter official matches by region" noun={['region', 'regions']} selected={shown.regions}
-            options={regionOptions.map(option => ({...option, count: regionCounts.get(option.id) ?? 0}))}
-            onChange={regions => change({regions})}/>
-          <TierMultiSelect label="Filter official matches by tournament tier" selected={shown.tiers} counts={tierCounts}
-            onChange={tiers => change({tiers})}/>
-          <MultiSelect className="multi-select-wide" label="Filter official matches by tournament" noun={['tournament', 'tournaments']}
-            selected={shown.events} options={[...eventCounts].map(([id, count]) => ({id, label: id, count}))}
-            onChange={chosen => change({events: chosen})}/>
-          </>}
-          <MultiSelect className="multi-select-wide" label="Filter pro matches by team" noun={['team', 'teams']} selected={shown.teams}
-            options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))} onChange={teams => change({teams})}/>
-          <button type="button" className="draft-clear" onClick={() => change(noProFilter)} disabled={!proFilterActive(shown)}>
-            <X size={14} aria-hidden="true"/>Clear filters
-          </button>
-        </div>
         {tournamentOnly && officialFilters && (!shown.kinds || shown.kinds.includes('scrim')) &&
           <p className="hero-pro-filter-note">Region, tier and tournament filters apply to official matches. Scrims have none.</p>}
         {visibleMatches.length > 0
@@ -414,7 +455,7 @@ export default function TrackedBuilds({hero, proMatches = [], initialPatch, init
   initialProFilter?: ProFilter;
 }) {
   const [matchType, setMatchType] = useState<'ranked' | 'pro'>(initialMatchType);
-  const [patch, setPatch] = useState(initialPatch);
+  const [patch, setPatch] = useState<PatchSelection>(() => readPatchParam(initialPatch));
   const [proFilter, setProFilter] = useState(initialProFilter);
   const [snapshot, setSnapshot] = useState<RankedSnapshot | null>(null);
   const [proSample, setProSample] = useState<ProPickSample | null>(null);

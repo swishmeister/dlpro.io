@@ -1,7 +1,8 @@
 import {ChevronRight, Trophy} from 'lucide-react';
-import {eventHref, type EventStatus, type ProEvent} from '@/lib/events';
+import {eventHref, eventWinner, type EventStatus, type ProEvent} from '@/lib/events';
 import {tournamentLogo} from '@/lib/tournament';
 import {EventTierBadge, RegionBadge} from './ArchiveBadges';
+import ShowMoreList from './ShowMoreList';
 
 const day = 24 * 60 * 60 * 1000;
 const parts = (date: string) => {
@@ -34,7 +35,7 @@ function EventRow({event, status, now}: {event: ProEvent; status: EventStatus; n
     <a className="upcoming-tournament" data-status={status} href={eventHref(event.title)} target="_self">
       <span className="upcoming-tournament-date">
         <strong>{dateRange(event.start, event.end)}</strong>
-        <small>{status === 'ongoing' ? <span className="upcoming-live">Live</span> : startsIn(event.start, now)}</small>
+        <small>{status === 'ongoing' ? <span className="upcoming-live">Live</span> : status === 'completed' ? 'Ended' : startsIn(event.start, now)}</small>
       </span>
       <EventMark name={event.name} size={38}/>
       <span className="upcoming-tournament-name">
@@ -47,20 +48,27 @@ function EventRow({event, status, now}: {event: ProEvent; status: EventStatus; n
       </span>
       <span className="upcoming-tournament-fact"><small>Prize pool</small>{event.prize ?? '–'}</span>
       <span className="upcoming-tournament-fact"><small>Teams</small>{event.participants ?? '–'}</span>
-      <span className="upcoming-tournament-fact"><small>Series</small>{pending || '–'}</span>
+      {status === 'completed'
+        ? <span className="upcoming-tournament-fact"><small>Winner</small>{eventWinner(event) ?? '–'}</span>
+        : <span className="upcoming-tournament-fact"><small>Series</small>{pending || '–'}</span>}
       <ChevronRight className="upcoming-tournament-go" size={18} aria-hidden="true"/>
     </a>
   </li>;
 }
 
-/* The Upcoming tab's main list: tournaments under way, then the ones coming up, soonest first.
-   Each row opens the event's page. */
-export default function UpcomingTournaments({events, now}: {events: {event: ProEvent; status: EventStatus}[]; now: number}) {
+/* The Upcoming tab's list: tournaments in progress, then the ones coming up (soonest first), then the
+   finished ones, newest first, a few at a time. Each row opens the event's page. */
+export default function UpcomingTournaments({events, past, pastStep, now}: {
+  events: {event: ProEvent; status: EventStatus}[]; past: ProEvent[];
+  /** How many finished tournaments show at first, and how many more each press of the arrow adds. */
+  pastStep: number;
+  now: number;
+}) {
   const ongoing = events.filter(entry => entry.status === 'ongoing');
   const upcoming = events.filter(entry => entry.status === 'upcoming');
   return <div className="upcoming-tournaments">
     {ongoing.length > 0 && <section aria-labelledby="tournaments-ongoing">
-      <h2 id="tournaments-ongoing">Ongoing</h2>
+      <h2 id="tournaments-ongoing">In progress</h2>
       <ol>{ongoing.map(({event, status}) => <EventRow key={event.slug} event={event} status={status} now={now}/>)}</ol>
     </section>}
     <section aria-labelledby="tournaments-upcoming">
@@ -68,5 +76,10 @@ export default function UpcomingTournaments({events, now}: {events: {event: ProE
       {upcoming.length ? <ol>{upcoming.map(({event, status}) => <EventRow key={event.slug} event={event} status={status} now={now}/>)}</ol>
         : <p className="upcoming-tournaments-empty">No upcoming NA or EU tournaments are listed on Liquipedia.</p>}
     </section>
+    {past.length > 0 && <section aria-labelledby="tournaments-past">
+      <h2 id="tournaments-past">Past tournaments</h2>
+      <ShowMoreList step={pastStep} noun={['tournament', 'tournaments']}
+        items={past.map(event => <EventRow key={event.slug} event={event} status="completed" now={now}/>)}/>
+    </section>}
   </div>;
 }

@@ -1,4 +1,4 @@
-import {BarChart3, Crown, Table2} from 'lucide-react';
+import {Crown, Table2} from 'lucide-react';
 import {useEffect, useId, useState, type CSSProperties} from 'react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import type {RankedScoreboard, RankedScoreboardPlayer} from '@/lib/ranked';
@@ -46,7 +46,7 @@ function graphAxis(max: number) {
   return {top: Math.ceil(max / step) * step, step};
 }
 
-export default function RankedMatchStats({scoreboard, accountId, matchId, teamNames, onPlayer, showMvp = true}: {
+export default function RankedMatchStats({scoreboard, accountId, matchId, teamNames, onPlayer, showMvp = true, itemsLabel = 'Final items'}: {
   scoreboard: RankedScoreboard;
   /** Highlights this player's row. */
   accountId?: number;
@@ -56,6 +56,8 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
   onPlayer?: (slot: number) => void;
   /** Whether the MVP gets the badge and trophy beside their name. Ranked matches turn this off and show a small crown instead. */
   showMvp?: boolean;
+  /** The items column's heading: a live game's items are the ones held now. */
+  itemsLabel?: string;
 }) {
   const id = useId();
   const [names, setNames] = useState<Record<number, string>>({});
@@ -104,7 +106,7 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
         <Crown size={14} aria-hidden="true"/><span className="sr-only">MVP</span>
       </div>}
       {showMvp && player.mvp && <div className="team-scoreboard-mvp" title="Most valuable player">
-        <span className="match-card-mvp match-card-mvp-tag"><Crown size={12} aria-hidden="true"/>MVP</span>
+        <span className="match-card-mvp match-card-mvp-tag">MVP</span>
         <img src="/game/post-game/mvp-trophy.svg" width={41} height={52} alt=""/>
       </div>}
     </div>;
@@ -130,7 +132,7 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
           {/* One switch for both scoreboards, in the first team's header beside its totals. */}
           {order === 0 && <button type="button" className="scoreboard-view-toggle" aria-pressed={view === 'graph'}
             onClick={() => setView(current => current === 'table' ? 'graph' : 'table')}>
-            {view === 'table' ? <><BarChart3 size={14} aria-hidden="true"/>Graph</> : <><Table2 size={14} aria-hidden="true"/>Table</>}
+            {view === 'table' ? <>Graph</> : <><Table2 size={14} aria-hidden="true"/>Table</>}
           </button>}
           <div className="team-scoreboard-totals"><StatValue value={teamTotal(team.players, 'netWorth')}/> souls <span>·</span> <StatValue value={teamTotal(team.players, 'kills')}/> kills</div>
         </header>
@@ -174,7 +176,7 @@ export default function RankedMatchStats({scoreboard, accountId, matchId, teamNa
               <thead><tr>
                 <th scope="col">Player</th>
                 {metrics.map(({key, label, name}) => <th scope="col" key={key}><abbr title={name}>{label}</abbr></th>)}
-                <th scope="col">Final items</th>
+                <th scope="col">{itemsLabel}</th>
               </tr></thead>
               <tbody>{team.players.map(player => {
                 const leadingStats = leadingStatsFor(player, leaders);

@@ -1,0 +1,44 @@
+name: Watch live streams for match IDs
+
+# Reads each live Night Shift game's match ID off the stream and reports it to the site's /api/live, so the
+# live series popup can follow the game (scripts/stream-match-id.mjs --publish). The Cloudflare Worker
+# (worker/index.ts) dispatches this once a series reaches its Liquipedia start time. It reads the stream once a
+# minute until it finds the game, follows the game without reading the stream until it ends, then looks for
+# the next one; it stops once the series is decided, or after an hour with no game found.
+#
+# Needs the LIVE_PUBLISH_TOKEN secret (the same value as the Worker's LIVE_PUBLISH_TOKEN secret) and the
+# DLPRO_SITE_URL variable (the site's address, e.g. https://example.com).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dlpro-live-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install ffmpeg and yt-dlp
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          sudo curl -sSL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+          sudo chmod +x /usr/local/bin/yt-dlp
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Watch streams
+        env:
+          LIVE_PUBLISH_TOKEN: ${{ secrets.LIVE_PUBLISH_TOKEN }}
+          SITE_URL: ${{ vars.DLPRO_SITE_URL }}
+        run: node scripts/stream-match-id.mjs --publish "$SITE_URL" --give-up 60

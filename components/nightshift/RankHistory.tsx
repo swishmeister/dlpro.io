@@ -1,8 +1,8 @@
 'use client';
 
+import {Table2} from 'lucide-react';
 import {useEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
 import {useRouter} from 'next/navigation';
-import {ChartLine, Table2} from 'lucide-react';
 
 export type RankHistoryRow = {
   date: string; label: string; href: string;
@@ -148,7 +148,7 @@ export default function RankHistory({rows, selected}: {rows: RankHistoryRow[]; s
       <h2 id="rank-history">Ranking history</h2>
       <div className="rank-history-views" role="group" aria-label="Ranking history view">
         <button type="button" aria-pressed={view === 'table'} onClick={() => setView('table')}><Table2 size={14} aria-hidden="true"/>Table</button>
-        <button type="button" aria-pressed={view === 'graph'} onClick={() => setView('graph')}><ChartLine size={14} aria-hidden="true"/>Graph</button>
+        <button type="button" aria-pressed={view === 'graph'} onClick={() => setView('graph')}>Graph</button>
       </div>
     </div>
     {view === 'graph' ? <div className="ranking-matches-wrap rank-chart-wrap">

@@ -258,12 +258,12 @@
 .ranked-views button[aria-pressed="true"] { color: var(--white); border-color: var(--ranked-violet); }
 .ranked-mobile-view { display: none; }
 
+/* The tier list without outlines or a box of its own, on the ranked page as on Meta Analysis: the tier rows and hero
+   cards stand out by their fills alone. */
 .ranked-tier-list {
   margin-bottom: 24px;
   padding: clamp(12px, 2vw, 22px);
-  border: 1px solid var(--ranked-line);
   border-radius: 10px;
-  background: var(--ranked-surface);
 }
 .ranked-tier-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
 .ranked-tier-heading { flex: 1 1 15rem; min-width: 0; }
@@ -309,7 +309,6 @@
 .ranked-tier-row {
   display: grid;
   grid-template-columns: clamp(2.5rem, 6vw, 4rem) minmax(0, 1fr);
-  border: 1px solid var(--ranked-line);
   border-radius: 8px;
   background: #17181a;
 }
@@ -325,7 +324,6 @@
   place-items: start center;
   margin: 0;
   padding: 9px 0;
-  border-right: 1px solid var(--ranked-line);
   border-radius: 7px 0 0 7px;
   background: color-mix(in srgb, var(--tier-color) 12%, transparent);
   color: var(--tier-color);
@@ -345,7 +343,6 @@
   display: grid;
   grid-template-rows: auto 1fr;
   height: 100%;
-  border: 1px solid var(--ranked-line);
   border-radius: 6px;
   background: #222326;
   color: var(--white);
@@ -362,7 +359,6 @@
   grid-auto-flow: column;
   align-self: end;
   margin: 0;
-  border-top: 1px solid var(--ranked-line);
 }
 .ranked-tier-stats > div {
   display: flex;
@@ -372,14 +368,12 @@
   padding: 7px 2px 8px;
   text-align: center;
 }
-.ranked-tier-stats > div + div { border-left: 1px solid var(--ranked-line); }
 .ranked-tier-stats dt { color: var(--ranked-muted); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase; }
 .ranked-tier-stats dd { margin: 0; color: var(--white); font-size: .875rem; font-weight: 700; }
 .ranked-tier-unpicked {
   align-self: end;
   margin: 0;
   padding: 8px 9px;
-  border-top: 1px solid var(--ranked-line);
   color: var(--ranked-muted);
   font-size: .75rem;
   text-align: center;

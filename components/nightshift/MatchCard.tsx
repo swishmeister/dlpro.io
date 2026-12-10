@@ -1,7 +1,7 @@
 'use client';
 
+import {ChevronDown, ChevronRight} from 'lucide-react';
 import {useCallback, useEffect, useId, useRef, useState, type CSSProperties} from 'react';
-import {ChevronDown, ChevronRight, Crown} from 'lucide-react';
 import type {BuildHistory} from '@/lib/deadlock-build-code';
 import {heroPortrait} from '@/lib/hero-portraits';
 import type {LeaderStat} from '@/lib/match-leaders.mjs';
@@ -152,14 +152,14 @@ export default function MatchCard({
           <strong><PlayerNameLink accountId={accountId} name={player} onClick={event => event.stopPropagation()}/></strong>
           <span className="match-card-hero-label">
             <a className="match-card-hero-link" href={`/heroes/${hero.id}`} onClick={event => event.stopPropagation()}>{hero.name}</a>
-            {mvp && compactCard && <span className="match-card-mvp" title="Most valuable player"><Crown size={14} aria-hidden="true"/>MVP</span>}
+            {mvp && compactCard && <span className="match-card-mvp" title="Most valuable player">MVP</span>}
           </span>
         </div>
         <div className="match-card-result">
           {compactCard || won === null ? <MatchOutcome won={won}/>
             : <span className="match-card-tags">
               <span className="match-card-kind">{details.kind === 'ranked' ? 'Ranked' : details.kind === 'scrim' ? 'Scrimmage' : 'Pro match'}</span>
-              {mvp && <span className="match-card-mvp match-card-mvp-tag" title="Most valuable player"><Crown size={12} aria-hidden="true"/>MVP</span>}
+              {mvp && <span className="match-card-mvp match-card-mvp-tag" title="Most valuable player">MVP</span>}
             </span>}
           {!compactCard && <span>{matchDate && <><time dateTime={playedAt}>{matchDate}</time> · </>}{clock(duration)}</span>}
         </div>

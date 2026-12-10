@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, type CSSProperties} from 'react';
+import {useState, type CSSProperties, type ReactNode} from 'react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import {draftHeroCatalog} from './SeriesCard';
 import SelectMenu from './SelectMenu';
@@ -46,7 +46,7 @@ function boardRows(dots: Map<number, Dot[]>, compact: boolean) {
   return {size, most, rows: [...rows].sort(([a], [b]) => b - a).map(([slot, row]) => ({slot, ...row}))};
 }
 
-export default function HeroPriority({drafts, roster = [], title = 'Hero priority', team: chosenTeam, heading = true, compact = false, heroHref}: {
+export default function HeroPriority({drafts, roster = [], title = 'Hero priority', team: chosenTeam, heading = true, compact = false, heroHref, controls}: {
   drafts: PriorityDraft[];
   /** Heroes to list even when no one drafted them (a 0 row). */
   roster?: PriorityHero[];
@@ -59,6 +59,8 @@ export default function HeroPriority({drafts, roster = [], title = 'Hero priorit
   compact?: boolean;
   /** Where each hero card links (Draft Stats: the hero's pro matches under the same filters); plain cards without it. */
   heroHref?: (heroId: number) => string;
+  /** The page's own controls (Draft Stats: the view switch and Filters), on the legend's line at its right. */
+  controls?: ReactNode;
 }) {
   const [ownTeam, setTeam] = useState('');
   // Dot kinds switched off from the legend: their dots leave the board, and the counts and rows follow.
@@ -107,6 +109,7 @@ export default function HeroPriority({drafts, roster = [], title = 'Hero priorit
       </div>
     </div>}
     {!drafted && !roster.length ? <p className="empty-state">No Liquipedia draft data is linked for these games.</p> : <>
+      <div className="priority-toolbar">
       <ul className="priority-legend" aria-label="Draft dot legend: show or hide each kind of dot">
         {(Object.keys(labels) as Kind[]).map(kind => <li key={kind}>
           <button type="button" className="priority-legend-toggle" aria-pressed={!hidden.includes(kind)} onClick={() => toggleKind(kind)}
@@ -115,9 +118,15 @@ export default function HeroPriority({drafts, roster = [], title = 'Hero priorit
           </button>
         </li>)}
       </ul>
-      {games.length > 0 && firstBans !== games.length && <p className="priority-note">First-round ban coverage: {firstBans} of {games.length} games.</p>}
-      {games.length > 0 && (picks !== games.length || bans !== games.length) &&
-        <p className="priority-note">Liquipedia coverage: picks for {picks} of {games.length} games · bans for {bans} of {games.length}.</p>}
+      {controls}
+      </div>
+      {games.length > 0 && (firstBans !== games.length || picks !== games.length || bans !== games.length) && <p className="priority-note">
+        Liquipedia coverage: {[
+          picks !== games.length && `picks for ${picks}`,
+          bans !== games.length && `bans for ${bans}`,
+          firstBans !== games.length && `first-round bans for ${firstBans}`,
+        ].filter(Boolean).join(' · ')} of {games.length} games
+      </p>}
       <ol className="priority-board" aria-label="Heroes grouped by draft appearances" data-compact={compact || undefined} style={layout}>
         {board.rows.map(({slot, label, ids}) =>
           <li className="priority-row" key={slot} data-empty={slot === 0 || undefined} data-range={board.size > 1 && slot > 0 || undefined}>

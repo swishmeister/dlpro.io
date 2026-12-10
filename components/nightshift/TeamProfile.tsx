@@ -1,7 +1,6 @@
 'use client';
 
 import {useState} from 'react';
-import {CalendarDays, ChartLine} from 'lucide-react';
 import {teamSlug} from '@/lib/team-brand';
 import type {TeamHistory} from '@/lib/team-history';
 import type {ScrimMatch} from '@/lib/scrims';
@@ -39,7 +38,7 @@ function AllTeamMatches({team, onSeries, onScrim}: {
   if (!days.size) return <p className="empty-state">No matches in the archive yet.</p>;
   return <div className="night-shift-archive">
     {[...days].map(([day, entries]) => <section key={day} className="scrim-day">
-      <h2><CalendarDays size={16} aria-hidden="true"/>{day}</h2>
+      <h2>{day}</h2>
       <ul className="scrim-games">
         {entries.map(entry => entry.kind === 'pro'
           ? <li key={`pro-${entry.series.id}`}><SeriesCard matches={entry.series.matches} showEvent perspective={team.name} onOpen={() => onSeries(entry.series)}/></li>
@@ -75,7 +74,7 @@ export default function TeamProfile({team}: {team: TeamHistory}) {
         <TeamRank rank={team.proRank} label="Pro ranking"/>
         <TeamRank rank={team.scrimRank} label="Scrimmage ranking"/>
         {rankingRegion && <a className="team-profile-ranking-link" href={`/pro/rankings/${teamSlug(team.name)}?region=${rankingRegion}`} target="_self">
-          <ChartLine size={16} aria-hidden="true"/>Team ranking
+          Team ranking
         </a>}
       </div>
     </section>

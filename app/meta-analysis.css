@@ -1,0 +1,95 @@
+/* Pro Hub: Meta Analysis tab. The tier list reuses the Ranked tier list's styles. */
+.meta-analysis { display: flex; flex-direction: column; gap: 28px; }
+.meta-tier[data-tier="S"] { --tier-color: #f3c578; }
+.meta-tier[data-tier="A"] { --tier-color: #9bdcb6; }
+.meta-tier[data-tier="B"] { --tier-color: #9bc9ec; }
+.meta-tier[data-tier="C"] { --tier-color: #c3b6ea; }
+.meta-tier[data-tier="D"] { --tier-color: #bdc1ca; }
+.meta-tier[data-tier="F"] { --tier-color: #f0a39d; }
+.meta-tier[data-tier="U"] { --tier-color: #a4c7c7; }
+.meta-tier {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font: 600 1rem/1 var(--font-condensed);
+  color: var(--tier-color);
+  background: color-mix(in srgb, var(--tier-color) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tier-color) 40%, transparent);
+}
+
+/* The same box as the tier list (.ranked-tier-list), so the header and its controls stay put when the view switches. */
+.meta-table-section {
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid var(--ranked-line);
+  border-radius: 10px;
+  background: var(--ranked-surface);
+  overflow: hidden;
+}
+.meta-table-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.meta-table-toggle { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.meta-table-toggle input { accent-color: #b3b4b6; }
+
+/* The table sits on the tier rows' background (.ranked-tier-row), without an outline. */
+.meta-table-scroll { overflow-x: auto; scrollbar-width: thin; border-radius: 8px; background: #17181a; }
+.meta-table { min-width: 1180px; }
+.meta-table thead th {
+  position: sticky;
+  top: 0;
+  padding: 0;
+  text-align: right;
+}
+.meta-table thead th:first-child, .meta-table thead th:nth-child(2) { text-align: left; }
+.meta-table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 12px 10px;
+  font-size: 11px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #919294;
+  white-space: nowrap;
+}
+.meta-table thead button:hover, .meta-table thead th[aria-sort] button { color: var(--white); }
+.meta-table tbody th, .meta-table td { padding: 7px 10px; border-bottom: 1px solid #26272a; }
+.meta-table td { text-align: right; font-size: 13px; white-space: nowrap; }
+.meta-table td:nth-of-type(1) { text-align: left; }
+.meta-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #17181a;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--white);
+}
+.meta-table tbody th a { display: flex; align-items: center; gap: 10px; color: inherit; }
+.meta-table tbody th a:hover { color: var(--accent); }
+.meta-table tbody th img { width: 28px; height: 28px; object-fit: contain; }
+.meta-table tbody tr:hover :is(th, td) { background: #1f2023; }
+.meta-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+
+.meta-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.meta-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid #e6bf5c55;
+  border-radius: 10px;
+  background: #e6bf5c12;
+  color: #e9dcb8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.meta-warning svg { flex: none; margin-top: 3px; color: #e6bf5c; }
+.meta-warning strong { color: #f3d98f; }
+.meta-analysis > .meta-warning + .meta-warning { margin-top: -18px; }
+
+/* View switch, then the Filters button, at the top right of the tier list or the table. */
+.meta-controls { display: flex; align-self: flex-start; align-items: center; gap: 8px; margin-left: auto; }
+.filter-menu-row .meta-table-toggle { margin-left: 0; }

@@ -1,5 +1,4 @@
 import {useId} from 'react';
-import {Trophy as TrophyIcon} from 'lucide-react';
 import type {Trophy} from '@/lib/trophies';
 import {EventTierBadge} from './ArchiveBadges';
 
@@ -22,7 +21,7 @@ export default function TrophyCabinet({trophies}: {trophies: Trophy[]}) {
   const id = useId();
 
   return <section className="team-trophies" aria-labelledby={id}>
-    <h2 id={id}><TrophyIcon size={19} aria-hidden="true"/> Trophy cabinet</h2>
+    <h2 id={id}>Trophy cabinet</h2>
     {trophies.length ? <>
       <TrophyList trophies={trophies.slice(0, 6)}/>
       {trophies.length > 6 && <details>

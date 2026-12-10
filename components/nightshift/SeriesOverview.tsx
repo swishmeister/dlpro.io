@@ -1,7 +1,7 @@
 'use client';
 
+import {ChevronRight, Crown, ExternalLink} from 'lucide-react';
 import {useEffect, useState, type CSSProperties} from 'react';
-import {ChevronRight, CircleAlert, CircleDot, Clock, Crown, ExternalLink} from 'lucide-react';
 import {inventoryAt} from '@/lib/deadlock.mjs';
 import type {ShopItem} from './ItemTimeline';
 import {MatchItemGrid} from './MatchCard';
@@ -18,6 +18,19 @@ import {
   draftHeroCatalog, finalSouls, gameCountLabel, getSeriesDetails, missingGameText, patrons, teamIndex,
   type MatchSummary, type MissingGame, type SeriesPlayer,
 } from './SeriesCard';
+
+/** The game of a series being played now (live match popup): its card is outlined in red and says so. */
+export type SeriesLiveGame = {
+  /** The id of the game in matches that is live. */
+  id: string;
+  /** Game clock, or "Paused". */
+  clock: string;
+  /** Once the game has ended, before the archive has it. */
+  ended: boolean;
+  watchUrl?: string;
+  /** Shown on the card until the game's stats arrive. */
+  waiting?: string;
+};
 
 /* Liquipedia's hand-entered details that disagreed with the replay; the card shows the replay. */
 const discrepancyText: Record<string, string> = {
@@ -44,7 +57,7 @@ function MissingGameCard({game, teams}: {game: MissingGame; teams: string[]}) {
         <TeamLogo team={winner}/>
         <span className="series-side-name"><strong>{winner}</strong><ResultPlate won/></span>
       </span>
-      <span className="series-game-missing-reason"><CircleAlert size={14} aria-hidden="true"/>{missingGameText[game.reason]}</span>
+      <span className="series-game-missing-reason">{missingGameText[game.reason]}</span>
     </span>
   </article>;
 }
@@ -71,15 +84,16 @@ function assignPortraitMotion(portrait: HTMLImageElement | null) {
 }
 
 /** The tilted Victory / Defeat plate from the match cards. */
-function ResultPlate({won}: {won: boolean}) {
+export function ResultPlate({won}: {won: boolean}) {
   return <span className="series-plate" data-won={won}>{won ? 'Victory' : 'Defeat'}</span>;
 }
 
-function Games({games, missing, teams, onOpenGame}: {
+export function Games({games, missing, teams, onOpenGame, live}: {
   games: MatchSummary[];
   missing: MissingGame[];
   teams: string[];
   onOpenGame: (match: MatchSummary) => void;
+  live?: SeriesLiveGame;
 }) {
   // Archived and missing games together, in game order.
   const entries = [
@@ -110,11 +124,14 @@ function Games({games, missing, teams, onOpenGame}: {
         const lead = low > 0 && high > low ? `+${((high - low) / low * 100).toFixed(1)}%` : null;
         const summary = lineups.map(team => `${team.name}${team.souls === null ? ', souls unavailable' : ` ${number.format(team.souls)} souls`}`).join(', ');
         const duration = `${Math.floor(game.duration / 60)}:${String(game.duration % 60).padStart(2, '0')}`;
+        const playing = live?.id === game.id ? live : undefined;
         return <button
           key={game.id}
-          className="series-game"
+          className={playing ? 'series-game series-game-live' : 'series-game'}
+          data-phase={playing ? (playing.ended ? 'ended' : 'live') : undefined}
           data-winner={lineups.findIndex(team => team.won) >= 0 && game.winner !== null ? lineups.findIndex(team => team.won) : undefined}
-          aria-label={`Game ${game.event.game ?? 1}, ${summary}, ${winner ? winner + ' wins' : 'no winner'}, ${duration}`}
+          aria-label={playing ? `Game ${game.event.game ?? 1}, ${playing.ended ? 'just ended' : 'being played now'}, ${summary}, ${playing.clock}`
+            : `Game ${game.event.game ?? 1}, ${summary}, ${winner ? winner + ' wins' : 'no winner'}, ${duration}`}
           aria-description={[
             ...lineups.map(team => [
               `${team.name}, ${patrons[team.side]}`,
@@ -128,8 +145,9 @@ function Games({games, missing, teams, onOpenGame}: {
         >
           <span className="series-game-head">
             <strong>Game {game.event.game ?? 1}</strong>
-            <span className="series-game-time"><Clock size={13} aria-hidden="true"/>{duration}</span>
-            <span className="series-game-open">Match stats<ChevronRight size={15} aria-hidden="true"/></span>
+            {playing && (playing.ended ? <span className="event-status">Final</span> : <span className="upcoming-live">Currently live</span>)}
+            <span className="series-game-time">{playing ? playing.clock : duration}</span>
+            <span className="series-game-open">{playing ? 'Live scoreboard' : 'Match stats'}<ChevronRight size={15} aria-hidden="true"/></span>
           </span>
           <span className="series-game-box">
           <span className="series-game-sides">
@@ -157,7 +175,7 @@ function Games({games, missing, teams, onOpenGame}: {
                   {player.image ? <img src={heroMinimapIcon(player.heroId, player.image)} alt={player.hero}/> : <span aria-label={player.hero}>{player.hero.slice(0, 2)}</span>}
                 </span>)}
               </span>
-              <span className="series-side-bans">
+              {!playing && <span className="series-side-bans">
                 <span>Bans</span>
                 {team.bans === undefined || team.bans === null ? <span>Unavailable</span> :
                  team.bans.length === 0 ? <span>None</span> :
@@ -168,11 +186,12 @@ function Games({games, missing, teams, onOpenGame}: {
                      {hero?.image ? <img src={heroMinimapIcon(id, hero.image)} alt={hero.name}/> : String(id)}
                    </span>;
                  })}
-              </span>
+              </span>}
             </span>)}
           </span>
           </span>
-          {note && <span className="series-game-note"><CircleAlert size={13} aria-hidden="true"/>{note}</span>}
+          {note && <span className="series-game-note">{note}</span>}
+        {playing?.waiting && !game.players.length && <span className="series-game-note">{playing.waiting}</span>}
         </button>;
       })}
     </div>
@@ -293,7 +312,7 @@ function GameMvps({games, teams, onOpenGame}: {
         <div className="series-mvp-who">
           <span className="series-mvp-game">
             Game {game.event.game ?? 1}
-            <span className="match-card-mvp match-card-mvp-tag"><Crown size={12} aria-hidden="true"/>MVP</span>
+            <span className="match-card-mvp match-card-mvp-tag">MVP</span>
           </span>
           <strong><PlayerNameLink accountId={player.accountId} name={player.name}/></strong>
           <span className="series-mvp-meta">{player.hero}{team && <> · {team}</>}</span>
@@ -317,9 +336,11 @@ function GameMvps({games, teams, onOpenGame}: {
   </section>;
 }
 
-function SeriesOverview({matches, onOpenGame}: {
+export function SeriesOverview({matches, onOpenGame, live}: {
   matches: MatchSummary[];
   onOpenGame: (match: MatchSummary) => void;
+  /** The game being played, when the series is under way. */
+  live?: SeriesLiveGame;
 }) {
   const {games, teams, wins, region, stage, series, missingGames, missing, advantages} = getSeriesDetails(matches);
   const event = games[0].event;
@@ -329,16 +350,18 @@ function SeriesOverview({matches, onOpenGame}: {
   const drafted = games.some(game => game.event.draft?.teams?.some(team => team.picks?.length));
   const totalDuration = games.reduce((seconds, game) => seconds + game.duration, 0);
   const leader = wins[0] === wins[1] ? null : wins[0] > wins[1] ? 0 : 1;
+  // While the series is being played there is no winner yet: no Victory / Defeat, only the leading score lit.
+  const decided = live ? null : leader;
   const team = (index: number) => <div className="series-banner-team" data-side={index}>
     <TeamLogo team={teams[index]}/>
     <span className="series-banner-name">
       <TeamName name={teams[index]}/>
-      {leader !== null && <ResultPlate won={leader === index}/>}
+      {decided !== null && <ResultPlate won={decided === index}/>}
     </span>
   </div>;
 
   return <>
-    <header className="series-banner" data-leader={leader ?? undefined}>
+    <header className="series-banner" data-leader={decided ?? undefined}>
       <p className="series-banner-event">
         {eventLink
           ? <a className="series-banner-event-name" href={eventLink.href} target="_self">
@@ -361,17 +384,19 @@ function SeriesOverview({matches, onOpenGame}: {
         <span className="sr-only">Series score {wins[0]} to {wins[1]}. </span>
         {series && <span>Best of {series.bestOf}</span>}
         <span>{gameCountLabel(games.length, missingGames, advantages)}</span>
-        {!missingGames && <span>{durationLabel(totalDuration)} played</span>}
+        {!missingGames && !live && <span>{durationLabel(totalDuration)} played</span>}
         {event.liquipedia?.patch && <span>Patch {event.liquipedia.patch}</span>}
+        {live && !live.ended && <span className="series-banner-live">Game {games.find(game => game.id === live.id)?.event.game ?? games.length} live</span>}
+        {live?.watchUrl && <a className="series-banner-watch" href={live.watchUrl} target="_blank" rel="noreferrer">Watch on YouTube<ExternalLink size={12} aria-hidden="true"/></a>}
       </p>
     </header>
     <div className="series-columns">
       <div className="series-main">
-        <Games games={games} missing={missing} teams={teams} onOpenGame={onOpenGame}/>
+        <Games games={games} missing={missing} teams={teams} onOpenGame={onOpenGame} live={live}/>
         <GameMvps games={games} teams={teams} onOpenGame={onOpenGame}/>
         {drafted && <a className="series-draft-link" href={`/pro/drafts?series=${encodeURIComponent(series?.id ?? games[0].id)}`} target="_self">
           <span><strong>Hero draft</strong><small>Picks and bans for this series in Draft Stats</small></span>
-          <span className="series-draft-link-action"><CircleDot size={14} aria-hidden="true"/>Draft stats<ChevronRight size={15} aria-hidden="true"/></span>
+          <span className="series-draft-link-action">Draft stats<ChevronRight size={15} aria-hidden="true"/></span>
         </a>}
       </div>
       <aside className="series-side-column" aria-label="Series players">

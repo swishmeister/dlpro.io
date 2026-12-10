@@ -30,6 +30,9 @@ const teamNames = new Map([
   ...teamDirectory.map(team => team.name),
 ].map(name => [teamSlug(name), teamBrand(name)?.name ?? name]));
 
+/** Every team with a page (/teams/[slug]), for the site search. */
+export const listTeams = () => [...teamNames].map(([slug, name]) => ({slug, name}));
+
 function rankFor(standings: typeof nightShiftStandings | ReturnType<typeof getScrimStandings>, slug: string) {
   for (const standing of standings) {
     const {region, teams} = standing;
