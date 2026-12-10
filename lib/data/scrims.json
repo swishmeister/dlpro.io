@@ -345,10 +345,6 @@
       "name": "Earths depths",
       "players": [
         {
-          "accountId": 1423690634,
-          "name": "shintt"
-        },
-        {
           "accountId": 1120368512,
           "name": "муж кизару"
         },
@@ -789,6 +785,10 @@
         {
           "accountId": 180076228,
           "name": "SEVERAL"
+        },
+        {
+          "accountId": 1423690634,
+          "name": "shintt"
         },
         {
           "accountId": 912304652,
