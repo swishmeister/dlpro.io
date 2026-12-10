@@ -14805,7 +14805,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 32973,
+      "revision": 33068,
       "matchId": "149171986",
       "patch": "2026-11-27",
       "vod": ""
@@ -14873,7 +14873,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 32973,
+      "revision": 33068,
       "matchId": "149192860",
       "patch": "2026-11-27",
       "vod": ""
@@ -14941,7 +14941,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 32973,
+      "revision": 33068,
       "matchId": "149228321",
       "patch": "2026-11-27",
       "vod": ""
@@ -15009,7 +15009,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 32973,
+      "revision": 33068,
       "matchId": "149255470",
       "patch": "2026-11-27",
       "vod": ""
@@ -15078,9 +15078,9 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33044,
-      "patch": "2026-11-26",
-      "vod": ""
+      "revision": 33090,
+      "matchId": "150631450",
+      "patch": "2026-11-26"
     },
     "draft": {
       "teams": [
@@ -15154,10 +15154,9 @@
     },
     "liquipedia": {
       "title": "Deadlock Night Shift/68/NA",
-      "revision": 33044,
+      "revision": 33090,
       "matchId": "150654016",
-      "patch": "2026-11-26",
-      "vod": ""
+      "patch": "2026-11-26"
     },
     "draft": {
       "teams": [
@@ -15230,7 +15229,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33082,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15297,7 +15296,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33082,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15364,7 +15363,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33082,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15431,7 +15430,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33082,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15498,7 +15497,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/06/Group Stage",
-      "revision": 33048,
+      "revision": 33082,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -15536,6 +15535,609 @@
             88,
             25,
             67
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "150944760",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-08",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "MOIRAI",
+      "EVIL COMP"
+    ],
+    "winnerName": "MOIRAI",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M5:2026-12-08:MOIRAI:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "sapphire",
+          "picks": [
+            14,
+            63,
+            6,
+            79,
+            13,
+            76
+          ],
+          "bans": [
+            86,
+            65,
+            19
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            72,
+            31,
+            4,
+            67,
+            10,
+            64
+          ],
+          "bans": [
+            88,
+            25,
+            69
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151322980",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "MOIRAI",
+      "Lost Whisper"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M2:2026-12-09:MOIRAI:Lost Whisper",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "Lost Whisper"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "amber",
+          "picks": [
+            25,
+            14,
+            72,
+            87,
+            77,
+            76
+          ],
+          "bans": [
+            65,
+            86,
+            52
+          ]
+        },
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": [
+            4,
+            31,
+            10,
+            17,
+            6,
+            79
+          ],
+          "bans": [
+            63,
+            88,
+            50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151333741",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "MOIRAI",
+      "Lost Whisper"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M2:2026-12-09:MOIRAI:Lost Whisper",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "Lost Whisper"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "sapphire",
+          "picks": [
+            10,
+            4,
+            72,
+            79,
+            13,
+            77
+          ],
+          "bans": [
+            65,
+            25,
+            6
+          ]
+        },
+        {
+          "name": "Lost Whisper",
+          "side": "amber",
+          "picks": [
+            31,
+            14,
+            50,
+            80,
+            52,
+            64
+          ],
+          "bans": [
+            88,
+            86,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151295460",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Lost Whisper",
+      "EVIL COMP"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M1:2026-12-09:Lost Whisper:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "Lost Whisper",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": [
+            4,
+            31,
+            10,
+            17,
+            80,
+            79
+          ],
+          "bans": [
+            3,
+            63,
+            69
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "amber",
+          "picks": [
+            65,
+            72,
+            50,
+            67,
+            14,
+            18
+          ],
+          "bans": [
+            25,
+            86,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151307602",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Lost Whisper",
+      "EVIL COMP"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M1:2026-12-09:Lost Whisper:EVIL COMP",
+      "bestOf": 2,
+      "teams": [
+        "Lost Whisper",
+        "EVIL COMP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lost Whisper",
+          "side": "amber",
+          "picks": [
+            31,
+            50,
+            69,
+            19,
+            79,
+            72
+          ],
+          "bans": [
+            86,
+            63,
+            67
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "side": "sapphire",
+          "picks": [
+            65,
+            10,
+            6,
+            52,
+            80,
+            11
+          ],
+          "bans": [
+            25,
+            4,
+            14
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151355084",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "MOIRAI",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Buff Enjoyers",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M3:2026-12-09:MOIRAI:Buff Enjoyers",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "amber",
+          "picks": [
+            65,
+            14,
+            72,
+            67,
+            80,
+            15
+          ],
+          "bans": [
+            86,
+            50,
+            6
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            25,
+            31,
+            69,
+            17,
+            85,
+            18
+          ],
+          "bans": [
+            88,
+            4,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151368541",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "MOIRAI",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Buff Enjoyers",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M3:2026-12-09:MOIRAI:Buff Enjoyers",
+      "bestOf": 2,
+      "teams": [
+        "MOIRAI",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MOIRAI",
+          "side": "sapphire",
+          "picks": [
+            31,
+            52,
+            72,
+            79,
+            8,
+            76
+          ],
+          "bans": [
+            25,
+            65,
+            85
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "amber",
+          "picks": [
+            4,
+            63,
+            69,
+            6,
+            17,
+            64
+          ],
+          "bans": [
+            88,
+            86,
+            67
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151389269",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Kastalia",
+      "mischief"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M4:2026-12-09:Kastalia:mischief",
+      "bestOf": 2,
+      "teams": [
+        "Kastalia",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            4,
+            10,
+            31,
+            80,
+            18,
+            69
+          ],
+          "bans": [
+            50,
+            86,
+            67
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            65,
+            25,
+            72,
+            79,
+            19,
+            77
+          ],
+          "bans": [
+            6,
+            63,
+            11
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "151404979",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-09",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Kastalia",
+      "mischief"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/06/Group Stage:M4:2026-12-09:Kastalia:mischief",
+      "bestOf": 2,
+      "teams": [
+        "Kastalia",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06/Group Stage",
+      "revision": 33082,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "sapphire",
+          "picks": [
+            4,
+            10,
+            80,
+            25,
+            18,
+            69
+          ],
+          "bans": [
+            50,
+            86,
+            67
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "amber",
+          "picks": [
+            65,
+            31,
+            72,
+            85,
+            27,
+            64
+          ],
+          "bans": [
+            63,
+            6,
+            79
           ]
         }
       ]
