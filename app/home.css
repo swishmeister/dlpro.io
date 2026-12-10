@@ -1,9 +1,8 @@
-/* Home page: a grid of content boxes. Box order and sizes are set in lib/home-boxes.ts (homeLayout). */
+/* Home page: a grid of content boxes. Box order and sizes are decided in lib/home-ranking.ts (boxScores, rankBoxes). */
 .home { max-width: 1390px; }
 .home-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-flow: dense;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 18px;
 }
 .home-box {
@@ -12,12 +11,17 @@
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #0e0f11e6;
+  background: #17181a;
   box-shadow: inset 0 1px 0 #ffffff12, 0 14px 34px #00000066;
   overflow: hidden;
 }
-.home-box[data-size="wide"] { grid-column: span 2; }
-.home-box[data-size="tall"] { grid-row: span 2; }
+/* Spans are in the grid's 12 columns: 3 a quarter row, 4 a third, 6 half, 8 two thirds, 12 the full row. */
+.home-box[data-span="3"] { grid-column: span 3; }
+.home-box[data-span="4"] { grid-column: span 4; }
+.home-box[data-span="6"] { grid-column: span 6; }
+.home-box[data-span="8"] { grid-column: span 8; }
+.home-box[data-span="10"] { grid-column: span 10; }
+.home-box[data-span="12"] { grid-column: span 12; }
 .home-box-head {
   display: flex;
   align-items: center;
@@ -58,20 +62,6 @@
   text-transform: uppercase;
   color: #ff6b6b;
 }
-.home-banner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  padding: 12px 18px;
-  border: 1px solid #ff6b6b40;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #ff6b6b1a, transparent 70%);
-  color: #d6d7d9;
-  font-size: 14px;
-}
-.home-banner b { color: var(--white); }
-.home-banner:hover { border-color: #ff6b6b80; }
 
 /* Featured match / result */
 .home-matchup {
@@ -84,7 +74,15 @@
   border-radius: 8px;
   color: inherit;
 }
-.home-matchup:hover { background: #ffffff06; }
+.home-matchup:is(:hover, :has(.home-matchup-tournament:hover)) { background: #ffffff06; }
+/* The tournament, as in the series overview: its logo and name in the tournament colour. Its link to the
+   event page is stretched over the whole card, so the card opens the event. */
+.home-matchup[data-linked] { position: relative; }
+.home-matchup-tournament { display: inline-flex; align-items: center; gap: 6px; color: inherit; }
+.home-matchup-tournament strong { color: #eee4d1; font-size: 13px; }
+.home-matchup-tournament img { flex: none; object-fit: contain; border-radius: 4px; background: #191a1c; }
+a.home-matchup-tournament::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+a.home-matchup-tournament:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .home-matchup-meta { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; color: var(--muted); }
 .home-matchup-teams {
   display: grid;
@@ -104,11 +102,25 @@
   display: flex;
   gap: 8px;
 }
-.home-matchup-score span, .home-matchup-vs { color: var(--muted); }
+.home-matchup-dash, .home-matchup-vs { color: var(--muted); }
+/* A result as a Pro Hub series card: the same dark tint as the recent results cards,
+   a green edge on the winner's side, the score green and red, and the losing team dimmed. */
+.home-matchup[data-result] {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #ffffff05;
+}
+.home-matchup[data-result]:is(:hover, :has(.home-matchup-tournament:hover)) { background: #ffffff0d; }
+.home-matchup-score b { font-weight: inherit; }
+.home-matchup-score b[data-won="true"] { color: #3fbf6f; }
+.home-matchup-score b[data-won="false"] { color: #e14b4b; }
+.home-matchup[data-winner="0"] { box-shadow: inset 3px 0 #3fbf6f; }
+.home-matchup[data-winner="1"] { box-shadow: inset -3px 0 #3fbf6f; }
 .home-matchup-vs { font-size: 1.8rem; }
-.home-box[data-size="wide"] .home-matchup-team .series-logo { width: 84px; height: 84px; }
-.home-box[data-size="wide"] .home-matchup-team b { font-size: 20px; }
+.home-box:is([data-span="8"], [data-span="10"], [data-span="12"]) .home-matchup-team .series-logo { width: 84px; height: 84px; }
+.home-box:is([data-span="8"], [data-span="10"], [data-span="12"]) .home-matchup-team b { font-size: 20px; }
 .home-matchup-event { text-align: center; font-size: 12px; color: var(--muted); }
+.home-matchup-story { align-self: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #efce91; background: #342b20; border: 1px solid #645035; text-align: center; }
 
 /* Recent results */
 .home-results { display: flex; flex-direction: column; gap: 6px; }
@@ -128,11 +140,19 @@
 .home-result-team strong { font: 600 1.15rem/1 var(--font-condensed); }
 .home-result-team[data-won="false"] { color: var(--muted); }
 .home-result .series-logo, .home-ranking .series-logo { width: 22px; height: 22px; font-size: 9px; }
+/* Upcoming matches reuse the result rows; VS sits between the teams until a series starts. */
+.home-upcoming { position: relative; }
+.home-upcoming-vs { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font: 600 .85rem/22px var(--font-condensed); color: #7f8082; }
+.home-upcoming small { display: flex; justify-content: center; align-items: center; gap: 4px; }
+.home-results li[data-live] .home-upcoming { background: #ffffff0a; }
 .home-result small { grid-column: 1 / -1; margin-top: 4px; font-size: 11px; color: #7f8082; text-align: center; }
 
 /* Team rankings */
 .home-ranking { display: flex; flex-direction: column; gap: 8px; }
-.home-ranking + .home-ranking { margin-top: 8px; }
+.home-rankings { display: grid; gap: 16px; }
+.home-box[data-widget="large"] .home-rankings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.home-box[data-widget="large"] .home-ranking a { grid-template-columns: 22px 22px 1fr auto 44px 44px; }
+.home-ranking-record { text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
 .home-ranking > :first-child { align-self: flex-start; }
 .home-ranking a {
   display: grid;
@@ -155,6 +175,8 @@
 
 /* Meta lists */
 .home-meta { display: flex; flex-direction: column; gap: 4px; }
+/* Large widgets list in two columns. */
+.home-box[data-widget="large"] .home-results, .home-box[data-widget="large"] .home-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
 .home-meta a {
   display: grid;
   grid-template-columns: 16px 32px 1fr 52px 52px;
@@ -166,7 +188,7 @@
   font-size: 13px;
 }
 .home-meta a:hover { background: #ffffff0a; }
-.home-meta img { width: 32px; height: 32px; border-radius: 6px; object-fit: cover; object-position: top; background: #1d1e20; }
+.home-meta img { width: 32px; height: 32px; object-fit: contain; }
 .home-meta b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .home-meta-rank { font: 600 1rem/1 var(--font-condensed); color: var(--muted); }
 .home-meta-stat { text-align: right; font-variant-numeric: tabular-nums; }
@@ -181,11 +203,25 @@
 .home-patches li[data-latest="true"] a { background: color-mix(in srgb, var(--scene-accent, #c9ccd2) 10%, transparent); }
 .home-patches li[data-latest="true"] b { font-size: 15px; }
 .home-patch-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--scene-accent, #c9ccd2); }
+/* Full size: the newest patch's Steam thumbnail beside the list, at a fixed height so the box stays about
+   as tall as a featured match however wide it is. */
+.home-box { --home-media-height: 200px; }
+.home-patch-feature { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
+.home-patch-thumb { display: block; border-radius: 8px; overflow: hidden; border: 1px solid #ffffff14; }
+.home-patch-thumb img { display: block; height: var(--home-media-height); width: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .2s; }
+.home-patch-thumb:hover img { transform: scale(1.02); }
+@media (max-width: 700px) {
+  .home-patch-feature { grid-template-columns: minmax(0, 1fr); }
+  .home-patch-thumb img { width: 100%; height: auto; }
+}
 
+/* Narrower screens: two columns, with headlines full width; then one. */
 @media (max-width: 1050px) {
-  .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+  .home-box[data-span] { grid-column: span 1; }
+  .home-box:is([data-span="8"], [data-span="10"], [data-span="12"]) { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   .home-grid { grid-template-columns: minmax(0, 1fr); }
-  .home-box[data-size] { grid-column: auto; grid-row: auto; }
+  .home-box[data-span] { grid-column: auto; }
 }

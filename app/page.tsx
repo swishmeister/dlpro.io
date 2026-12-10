@@ -11,7 +11,8 @@ export default async function HomePage() {
   const now = currentTime();
   const data = homeData(now);
   // A Night Shift series being played opens its live series overview.
-  const featured = data.featuredMatch;
-  const live = featured?.live && featured.liveStats ? await liveListingFor(featured.series.id) : null;
+  const listings = await Promise.all(data.upcomingMatches.filter(entry => entry.live && entry.liveStats)
+    .map(entry => liveListingFor(entry.series.id)));
+  const live = Object.fromEntries(listings.flatMap(listing => listing ? [[listing.series.id, listing]] : []));
   return <HomeBoxes data={data} now={now} live={live}/>;
 }

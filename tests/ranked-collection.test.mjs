@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {makeRankedSnapshot, mergeRankedSnapshots, rankedPatches, rankedQuery, trackedRoster, windowSeconds} from '../lib/ranked-collection.mjs';
+import {makeRankedSnapshot, mergeRankedSnapshots, rankedPatches, isSteamPost, rankedQuery, steamUpdatePosts, trackedRoster, visualUpdateNotes, visualUpdatesWithPosts, withSteamPosts, windowSeconds} from '../lib/ranked-collection.mjs';
 import {joinRankedStaticFiles, rankedStaticFiles} from '../lib/ranked-static.mjs';
 import {countRankedMatches, isNewPatch, rankHeroTiers, rankHeroes} from '../lib/ranked.ts';
 
@@ -372,4 +372,90 @@ test('The ranked snapshot is published as static files that rebuild it exactly',
 
   const parts = files.slice(1).map(file => JSON.parse(file.body));
   assert.deepEqual(joinRankedStaticFiles(index, parts), {...snapshot, patches: [patchA, patchB]});
+});
+
+test('Patches link to their Steam post, a combined patch to its newest post, and keep a link once known', () => {
+  const steam = id => `https://store.steampowered.com/news/app/1422450/view/${id}`;
+  const base = '2026-11-30T02:04:28Z', followUp = '2026-11-30T15:23:43Z', earlier = '2026-11-26T17:21:48Z';
+  const patchNotes = [
+    {title: 'Minor Update - 11-30-2026', pub_date: followUp, link: steam(2)},
+    {title: 'Minor Update - 11-29-2026', pub_date: base, link: steam(1)},
+    {title: 'Minor Update - 11-26-2026', pub_date: earlier, link: 'javascript:alert(1)'},
+  ];
+  assert.deepEqual(rankedPatches(patchNotes).map(({id, link}) => ({id, link})),
+    [{id: base, link: steam(2)}, {id: earlier, link: undefined}]);
+
+  const previous = {matches: [], patches: [{id: earlier, name: 'Minor Update - 11-26-2026', link: steam(0)}]};
+  const end = Date.parse('2026-12-01T00:00:00Z') / 1000;
+  const merged = mergeRankedSnapshots(previous, [], {roster: [], patchNotes, start: end - 10, end});
+  assert.deepEqual(merged.patches, [
+    {id: base, name: 'Minor Updates - 11-29 & 11-30-2026', link: steam(2)},
+    {id: earlier, name: 'Minor Update - 11-26-2026', link: steam(0)},
+  ]);
+});
+
+test('Patches link to their Steam post and thumbnail, matched by date, title or posting time', () => {
+  const capsule = name => `${name.repeat(40).slice(0, 40)}.png`;
+  const event = (gid, name, date, image, clan = '103582791474686175') => ({gid, event_name: ` ${name}`, clan_steamid: clan,
+    rtime32_start_time: Date.parse(date) / 1000, jsondata: JSON.stringify({localized_capsule_image: [image ?? null]})});
+  const posts = steamUpdatePosts({events: [
+    event('12', 'Minor Update - 11-30-2026', '2026-11-30T15:26:00Z', capsule('a')),
+    event('11', 'Minor Update - 11-29-2026', '2026-11-30T02:05:00Z', capsule('a')),
+    event('10', 'Halloween 2026 + Gameplay Update', '2026-10-30T20:52:00Z', capsule('b')),
+    event('9', 'Paint the Town', '2026-10-16T00:00:00Z', capsule('c')),
+    event('8', 'Gameplay Update - 05-22-2026', '2026-05-28T00:00:00Z', '../evil.png'),
+    event('7', 'Minor Update - 01-01-2026', '2026-01-01T00:00:00Z', capsule('d'), '103582791429521409'),
+  ]});
+  const view = gid => `https://store.steampowered.com/news/app/1422450/view/${gid}`;
+  const image = name => `https://clan.fastly.steamstatic.com/images/45164767/${capsule(name)}`;
+  assert.deepEqual(posts.map(post => post.name), ['Minor Update - 11-30-2026', 'Minor Update - 11-29-2026',
+    'Halloween 2026 + Gameplay Update', 'Gameplay Update - 05-22-2026']);
+
+  const forum = 'https://forums.playdeadlock.com/threads/03-25-2026-update.121766/';
+  const patches = withSteamPosts([
+    {id: '2026-11-30T02:04:28Z', name: 'Minor Updates - 11-29 & 11-30-2026'},
+    {id: '2026-10-30T20:51:49Z', name: 'Halloween 2026 + Gameplay Update', link: 'https://example.com/old'},
+    {id: '2026-05-22T19:00:00Z', name: '05-22-2026 Update', link: 'https://forums.playdeadlock.com/threads/x/'},
+    {id: '2026-03-25T19:00:00Z', name: '03-25-2026 Update', link: forum},
+    {id: 'unknown', name: 'Patch unknown'},
+  ], posts);
+  assert.deepEqual(patches, [
+    {id: '2026-11-30T02:04:28Z', name: 'Minor Updates - 11-29 & 11-30-2026', link: view(12), image: image('a')},
+    {id: '2026-10-30T20:51:49Z', name: 'Halloween 2026 + Gameplay Update', link: view(10), image: image('b')},
+    {id: '2026-05-22T19:00:00Z', name: '05-22-2026 Update', link: view(8)},
+    {id: '2026-03-25T19:00:00Z', name: '03-25-2026 Update', link: forum},
+    {id: 'unknown', name: 'Patch unknown'},
+  ]);
+  assert.ok(isSteamPost(view(12)) && !isSteamPost(forum));
+});
+
+test('A visual-only update is listed with the patch notes but never starts a patch', () => {
+  const steam = id => `https://store.steampowered.com/news/app/1422450/view/${id}`;
+  const base = '2026-11-30T02:04:28Z', holiday = '2026-12-10T20:23:21Z';
+  const patchNotes = [
+    // Even titled as an update, a listed visual update doesn't split the stats.
+    {title: ' Holiday Greetings from NYC Update', pub_date: holiday, link: steam(3)},
+    {title: 'Minor Update - 11-29-2026', pub_date: base, link: steam(1)},
+  ];
+  assert.deepEqual(rankedPatches(patchNotes).map(({id}) => id), [base]);
+  assert.deepEqual(visualUpdateNotes(patchNotes), [{id: holiday, name: 'Holiday Greetings from NYC Update', link: steam(3)}]);
+
+  const roster = [{id: 1, name: 'A'}];
+  const previous = {patches: [{id: base, name: 'Minor Update - 11-29-2026'}], matches: [
+    {id: '1', matchId: '1', accountId: 1, playedAt: '2026-12-10T21:00:00.000Z', patch: base},
+  ]};
+  const end = Date.parse('2026-12-11T00:00:00Z') / 1000;
+  const merged = mergeRankedSnapshots(previous, [], {roster, patchNotes, start: end - 86400, end});
+  assert.deepEqual(merged.patches.map(({id}) => id), [base]);
+  assert.deepEqual(merged.matches.map(({id, patch}) => [id, patch]), [['1', base]]);
+
+  // The Steam post is kept by link though its name has no "update", and only the visual update takes its thumbnail.
+  const capsule = `${'e'.repeat(40)}.png`;
+  const posts = steamUpdatePosts({events: [{gid: '3', event_name: 'Holiday Greetings from NYC', clan_steamid: '103582791474686175',
+    rtime32_start_time: Date.parse(holiday) / 1000, jsondata: JSON.stringify({localized_capsule_image: [capsule]})}]}, [steam(3)]);
+  assert.equal(posts.length, 1);
+  assert.deepEqual(visualUpdatesWithPosts(visualUpdateNotes(patchNotes), posts)[0].image,
+    `https://clan.fastly.steamstatic.com/images/45164767/${capsule}`);
+  assert.equal(steamUpdatePosts({events: [{gid: '3', event_name: 'Holiday Greetings from NYC', clan_steamid: '103582791474686175',
+    rtime32_start_time: 0, jsondata: '{}'}]}).length, 0);
 });

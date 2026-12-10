@@ -73,7 +73,19 @@ runs:
           echo "::error::Wrangler did not return an uploaded Worker version ID."
           exit 1
         fi
-        npm exec -- wrangler versions deploy "${version_id}@100%" --yes
+        # Cloudflare can briefly report a just-uploaded version as missing (code 100146).
+        deploy_log=$(mktemp)
+        trap 'rm -f "$upload_log" "$deploy_log"' EXIT
+        for attempt in 1 2 3 4 5; do
+          if NO_COLOR=1 npm exec -- wrangler versions deploy "${version_id}@100%" --yes 2>&1 | tee "$deploy_log"; then
+            break
+          fi
+          if ! grep -Fq '[code: 100146]' "$deploy_log" || [[ $attempt -eq 5 ]]; then
+            exit 1
+          fi
+          echo "Version not visible yet; retrying deploy in $((attempt * 10))s (attempt $attempt of 5)."
+          sleep $((attempt * 10))
+        done
     - name: Save the published data checkpoint
       if: steps.changes.outputs.changed == 'true'
       shell: bash

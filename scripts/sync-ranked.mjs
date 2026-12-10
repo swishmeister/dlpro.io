@@ -2,8 +2,9 @@ import {isApacEvent} from '../lib/pro-collection.mjs';
 import fs from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {
-  makeRankedSnapshot, mergeRankedBans, mergeRankedSnapshots, overlapSeconds, pageSize, rankedBans, rankedPatches, rankedQuery,
-  rollingWindowSeconds, trackedRoster, windowSeconds,
+  isSteamPost, makeRankedSnapshot, mergeRankedBans, mergeRankedSnapshots, overlapSeconds, pageSize, rankedBans, rankedPatches,
+  rankedQuery, rollingWindowSeconds, steamEventsUrl, steamUpdatePosts, trackedRoster, visualUpdateNotes, visualUpdatesWithPosts,
+  windowSeconds, withSteamPosts,
 } from '../lib/ranked-collection.mjs';
 
 const [option, patchId, ...extra] = process.argv.slice(2);
@@ -112,7 +113,7 @@ if (previous) {
 } else if (patchIndex > 0) {
   // An older backfill changes the match window but the patch list still includes today's patch.
   snapshot.patches = [
-    ...patches.filter(patch => patch.time <= now).map(({id, name}) => ({id, name})),
+    ...patches.filter(patch => patch.time <= now).map(({id, name, link}) => ({id, name, ...(link ? {link} : {})})),
     ...latest.patches.filter(patch => patch.id === 'unknown'),
   ];
 }
@@ -137,7 +138,29 @@ for (let index = 0; index < missingBans.length; index += 100) {
 if (missingBans.length) console.log(`Found bans for ${Object.keys(foundBans).length} of ${missingBans.length} matches missing them.`);
 snapshot.bans = mergeRankedBans([snapshot.bans, foundBans], snapshot.matches);
 
-if (previous && ['roster', 'patches', 'matches', 'bans'].every(key => JSON.stringify(previous[key]) === JSON.stringify(snapshot[key]))) {
+// Visual-only updates (see visualUpdates): listed with the patch notes, never a patch of their own.
+snapshot.updates = visualUpdateNotes(patchNotes).filter(update => Date.parse(update.id) / 1000 <= now);
+const visualLinks = snapshot.updates.flatMap(update => update.link ? [update.link] : []);
+
+// Each patch's Steam news post and thumbnail (the patch notes feed links older patches to the forum).
+// If Steam can't be reached, patches keep the Steam post they had last run.
+try {
+  const result = await fetch(steamEventsUrl, {headers: {Accept: 'application/json'}, signal: AbortSignal.timeout(30_000)});
+  if (!result.ok) throw new Error(`Steam returned ${result.status}.`);
+  const posts = steamUpdatePosts(await result.json(), visualLinks);
+  if (!posts.length) throw new Error('Steam listed no update posts.');
+  snapshot.patches = withSteamPosts(snapshot.patches, posts.filter(post => !visualLinks.includes(post.link)));
+  snapshot.updates = visualUpdatesWithPosts(snapshot.updates, posts);
+} catch (error) {
+  console.warn(`Steam patch posts unavailable: ${error.message}`);
+  const earlier = new Map((previous?.patches ?? []).filter(patch => isSteamPost(patch.link)).map(patch => [patch.id, patch]));
+  snapshot.patches = snapshot.patches.map(patch => earlier.has(patch.id)
+    ? {...patch, link: earlier.get(patch.id).link, ...earlier.get(patch.id).image ? {image: earlier.get(patch.id).image} : {}} : patch);
+  const earlierImages = new Map((previous?.updates ?? []).filter(update => update.image).map(update => [update.id, update.image]));
+  snapshot.updates = snapshot.updates.map(update => earlierImages.has(update.id) ? {...update, image: earlierImages.get(update.id)} : update);
+}
+
+if (previous && ['roster', 'patches', 'updates', 'matches', 'bans'].every(key => JSON.stringify(previous[key]) === JSON.stringify(snapshot[key]))) {
   console.log('Ranked data is unchanged.');
 } else {
   await fs.writeFile(`${file}.tmp`, JSON.stringify(snapshot) + '\n');

@@ -186,8 +186,6 @@ html { scrollbar-gutter: stable; }
   height: 100%;
   object-fit: contain;
 }
-/* The team name is already printed next to the Cloud9 mark. */
-.series-logo[data-logo="cloud9"] img { object-view-box: inset(0 65.6% 0 0); }
 .series-score {
   grid-area: score;
   display: flex;

@@ -85,7 +85,10 @@ export type RankedSnapshot = {
   start: string;
   end: string;
   roster: {id: number; name: string}[];
-  patches: {id: string; name: string}[];
+  patches: {id: string; name: string; link?: string; image?: string}[];
+  /** Visual-only updates, newest first: listed with the patch notes, but never a patch of their own
+      (their matches stay with the patch before them). Missing from snapshots saved before they were listed. */
+  updates?: {id: string; name: string; link?: string; image?: string}[];
   matches: RankedMatch[];
   /** Match id to the heroes banned in it, for matches whose bans the Deadlock API could read.
       Missing from snapshots saved before bans were collected. */
