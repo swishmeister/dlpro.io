@@ -187,6 +187,10 @@
     "prizePoolUsd": 300,
     "format": "online"
   },
+  "FreakFest/Winter Invitational": {
+    "prizePoolUsd": 750,
+    "format": "online"
+  },
   "JAMRAVE/1": {
     "prizePoolUsd": 1632.36,
     "format": "online"

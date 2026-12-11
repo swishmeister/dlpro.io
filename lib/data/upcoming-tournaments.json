@@ -15,34 +15,6 @@
     "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06"
   },
   {
-    "title": "Deadlock Night Shift/68/EU",
-    "name": "Deadlock Night Shift #68 - Europe",
-    "tier": "B",
-    "weekly": true,
-    "start": "2026-12-09",
-    "end": "2026-12-09",
-    "prize": "$1,025",
-    "locations": [
-      "Europe"
-    ],
-    "participants": 4,
-    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/EU"
-  },
-  {
-    "title": "Deadlock Night Shift/68/NA",
-    "name": "Deadlock Night Shift #68 - North America",
-    "tier": "B",
-    "weekly": true,
-    "start": "2026-12-09",
-    "end": "2026-12-09",
-    "prize": "$1,025",
-    "locations": [
-      "North America"
-    ],
-    "participants": 4,
-    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/68/NA"
-  },
-  {
     "title": "EGB Deadlock Cup/10",
     "name": "EGB Deadlock Cup #10",
     "tier": "C",
@@ -54,6 +26,20 @@
       "Europe"
     ],
     "url": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/10"
+  },
+  {
+    "title": "FreakFest/Winter Invitational",
+    "name": "FreakFest Winter Invitational",
+    "tier": "C",
+    "weekly": false,
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "prize": "$750",
+    "locations": [
+      "North America"
+    ],
+    "participants": 8,
+    "url": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
   },
   {
     "title": "Deadlock Night Shift/69/EU",
