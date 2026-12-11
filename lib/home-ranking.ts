@@ -164,7 +164,7 @@ type BoxInputs = {
   rankings: unknown[];
   proMeta: unknown;
   rankedMeta: unknown;
-  patches: {id: string; visual?: boolean}[];
+  patches: {id: string}[];
 };
 
 /** Each box's importance; null when it has nothing to show. */
@@ -174,9 +174,9 @@ export function boxScores(data: BoxInputs, now: number): Record<HomeBoxId, numbe
   const u = w.upcomingMatches;
   const matchScore = match ? (match.live ? u.live : match.time - now <= day ? u.today : u.later)
     + (match.event.tier ? (resultWeights.tier[match.event.tier[0]] ?? 0) * u.tierShare : 0) : null;
-  // Freshness follows the newest gameplay patch: a visual-only update is listed but doesn't make a patch day.
-  const gameplay = data.patches.find(patch => !patch.visual);
-  const latestPatch = gameplay ? Date.parse(gameplay.id) / 1000 : NaN;
+  // Freshness follows the newest entry in the patch notes, visual-only updates included: they make a patch
+  // day here, though they never start a new stats batch (see visualUpdates in lib/ranked-collection.mjs).
+  const latestPatch = data.patches[0] ? Date.parse(data.patches[0].id) / 1000 : NaN;
   const patchAge = Number.isNaN(latestPatch) ? Infinity : Math.max(0, now - latestPatch) / day;
   const scores: Record<HomeBoxId, number | null> = {
     'upcoming-matches': matchScore,
