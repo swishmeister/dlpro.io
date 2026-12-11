@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {makeRankedSnapshot, mergeRankedSnapshots, rankedPatches, isSteamPost, rankedQuery, steamUpdatePosts, trackedRoster, visualUpdateNotes, visualUpdatesWithPosts, withSteamPosts, windowSeconds} from '../lib/ranked-collection.mjs';
+import {makeRankedSnapshot, playerRegions, mergeRankedSnapshots, rankedPatches, isSteamPost, rankedQuery, steamUpdatePosts, trackedRoster, visualUpdateNotes, visualUpdatesWithPosts, withSteamPosts, windowSeconds} from '../lib/ranked-collection.mjs';
 import {joinRankedStaticFiles, rankedStaticFiles} from '../lib/ranked-static.mjs';
 import {countRankedMatches, isNewPatch, rankHeroTiers, rankHeroes} from '../lib/ranked.ts';
 
@@ -450,12 +450,26 @@ test('A visual-only update is listed with the patch notes but never starts a pat
   assert.deepEqual(merged.matches.map(({id, patch}) => [id, patch]), [['1', base]]);
 
   // The Steam post is kept by link though its name has no "update", and only the visual update takes its thumbnail.
-  const capsule = `${'e'.repeat(40)}.png`;
+  const capsule = `${'e'.repeat(40)}.png`, title = `${'f'.repeat(40)}.png`;
   const posts = steamUpdatePosts({events: [{gid: '3', event_name: 'Holiday Greetings from NYC', clan_steamid: '103582791474686175',
-    rtime32_start_time: Date.parse(holiday) / 1000, jsondata: JSON.stringify({localized_capsule_image: [capsule]})}]}, [steam(3)]);
+    rtime32_start_time: Date.parse(holiday) / 1000, jsondata: JSON.stringify({localized_capsule_image: [capsule], localized_title_image: [title]}),
+    // The post's own images become slides; repeats and images from other hosts are skipped.
+    announcement_body: {body: `[img]{STEAM_CLAN_LOC_IMAGE}/45164767/${'1'.repeat(40)}.png[/img] Snow!
+[img]{STEAM_CLAN_LOC_IMAGE}/45164767/${'2'.repeat(40)}.png[/img][img]{STEAM_CLAN_LOC_IMAGE}/45164767/${'1'.repeat(40)}.png[/img]
+[img]https://example.com/x.png[/img]`}}]},
+  [steam(3)]);
   assert.equal(posts.length, 1);
-  assert.deepEqual(visualUpdatesWithPosts(visualUpdateNotes(patchNotes), posts)[0].image,
-    `https://clan.fastly.steamstatic.com/images/45164767/${capsule}`);
+  // The 16:9 thumbnail, the wide banner (the post's title image) and the images in the post.
+  const {image, banner, slides} = visualUpdatesWithPosts(visualUpdateNotes(patchNotes), posts)[0];
+  const hosted = file => `https://clan.fastly.steamstatic.com/images/45164767/${file}`;
+  assert.deepEqual([image, banner], [capsule, title].map(hosted));
+  assert.deepEqual(slides, [`${'1'.repeat(40)}.png`, `${'2'.repeat(40)}.png`].map(hosted));
   assert.equal(steamUpdatePosts({events: [{gid: '3', event_name: 'Holiday Greetings from NYC', clan_steamid: '103582791474686175',
     rtime32_start_time: 0, jsondata: '{}'}]}).length, 0);
+});
+
+test('A tracked player takes the region of the latest event they played in', () => {
+  const game = (startTime, region, accountIds) => ({startTime, event: {region}, players: accountIds.map(accountId => ({accountId}))});
+  const regions = playerRegions([game(1, 'NA', [1, 2]), game(3, 'EU', [2]), game(2, undefined, [3]), game(4, 'EU', [4.5])]);
+  assert.deepEqual([...regions].sort(), [[1, 'NA'], [2, 'EU']]);
 });

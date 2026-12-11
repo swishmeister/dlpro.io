@@ -639,3 +639,6 @@ a.priority-hero:focus-visible { outline: 2px solid var(--ranked-accent, #7fb4ff)
 .priority-legend-toggle[aria-pressed="false"] .priority-dot { background: #6b6c70; }
 /* Long choices (series, tournaments) end in an ellipsis before the arrow. */
 .multi-select-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Results and Upcoming: the site's Filters menu at the section's top right, as on Draft stats. */
+.collection-tools.results-filters { justify-content: flex-end; }
+.upcoming-filters { display: flex; justify-content: flex-end; }

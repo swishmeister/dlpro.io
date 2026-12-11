@@ -3,13 +3,13 @@
 import PatchNotice from './PatchNotice';
 import SelectMenu from './SelectMenu';
 
-import {useEffect, useRef, useState, type CSSProperties, type ReactNode} from 'react';
+import {useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode} from 'react';
 import {ArrowDown, ArrowUp, ChevronDown, ChevronUp, X} from 'lucide-react';
 import type {CompetitiveHistoryMatch} from '@/lib/competitive-history';
 import CompetitiveMatchCard from './CompetitiveMatchCard';
 import MultiSelect, {TierMultiSelect} from './MultiSelect';
 import FilterMenu, {FilterMenuRow} from './FilterMenu';
-import {inProFilter, kindOptions, noProFilter, regionOptions, type MatchKind, type ProFilter, type ProGame} from '@/lib/draft-filters';
+import {defaultProFilter, inProFilter, kindOptions, noProFilter, regionOptions, type MatchKind, type ProFilter, type ProGame} from '@/lib/draft-filters';
 import HeroStats from './HeroStats';
 import HeroTierList from './HeroTierList';
 import MatchCard from './MatchCard';
@@ -19,7 +19,7 @@ import {winRateColor} from '@/lib/win-rate-color';
 import {primaryAccount, primaryPlayerName} from '@/lib/player-accounts';
 import type {ProPickSample} from '@/lib/pro-picks';
 import {joinRankedStaticFiles, rankedStaticDir} from '@/lib/ranked-static.mjs';
-import {countBanMatches, countRankedMatches, heroTrendRules, rankedInventoryAt, rankHeroes, type HeroTrend, type RankedHero, type RankedMatch, type RankedSnapshot} from '@/lib/ranked';
+import {countBanMatches, countRankedMatches, heroTrendRules, proTrendRules, rankedInventoryAt, rankHeroes, type HeroTrend, type RankedHero, type RankedMatch, type RankedSnapshot} from '@/lib/ranked';
 
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
 const count = new Intl.NumberFormat('en-US');
@@ -235,8 +235,30 @@ function HeroPlayers({matches, heroId, matchType}: {
   </aside>;
 }
 
-function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFilter}: {
+type RankedView = 'games' | 'trends' | 'tiers';
+
+/* The match list's arrows, as under Trending: down shows the next page of cards (gone once all are shown), up, once
+   the list has grown, takes a page back off, down to the first. */
+function MatchListArrows({total, limit, onChange}: {total: number; limit: number; onChange: (limit: number) => void}) {
+  const more = Math.min(cardsPerPage, total - limit);
+  const grown = limit > cardsPerPage && total > cardsPerPage;
+  if (more <= 0 && !grown) return null;
+  return <div className="ranked-trend-resize ranked-match-resize">
+    {grown && <button type="button" className="ranked-trend-more" onClick={() => onChange(Math.max(cardsPerPage, Math.min(limit, total) - cardsPerPage))}
+      aria-label="Show fewer matches" title="Show fewer matches">
+      <ChevronUp size={22} aria-hidden="true"/>
+    </button>}
+    {more > 0 && <button type="button" className="ranked-trend-more" onClick={() => onChange(limit + cardsPerPage)}
+      aria-label={`Show ${more} more ${more === 1 ? 'match' : 'matches'}`} title={`Show ${more} more ${more === 1 ? 'match' : 'matches'}`}>
+      <ChevronDown size={22} aria-hidden="true"/>
+    </button>}
+  </div>;
+}
+
+function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFilter, initialView = 'games'}: {
   snapshot: RankedSnapshot;
+  /** The view to open on: ?view=tiers opens the tier list (the home page's Ranked meta box links there). */
+  initialView?: RankedView;
   hero?: RankedHero;
   patchSelection: PatchSelection;
   onPatchChange: (patches: string[] | null) => void;
@@ -246,34 +268,78 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
   const {latest, chosen} = selectedPatch(patches, patchSelection);
   const patch = patchParam(chosen);
   const [heroFilter, setHeroFilter] = useState('');
-  const [view, setView] = useState<'games' | 'trends' | 'tiers'>('games');
+  // Regions: any mix (null is every region). A match's region is its tracked player's (their latest event's).
+  const [regions, setRegions] = useState<string[] | null>(null);
+  const [view, setView] = useState<RankedView>(initialView);
   const [limit, setLimit] = useState(cardsPerPage);
   const [trendLimit, setTrendLimit] = useState(heroesPerPage);
-  const patchMatches = chosen ? matches.filter(match => chosen.includes(match.patch)) : matches;
-  const matchCount = countRankedMatches(patchMatches);
-  const heroes = [...new Map(matches.map(match => [match.hero.id, match.hero])).values()]
-    .sort((a, b) => a.name.localeCompare(b.name));
-  const trends = rankHeroes(patchMatches, bans);
-  const banMatchCount = countBanMatches(patchMatches, bans);
-  const visibleMatches = patchMatches.filter(match => hero
+  // The snapshot holds tens of thousands of matches, so everything derived from them is cached: a render for
+  // opening a menu or showing more cards must not re-scan them.
+  const chosenKey = String(chosen);
+  const patchMatches = useMemo(() => chosen ? matches.filter(match => chosen.includes(match.patch)) : matches,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [matches, chosenKey]);
+  const matchCount = useMemo(() => countRankedMatches(patchMatches), [patchMatches]);
+  const heroes = useMemo(() => [...new Map(matches.map(match => [match.hero.id, match.hero])).values()]
+    .sort((a, b) => a.name.localeCompare(b.name)), [matches]);
+  const trends = useMemo(() => rankHeroes(patchMatches, bans), [patchMatches, bans]);
+  const banMatchCount = useMemo(() => countBanMatches(patchMatches, bans), [patchMatches, bans]);
+  const regionOf = useMemo(() => new Map(snapshot.roster.map(player => [player.id, player.region ?? ''])), [snapshot.roster]);
+  // One pass groups the patch's matches by region; the counts and the filtered list both come from it.
+  const byRegion = useMemo(() => {
+    const groups = new Map<string, typeof patchMatches>();
+    for (const match of patchMatches) {
+      const region = regionOf.get(match.accountId) ?? '';
+      const group = groups.get(region);
+      if (group) group.push(match); else groups.set(region, [match]);
+    }
+    return groups;
+  }, [patchMatches, regionOf]);
+  const regionCounts = useMemo(() => new Map(regionOptions.map(option =>
+    [option.id, countRankedMatches(byRegion.get(option.id) ?? [])])), [byRegion]);
+  // The region filter applies to every view: the matches, their hero stats and the tier list.
+  const regionKey = String(regions);
+  const regionMatches = useMemo(() => regions ? patchMatches.filter(match => regions.includes(regionOf.get(match.accountId) ?? '')) : patchMatches,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [patchMatches, regionOf, regionKey]);
+  const regionTrends = useMemo(() => regions ? rankHeroes(regionMatches, bans) : trends,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [regionMatches, bans, trends, regionKey]);
+  const regionMatchCount = useMemo(() => regions ? countRankedMatches(regionMatches) : matchCount,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [regionMatches, matchCount, regionKey]);
+  const regionBanMatchCount = useMemo(() => regions ? countBanMatches(regionMatches, bans) : banMatchCount,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [regionMatches, bans, banMatchCount, regionKey]);
+  const regionSelect = <MultiSelect label="Filter matches by player region" noun={['region', 'regions']} selected={regions}
+    options={regionOptions.map(option => ({...option, count: regionCounts.get(option.id) ?? 0}))}
+    onChange={value => {setRegions(value); setLimit(cardsPerPage);}}/>;
+  const visibleMatches = useMemo(() => regionMatches.filter(match => hero
     ? match.hero.id === hero.id
-    : (!heroFilter || match.hero.id === Number(heroFilter)));
+    : (!heroFilter || match.hero.id === Number(heroFilter))), [regionMatches, hero, heroFilter]);
 
   const changePatches = (value: string[] | null) => {
     onPatchChange(value);
     setLimit(cardsPerPage);
     setTrendLimit(heroesPerPage);
   };
-  const patchSelect = <div className="ranked-patch"><span>Patch</span>
-    <PatchMultiSelect patches={patches} value={chosen} onChange={changePatches}/>
-  </div>;
   const defaultPatches = latest ? [latest] : null;
-  const activeFilters = Number(String(chosen) !== String(defaultPatches)) + Number(Boolean(heroFilter));
+  const activeFilters = Number(String(chosen) !== String(defaultPatches)) + Number(Boolean(heroFilter)) + Number(regions !== null);
+  // The tier list takes the matches page's filters except Hero (a tier list of one hero says nothing).
+  const tierFilterCount = Number(String(chosen) !== String(defaultPatches)) + Number(regions !== null);
+  const tierFilters = <FilterMenu active={tierFilterCount}>
+    <FilterMenuRow label="Patch"><PatchMultiSelect patches={patches} value={chosen} onChange={changePatches}/></FilterMenuRow>
+    <FilterMenuRow label="Region">{regionSelect}</FilterMenuRow>
+    <button type="button" className="draft-clear filter-menu-clear" disabled={!tierFilterCount}
+      onClick={() => {setRegions(null); changePatches(defaultPatches);}}>
+      <X size={14} aria-hidden="true"/>Reset filters
+    </button>
+  </FilterMenu>;
 
   return <section className="ranked-workspace" data-ranked-view={view}>
     {!hero && <>
       <h1 className="sr-only">Ranked matches</h1>
-      <nav className="ranked-views" aria-label="Ranked views">
+      <nav className="profile-filters section-tabs" aria-label="Ranked views">
         <button type="button" aria-pressed={view === 'games'} onClick={() => setView('games')}>Ranked matches</button>
         <button type="button" className="ranked-mobile-view" aria-pressed={view === 'trends'} onClick={() => setView('trends')}>Hero trends</button>
         <button type="button" aria-pressed={view === 'tiers'} onClick={() => setView('tiers')}>Hero tier list</button>
@@ -282,8 +348,8 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
 
     {chosen?.length === 1 && chosen[0] === latest && <PatchNotice matchCount={matchCount}/>}
 
-    {!hero && view === 'tiers' && <HeroTierList trends={trends} heroes={[...draftedHeroes, ...heroes]}
-      patch={patch} patchSelect={patchSelect} matchTotal={matchCount} banMatchTotal={banMatchCount}/>}
+    {!hero && view === 'tiers' && <HeroTierList trends={regionTrends} heroes={[...draftedHeroes, ...heroes]}
+      patch={patch} patchSelect={tierFilters} matchTotal={regionMatchCount} banMatchTotal={regionBanMatchCount}/>}
     <div className={`ranked-columns ${hero ? 'hero-view' : ''}`} hidden={view === 'tiers'}>
       <section className="ranked-feed" aria-labelledby="ranked-feed-title">
         <header className="ranked-feed-header">
@@ -292,7 +358,17 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
               <img className="ranked-portrait ranked-hero-icon" src={heroMinimapIcon(hero.id, hero.image)} alt=""/>{hero.name} matches
             </h1>
             : <h2 id="ranked-feed-title">Match results</h2>}
-          {hero && <div className="ranked-filters">{patchSelect}</div>}
+          {/* A hero page: the Filters menu, then the Ranked/Pro switch at the far right, laid out as on the Pro tab
+              (ProHeroFeed) so switching tabs doesn't move either. */}
+          {hero && <FilterMenu active={activeFilters}>
+            <FilterMenuRow label="Patch"><PatchMultiSelect patches={patches} value={chosen} onChange={changePatches}/></FilterMenuRow>
+            <FilterMenuRow label="Region">{regionSelect}</FilterMenuRow>
+            <button type="button" className="draft-clear filter-menu-clear" disabled={!activeFilters}
+              onClick={() => {setRegions(null); changePatches(defaultPatches);}}>
+              <X size={14} aria-hidden="true"/>Reset filters
+            </button>
+          </FilterMenu>}
+          {hero && matchTypeFilter}
           {!hero && <FilterMenu active={activeFilters}>
             <FilterMenuRow label="Hero">
               <SelectMenu className="multi-select-wide hero-select-menu" label="Filter matches by hero" value={heroFilter}
@@ -301,25 +377,23 @@ function RankedFeed({snapshot, hero, patchSelection, onPatchChange, matchTypeFil
                 onChange={value => {setHeroFilter(value); setLimit(cardsPerPage);}}/>
             </FilterMenuRow>
             <FilterMenuRow label="Patch"><PatchMultiSelect patches={patches} value={chosen} onChange={changePatches}/></FilterMenuRow>
+            <FilterMenuRow label="Region">{regionSelect}</FilterMenuRow>
             <button type="button" className="draft-clear filter-menu-clear" disabled={!activeFilters}
-              onClick={() => {setHeroFilter(''); changePatches(defaultPatches);}}>
+              onClick={() => {setHeroFilter(''); setRegions(null); changePatches(defaultPatches);}}>
               <X size={14} aria-hidden="true"/>Reset filters
             </button>
           </FilterMenu>}
-          {matchTypeFilter}
         </header>
         <BuildFeed matches={visibleMatches.slice(0, limit)}/>
-        {visibleMatches.length > limit && <button type="button" className="secondary ranked-more-button" onClick={() => setLimit(current => current + cardsPerPage)}>
-          Show more matches · {visibleMatches.length - limit} remaining
-        </button>}
+        <MatchListArrows total={visibleMatches.length} limit={limit} onChange={setLimit}/>
       </section>
       {hero ? <div className="hero-side">
-        <HeroStats hero={hero} trends={trends} matches={patchMatches}/>
+        <HeroStats hero={hero} trends={regionTrends} matches={regionMatches}/>
         <HeroPlayers matches={visibleMatches} heroId={hero.id} matchType="ranked"/>
-      </div> : <HeroTrends trends={trends}
-        rows={trendLimit} patch={patch} matchTotal={matchCount}
+      </div> : <HeroTrends trends={regionTrends}
+        rows={trendLimit} patch={patch} matchTotal={regionMatchCount}
         onGrow={() => setTrendLimit(current => current + heroesPerPage)}
-        onShrink={() => setTrendLimit(current => Math.max(heroesPerPage, Math.min(current, trends.length) - heroesPerPage))}/>}
+        onShrink={() => setTrendLimit(current => Math.max(heroesPerPage, Math.min(current, regionTrends.length) - heroesPerPage))}/>}
     </div>
   </section>;
 }
@@ -373,6 +447,17 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   const shown: ProFilter = {...filter, events, teams: kept(filter.teams, teamIds)};
 
   const visibleMatches = inPatch.filter(match => inProFilter(match.kind, match.game, match.team, shown));
+  // The Tier panel follows the Pro meta tier list (lib/pro-meta.ts metaSummary): official games in the chosen patches,
+  // regions and tournament tiers (the filters that page has), with their bans, scored by the pro rules.
+  const tierList = (() => {
+    if (!sample) return null;
+    const roster = sample.roster ?? [];
+    const named = new Set(roster.map(entry => entry.id));
+    const metaFilter = {...noProFilter, regions: shown.regions, tiers: shown.tiers};
+    const official = sample.picks.filter(pick => sample.games[pick.matchId] && pick.patch !== 'unknown' && named.has(pick.hero.id)
+      && inPatches(chosen, pick.patch) && inProFilter('pro', sample.games[pick.matchId], pick.team, metaFilter));
+    return {trends: rankHeroes(official, sample.bans ?? {}, proTrendRules, roster), roster, rules: proTrendRules};
+  })();
   const picks = sample && sample.picks.filter(pick => inPatches(chosen, pick.patch)
     && inProFilter(sample.games[pick.matchId] ? 'pro' : 'scrim', sample.games[pick.matchId], pick.team, shown));
   const kindCounts = countBy(inPatch, match => match.kind);
@@ -382,7 +467,9 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
   const tournamentOnly = Boolean(shown.regions || shown.tiers || shown.events);
   // Region, tier and tournament only narrow official matches, so they're hidden while only scrims are chosen.
   const officialFilters = !shown.kinds || shown.kinds.includes('pro');
-  const activeFilters = Object.values(shown).filter(value => value !== null).length + Number(String(chosen) !== String(defaultPatches));
+  // Filters that differ from the default view: officials only, the newest patch.
+  const activeFilters = (Object.keys(shown) as (keyof ProFilter)[]).filter(key => String(shown[key]) !== String(defaultProFilter[key])).length
+    + Number(String(chosen) !== String(defaultPatches));
 
   return <section className="ranked-workspace">
     <div className="ranked-columns hero-view">
@@ -391,7 +478,6 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
           <h1 id="ranked-feed-title" className="ranked-hero-title">
             <img className="ranked-portrait ranked-hero-icon" src={heroMinimapIcon(hero.id, hero.image)} alt=""/>{hero.name} matches
           </h1>
-          {matchTypeFilter}
           <FilterMenu active={activeFilters}>
             <FilterMenuRow label="Patch">
               <PatchMultiSelect patches={patches} value={chosen} onChange={value => {onPatchChange(value); setLimit(cardsPerPage);}}/>
@@ -423,10 +509,11 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
                 options={teamIds.map(id => ({id, label: id, count: teamCounts.get(id)}))} onChange={teams => change({teams})}/>
             </FilterMenuRow>
             <button type="button" className="draft-clear filter-menu-clear" disabled={!activeFilters}
-              onClick={() => {change(noProFilter); onPatchChange(defaultPatches);}}>
+              onClick={() => {change(defaultProFilter); onPatchChange(defaultPatches);}}>
               <X size={14} aria-hidden="true"/>Reset filters
             </button>
           </FilterMenu>
+          {matchTypeFilter}
         </header>
         {tournamentOnly && officialFilters && (!shown.kinds || shown.kinds.includes('scrim')) &&
           <p className="hero-pro-filter-note">Region, tier and tournament filters apply to official matches. Scrims have none.</p>}
@@ -435,19 +522,20 @@ function ProHeroFeed({hero, matches, sample, rankedPatches, patchSelection, onPa
             {visibleMatches.slice(0, limit).map(match => <CompetitiveMatchCard key={match.id} game={match}/>)}
           </div>
           : <div className="ranked-empty"><strong>No matching games</strong><p>Try a different patch or filter.</p></div>}
-        {visibleMatches.length > limit && <button type="button" className="secondary ranked-more-button"
-          onClick={() => setLimit(current => current + cardsPerPage)}>Show more matches · {visibleMatches.length - limit} remaining</button>}
+        <MatchListArrows total={visibleMatches.length} limit={limit} onChange={setLimit}/>
       </section>
       <div className="hero-side">
-        {picks && <HeroStats hero={hero} trends={rankHeroes(picks)} matches={picks}/>}
+        {picks && <HeroStats hero={hero} trends={rankHeroes(picks)} matches={picks} tierList={tierList ?? undefined}/>}
         <HeroPlayers matches={visibleMatches} heroId={hero.id} matchType="pro"/>
       </div>
     </div>
   </section>;
 }
 
-export default function TrackedBuilds({hero, proMatches = [], initialPatch, initialMatchType = 'ranked', initialProFilter = noProFilter}: {
+export default function TrackedBuilds({hero, proMatches = [], initialPatch, initialMatchType = 'ranked', initialProFilter = defaultProFilter,
+  initialView}: {
   hero?: RankedHero;
+  initialView?: RankedView;
   proMatches?: ProHeroMatch[];
   initialPatch?: string;
   initialMatchType?: 'ranked' | 'pro';
@@ -497,7 +585,7 @@ export default function TrackedBuilds({hero, proMatches = [], initialPatch, init
     return () => controller.abort();
   }, [needsProSample]);
 
-  const matchTypeFilter = hero && <div className="profile-filters" role="group" aria-label="Match type">
+  const matchTypeFilter = hero && <div className="profile-filters match-type-switch" role="group" aria-label="Match type">
     <button type="button" aria-pressed={matchType === 'ranked'} onClick={() => setMatchType('ranked')}>Ranked</button>
     <button type="button" aria-pressed={matchType === 'pro'} onClick={() => setMatchType('pro')}>Pro</button>
   </div>;
@@ -505,7 +593,8 @@ export default function TrackedBuilds({hero, proMatches = [], initialPatch, init
     return <ProHeroFeed hero={hero} matches={proMatches} sample={proSample} rankedPatches={snapshot?.patches ?? []}
       patchSelection={patch} onPatchChange={setPatch} filter={proFilter} onFilterChange={setProFilter} matchTypeFilter={matchTypeFilter}/>;
   }
-  if (snapshot) return <RankedFeed snapshot={snapshot} hero={hero} patchSelection={patch} onPatchChange={setPatch} matchTypeFilter={matchTypeFilter}/>;
+  if (snapshot) return <RankedFeed snapshot={snapshot} hero={hero} patchSelection={patch} onPatchChange={setPatch} matchTypeFilter={matchTypeFilter}
+    initialView={initialView}/>;
   return <section className="ranked-empty" role="status">
     {matchTypeFilter}
     <strong>{error ? 'Could not load the ranked snapshot.' : 'Loading ranked matches…'}</strong>

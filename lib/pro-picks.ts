@@ -39,4 +39,6 @@ export const proPatches = [
   ...(used.has('unknown') ? [{id: 'unknown', name: 'Patch unknown'}] : []),
 ].map(({id, name}) => ({id, name}));
 
-export type ProPickSample = {patches: {id: string; name: string}[]; picks: ProPick[]; games: Record<string, ProGame>};
+export type ProPickSample = {patches: {id: string; name: string}[]; picks: ProPick[]; games: Record<string, ProGame>;
+  /** Draft bans by official game (both sides' known), and the drafted heroes: for the Pro meta tier. */
+  bans: Record<string, number[]>; roster: {id: number; name: string; image: string}[]};

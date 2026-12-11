@@ -288,7 +288,7 @@ function gamesOf(match: StageMatch, results: EventSeries[], games: OfficialMatch
   return !match.date && ids.size === 1 ? between : [];
 }
 
-export default function EventBracket({stages, now, note = true, results = [], games = [], live = []}: {
+export default function EventBracket({stages, now, note = true, results = [], games = [], live = [], initialSeries}: {
   stages: EventStage[]; now: number; note?: boolean;
   /** Played series, listed under the stage they belong to. */
   results?: EventSeries[];
@@ -296,8 +296,23 @@ export default function EventBracket({stages, now, note = true, results = [], ga
   games?: OfficialMatch[];
   /** Series being played now, tracked live (Night Shift): their matches open the live series popup. */
   live?: LiveListing[];
+  /** A series to open the overview of on arrival (the page's ?series=), when the archive has its games. */
+  initialSeries?: string;
 }) {
-  const [series, setSeries] = useState<OfficialMatch[] | null>(null);
+  const seriesGames = (id: string) => [...games.filter(game => game.event.series?.id === id)].sort((a, b) => a.startTime - b.startTime);
+  const [series, setSeries] = useState<OfficialMatch[] | null>(() => {
+    const found = initialSeries ? seriesGames(initialSeries) : [];
+    return found.length ? found : null;
+  });
+  // Closing an overview opened from the address drops ?series=, so a reload doesn't open it again.
+  const closeSeries = () => {
+    setSeries(null);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('series')) {
+      url.searchParams.delete('series');
+      window.history.replaceState(window.history.state, '', url);
+    }
+  };
   const [openGame, setOpenGame] = useState<SavedMatch | null>(null);
   const opener = (found: OfficialMatch[]) => found.length ? () => setSeries([...found].sort((a, b) => a.startTime - b.startTime)) : undefined;
   const [liveOpen, setLiveOpen] = useState<LiveListing | null>(null);
@@ -309,7 +324,12 @@ export default function EventBracket({stages, now, note = true, results = [], ga
   const resultStats = (entry: EventSeries) => opener(games.filter(game => game.event.series?.id === entry.id));
   const zone = useTimeZone();
   const list = blocks(stages);
-  const [selected, setSelected] = useState(() => currentBlock(list, now));
+  // The stage of the series opened from the address, so its results are listed behind the overview; else the current one.
+  const [selected, setSelected] = useState(() => {
+    const opened = initialSeries ? results.find(entry => entry.id === initialSeries) : undefined;
+    const stage = opened ? stageOf(opened, list) : -1;
+    return stage >= 0 ? stage : currentBlock(list, now);
+  });
   const index = Math.min(selected, list.length - 1);
   const block = list[index];
   const following = list[index + 1];
@@ -338,7 +358,7 @@ export default function EventBracket({stages, now, note = true, results = [], ga
       </section>
     </div>}
     {note && !results.length && <p className="archive-note">Times are in {zone === 'UTC' ? 'UTC' : 'your local time'}. The format comes from the event&apos;s Liquipedia page and fills in as teams are placed; it refreshes twice a day.</p>}
-    {series && <SeriesDialog matches={series} onClose={() => setSeries(null)} onOpenGame={match => {
+    {series && <SeriesDialog matches={series} onClose={closeSeries} onOpenGame={match => {
       const found = series.find(entry => entry.id === match.id);
       if (found) setOpenGame({kind: 'official', url: found.detailUrl, event: found.event});
     }}/>}

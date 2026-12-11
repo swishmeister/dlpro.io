@@ -1,4 +1,3 @@
-.night-shift-content,
 .scrim-archive:not(.team-profile) .scrim-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(270px, 315px);
@@ -52,7 +51,7 @@
 .team-ranking-note { color: var(--muted); font-size: .75rem; line-height: 1.45; }
 
 @media (max-width: 900px) {
-  .night-shift-content, .scrim-archive:not(.team-profile) .scrim-content { grid-template-columns: minmax(0, 1fr); }
+  .scrim-archive:not(.team-profile) .scrim-content { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 460px) {
   .night-shift-archive .series-team .team-name-link { gap: 4px; }

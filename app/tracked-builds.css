@@ -246,16 +246,6 @@
 .ranked-empty { padding: 25px; border: 1px dashed var(--ranked-line); border-radius: 8px; }
 .ranked-empty p { color: var(--ranked-muted); margin: 6px 0 0; font-size: .875rem; }
 .ranked-more-button { display: flex; width: fit-content; margin-top: 12px; }
-.ranked-views {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  border-bottom: 1px solid var(--ranked-line);
-  margin-bottom: 12px;
-}
-.ranked-views button { padding: 9px 10px; border-bottom: 2px solid transparent; color: var(--ranked-muted); font-size: .875rem; }
-.ranked-views button:hover { color: var(--white); }
-.ranked-views button[aria-pressed="true"] { color: var(--white); border-color: var(--ranked-violet); }
 .ranked-mobile-view { display: none; }
 
 /* The tier list without outlines or a box of its own, on the ranked page as on Meta Analysis: the tier rows and hero
@@ -266,6 +256,10 @@
   border-radius: 10px;
 }
 .ranked-tier-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+/* On the ranked page the tier list sits flush with the page, as the matches view does, so switching views doesn't
+   shift the title or the Filters button (Meta Analysis keeps the padding to match its table's box). */
+.ranked-workspace .ranked-tier-list { padding: 0; }
+.ranked-workspace .ranked-tier-header { align-items: flex-start; }
 .ranked-tier-heading { flex: 1 1 15rem; min-width: 0; }
 .ranked-tier-meta {
   position: relative;

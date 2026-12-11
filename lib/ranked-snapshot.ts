@@ -8,7 +8,8 @@ import type {RankedMatch, RankedSnapshot} from './ranked';
 
 /** A ranked match without its item and skill build, which only the profile page needs. */
 export type RankedSummaryMatch = Omit<RankedMatch, 'build'> & {build: Pick<RankedMatch['build'], 'duration'>};
-export type RankedSummary = Omit<RankedSnapshot, 'matches' | 'bans'> & {matches: RankedSummaryMatch[]};
+/** bans: kept (they are small) so server pages can score heroes as the ranked page does. */
+export type RankedSummary = Omit<RankedSnapshot, 'matches'> & {matches: RankedSummaryMatch[]};
 
 /** Every ranked match, without builds. TypeScript can't check the JSON against RankedSummary: JSON imports
     widen tuples such as `kda` to arrays. The file is written in RankedSummary's shape. */

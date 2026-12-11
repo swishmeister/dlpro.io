@@ -1,6 +1,7 @@
 /* Tab styling comes from .profile-filters (player-profiles.css). */
-.pro-archive-nav { width: fit-content; max-width: 100%; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
-.pro-archive-nav > a { flex: none; }
+/* The section tabs at the top of the Pro Hub and the ranked page: one pill bar, styled by .profile-filters. */
+.section-tabs { width: fit-content; max-width: 100%; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+.section-tabs > :is(a, button) { flex: none; }
 
 .scrim-content {
   display: grid;

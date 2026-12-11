@@ -13,6 +13,8 @@ export type MatchKind = 'pro' | 'scrim';
 export type ProFilter = {kinds: MatchKind[] | null; regions: string[] | null; tiers: string[] | null; events: string[] | null; teams: string[] | null};
 
 export const noProFilter: ProFilter = {kinds: null, regions: null, tiers: null, events: null, teams: null};
+/** The Pro tab's default: official tournament matches only (scrims are one filter away). */
+export const defaultProFilter: ProFilter = {...noProFilter, kinds: ['pro']};
 export const kindOptions: {id: MatchKind; label: string}[] = [{id: 'pro', label: 'Officials'}, {id: 'scrim', label: 'Scrims'}];
 /** Tournament tiers to filter by; games from events without a tier sit under Unrated. */
 export const tierOptions = [{id: 'S', label: 'S'}, {id: 'A', label: 'A'}, {id: 'B', label: 'B'}, {id: 'C', label: 'C'},

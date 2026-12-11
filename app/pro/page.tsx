@@ -2,9 +2,10 @@
 import {useState,useEffect,useLayoutEffect,useMemo} from 'react';
 import {official as events} from '@/lib/pro-archive';
 import {groupMatches} from '@/lib/deadlock.mjs';
-import {nightShiftStandings} from '@/lib/night-shift-standings';
-import {NightShiftRankings} from '@/components/nightshift/TeamRankingPanels';
-import SelectMenu from '@/components/nightshift/SelectMenu';
+import MultiSelect, {TierMultiSelect} from '@/components/nightshift/MultiSelect';
+import FilterMenu, {FilterMenuRow} from '@/components/nightshift/FilterMenu';
+import {regionOptions} from '@/lib/draft-filters';
+import {X} from 'lucide-react';
 import ProArchiveNav from '@/components/nightshift/ProArchiveNav';
 import {eventLinks} from '@/lib/event-links';
 import SeriesCard, {EventHeading} from '@/components/nightshift/SeriesCard';
@@ -16,22 +17,48 @@ type EventGroup = {key: string; date: string; name: string; matches: M[]};
 type MatchLoad = {status: 'loading'} | {status: 'error'; message: string};
 const seriesKey = (match: M) =>
  match.event.series ? `series-${match.event.series.id}` : `match-${match.id}`;
-export default function Home(){const [region,setRegion]=useState('All regions'),[imports,setImports]=useState<M[]>([]),[expandedSeries,setExpandedSeries]=useState<string|null>(null),[expanded,setExpanded]=useState<string|null>(null),[cache,setCache]=useState<Record<string,M>>({}),[matchLoads,setMatchLoads]=useState<Record<string,MatchLoad>>({}),[player,setPlayer]=useState<{match:M,slot:number}|null>(null);
+/* The Filters menu, as on Draft stats: any mix of regions, tiers, tournaments and teams (null is all of them). */
+type ResultsFilter = {regions: string[] | null; tiers: string[] | null; events: string[] | null; teams: string[] | null};
+const noFilter: ResultsFilter = {regions: null, tiers: null, events: null, teams: null};
+const matchTeams = (match: M): string[] => match.event.series?.teams ?? Object.values(match.event.teamNames ?? {});
+function countSeries(list: M[], keys: (match: M) => string[]) {
+ const groups = new Map<string, Set<string>>();
+ for (const match of list) for (const key of keys(match)) {
+  const group = groups.get(key) ?? new Set<string>();
+  group.add(seriesKey(match));
+  groups.set(key, group);
+ }
+ return new Map([...groups].map(([key, group]) => [key, group.size]));
+}
+const passes = (selected: string[] | null, value: string) => !selected || selected.includes(value);
+export default function Home(){const [filter,setFilter]=useState<ResultsFilter>(noFilter),[imports,setImports]=useState<M[]>([]),[expandedSeries,setExpandedSeries]=useState<string|null>(null),[expanded,setExpanded]=useState<string|null>(null),[cache,setCache]=useState<Record<string,M>>({}),[matchLoads,setMatchLoads]=useState<Record<string,MatchLoad>>({}),[player,setPlayer]=useState<{match:M,slot:number}|null>(null);
  useEffect(()=>{try{const v2=JSON.parse(localStorage.getItem('nightshift-imports-v2')||'null');if(Array.isArray(v2))setImports(v2);else{const v1=JSON.parse(localStorage.getItem('nightshift-v1')||'null');if(v1?.matches)setImports(v1.matches.filter((m:M)=>!['66466563','66484528'].includes(m.id)&&!events.some(e=>e.id===m.id)).map((m:M)=>({...m,detailUrl:null})))}}catch{}},[]);
  // The archive is large, so the list is only rebuilt when the data, search or region changes, not on
  // every click that opens a series or game (those state changes re-render this component too).
  const matches=useMemo(()=>[...events,...imports.filter(m=>!events.some(e=>e.id===m.id))],[imports]);
+ // Each filter's choices and counts come from the matches the filters above it leave, as on Draft stats.
+ const byRegion=useMemo(()=>matches.filter(match=>passes(filter.regions,match.event.region)),[matches,filter.regions]);
+ const byTier=useMemo(()=>byRegion.filter(match=>passes(filter.tiers,match.event.tier ?? '')),[byRegion,filter.tiers]);
+ const byEvent=useMemo(()=>byTier.filter(match=>passes(filter.events,match.event.name)),[byTier,filter.events]);
+ const shown=useMemo(()=>byEvent.filter(match=>!filter.teams||matchTeams(match).some(team=>filter.teams!.includes(team))),[byEvent,filter.teams]);
+ const shownIds=useMemo(()=>new Set(shown.map(match=>match.id)),[shown]);
+ const regionCounts=useMemo(()=>countSeries(matches,match=>[match.event.region]),[matches]);
+ const tierCounts=useMemo(()=>Object.fromEntries(countSeries(byRegion,match=>[match.event.tier ?? ''])),[byRegion]);
+ const eventCounts=useMemo(()=>countSeries(byTier,match=>[match.event.name]),[byTier]);
+ const teamCounts=useMemo(()=>countSeries(byEvent,matchTeams),[byEvent]);
+ const active=Object.values(filter).filter(value=>value!==null).length;
+ const change=(next: Partial<ResultsFilter>)=>setFilter(current=>({...current,...next}));
  const groups=useMemo(()=>(groupMatches(matches) as EventGroup[]).map(group=>{
   const series=new Map<string,M[]>();
   for(const match of group.matches){
-   if(region!=='All regions'&&match.event.region!==region)continue;
+   if(!shownIds.has(match.id))continue;
    const key=seriesKey(match);
    const games=series.get(key) ?? [];
    games.push(match);
    series.set(key,games);
   }
   return {...group,series:[...series.entries()]};
- }).filter(group=>group.series.length),[matches,region]);
+ }).filter(group=>group.series.length),[matches,shownIds]);
 
  const activeSeries=useMemo(()=>expandedSeries ? matches.filter(match=>seriesKey(match)===expandedSeries) : [],[matches,expandedSeries]);
  const selectedGame=activeSeries.find(game=>game.id===expanded);
@@ -105,11 +132,32 @@ export default function Home(){const [region,setRegion]=useState('All regions'),
  return <div className="app"><main>
  <ProArchiveNav current="night-shift"/>
  <h1 className="sr-only">Pro Hub: match results</h1>
- <div className="night-shift-content"><div className="night-shift-archive">
- <div className="collection-tools"><SelectMenu label="Filter by region" value={region} onChange={setRegion} options={['All regions','NA','EU','SA','Americas','International'].map(value=>({value,label:value}))}/></div><div className="event-groups">
+ <div className="night-shift-archive">
+ <div className="collection-tools results-filters">
+  <FilterMenu active={active}>
+   <FilterMenuRow label="Region">
+    <MultiSelect label="Filter results by region" noun={['region','regions']} selected={filter.regions}
+     options={regionOptions.map(option=>({...option,count:regionCounts.get(option.id) ?? 0}))} onChange={regions=>change({regions})}/>
+   </FilterMenuRow>
+   <FilterMenuRow label="Tier">
+    <TierMultiSelect label="Filter results by tournament tier" selected={filter.tiers} counts={tierCounts} onChange={tiers=>change({tiers})}/>
+   </FilterMenuRow>
+   <FilterMenuRow label="Tournament">
+    <MultiSelect className="multi-select-wide compact-filter" label="Filter results by tournament" noun={['tournament','tournaments']} selected={filter.events}
+     options={[...eventCounts].map(([id,count])=>({id,label:id,count}))} onChange={events=>change({events})}/>
+   </FilterMenuRow>
+   <FilterMenuRow label="Team">
+    <MultiSelect className="multi-select-wide" label="Filter results by team" noun={['team','teams']} selected={filter.teams}
+     options={[...teamCounts].sort(([a],[b])=>a.localeCompare(b)).map(([id,count])=>({id,label:id,count}))} onChange={teams=>change({teams})}/>
+   </FilterMenuRow>
+   <button type="button" className="draft-clear filter-menu-clear" onClick={()=>setFilter(noFilter)} disabled={!active}>
+    <X size={14} aria-hidden="true"/>Reset filters
+   </button>
+  </FilterMenu>
+ </div><div className="event-groups">
   {seriesList}
- </div>{!groups.length&&<div className="empty-state">No matches found. Try a different region.</div>}<div className="archive-note"><p>Events are grouped by their recorded date.</p></div>
- </div><NightShiftRankings standings={nightShiftStandings}/></div>
+ </div>{!groups.length&&<div className="empty-state">No matches found. Try other filters.</div>}<div className="archive-note"><p>Events are grouped by their recorded date.</p></div>
+ </div>
  <footer><span>DLPRO <b>Independent Deadlock analysis</b></span><div>{imports.length>0&&<button onClick={exportImports}>Export imports</button>}<a href="https://api.deadlock-api.com/docs" target="_blank" rel="noreferrer">Deadlock API</a><span>Game assets © Valve</span></div></footer></main>
  {activeSeries.length>0&&<SeriesDialog key={expandedSeries} matches={activeSeries} onClose={closeArchiveDetails} onOpenGame={openMatch}/>}
  {selectedGame&&<Dialog key={selectedGame.id} label="Match details" layered className="match-detail-dialog" title={detail ? matchTitle(detail) : 'Match details'} onClose={closeGame}>

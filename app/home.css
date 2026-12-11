@@ -40,14 +40,24 @@
   text-transform: uppercase;
   color: #c9cacc;
 }
-.home-box-head a {
+.home-box-title { color: inherit; }
+/* The arrow link, dimmed until the top bar is hovered. */
+.home-box-head .home-box-more {
   display: inline-flex;
   align-items: center;
   gap: 3px;
   font-size: 12px;
   color: var(--muted);
+  transition: color .15s;
 }
-.home-box-head a:hover { color: var(--white); }
+/* A linked heading's link covers the whole top bar; hovering anywhere on it brightens the heading and the
+   arrow link together. */
+.home-box-head[data-linked] { position: relative; cursor: pointer; }
+.home-box-title { display: inline-flex; align-items: center; gap: 8px; transition: color .15s; }
+.home-box-title::after { content: ''; position: absolute; inset: 0; }
+.home-box-head[data-linked]:hover :is(.home-box-title, .home-box-more) { color: var(--white); }
+.home-box-title:focus-visible { outline: none; }
+.home-box-head[data-linked]:has(.home-box-title:focus-visible) { outline: 2px solid var(--scene-accent, #c9ccd2); outline-offset: -2px; }
 .home-box-body { flex: 1; padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
 .home-box-body ol { list-style: none; margin: 0; padding: 0; }
 .home-box-empty, .home-box-note { font-size: 13px; color: var(--muted); }
@@ -74,14 +84,15 @@
   border-radius: 8px;
   color: inherit;
 }
-.home-matchup:is(:hover, :has(.home-matchup-tournament:hover)) { background: #ffffff06; }
-/* The tournament, as in the series overview: its logo and name in the tournament colour. Its link to the
-   event page is stretched over the whole card, so the card opens the event. */
+.home-matchup:hover { background-color: #ffffff06; }
+/* The card's own link (.home-matchup-cover) is stretched over it; the tournament, as in the series overview
+   (its logo and name in the tournament colour), sits above it with its own link to the event page. */
 .home-matchup[data-linked] { position: relative; }
+.home-matchup-cover { position: absolute; inset: 0; border-radius: inherit; }
+a.home-matchup-tournament { position: relative; z-index: 1; }
 .home-matchup-tournament { display: inline-flex; align-items: center; gap: 6px; color: inherit; }
 .home-matchup-tournament strong { color: #eee4d1; font-size: 13px; }
 .home-matchup-tournament img { flex: none; object-fit: contain; border-radius: 4px; background: #191a1c; }
-a.home-matchup-tournament::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 a.home-matchup-tournament:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .home-matchup-meta { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; color: var(--muted); }
 .home-matchup-teams {
@@ -108,14 +119,20 @@ a.home-matchup-tournament:hover strong { text-decoration: underline; text-underl
 .home-matchup[data-result] {
   padding: 14px 18px;
   border-radius: 10px;
-  background: #ffffff05;
+  background-color: #ffffff05;
 }
-.home-matchup[data-result]:is(:hover, :has(.home-matchup-tournament:hover)) { background: #ffffff0d; }
+.home-matchup[data-result]:hover { background-color: #ffffff0d; }
 .home-matchup-score b { font-weight: inherit; }
 .home-matchup-score b[data-won="true"] { color: #3fbf6f; }
 .home-matchup-score b[data-won="false"] { color: #e14b4b; }
-.home-matchup[data-winner="0"] { box-shadow: inset 3px 0 #3fbf6f; }
-.home-matchup[data-winner="1"] { box-shadow: inset -3px 0 #3fbf6f; }
+/* The winner's green edge: a border on an overlay with the card's rounded corners, so it curves around the
+   corners and tapers off (an offset inset shadow did too, but leaked a stray pixel at the opposite corner). */
+:is(.home-matchup, .home-result)[data-winner] { position: relative; }
+:is(.home-matchup, .home-result)[data-winner]::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+}
+:is(.home-matchup, .home-result)[data-winner="0"]::before { border-left: 3px solid #3fbf6f; }
+:is(.home-matchup, .home-result)[data-winner="1"]::before { border-right: 3px solid #3fbf6f; }
 .home-matchup-vs { font-size: 1.8rem; }
 .home-box:is([data-span="8"], [data-span="10"], [data-span="12"]) .home-matchup-team .series-logo { width: 84px; height: 84px; }
 .home-box:is([data-span="8"], [data-span="10"], [data-span="12"]) .home-matchup-team b { font-size: 20px; }
@@ -126,24 +143,29 @@ a.home-matchup-tournament:hover strong { text-decoration: underline; text-underl
 .home-results { display: flex; flex-direction: column; gap: 6px; }
 .home-result {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
   padding: 8px 10px;
   border-radius: 7px;
   color: inherit;
-  background: #ffffff05;
+  background-color: #ffffff05;
 }
-.home-result:hover { background: #ffffff0d; }
+.home-result:hover { background-color: #ffffff0d; }
 .home-result-team { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; }
 .home-result-team[data-side="1"] { flex-direction: row-reverse; text-align: right; }
 .home-result-team b { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .home-result-team strong { font: 600 1.15rem/1 var(--font-condensed); }
 .home-result-team[data-won="false"] { color: var(--muted); }
+/* As on the featured result: the winner's score green, the loser's red, and a green edge on the winner's side. */
+.home-result-team[data-won="true"] strong { color: #3fbf6f; }
+.home-result-team[data-won="false"] strong { color: #e14b4b; }
 .home-result .series-logo, .home-ranking .series-logo { width: 22px; height: 22px; font-size: 9px; }
-/* Upcoming matches reuse the result rows; VS sits between the teams until a series starts. */
-.home-upcoming { position: relative; }
-.home-upcoming-vs { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font: 600 .85rem/22px var(--font-condensed); color: #7f8082; }
-.home-upcoming small { display: flex; justify-content: center; align-items: center; gap: 4px; }
+/* Between the teams: a dash between the scores, or VS before a series starts. */
+.home-result-mid { font: 600 .95rem/1 var(--font-condensed); color: #7f8082; }
+/* Upcoming matches reuse the result rows; the start time (or Live), then the event, cut short if it is long. */
+.home-upcoming small { display: flex; justify-content: center; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
+.home-result-event { overflow: hidden; text-overflow: ellipsis; }
 .home-results li[data-live] .home-upcoming { background: #ffffff0a; }
 .home-result small { grid-column: 1 / -1; margin-top: 4px; font-size: 11px; color: #7f8082; text-align: center; }
 
@@ -192,6 +214,17 @@ a.home-matchup-tournament:hover strong { text-decoration: underline; text-underl
 .home-meta b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .home-meta-rank { font: 600 1rem/1 var(--font-condensed); color: var(--muted); }
 .home-meta-stat { text-align: right; font-variant-numeric: tabular-nums; }
+/* A tier letter, in the tier list's colours (app/tracked-builds.css). */
+.home-meta-stat[data-tier="S"] { --tier-color: #f3c578; }
+.home-meta-stat[data-tier="A"] { --tier-color: #9bdcb6; }
+.home-meta-stat[data-tier="B"] { --tier-color: #9bc9ec; }
+.home-meta-stat[data-tier="C"] { --tier-color: #c3b6ea; }
+.home-meta-stat[data-tier="D"] { --tier-color: #bdc1ca; }
+.home-meta-stat[data-tier="F"] { --tier-color: #f0a39d; }
+.home-meta-stat[data-tier="U"] { --tier-color: #a4c7c7; }
+.home-meta-tier { font: 700 1.05rem/1 var(--font-condensed); color: var(--tier-color); }
+/* Centered under its "Tier" label (the other stats are right-aligned). */
+.home-meta-stat[data-tier] { text-align: center; }
 .home-meta-stat small { display: block; font-size: 10px; color: #7f8082; letter-spacing: .5px; }
 
 /* Patch notes */
@@ -203,16 +236,45 @@ a.home-matchup-tournament:hover strong { text-decoration: underline; text-underl
 .home-patches li[data-latest="true"] a { background: color-mix(in srgb, var(--scene-accent, #c9ccd2) 10%, transparent); }
 .home-patches li[data-latest="true"] b { font-size: 15px; }
 .home-patch-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--scene-accent, #c9ccd2); }
-/* Full size: the newest patch's Steam thumbnail beside the list, at a fixed height so the box stays about
-   as tall as a featured match however wide it is. */
-.home-box { --home-media-height: 200px; }
-.home-patch-feature { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
-.home-patch-thumb { display: block; border-radius: 8px; overflow: hidden; border: 1px solid #ffffff14; }
-.home-patch-thumb img { display: block; height: var(--home-media-height); width: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .2s; }
-.home-patch-thumb:hover img { transform: scale(1.02); }
-@media (max-width: 700px) {
-  .home-patch-feature { grid-template-columns: minmax(0, 1fr); }
-  .home-patch-thumb img { width: 100%; height: auto; }
+/* Art behind the top of a box (the newest patch's Steam banner), fading into the card; the header and
+   content sit on top of it. */
+.home-box[data-backdrop] { position: relative; isolation: isolate; }
+.home-patch-slides { position: absolute; inset: 0 0 auto; height: 280px; pointer-events: none; }
+.home-box-backdrop {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+  mask-image: linear-gradient(to bottom, #000 30%, #0000008c 65%, transparent);
+  opacity: 0;
+  transition: opacity 1.2s ease, transform .5s ease, filter .3s ease;
+}
+.home-box-backdrop[data-active="true"] { opacity: 1; }
+/* Slide dots, top right in the header. */
+.home-patch-dots { position: absolute; top: 19px; right: 18px; z-index: 2; display: flex; gap: 6px; pointer-events: auto; }
+.home-patch-dots button {
+  width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #ffffff59; cursor: pointer;
+  box-shadow: 0 1px 3px #00000099; transition: background .2s, width .2s;
+}
+.home-patch-dots button:hover { background: #ffffffb3; }
+.home-patch-dots button[aria-current="true"] { width: 18px; background: var(--white); }
+.home-box[data-backdrop] .home-box-head { border-bottom-color: transparent; text-shadow: 0 1px 4px #000000b3; }
+.home-box[data-backdrop] .home-box-head :is(h2, a) { color: var(--white); }
+/* The newest patch on the fade: far enough down to leave the art clear. */
+.home-patch-lead { display: flex; flex-direction: column; gap: 4px; margin-top: 120px; color: var(--white); text-shadow: 0 1px 4px #000000; }
+.home-patch-lead b { font-weight: 600; font-size: 22px; line-height: 1.2; }
+.home-patch-lead small { font-size: 12px; color: #d0d2d6; }
+/* The link covers the whole banner area, header included, so the art itself is the click target. */
+.home-patch-lead::before { content: ''; position: absolute; inset: 0 0 auto; height: 280px; }
+/* Hovering: the art brightens and drifts in a little, and a "Read the patch notes" hint fades in. */
+.home-patch-open {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; font-weight: 600; color: #e6e7e9;
+  opacity: 0; transform: translateY(3px); transition: opacity .25s ease, transform .25s ease;
+}
+.home-box[data-backdrop]:has(.home-patch-lead:is(:hover, :focus-visible)) .home-box-backdrop { transform: scale(1.03); filter: brightness(1.15); }
+.home-patch-lead:is(:hover, :focus-visible) .home-patch-open { opacity: 1; transform: none; }
+.home-patch-lead:focus-visible { outline: none; }
+.home-patch-lead:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .home-box-backdrop, .home-patch-open { transition: none; }
+  .home-box[data-backdrop]:has(.home-patch-lead:hover) .home-box-backdrop { transform: none; }
 }
 
 /* Narrower screens: two columns, with headlines full width; then one. */

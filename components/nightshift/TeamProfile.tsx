@@ -41,7 +41,7 @@ function AllTeamMatches({team, onSeries, onScrim}: {
       <h2>{day}</h2>
       <ul className="scrim-games">
         {entries.map(entry => entry.kind === 'pro'
-          ? <li key={`pro-${entry.series.id}`}><SeriesCard matches={entry.series.matches} showEvent perspective={team.name} onOpen={() => onSeries(entry.series)}/></li>
+          ? <li key={`pro-${entry.series.id}`}><SeriesCard matches={entry.series.matches} showEvent onOpen={() => onSeries(entry.series)}/></li>
           : <li key={`scrim-${entry.match.id}`}><ScrimCard match={entry.match} onOpen={onScrim} showType/></li>)}
       </ul>
     </section>)}
@@ -96,7 +96,7 @@ export default function TeamProfile({team}: {team: TeamHistory}) {
               <EventHeading name={event.name} date={event.date} nightShift={event.name.startsWith('Night Shift')} tier={event.tier}
                 links={eventLinks(event.series.flatMap(series => series.matches.map(match => match.event)))}/>
               <div className="event-series">
-                {event.series.map(series => <SeriesCard key={series.id} matches={series.matches} perspective={team.name} onOpen={() => setSeries(series)}/>)}
+                {event.series.map(series => <SeriesCard key={series.id} matches={series.matches} onOpen={() => setSeries(series)}/>)}
               </div>
             </section>)}
           </div>

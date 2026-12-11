@@ -114,23 +114,18 @@ export function EventHeading({name, date, nightShift, tier, links = []}: {
   </div>;
 }
 
-/* Win and loss styling: the winner's score is green and the loser's red, the losing team is dimmed, and an
-   edge marks the result: on the winner's side of a neutral card, or for a team's own page (perspective) green
-   for its wins and red for its losses. A tied series (a Bo2 split) stays neutral. */
-export default function SeriesCard({matches, onOpen, showEvent = false, perspective}: {
+/* Win and loss styling: the winner's score is green and the loser's red, the losing team is dimmed, and a
+   green edge marks the winner's side, on every page (team pages included). A tied series (a Bo2 split) stays neutral. */
+export default function SeriesCard({matches, onOpen, showEvent = false}: {
   matches: MatchSummary[];
   onOpen: () => void;
   showEvent?: boolean;
-  /** The team whose page the card is on. */
-  perspective?: string;
 }) {
   const {games, teams, wins, heading, region, stage, series, missingGames, advantages} = getSeriesDetails(matches);
   const gameCount = gameCountLabel(games.length, missingGames, advantages);
   const winner = wins[0] > wins[1] ? 0 : wins[1] > wins[0] ? 1 : null;
-  const side = perspective === undefined ? -1 : teams.indexOf(perspective);
-  const outcome = winner === null ? undefined : side >= 0 ? (side === winner ? 'win' : 'loss') : undefined;
 
-  return <article className="series-card" aria-label={heading} data-winner={winner ?? undefined} data-outcome={outcome}>
+  return <article className="series-card" aria-label={heading} data-winner={winner ?? undefined}>
     <button
       className="series-toggle match-row-open"
       aria-label={`${heading}, series score ${wins[0]} to ${wins[1]}, ${gameCount}`}

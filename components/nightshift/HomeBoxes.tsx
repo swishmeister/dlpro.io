@@ -1,9 +1,11 @@
-import {ArrowDown, ArrowUp, ChevronRight} from 'lucide-react';
+import {ArrowDown, ArrowUp, ArrowUpRight, ChevronRight} from 'lucide-react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
+import MatchTime from './MatchTime';
+import PatchSlideshow from './PatchSlideshow';
 import type {ReactNode} from 'react';
 import {eventHref} from '@/lib/events';
 import {tournamentLogo} from '@/lib/tournament';
-import {type HomeBoxId, type HomeBoxSpan, type HomeData, type HomeMeta, type HomeSeries} from '@/lib/home-boxes';
+import {type HomeBoxId, type HomeBoxSpan, type HomeData, type HomeMeta, type HomePatch, type HomeSeries} from '@/lib/home-boxes';
 import {teamSlug} from '@/lib/team-brand';
 import {EventTierBadge, RegionBadge} from './ArchiveBadges';
 import {LiveSeriesLink, type LiveListing} from './LiveSeries';
@@ -27,27 +29,36 @@ function startsIn(seconds: number, now: number) {
 type WidgetSize = 'small' | 'medium' | 'large';
 const widgetSize = (span: HomeBoxSpan): WidgetSize => span >= 8 ? 'large' : span === 6 ? 'medium' : 'small';
 /** How many rows each box lists at each size. */
-const widgetRows: Record<'results' | 'rankings' | 'meta' | 'patches', Record<WidgetSize, number>> = {
+const widgetRows: Record<'results' | 'upcoming' | 'rankings' | 'meta' | 'patches', Record<WidgetSize, number>> = {
   results: {small: 3, medium: 5, large: 8},
+  upcoming: {small: 6, medium: 6, large: 8},
   rankings: {small: 5, medium: 5, large: 5},
   // Small and medium meta lists match the team rankings box beside them (two regions of 5).
   meta: {small: 9, medium: 9, large: 8},
   patches: {small: 4, medium: 4, large: 3},
 };
 
-function Box({title, icon, span, href, linkLabel, children}: {
-  title: string; icon?: ReactNode; span: HomeBoxSpan; href?: string; linkLabel?: string; children: ReactNode;
+/** A home page box. backdrop: art behind the top of the box that fades into the card, as a slideshow when
+    there is more than one image. */
+function Box({title, icon, span, href, linkLabel, backdrop, children}: {
+  title: string; icon?: ReactNode; span: HomeBoxSpan; href?: string; linkLabel?: string; backdrop?: string[]; children: ReactNode;
 }) {
-  return <section className="home-box" data-span={span} data-widget={widgetSize(span)} aria-label={title}>
-    <header className="home-box-head">
-      <h2>{icon}{title}</h2>
-      {href && <a href={href} target="_self">{linkLabel ?? 'View all'}<ChevronRight size={15} aria-hidden="true"/></a>}
+  return <section className="home-box" data-span={span} data-widget={widgetSize(span)} data-backdrop={backdrop?.length ? '' : undefined} aria-label={title}>
+    {backdrop?.length ? <PatchSlideshow images={backdrop}/> : null}
+    {/* With a page to go to, the heading links there too, across the whole top bar (see .home-box-title). */}
+    <header className="home-box-head" data-linked={href ? '' : undefined}>
+      <h2>{href ? <a className="home-box-title" href={href} target="_self">{icon}{title}</a> : <>{icon}{title}</>}</h2>
+      {href && <a className="home-box-more" href={href} target="_self" tabIndex={-1} aria-hidden="true">
+        {linkLabel ?? 'View all'}<ChevronRight size={15} aria-hidden="true"/></a>}
     </header>
     <div className="home-box-body">{children}</div>
   </section>;
 }
 
 const Empty = ({children}: {children: ReactNode}) => <p className="home-box-empty">{children}</p>;
+
+/** An event page that opens with this series' overview (see EventBracket's initialSeries). */
+const seriesHref = (entry: HomeSeries) => `${eventHref(entry.event.title)}?series=${encodeURIComponent(entry.series.id)}`;
 
 /** Two teams facing off, large: used by the featured match and featured result. Its tournament (logo and
     name, as in the series overview) links to the event page, and the link covers the whole card. A Night
@@ -63,6 +74,9 @@ function Matchup({entry, now, result, live, story}: {entry: HomeSeries; now: num
     ? <strong className="home-matchup-score">{wins(0)}<span className="home-matchup-dash">–</span>{wins(1)}</strong>
     : <strong className="home-matchup-vs">VS</strong>;
   const content = <>
+    {/* A result card opens the event with the series overview showing; its tournament name opens just the event. */}
+    {!popup && <a className="home-matchup-cover" href={result ? seriesHref(entry) : eventHref(event.title)} target="_self"
+      aria-label={`${result ? 'Series overview' : 'Event'}: ${series.teams[0]} vs ${series.teams[1]}`}/>}
     <span className="home-matchup-meta">
       {popup ? <span className="home-matchup-tournament">{tournament}</span>
         : <a className="home-matchup-tournament" href={eventHref(event.title)} target="_self">{tournament}</a>}
@@ -85,18 +99,24 @@ function Matchup({entry, now, result, live, story}: {entry: HomeSeries; now: num
       data-result={result || undefined} data-winner={result ? series.winner ?? undefined : undefined}>{content}</div>;
 }
 
+/** A team's side of a result or upcoming row; score is left out before a series starts. */
+const RowTeam = ({team, side, won, score}: {team: string; side: number; won?: boolean; score?: number}) =>
+  <span className="home-result-team" data-side={side} data-won={won}>
+    <TeamLogo team={team}/><b>{team}</b>{score !== undefined && <strong>{score}</strong>}
+  </span>;
+
 /** A live or upcoming series as a compact row: the teams, the score once it has started (else VS), and
-    when it starts. A Night Shift series being played opens its live series overview (live: its popup's data). */
-function UpcomingRow({entry, now, live}: {entry: HomeSeries; now: number; live?: LiveListing}) {
+    when it starts, in the visitor's time zone. A Night Shift series being played opens its live series
+    overview (live: its popup's data). */
+function UpcomingRow({entry, live}: {entry: HomeSeries; live?: LiveListing}) {
   const {series, event} = entry;
   const started = entry.live || series.wins[0] + series.wins[1] > 0;
   const content = <>
-    {series.teams.map((team, side) => <span key={side} className="home-result-team" data-side={side}>
-      <TeamLogo team={team}/><b>{team}</b>{started && <strong>{series.wins[side]}</strong>}
-    </span>)}
-    {!started && <span className="home-upcoming-vs">VS</span>}
-    <small>{entry.live ? <span className="home-live">Live</span>
-      : series.startsAt ? startsIn(series.startsAt, now) : shortDate(entry.time)} · {event.name}</small>
+    <RowTeam team={series.teams[0]} side={0} score={started ? series.wins[0] : undefined}/>
+    <span className="home-result-mid">{started ? '–' : 'VS'}</span>
+    <RowTeam team={series.teams[1]} side={1} score={started ? series.wins[1] : undefined}/>
+    <small>{entry.live ? <span className="home-live">Live</span> : <MatchTime startsAt={series.startsAt} date={series.date}/>}
+      <span className="home-result-event">· {event.name}</span></small>
   </>;
   return <li data-live={entry.live || undefined}>{live
     ? <LiveSeriesLink entry={live} className="home-result home-upcoming">{content}</LiveSeriesLink>
@@ -105,28 +125,26 @@ function UpcomingRow({entry, now, live}: {entry: HomeSeries; now: number; live?:
 
 function ResultRow({entry}: {entry: HomeSeries}) {
   const {series, event} = entry;
-  return <li><a className="home-result" href={eventHref(event.title)} target="_self">
-    {series.teams.map((team, side) => <span key={side} className="home-result-team" data-side={side} data-won={series.winner === side}>
-      <TeamLogo team={team}/><b>{team}</b><strong>{series.wins[side]}</strong>
-    </span>)}
+  return <li><a className="home-result" href={seriesHref(entry)} target="_self" data-winner={series.winner ?? undefined}>
+    <RowTeam team={series.teams[0]} side={0} won={series.winner === 0} score={series.wins[0]}/>
+    <span className="home-result-mid">–</span>
+    <RowTeam team={series.teams[1]} side={1} won={series.winner === 1} score={series.wins[1]}/>
     <small>{event.name} · {shortDate(entry.time)}</small>
   </a></li>;
 }
 
-function MetaList({meta, stat, rows}: {meta: HomeMeta; stat: 'presence' | 'score'; rows: number}) {
+function MetaList({meta, rows}: {meta: HomeMeta; rows: number}) {
   return <>
     <p className="home-box-note">{meta.games.toLocaleString('en-US')} games</p>
     <ol className="home-meta">
-      {meta.heroes.slice(0, rows).map((trend, index) => <li key={trend.hero.id}>
-        <a href={`/heroes/${trend.hero.id}`} target="_self">
+      {meta.heroes.slice(0, rows).map(({hero, href, stats}, index) => <li key={hero.id}>
+        <a href={href} target="_self">
           <span className="home-meta-rank">{index + 1}</span>
-          <img src={heroMinimapIcon(trend.hero.id, trend.hero.image)} alt="" loading="lazy"/>
-          <b>{trend.hero.name}</b>
-          <span className="home-meta-stat"><small>{stat === 'presence' ? 'Pick' : 'Win'}</small>
-            {percent(stat === 'presence' ? trend.presence : trend.winRate)}</span>
-          {/* Pro meta shows ban rate (– when too few games have known bans); ranked meta, pick rate. */}
-          <span className="home-meta-stat"><small>{stat === 'presence' ? 'Ban' : 'Pick'}</small>
-            {stat === 'presence' ? trend.banRate === null ? '–' : percent(trend.banRate) : percent(trend.presence)}</span>
+          <img src={heroMinimapIcon(hero.id, hero.image)} alt="" loading="lazy"/>
+          <b>{hero.name}</b>
+          {stats.map(stat => <span key={stat.label} className="home-meta-stat" data-tier={typeof stat.value === 'string' ? stat.value : undefined}>
+            <small>{stat.label}</small>{stat.value === null ? '–' : typeof stat.value === 'number' ? percent(stat.value)
+              : <span className="home-meta-tier">{stat.value}</span>}</span>)}
         </a>
       </li>)}
     </ol>
@@ -139,8 +157,8 @@ function renderBox(id: HomeBoxId, span: HomeBoxSpan, data: HomeData, now: number
   switch (id) {
     case 'upcoming-matches': return <Box key={id} span={span}
       title={data.upcomingMatches.some(entry => entry.live) ? 'Live & upcoming' : 'Upcoming matches'} href="/pro/upcoming" linkLabel="Schedule">
-      {data.upcomingMatches.length ? <ol className="home-results">{data.upcomingMatches.slice(0, rows('results')).map(entry =>
-        <UpcomingRow key={`${entry.event.slug}-${entry.series.id}`} entry={entry} now={now} live={live[entry.series.id]}/>)}</ol>
+      {data.upcomingMatches.length ? <ol className="home-results">{data.upcomingMatches.slice(0, rows('upcoming')).map(entry =>
+        <UpcomingRow key={`${entry.event.slug}-${entry.series.id}`} entry={entry} live={live[entry.series.id]}/>)}</ol>
         : <Empty>No matches are scheduled right now.</Empty>}
     </Box>;
     case 'featured-result': return <Box key={id} span={span} title="Featured result">
@@ -153,7 +171,7 @@ function renderBox(id: HomeBoxId, span: HomeBoxSpan, data: HomeData, now: number
     case 'team-rankings': return <Box key={id} span={span} title="Team rankings" href="/pro/rankings">
       <div className="home-rankings">{data.rankings.map(({region, teams}) => <div key={region} className="home-ranking">
         <RegionBadge region={region}/>
-        <ol>{teams.slice(0, rows('rankings')).map(team => <li key={team.name}><a href={`/teams/${teamSlug(team.name)}`} target="_self">
+        <ol>{teams.slice(0, rows('rankings')).map(team => <li key={team.name}><a href={`/pro/rankings/${teamSlug(team.name)}?region=${region}`} target="_self">
           <span className="home-ranking-rank">{team.rank}</span>
           <TeamLogo team={team.name}/>
           <b>{team.name}</b>
@@ -167,31 +185,38 @@ function renderBox(id: HomeBoxId, span: HomeBoxSpan, data: HomeData, now: number
       </div>)}</div>
     </Box>;
     case 'pro-meta': return <Box key={id} span={span} title="Pro meta" href="/pro/drafts" linkLabel="Drafts">
-      {data.proMeta?.heroes.length ? <MetaList meta={data.proMeta} stat="presence" rows={rows('meta')}/> : <Empty>No pro games on this patch yet.</Empty>}
+      {data.proMeta?.heroes.length ? <MetaList meta={data.proMeta} rows={rows('meta')}/> : <Empty>No pro games on this patch yet.</Empty>}
     </Box>;
-    case 'ranked-meta': return <Box key={id} span={span} title="Ranked meta" href="/ranked">
-      {data.rankedMeta?.heroes.length ? <MetaList meta={data.rankedMeta} stat="score" rows={rows('meta')}/> : <Empty>No ranked games on this patch yet.</Empty>}
+    case 'ranked-meta': return <Box key={id} span={span} title="Ranked meta" href="/ranked?view=tiers" linkLabel="Full tier list">
+      {data.rankedMeta?.heroes.length ? <MetaList meta={data.rankedMeta} rows={rows('meta')}/> : <Empty>No ranked games on this patch yet.</Empty>}
     </Box>;
     case 'patch-notes': {
       const latest = data.patches[0];
-      // Full size shows the newest patch's Steam thumbnail beside the list.
-      const thumbnail = size === 'large' && latest?.image;
-      const list = <ol className="home-patches">{data.patches.slice(0, rows('patches')).map((patch, index) => <li key={patch.id} data-latest={index === 0}>
+      const details = (patch: HomePatch) => <>
+        <b>{patch.name}</b>
+        <small>{shortDate(Date.parse(patch.id) / 1000)}{patch.visual && ' · Visual only, no gameplay changes'}</small>
+      </>;
+      // Half width and up, the newest patch's wide Steam banner fills the top of the box and fades into the
+      // card, with the patch's name on the fade (the 16:9 thumbnail, cropped, when the post has no banner),
+      // then a slideshow of the images in its post; the older patches are listed below it.
+      const cover = latest?.banner ?? latest?.image;
+      const art = size !== 'small' && cover ? [...new Set([cover, ...latest.slides ?? []])] : undefined;
+      const listed = art ? data.patches.slice(1, rows('patches')) : data.patches.slice(0, rows('patches'));
+      const list = <ol className="home-patches">{listed.map(patch => <li key={patch.id} data-latest={patch === latest}>
         <a href={patch.link ?? changelog} target="_blank" rel="noreferrer">
-          {index === 0 && <span className="home-patch-tag">Latest</span>}
-          <b>{patch.name}</b>
-          <small>{shortDate(Date.parse(patch.id) / 1000)}{patch.visual && ' · Visual only, no gameplay changes'}</small>
+          {patch === latest && <span className="home-patch-tag">Latest</span>}
+          {details(patch)}
         </a>
       </li>)}</ol>;
-      return <Box key={id} span={span} title="Patch notes" href={changelog} linkLabel="Steam news">
-        {!data.patches.length ? <Empty>No patches found.</Empty>
-          : thumbnail ? <div className="home-patch-feature">
-            <a className="home-patch-thumb" href={latest.link ?? changelog} target="_blank" rel="noreferrer">
-              <img src={thumbnail} alt={`${latest.name} on Steam`} loading="lazy"/>
-            </a>
-            {list}
-          </div>
-          : list}
+      return <Box key={id} span={span} title="Patch notes" backdrop={art}>
+        {!data.patches.length ? <Empty>No patches found.</Empty> : <>
+          {/* The whole banner area opens the patch notes (see .home-patch-lead::before). */}
+          {art && <a className="home-patch-lead" href={latest.link ?? changelog} target="_blank" rel="noreferrer">
+            <span className="home-patch-tag">Latest</span>{details(latest)}
+            <span className="home-patch-open" aria-hidden="true">Read the patch notes<ArrowUpRight size={13}/></span>
+          </a>}
+          {listed.length > 0 && list}
+        </>}
       </Box>;
     }
   }

@@ -204,16 +204,17 @@ html { scrollbar-gutter: stable; }
 .score-loser {
   color: #e14b4b;
 }
-/* Win and loss: the losing team is dimmed, and an edge marks the result (the winner's side, or the
-   perspective team's win or loss on its own page). */
+/* Win and loss: the losing team is dimmed, and a green edge marks the winner's side. */
 /* Dim the losing team's link itself, not its wrapper: opacity on the wrapper would stack the link under the
    card's open-series button, and the losing team's name couldn't be clicked. */
 .series-team[data-result="lost"] .team-name-link,
 .series-team[data-result="lost"] strong:not(:has(.team-name-link)) { opacity: .55; }
-.series-card[data-winner="0"] { box-shadow: inset 3px 0 #3fbf6f; }
-.series-card[data-winner="1"] { box-shadow: inset -3px 0 #3fbf6f; }
-.series-card[data-outcome="win"] { box-shadow: inset 3px 0 #3fbf6f; }
-.series-card[data-outcome="loss"] { box-shadow: inset 3px 0 #e14b4b; }
+/* The result edge: a border on an overlay with the card's rounded corners, so it curves around them (an
+   offset inset shadow leaked a stray pixel at the opposite corner). */
+.series-card[data-winner] { position: relative; }
+.series-card[data-winner]::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.series-card[data-winner="0"]::before { border-left: 3px solid #3fbf6f; }
+.series-card[data-winner="1"]::before { border-right: 3px solid #3fbf6f; }
 .series-game-list {
   display: grid;
   gap: 7px;

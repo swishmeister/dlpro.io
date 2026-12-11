@@ -2,7 +2,7 @@ import {ChevronRight, Trophy} from 'lucide-react';
 import {eventHref, eventWinner, type EventStatus, type ProEvent} from '@/lib/events';
 import {tournamentLogo} from '@/lib/tournament';
 import {EventTierBadge, RegionBadge} from './ArchiveBadges';
-import ShowMoreList from './ShowMoreList';
+import UpcomingTournamentList, {type TournamentRow} from './UpcomingTournamentList';
 
 const day = 24 * 60 * 60 * 1000;
 const parts = (date: string) => {
@@ -31,29 +31,27 @@ export function EventMark({name, size}: {name: string; size: number}) {
 
 function EventRow({event, status, now}: {event: ProEvent; status: EventStatus; now: number}) {
   const pending = event.series.filter(series => !series.complete).length;
-  return <li>
-    <a className="upcoming-tournament" data-status={status} href={eventHref(event.title)} target="_self">
-      <span className="upcoming-tournament-date">
-        <strong>{dateRange(event.start, event.end)}</strong>
-        <small>{status === 'ongoing' ? <span className="upcoming-live">Live</span> : status === 'completed' ? 'Ended' : startsIn(event.start, now)}</small>
+  return <a className="upcoming-tournament" data-status={status} href={eventHref(event.title)} target="_self">
+    <span className="upcoming-tournament-date">
+      <strong>{dateRange(event.start, event.end)}</strong>
+      <small>{status === 'ongoing' ? <span className="upcoming-live">In progress</span> : status === 'completed' ? 'Ended' : startsIn(event.start, now)}</small>
+    </span>
+    <EventMark name={event.name} size={38}/>
+    <span className="upcoming-tournament-name">
+      <strong>{event.name}</strong>
+      <span className="upcoming-tournament-tags">
+        <EventTierBadge tier={event.tier}/>
+        {event.weekly && <span className="upcoming-tournament-kind">Weekly</span>}
+        {event.regions.map(region => <RegionBadge key={region} region={region}/>)}
       </span>
-      <EventMark name={event.name} size={38}/>
-      <span className="upcoming-tournament-name">
-        <strong>{event.name}</strong>
-        <span className="upcoming-tournament-tags">
-          <EventTierBadge tier={event.tier}/>
-          {event.weekly && <span className="upcoming-tournament-kind">Weekly</span>}
-          {event.regions.map(region => <RegionBadge key={region} region={region}/>)}
-        </span>
-      </span>
-      <span className="upcoming-tournament-fact"><small>Prize pool</small>{event.prize ?? '–'}</span>
-      <span className="upcoming-tournament-fact"><small>Teams</small>{event.participants ?? '–'}</span>
-      {status === 'completed'
-        ? <span className="upcoming-tournament-fact"><small>Winner</small>{eventWinner(event) ?? '–'}</span>
-        : <span className="upcoming-tournament-fact"><small>Series</small>{pending || '–'}</span>}
-      <ChevronRight className="upcoming-tournament-go" size={18} aria-hidden="true"/>
-    </a>
-  </li>;
+    </span>
+    <span className="upcoming-tournament-fact"><small>Prize pool</small>{event.prize ?? '–'}</span>
+    <span className="upcoming-tournament-fact"><small>Teams</small>{event.participants ?? '–'}</span>
+    {status === 'completed'
+      ? <span className="upcoming-tournament-fact"><small>Winner</small>{eventWinner(event) ?? '–'}</span>
+      : <span className="upcoming-tournament-fact"><small>Series</small>{pending || '–'}</span>}
+    <ChevronRight className="upcoming-tournament-go" size={18} aria-hidden="true"/>
+  </a>;
 }
 
 /* The Upcoming tab's list: tournaments in progress, then the ones coming up (soonest first), then the
@@ -64,22 +62,15 @@ export default function UpcomingTournaments({events, past, pastStep, now}: {
   pastStep: number;
   now: number;
 }) {
-  const ongoing = events.filter(entry => entry.status === 'ongoing');
-  const upcoming = events.filter(entry => entry.status === 'upcoming');
-  return <div className="upcoming-tournaments">
-    {ongoing.length > 0 && <section aria-labelledby="tournaments-ongoing">
-      <h2 id="tournaments-ongoing">In progress</h2>
-      <ol>{ongoing.map(({event, status}) => <EventRow key={event.slug} event={event} status={status} now={now}/>)}</ol>
-    </section>}
-    <section aria-labelledby="tournaments-upcoming">
-      <h2 id="tournaments-upcoming">Upcoming tournaments</h2>
-      {upcoming.length ? <ol>{upcoming.map(({event, status}) => <EventRow key={event.slug} event={event} status={status} now={now}/>)}</ol>
-        : <p className="upcoming-tournaments-empty">No upcoming NA or EU tournaments are listed on Liquipedia.</p>}
-    </section>
-    {past.length > 0 && <section aria-labelledby="tournaments-past">
-      <h2 id="tournaments-past">Past tournaments</h2>
-      <ShowMoreList step={pastStep} noun={['tournament', 'tournaments']}
-        items={past.map(event => <EventRow key={event.slug} event={event} status="completed" now={now}/>)}/>
-    </section>}
-  </div>;
+  const tagged = (event: ProEvent, section: TournamentRow['section'], status: EventStatus): TournamentRow => ({
+    key: event.slug, section, regions: event.regions.length ? event.regions : ['International'], tier: event.tier ?? '',
+    row: <EventRow event={event} status={status} now={now}/>,
+  });
+  const rows = [
+    ...events.filter(entry => entry.status === 'ongoing').map(({event, status}) => tagged(event, 'ongoing', status)),
+    ...events.filter(entry => entry.status === 'upcoming').map(({event, status}) => tagged(event, 'upcoming', status)),
+    ...past.map(event => tagged(event, 'past', 'completed')),
+  ];
+  return <UpcomingTournamentList rows={rows} pastStep={pastStep}
+    emptyUpcoming={<p className="upcoming-tournaments-empty">No upcoming NA or EU tournaments are listed on Liquipedia.</p>}/>;
 }

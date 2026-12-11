@@ -5,36 +5,12 @@ import {useMemo, useState, type CSSProperties} from 'react';
 import {draftHeroHref, regionOptions, type DraftFilter} from '@/lib/draft-filters';
 import MultiSelect, {TierMultiSelect} from './MultiSelect';
 import type {DraftGame, DraftHero} from '@/lib/draft-stats';
+import {defaultDraftTiers, draftRows, type DraftRow as Row} from '@/lib/draft-rows';
 import HeroPriority from './HeroPriority';
 import FilterMenu, {FilterMenuRow} from './FilterMenu';
 
-type Row = {hero: DraftHero; picked: number; picks: number; wins: number; scored: number; banned: number; present: number};
 type SortKey = 'hero' | 'pick' | 'ban' | 'presence' | 'win';
 const percent = (value: number, total: number) => total ? `${(value * 100 / total).toFixed(1)}%` : '—';
-const defaultTiers = ['A', 'B'];
-
-/* Per hero, over the games shown: picks (a game counts once even if both teams took the hero), bans,
-   presence (picked or banned in the game) and win rate when picked (each team's pick scored on its own). */
-function heroRows(games: DraftGame[], heroes: DraftHero[]) {
-  const rows = new Map<number, Row>(heroes.map(hero => [hero.id, {hero, picked: 0, picks: 0, wins: 0, scored: 0, banned: 0, present: 0}]));
-  for (const game of games) {
-    const picked = new Set<number>(), banned = new Set<number>();
-    for (const side of game.sides) {
-      for (const id of side.picks) {
-        picked.add(id);
-        const row = rows.get(id);
-        if (!row) continue;
-        row.picks++;
-        if (side.won !== null) { row.scored++; if (side.won) row.wins++; }
-      }
-      for (const id of side.bans ?? []) banned.add(id);
-    }
-    for (const id of picked) { const row = rows.get(id); if (row) row.picked++; }
-    for (const id of banned) { const row = rows.get(id); if (row) row.banned++; }
-    for (const id of new Set([...picked, ...banned])) { const row = rows.get(id); if (row) row.present++; }
-  }
-  return [...rows.values()];
-}
 
 const sorters: Record<SortKey, (a: Row, b: Row) => number> = {
   hero: (a, b) => a.hero.name.localeCompare(b.hero.name),
@@ -49,7 +25,7 @@ const sorters: Record<SortKey, (a: Row, b: Row) => number> = {
 export function defaultDraftFilter(patches: {id: string}[], series?: string[]): DraftFilter {
   return series?.length
     ? {patches: null, regions: null, tiers: null, events: null, series, teams: null}
-    : {patches: patches[0] ? [patches[0].id] : null, regions: null, tiers: defaultTiers, events: null, series: null, teams: null};
+    : {patches: patches[0] ? [patches[0].id] : null, regions: null, tiers: defaultDraftTiers, events: null, series: null, teams: null};
 }
 
 
@@ -92,7 +68,7 @@ export default function DraftStats({games, heroes, patches, initialSeries}: {
   const current: DraftFilter = {...filter, events, series, teams: kept(filter.teams, teamIds)};
   const change = (next: Partial<DraftFilter>) => setFilter({...current, ...next});
 
-  const rows = useMemo(() => heroRows(shown, heroes).sort((a, b) => sorters[sort](a, b) || sorters.presence(a, b) || sorters.hero(a, b)),
+  const rows = useMemo(() => draftRows(shown, heroes).sort((a, b) => sorters[sort](a, b) || sorters.presence(a, b) || sorters.hero(a, b)),
     [shown, heroes, sort]);
   const absent = rows.filter(row => !row.present).length;
   // Reset goes back to the default view (the newest patch, A- and B-tier events); the badge counts what differs from it.

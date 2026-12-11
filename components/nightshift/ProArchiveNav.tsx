@@ -11,7 +11,7 @@ const tabs = [
 export type ProHubTab = typeof tabs[number]['key'];
 
 export default function ProArchiveNav({current}: {current: ProHubTab}) {
-  return <nav className="profile-filters pro-archive-nav" aria-label="Pro Hub sections">
+  return <nav className="profile-filters section-tabs" aria-label="Pro Hub sections">
     {tabs.map(tab => <a key={tab.key} href={tab.href} target="_self"
       aria-current={tab.key === current ? 'page' : undefined}>{tab.label}</a>)}
   </nav>;

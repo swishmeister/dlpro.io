@@ -1,7 +1,7 @@
 'use client';
 
 import {useState, type PointerEvent} from 'react';
-import {heroTierRules, heroTrendRules, rankHeroTiers, type HeroPick, type HeroTrend, type RankedHero} from '@/lib/ranked';
+import {heroTierRules, heroTrendRules, rankHeroTiers, type HeroPick, type HeroTrend, type HeroTrendRules, type RankedHero} from '@/lib/ranked';
 
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
 const count = new Intl.NumberFormat('en-US');
@@ -108,18 +108,25 @@ function PickGraph({days, breaks}: {days: ReturnType<typeof pickDays>; breaks: r
   </div>;
 }
 
-export default function HeroStats({hero, trends, matches}: {
+export default function HeroStats({hero, trends, matches, tierList}: {
   hero: RankedHero;
   /** Every hero's trend for the selected patch, best first. */
   trends: HeroTrend[];
   /** Every tracked match in the selected patch, for all heroes. */
   matches: readonly HeroPick[];
+  /** The tier list the Tier panel follows, when not these trends (the Pro tab follows the Pro meta tier list):
+      its trends, the hero roster and its rules. */
+  tierList?: {trends: HeroTrend[]; roster: readonly RankedHero[]; rules: HeroTrendRules};
 }) {
-  const rank = trends.findIndex(trend => trend.hero.id === hero.id);
-  const trend = trends[rank] as HeroTrend | undefined;
-  const games = trend?.games ?? 0;
-  const wins = trend?.wins ?? 0;
-  const tier = rankHeroTiers(trends, [hero]).find(group => group.heroes.some(entry => entry.hero.id === hero.id))?.tier;
+  const record = trends.find(trend => trend.hero.id === hero.id);
+  const games = record?.games ?? 0;
+  const wins = record?.wins ?? 0;
+  // The Tier panel's trends: the tier list's, else these.
+  const ranked = tierList?.trends ?? trends;
+  const rank = ranked.findIndex(trend => trend.hero.id === hero.id);
+  const trend = ranked[rank] as HeroTrend | undefined;
+  const tier = rankHeroTiers(ranked, tierList?.roster ?? [hero], tierList?.rules)
+    .find(group => group.heroes.some(entry => entry.hero.id === hero.id))?.tier;
   const allDays = matchDays(matches);
   const days = pickDays(allDays, hero.id);
   const breaks = heatBreaks(allDays);
@@ -134,7 +141,7 @@ export default function HeroStats({hero, trends, matches}: {
       <h2 id="hero-stat-games">Games played</h2>
       <div className="hero-stat-body">
         <div className="hero-record-figures">
-          <span className="hero-record-rate"><strong>{trend ? <>{oneDecimal.format(trend.winRate * 100)}<small>%</small></> : '—'}</strong> win rate</span>
+          <span className="hero-record-rate"><strong>{record ? <>{oneDecimal.format(record.winRate * 100)}<small>%</small></> : '—'}</strong> win rate</span>
           <span className="hero-record-games"><strong>{count.format(games)}</strong> {games === 1 ? 'game' : 'games'}</span>
         </div>
         <div className="hero-record-bar" data-empty={games === 0 || undefined} role="img"
@@ -154,10 +161,10 @@ export default function HeroStats({hero, trends, matches}: {
       <div className="hero-stat-body hero-tier-body">
         <span className="hero-tier-letter"><span className="sr-only">Tier </span>{tier ?? '—'}</span>
         <dl className="hero-tier-facts">
-          <div><dt>Trend rank</dt><dd>{trend ? `#${rank + 1} of ${trends.length}` : '—'}</dd></div>
+          <div><dt>Trend rank</dt><dd>{trend ? `#${rank + 1} of ${ranked.length}` : '—'}</dd></div>
           <div><dt>Trend score</dt><dd>{trend ? trend.score.toFixed(1) : '—'}</dd></div>
           <div><dt>Pick rate</dt><dd>{percent.format(trend?.presence ?? 0)}</dd></div>
-          {trends[0]?.banRate != null && <div><dt>Ban rate</dt>
+          {ranked[0]?.banRate != null && <div><dt>Ban rate</dt>
             <dd>{trend?.banRate == null ? '—' : percent.format(trend.banRate)}</dd></div>}
           <div><dt>Latest {percent.format(heroTrendRules.recentMatchFraction)} of matches</dt>
             <dd>{trend?.recentPresence == null ? '—' : percent.format(trend.recentPresence)}</dd></div>

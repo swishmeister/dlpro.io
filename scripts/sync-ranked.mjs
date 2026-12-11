@@ -2,7 +2,7 @@ import {isApacEvent} from '../lib/pro-collection.mjs';
 import fs from 'node:fs/promises';
 import {setTimeout as delay} from 'node:timers/promises';
 import {
-  isSteamPost, makeRankedSnapshot, mergeRankedBans, mergeRankedSnapshots, overlapSeconds, pageSize, rankedBans, rankedPatches,
+  isSteamPost, makeRankedSnapshot, postImages, mergeRankedBans, mergeRankedSnapshots, overlapSeconds, pageSize, rankedBans, rankedPatches,
   rankedQuery, rollingWindowSeconds, steamEventsUrl, steamUpdatePosts, trackedRoster, visualUpdateNotes, visualUpdatesWithPosts,
   windowSeconds, withSteamPosts,
 } from '../lib/ranked-collection.mjs';
@@ -155,9 +155,9 @@ try {
   console.warn(`Steam patch posts unavailable: ${error.message}`);
   const earlier = new Map((previous?.patches ?? []).filter(patch => isSteamPost(patch.link)).map(patch => [patch.id, patch]));
   snapshot.patches = snapshot.patches.map(patch => earlier.has(patch.id)
-    ? {...patch, link: earlier.get(patch.id).link, ...earlier.get(patch.id).image ? {image: earlier.get(patch.id).image} : {}} : patch);
-  const earlierImages = new Map((previous?.updates ?? []).filter(update => update.image).map(update => [update.id, update.image]));
-  snapshot.updates = snapshot.updates.map(update => earlierImages.has(update.id) ? {...update, image: earlierImages.get(update.id)} : update);
+    ? {...patch, link: earlier.get(patch.id).link, ...postImages(earlier.get(patch.id))} : patch);
+  const earlierUpdates = new Map((previous?.updates ?? []).map(update => [update.id, update]));
+  snapshot.updates = snapshot.updates.map(update => ({...update, ...postImages(earlierUpdates.get(update.id))}));
 }
 
 if (previous && ['roster', 'patches', 'updates', 'matches', 'bans'].every(key => JSON.stringify(previous[key]) === JSON.stringify(snapshot[key]))) {

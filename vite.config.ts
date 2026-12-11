@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import vinext from "vinext";
+import { withPlayerRegions } from "./lib/ranked-collection.mjs";
 import { rankedServerDir, rankedServerFiles, rankedStaticDir, rankedStaticFiles } from "./lib/ranked-static.mjs";
 
 /* Publishes lib/data/ranked.json as static files under public/data/ranked/ for the browser, and writes the
@@ -12,7 +13,9 @@ function publishRankedSnapshot(): Plugin {
   return {
     name: "publish-ranked-snapshot",
     config() {
-      const snapshot = JSON.parse(fs.readFileSync("lib/data/ranked.json", "utf8"));
+      // Each tracked player's region (from the event archive), for the ranked region filter.
+      const snapshot = withPlayerRegions(JSON.parse(fs.readFileSync("lib/data/ranked.json", "utf8")),
+        JSON.parse(fs.readFileSync("lib/data/events.json", "utf8")));
       const dir = path.join("public", rankedStaticDir);
       fs.rmSync(dir, { recursive: true, force: true });
       fs.mkdirSync(dir, { recursive: true });

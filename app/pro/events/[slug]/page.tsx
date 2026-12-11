@@ -15,7 +15,7 @@ import {streamFor} from '@/lib/live-streams';
 import {official} from '@/lib/pro-archive';
 import {teamSlug} from '@/lib/team-brand';
 
-type PageProps = {params: Promise<{slug: string}>};
+type PageProps = {params: Promise<{slug: string}>; searchParams?: Promise<Record<string, string | string[] | undefined>>};
 
 export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   const event = findEvent((await params).slug);
@@ -24,7 +24,7 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 // The event's status and its live series depend on the time of the request.
 export const dynamic = 'force-dynamic';
 
-const statusLabels = {upcoming: 'Upcoming', ongoing: 'Live', completed: 'Completed'} as const;
+const statusLabels = {upcoming: 'Upcoming', ongoing: 'In progress', completed: 'Completed'} as const;
 const year = (date: string) => date.slice(0, 4);
 
 /** A Night Shift edition's NA and EU pages, for the region switch (an edition runs in both regions). */
@@ -39,8 +39,10 @@ function nightShiftRegions(title: string) {
 
 /* An event page: what the tournament is (tier, dates, prize pool, regions), who is in it, and its series
    stage by stage, from results to what is still to be played. */
-export default async function EventPage({params}: PageProps) {
+export default async function EventPage({params, searchParams}: PageProps) {
   const event = findEvent((await params).slug);
+  // ?series=<id> opens that series' overview (the home page's results link here).
+  const opened = (await searchParams)?.series;
   if (!event) notFound();
   const now = currentTime();
   const status = eventStatus(event, now);
@@ -88,7 +90,7 @@ export default async function EventPage({params}: PageProps) {
       </nav>}
     </header>
     {stages.length > 0 ? <EventBracket stages={stages} now={now} results={played} games={games}
-      live={live}/>
+      live={live} initialSeries={typeof opened === 'string' ? opened : undefined}/>
       : <div className="event-body">
         <section aria-labelledby="event-matches">
           <h2 id="event-matches">Matches</h2>
