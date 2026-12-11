@@ -2,7 +2,7 @@ import {ArrowDown, ArrowUp, ArrowUpRight, ChevronRight} from 'lucide-react';
 import {heroMinimapIcon} from '@/lib/hero-portraits';
 import MatchTime from './MatchTime';
 import PatchSlideshow from './PatchSlideshow';
-import type {ReactNode} from 'react';
+import type {CSSProperties, ReactNode} from 'react';
 import {eventHref} from '@/lib/events';
 import {tournamentLogo} from '@/lib/tournament';
 import {type HomeBoxId, type HomeBoxSpan, type HomeData, type HomeMeta, type HomePatch, type HomeSeries} from '@/lib/home-boxes';
@@ -28,7 +28,8 @@ function startsIn(seconds: number, now: number) {
    size, and a bigger size shows more. small is 3 or 4 of the grid's 12 columns, medium 6, large 8 or more. */
 type WidgetSize = 'small' | 'medium' | 'large';
 const widgetSize = (span: HomeBoxSpan): WidgetSize => span >= 8 ? 'large' : span === 6 ? 'medium' : 'small';
-/** How many rows each box lists at each size. */
+/** How many rows each box lists at each size. Results and upcoming matches show at least this many, and more when
+    the boxes beside them make the row taller (see FitList). */
 const widgetRows: Record<'results' | 'upcoming' | 'rankings' | 'meta' | 'patches', Record<WidgetSize, number>> = {
   results: {small: 3, medium: 5, large: 8},
   upcoming: {small: 6, medium: 6, large: 8},
@@ -56,6 +57,11 @@ function Box({title, icon, span, href, linkLabel, backdrop, children}: {
 }
 
 const Empty = ({children}: {children: ReactNode}) => <p className="home-box-empty">{children}</p>;
+
+/** A list of game rows that fills the height its box gets from the row it sits in, showing only whole rows, and
+    never makes that row taller than minRows would (see .home-fit in app/home.css). */
+const FitList = ({minRows, children}: {minRows: number; children: ReactNode}) =>
+  <div className="home-fit" style={{'--rows': minRows} as CSSProperties}><ol className="home-results">{children}</ol></div>;
 
 /** An event page that opens with this series' overview (see EventBracket's initialSeries). */
 const seriesHref = (entry: HomeSeries) => `${eventHref(entry.event.title)}?series=${encodeURIComponent(entry.series.id)}`;
@@ -157,16 +163,16 @@ function renderBox(id: HomeBoxId, span: HomeBoxSpan, data: HomeData, now: number
   switch (id) {
     case 'upcoming-matches': return <Box key={id} span={span}
       title={data.upcomingMatches.some(entry => entry.live) ? 'Live & upcoming' : 'Upcoming matches'} href="/pro/upcoming" linkLabel="Schedule">
-      {data.upcomingMatches.length ? <ol className="home-results">{data.upcomingMatches.slice(0, rows('upcoming')).map(entry =>
-        <UpcomingRow key={`${entry.event.slug}-${entry.series.id}`} entry={entry} live={live[entry.series.id]}/>)}</ol>
+      {data.upcomingMatches.length ? <FitList minRows={rows('upcoming')}>{data.upcomingMatches.map(entry =>
+        <UpcomingRow key={`${entry.event.slug}-${entry.series.id}`} entry={entry} live={live[entry.series.id]}/>)}</FitList>
         : <Empty>No matches are scheduled right now.</Empty>}
     </Box>;
     case 'featured-result': return <Box key={id} span={span} title="Featured result">
       {data.featuredResult ? <Matchup entry={data.featuredResult} now={now} result story={data.featuredResult.storyLine}/> : <Empty>No results yet.</Empty>}
     </Box>;
     case 'recent-results': return <Box key={id} span={span} title="Recent results" href="/pro">
-      {data.recentResults.length ? <ol className="home-results">{data.recentResults.slice(0, rows('results')).map(entry =>
-        <ResultRow key={`${entry.event.slug}-${entry.series.id}`} entry={entry}/>)}</ol> : <Empty>No results yet.</Empty>}
+      {data.recentResults.length ? <FitList minRows={rows('results')}>{data.recentResults.map(entry =>
+        <ResultRow key={`${entry.event.slug}-${entry.series.id}`} entry={entry}/>)}</FitList> : <Empty>No results yet.</Empty>}
     </Box>;
     case 'team-rankings': return <Box key={id} span={span} title="Team rankings" href="/pro/rankings">
       <div className="home-rankings">{data.rankings.map(({region, teams}) => <div key={region} className="home-ranking">

@@ -5,7 +5,7 @@ import {primaryPlayerName} from './player-accounts';
 import {tournamentMetadata} from './tournament-tiers';
 import {isApacEvent} from './pro-collection.mjs';
 import {bracketResult} from './competitive-classification.mjs';
-import competitiveGames from './data/competitive-games.json';
+import competitiveGames from './data/competitive-server/games.json';
 import verifiedSeries from './data/team-official-series.json';
 import type {DraftTeam, MatchSummary, MissingGameReason} from '@/components/nightshift/SeriesCard';
 

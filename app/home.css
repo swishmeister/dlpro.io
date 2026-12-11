@@ -287,3 +287,15 @@ a.home-matchup-tournament:hover strong { text-decoration: underline; text-underl
   .home-grid { grid-template-columns: minmax(0, 1fr); }
   .home-box[data-span] { grid-column: auto; }
 }
+
+/* Results and upcoming matches fill their box: the list sits out of the layout, so the row's height comes from the
+   boxes beside it, and lays its 56px rows on a grid of as many whole rows as fit. Rows past those land in
+   zero-height tracks and are clipped. The box still asks for its widget's --rows, so a box that sets its row's
+   height shows that many. */
+.home-fit { --row: 56px; --gap: 6px; position: relative; flex: 1; min-height: calc(var(--rows) * var(--row) + (var(--rows) - 1) * var(--gap)); }
+.home-fit > .home-results {
+  position: absolute; inset: 0; display: grid; overflow: hidden;
+  grid-template-rows: repeat(auto-fill, var(--row)); grid-auto-rows: 0; row-gap: var(--gap); align-content: start;
+}
+.home-fit > .home-results > li { min-height: 0; overflow: hidden; }
+.home-fit .home-result { box-sizing: border-box; height: 100%; }

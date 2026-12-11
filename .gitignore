@@ -48,6 +48,9 @@ yarn-error.log*
 /public/data/ranked/
 # The server's split copy of the ranked snapshot, written at build time (vite.config.ts)
 /lib/data/ranked-server/
+# Competitive games without builds, and the builds as static files, written at build time (lib/competitive-static.mjs)
+/lib/data/competitive-server/
+/public/data/competitive/
 
 # tesseract.js language data, downloaded by scripts/stream-match-id.mjs
 *.traineddata

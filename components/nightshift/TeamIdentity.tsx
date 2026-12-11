@@ -2,7 +2,9 @@ import {useId} from 'react';
 import {currentTeamName, teamBrand, teamSlug} from '@/lib/team-brand';
 
 const keepBlue = '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 0 5 0 -.12';
-const lightInk = '0 0 0 0 .94  0 0 0 0 .95  0 0 0 0 .97  -.32 -.62 -.06 0 1';
+// Dark ink turns light, and white turns clear. Alpha is the pixel's own alpha less its brightness, so a pixel with
+// nothing in it (outside the image, or before it has loaded) stays clear instead of showing as a white square.
+const lightInk = '0 0 0 0 .94  0 0 0 0 .95  0 0 0 0 .97  -.32 -.62 -.06 1 0';
 const logoFilters: Record<string, string> = {
   aimerz: keepBlue,
   yfp: keepBlue,

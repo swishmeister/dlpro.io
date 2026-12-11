@@ -1,5 +1,5 @@
 import events from './data/events.json';
-import competitiveGames from './data/competitive-games.json';
+import competitiveGames from './data/competitive-server/games.json';
 import verifiedSeries from './data/team-official-series.json';
 import verifiedTrophies from './data/team-trophies.json';
 import verifiedLineups from './data/trophy-lineups.json';

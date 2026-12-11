@@ -1,4 +1,4 @@
-/// <reference types="vite/client" />
+import {readStaticJson} from './static-assets';
 import summary from './data/ranked-server/summary.json';
 import type {RankedMatch, RankedSnapshot} from './ranked';
 
@@ -16,13 +16,13 @@ export type RankedSummary = Omit<RankedSnapshot, 'matches'> & {matches: RankedSu
 export const rankedSnapshot = summary as unknown as RankedSummary;
 
 type Builds = Record<string, RankedMatch['build']>;
-// One lazily loaded module per account, so a request evaluates only the builds it needs.
-const buildFiles = import.meta.glob('./data/ranked-server/builds/*.json', {import: 'default'}) as Record<string, () => Promise<Builds>>;
 
-/** An account's ranked builds by match row id (RankedMatch.id). */
+/** An account's ranked builds by match row id (RankedMatch.id), read from the static file the build publishes
+    for it (/data/ranked/builds/<account>.json, see vite.config.ts) through the Worker's ASSETS binding, so
+    only the profile being rendered is ever loaded. No file (an account without matches) is no builds. */
 export async function rankedBuilds(accountId: number): Promise<Builds> {
-  const load = buildFiles[`./data/ranked-server/builds/${accountId}.json`];
-  return load ? await load() : {};
+  if (!Number.isSafeInteger(accountId)) return {};
+  return await readStaticJson<Builds>(`data/ranked/builds/${accountId}.json`) ?? {};
 }
 
 /** A summary match with its build restored, or undefined when the build is missing. */

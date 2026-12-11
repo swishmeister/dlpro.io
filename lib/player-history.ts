@@ -6,7 +6,7 @@ import {playerNationality, type PlayerNationality} from './player-nationality';
 import {playerTrophies, type Trophy} from './trophies';
 import {playerRank, type PlayerRank} from './player-rank';
 import type {RankedMatch} from './ranked';
-import {competitiveHistory, type CompetitiveHistoryMatch, type HistorySummary} from './competitive-history';
+import {competitiveHistory, withCompetitiveBuilds, type CompetitiveHistoryMatch, type HistorySummary} from './competitive-history';
 
 const snapshot = rankedSnapshot;
 const patches = new Map(snapshot.patches.map(patch => [patch.id, patch.name]));
@@ -82,11 +82,13 @@ export async function getPlayerHistory(id: string): Promise<PlayerHistory | unde
     // Only this profile's builds are loaded: one module per account it has ranked matches on.
     const accounts = new Set(player.matches.flatMap(match => match.kind === 'ranked' ? [match.match.accountId] : []));
     const builds = Object.assign({}, ...await Promise.all([...accounts].map(rankedBuilds)));
-    const matches = player.matches.flatMap((match): HistoryMatch[] => {
-      if (match.kind !== 'ranked') return [match];
+    // Its pro and scrim builds likewise: one static file per account (lib/competitive-static.mjs).
+    const competitive = await withCompetitiveBuilds(player.matches.filter((match): match is CompetitiveHistoryMatch => match.kind !== 'ranked'));
+    const matches = [...competitive, ...player.matches.flatMap((match): HistoryMatch[] => {
+      if (match.kind !== 'ranked') return [];
       const full = withBuild(match.match, builds);
       return full ? [{...match, match: full}] : [];
-    }).sort((a, b) => b.playedAt.localeCompare(a.playedAt));
+    })].sort((a, b) => b.playedAt.localeCompare(a.playedAt));
     const playedRegion = matches.flatMap(match => {
       if (match.kind === 'ranked') return [];
       const region = teamRegion(match.team) ?? match.event.region;

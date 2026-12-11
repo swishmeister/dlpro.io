@@ -38,7 +38,7 @@ function upcomingMatches(series: HomeSeries[], now: number): HomeSeries[] {
   const live = series.filter(entry => entry.live).sort((a, b) => b.time - a.time);
   const next = series.filter(entry => !entry.live && seriesPending(entry.series, now) && entry.time >= now - day)
     .sort((a, b) => a.time - b.time);
-  return [...live, ...next].slice(0, 8);
+  return [...live, ...next].slice(0, 16);
 }
 
 /** Finished series, newest first. */
@@ -115,7 +115,7 @@ export function homeData(now: number) {
   const boxes = {
     upcomingMatches: upcomingMatches(series, now),
     featuredResult: featuredResult(finished, series, now),
-    recentResults: finished.slice(0, 8),
+    recentResults: finished.slice(0, 16),
     rankings: topTeams(now),
     proMeta: proMeta(),
     rankedMeta: rankedMeta(),
