@@ -81,10 +81,6 @@
         {
           "accountId": 1266338668,
           "name": "^_^"
-        },
-        {
-          "accountId": 1557303666,
-          "name": "Ayrien"
         }
       ]
     },
@@ -120,6 +116,10 @@
     {
       "name": "Buff Enjoyers",
       "players": [
+        {
+          "accountId": 1557303666,
+          "name": "Ayrien"
+        },
         {
           "accountId": 483770846,
           "name": "cosmetical"
