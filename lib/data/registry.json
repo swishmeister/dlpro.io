@@ -18231,5 +18231,484 @@
         }
       ]
     }
+  },
+  {
+    "id": "153171951",
+    "name": "FreakFest Winter Invitational",
+    "date": "2026-12-12",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "Extinction"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational",
+    "series": {
+      "id": "FreakFest/Winter Invitational:R1M1:2026-12-12:cloud9:Extinction",
+      "bestOf": 1,
+      "teams": [
+        "Cloud9",
+        "Extinction"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
+    },
+    "liquipedia": {
+      "title": "FreakFest/Winter Invitational",
+      "revision": 33337,
+      "matchId": "153171951",
+      "patch": "",
+      "vod": "https://www.twitch.tv/videos/2956920690?t=00h30m07s"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            77,
+            14,
+            19,
+            2,
+            87,
+            31
+          ],
+          "bans": [
+            86,
+            52,
+            6
+          ]
+        },
+        {
+          "name": "Extinction",
+          "side": "sapphire",
+          "picks": [
+            80,
+            67,
+            81,
+            8,
+            15,
+            63
+          ],
+          "bans": [
+            11,
+            65,
+            85
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153177513",
+    "name": "FreakFest Winter Invitational",
+    "date": "2026-12-12",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "YFP",
+      "monster"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational",
+    "series": {
+      "id": "FreakFest/Winter Invitational:R1M3:2026-12-12:yfp:monster",
+      "bestOf": 1,
+      "teams": [
+        "YFP",
+        "monster"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
+    },
+    "liquipedia": {
+      "title": "FreakFest/Winter Invitational",
+      "revision": 33337,
+      "matchId": "153177513",
+      "patch": "",
+      "vod": "https://www.twitch.tv/videos/2956904601?t=00h57m08s"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            2,
+            87,
+            25,
+            10,
+            19,
+            52
+          ],
+          "bans": [
+            64,
+            11,
+            58
+          ]
+        },
+        {
+          "name": "monster",
+          "side": "amber",
+          "picks": [
+            14,
+            4,
+            6,
+            50,
+            27,
+            67
+          ],
+          "bans": [
+            86,
+            77,
+            85
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153203710",
+    "name": "FreakFest Winter Invitational",
+    "date": "2026-12-12",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "pkp"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational",
+    "series": {
+      "id": "FreakFest/Winter Invitational:R2M1:2026-12-12:cloud9:pkp",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "pkp"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
+    },
+    "liquipedia": {
+      "title": "FreakFest/Winter Invitational",
+      "revision": 33337,
+      "matchId": "153203710",
+      "patch": "",
+      "vod": "https://www.twitch.tv/videos/2956920690?t=01h25m37s"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            31,
+            11,
+            2,
+            19,
+            25,
+            10
+          ],
+          "bans": [
+            1,
+            52,
+            14
+          ]
+        },
+        {
+          "name": "pkp",
+          "side": "sapphire",
+          "picks": [
+            65,
+            77,
+            67,
+            80,
+            4,
+            3
+          ],
+          "bans": [
+            63,
+            86,
+            85
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153210648",
+    "name": "FreakFest Winter Invitational",
+    "date": "2026-12-12",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "YFP",
+      "NTMR"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational",
+    "series": {
+      "id": "FreakFest/Winter Invitational:R2M2:2026-12-12:yfp:ntmr",
+      "bestOf": 3,
+      "teams": [
+        "YFP",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
+    },
+    "liquipedia": {
+      "title": "FreakFest/Winter Invitational",
+      "revision": 33337,
+      "matchId": "153210648",
+      "patch": "",
+      "vod": "https://www.twitch.tv/videos/2956904601?t=01h55m00s"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            4,
+            35,
+            31,
+            19,
+            86,
+            52
+          ],
+          "bans": [
+            77,
+            10,
+            87
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            85,
+            65,
+            25,
+            63,
+            67,
+            6
+          ],
+          "bans": [
+            15,
+            14,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153227739",
+    "name": "FreakFest Winter Invitational",
+    "date": "2026-12-12",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "pkp"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational",
+    "series": {
+      "id": "FreakFest/Winter Invitational:R2M1:2026-12-12:cloud9:pkp",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "pkp"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
+    },
+    "liquipedia": {
+      "title": "FreakFest/Winter Invitational",
+      "revision": 33337,
+      "matchId": "153227739",
+      "patch": "",
+      "vod": "https://www.twitch.tv/videos/2956920690?t=02h07m54s"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            14,
+            19,
+            2,
+            52,
+            31,
+            11
+          ],
+          "bans": [
+            86,
+            10,
+            1
+          ]
+        },
+        {
+          "name": "pkp",
+          "side": "sapphire",
+          "picks": [
+            79,
+            15,
+            85,
+            6,
+            25,
+            65
+          ],
+          "bans": [
+            87,
+            77,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153241821",
+    "name": "FreakFest Winter Invitational",
+    "date": "2026-12-12",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "YFP",
+      "NTMR"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational",
+    "series": {
+      "id": "FreakFest/Winter Invitational:R2M2:2026-12-12:yfp:ntmr",
+      "bestOf": 3,
+      "teams": [
+        "YFP",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
+    },
+    "liquipedia": {
+      "title": "FreakFest/Winter Invitational",
+      "revision": 33337,
+      "matchId": "153241821",
+      "patch": "",
+      "vod": "https://www.twitch.tv/videos/2956904601?t=02h50m39s"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            6,
+            80,
+            25,
+            77,
+            2,
+            86
+          ],
+          "bans": [
+            4,
+            14,
+            87
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            85,
+            52,
+            65,
+            31,
+            69,
+            58
+          ],
+          "bans": [
+            15,
+            10,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153302225",
+    "name": "FreakFest Winter Invitational",
+    "date": "2026-12-12",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "YFP"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational",
+    "series": {
+      "id": "FreakFest/Winter Invitational:R3M1:2026-12-12:cloud9:yfp",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
+    },
+    "liquipedia": {
+      "title": "FreakFest/Winter Invitational",
+      "revision": 33337,
+      "matchId": "153302225",
+      "patch": "",
+      "vod": "https://www.twitch.tv/videos/2957126370?t=00h38m17s",
+      "discrepancies": [
+        "draft"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "sapphire",
+          "picks": [
+            3,
+            50,
+            25,
+            65,
+            6,
+            11
+          ],
+          "bans": [
+            27,
+            19,
+            14
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "amber",
+          "picks": [
+            15,
+            72,
+            2,
+            52,
+            87,
+            31
+          ],
+          "bans": [
+            86,
+            77,
+            80
+          ]
+        }
+      ]
+    }
   }
 ]
