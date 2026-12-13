@@ -1359,26 +1359,6 @@
           "registeredPlayers": 4,
           "heroes": [
             {
-              "id": 80,
-              "name": "Silver",
-              "image": "/heroes/80.webp"
-            },
-            {
-              "id": 64,
-              "name": "Drifter",
-              "image": "/heroes/64.webp"
-            },
-            {
-              "id": 50,
-              "name": "Pocket",
-              "image": "/heroes/50.webp"
-            },
-            {
-              "id": 67,
-              "name": "Paige",
-              "image": "/heroes/67.webp"
-            },
-            {
               "id": 27,
               "name": "Yamato",
               "image": "/heroes/27.webp"
@@ -1387,6 +1367,26 @@
               "id": 13,
               "name": "Haze",
               "image": "/heroes/13.webp"
+            },
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
             }
           ]
         },
@@ -1395,14 +1395,9 @@
           "registeredPlayers": 0,
           "heroes": [
             {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
             },
             {
               "id": 19,
@@ -1410,19 +1405,24 @@
               "image": "/heroes/19.webp"
             },
             {
-              "id": 1,
-              "name": "Infernus",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
-            },
-            {
-              "id": 25,
-              "name": "Warden",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
             },
             {
               "id": 14,
               "name": "Holliday",
               "image": "/heroes/14.webp"
+            },
+            {
+              "id": 1,
+              "name": "Infernus",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/inferno_card.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
             }
           ]
         }
