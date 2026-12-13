@@ -17981,7 +17981,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33302,
+      "revision": 33307,
       "matchId": "153083997",
       "patch": "2026-12-10",
       "vod": ""
@@ -18049,7 +18049,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33302,
+      "revision": 33307,
       "matchId": "153108778",
       "patch": "2026-12-10",
       "vod": ""
@@ -18088,6 +18088,145 @@
             88,
             4,
             17
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153170701",
+    "name": "EGB Deadlock Cup #10",
+    "date": "2026-12-12",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "ludomani",
+      "Riffraff"
+    ],
+    "winnerName": "ludomani",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/10",
+    "series": {
+      "id": "EGB Deadlock Cup/10:R3M2:2026-12-12:ludomani:Riffraff",
+      "bestOf": 1,
+      "teams": [
+        "ludomani",
+        "Riffraff"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/10"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/10",
+      "revision": 33307,
+      "matchId": "153170701",
+      "patch": "2026-12-10",
+      "vod": "",
+      "discrepancies": [
+        "draft"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "ludomani",
+          "side": "amber",
+          "picks": [
+            86,
+            14,
+            25,
+            80,
+            88,
+            84
+          ],
+          "bans": [
+            4,
+            17,
+            72
+          ]
+        },
+        {
+          "name": "Riffraff",
+          "side": "sapphire",
+          "picks": [
+            3,
+            63,
+            6,
+            65,
+            10,
+            67
+          ],
+          "bans": [
+            31,
+            87,
+            79
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153204405",
+    "name": "EGB Deadlock Cup #10",
+    "date": "2026-12-12",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "powada",
+      "ludomani"
+    ],
+    "winnerName": "powada",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/10",
+    "series": {
+      "id": "EGB Deadlock Cup/10:R4M1:2026-12-12:powada:ludomani",
+      "bestOf": 1,
+      "teams": [
+        "powada",
+        "ludomani"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/10"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/10",
+      "revision": 33307,
+      "matchId": "153204405",
+      "patch": "2026-12-10",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "powada",
+          "side": "sapphire",
+          "picks": [
+            31,
+            52,
+            11,
+            50,
+            77,
+            78
+          ],
+          "bans": [
+            88,
+            4,
+            60
+          ]
+        },
+        {
+          "name": "ludomani",
+          "side": "amber",
+          "picks": [
+            25,
+            65,
+            10,
+            80,
+            86,
+            66
+          ],
+          "bans": [
+            63,
+            69,
+            14
           ]
         }
       ]

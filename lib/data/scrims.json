@@ -507,10 +507,6 @@
         {
           "accountId": 1444662928,
           "name": "Tas"
-        },
-        {
-          "accountId": 1186801441,
-          "name": "zxcbobi"
         }
       ]
     },
@@ -853,10 +849,6 @@
       "name": "noobs",
       "players": [
         {
-          "accountId": 276478676,
-          "name": "BEZOBRAZIE"
-        },
-        {
           "accountId": 1779852249,
           "name": "Player 1779852249"
         }
@@ -991,12 +983,20 @@
         {
           "accountId": 1175627898,
           "name": "sam1kx ち"
+        },
+        {
+          "accountId": 1186801441,
+          "name": "zxcbobi"
         }
       ]
     },
     {
       "name": "Riffraff",
       "players": [
+        {
+          "accountId": 276478676,
+          "name": "BEZOBRAZIE"
+        },
         {
           "accountId": 140062687,
           "name": "de1tana"
@@ -2069,86 +2069,6 @@
       ]
     },
     {
-      "id": "153204405",
-      "startTime": 1797110267,
-      "duration": 1698,
-      "winner": 1,
-      "sides": [
-        {
-          "name": "ludomani",
-          "registeredPlayers": 6,
-          "heroes": [
-            {
-              "id": 25,
-              "name": "Warden",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
-            },
-            {
-              "id": 66,
-              "name": "Victor",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/frank_card.webp"
-            },
-            {
-              "id": 80,
-              "name": "Silver",
-              "image": "/heroes/80.webp"
-            },
-            {
-              "id": 86,
-              "name": "Violet",
-              "image": "/heroes/86.webp"
-            },
-            {
-              "id": 65,
-              "name": "Venator",
-              "image": "/heroes/65.webp"
-            },
-            {
-              "id": 10,
-              "name": "Paradox",
-              "image": "/heroes/10.webp"
-            }
-          ]
-        },
-        {
-          "name": "powada",
-          "registeredPlayers": 5,
-          "heroes": [
-            {
-              "id": 52,
-              "name": "Mirage",
-              "image": "/heroes/52.webp"
-            },
-            {
-              "id": 78,
-              "name": "Deadman Danny",
-              "image": "/heroes/78.webp"
-            },
-            {
-              "id": 77,
-              "name": "Apollo",
-              "image": "/heroes/77.webp"
-            },
-            {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
-            },
-            {
-              "id": 50,
-              "name": "Pocket",
-              "image": "/heroes/50.webp"
-            },
-            {
-              "id": 11,
-              "name": "Dynamo",
-              "image": "/heroes/11.webp"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "153203710",
       "startTime": 1797110197,
       "duration": 1356,
@@ -2389,86 +2309,6 @@
       ]
     },
     {
-      "id": "153170701",
-      "startTime": 1797106733,
-      "duration": 1742,
-      "winner": 0,
-      "sides": [
-        {
-          "name": "ludomani",
-          "registeredPlayers": 6,
-          "heroes": [
-            {
-              "id": 25,
-              "name": "Warden",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
-            },
-            {
-              "id": 86,
-              "name": "Violet",
-              "image": "/heroes/86.webp"
-            },
-            {
-              "id": 80,
-              "name": "Silver",
-              "image": "/heroes/80.webp"
-            },
-            {
-              "id": 88,
-              "name": "Baba",
-              "image": "/heroes/88.webp"
-            },
-            {
-              "id": 84,
-              "name": "Rat King",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
-            },
-            {
-              "id": 14,
-              "name": "Holliday",
-              "image": "/heroes/14.webp"
-            }
-          ]
-        },
-        {
-          "name": "Riffraff",
-          "registeredPlayers": 5,
-          "heroes": [
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
-              "id": 65,
-              "name": "Venator",
-              "image": "/heroes/65.webp"
-            },
-            {
-              "id": 10,
-              "name": "Paradox",
-              "image": "/heroes/10.webp"
-            },
-            {
-              "id": 3,
-              "name": "Vindicta",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
-            },
-            {
-              "id": 63,
-              "name": "Mina",
-              "image": "/heroes/63.webp"
-            },
-            {
-              "id": 67,
-              "name": "Paige",
-              "image": "/heroes/67.webp"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "153076059",
       "startTime": 1797095971,
       "duration": 2168,
@@ -2556,7 +2396,7 @@
       "sides": [
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 4,
@@ -2992,7 +2832,7 @@
         },
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 84,
@@ -3036,7 +2876,7 @@
       "sides": [
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 7,
@@ -3712,7 +3552,7 @@
         },
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 13,
@@ -4592,7 +4432,7 @@
         },
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 81,
@@ -4716,7 +4556,7 @@
       "sides": [
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 87,
@@ -4832,7 +4672,7 @@
         },
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 10,
@@ -4876,7 +4716,7 @@
       "sides": [
         {
           "name": "Riffraff",
-          "registeredPlayers": 4,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 31,
@@ -8032,7 +7872,7 @@
         },
         {
           "name": "Kastalia",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 6,
@@ -8156,7 +7996,7 @@
       "sides": [
         {
           "name": "Kastalia",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 65,
@@ -9712,7 +9552,7 @@
         },
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 14,
@@ -10352,7 +10192,7 @@
         },
         {
           "name": "Riffraff",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 69,
