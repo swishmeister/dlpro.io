@@ -4069,6 +4069,86 @@
       ]
     },
     {
+      "id": "152110889",
+      "startTime": 1796949501,
+      "duration": 1456,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "YFP",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            }
+          ]
+        },
+        {
+          "name": "Cloud9",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "152098967",
       "startTime": 1796947960,
       "duration": 2149,
