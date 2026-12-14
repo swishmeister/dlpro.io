@@ -195,6 +195,10 @@
     "prizePoolUsd": 300,
     "format": "online"
   },
+  "EMD ONE/Cup/1": {
+    "prizePoolUsd": 5000,
+    "format": "online"
+  },
   "FreakFest/Winter Invitational": {
     "prizePoolUsd": 761,
     "format": "online"

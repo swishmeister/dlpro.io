@@ -269,10 +269,6 @@
           "name": "pulsar"
         },
         {
-          "accountId": 455447007,
-          "name": "say"
-        },
-        {
           "accountId": 193945459,
           "name": "soul"
         }
@@ -288,6 +284,35 @@
         {
           "accountId": 1006766222,
           "name": "rados"
+        }
+      ]
+    },
+    {
+      "name": "Divine",
+      "players": [
+        {
+          "accountId": 868926005,
+          "name": "r1nzy."
+        },
+        {
+          "accountId": 455447007,
+          "name": "say"
+        },
+        {
+          "accountId": 121010576,
+          "name": "sero"
+        },
+        {
+          "accountId": 406598126,
+          "name": "sertai"
+        },
+        {
+          "accountId": 195409859,
+          "name": "YT/TW Eraserqwe Ерасик"
+        },
+        {
+          "accountId": 328613127,
+          "name": "Zuzi"
         }
       ]
     },
@@ -470,6 +495,10 @@
         {
           "accountId": 1130169492,
           "name": "lymriee"
+        },
+        {
+          "accountId": 921339734,
+          "name": "Rondo12"
         },
         {
           "accountId": 1630928139,
@@ -1420,6 +1449,86 @@
   ],
   "matches": [
     {
+      "id": "154301507",
+      "startTime": 1797266791,
+      "duration": 1063,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "EVIL COMP",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 63,
+              "name": "Mina",
+              "image": "/heroes/63.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            }
+          ]
+        },
+        {
+          "name": "MOIRAI",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "154273620",
       "startTime": 1797262400,
       "duration": 1971,
@@ -1574,166 +1683,6 @@
               "id": 13,
               "name": "Haze",
               "image": "/heroes/13.webp"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "154246362",
-      "startTime": 1797257770,
-      "duration": 1554,
-      "winner": 1,
-      "sides": [
-        {
-          "name": "MOIRAI",
-          "registeredPlayers": 5,
-          "heroes": [
-            {
-              "id": 76,
-              "name": "Graves",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_card.webp"
-            },
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
-              "id": 14,
-              "name": "Holliday",
-              "image": "/heroes/14.webp"
-            },
-            {
-              "id": 2,
-              "name": "Seven",
-              "image": "/heroes/2.webp"
-            },
-            {
-              "id": 11,
-              "name": "Dynamo",
-              "image": "/heroes/11.webp"
-            },
-            {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
-            }
-          ]
-        },
-        {
-          "name": "Kastalia",
-          "registeredPlayers": 4,
-          "heroes": [
-            {
-              "id": 10,
-              "name": "Paradox",
-              "image": "/heroes/10.webp"
-            },
-            {
-              "id": 63,
-              "name": "Mina",
-              "image": "/heroes/63.webp"
-            },
-            {
-              "id": 4,
-              "name": "Lady Geist",
-              "image": "/heroes/4.webp"
-            },
-            {
-              "id": 18,
-              "name": "Mo & Krill",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
-            },
-            {
-              "id": 27,
-              "name": "Yamato",
-              "image": "/heroes/27.webp"
-            },
-            {
-              "id": 85,
-              "name": "Solomon",
-              "image": "/heroes/85.webp"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "154198388",
-      "startTime": 1797247805,
-      "duration": 1603,
-      "winner": 1,
-      "sides": [
-        {
-          "name": "First Blood",
-          "registeredPlayers": 5,
-          "heroes": [
-            {
-              "id": 79,
-              "name": "Rem",
-              "image": "/heroes/79.webp"
-            },
-            {
-              "id": 10,
-              "name": "Paradox",
-              "image": "/heroes/10.webp"
-            },
-            {
-              "id": 52,
-              "name": "Mirage",
-              "image": "/heroes/52.webp"
-            },
-            {
-              "id": 72,
-              "name": "Billy",
-              "image": "/heroes/72.webp"
-            },
-            {
-              "id": 65,
-              "name": "Venator",
-              "image": "/heroes/65.webp"
-            },
-            {
-              "id": 27,
-              "name": "Yamato",
-              "image": "/heroes/27.webp"
-            }
-          ]
-        },
-        {
-          "name": null,
-          "registeredPlayers": 0,
-          "heroes": [
-            {
-              "id": 63,
-              "name": "Mina",
-              "image": "/heroes/63.webp"
-            },
-            {
-              "id": 19,
-              "name": "Shiv",
-              "image": "/heroes/19.webp"
-            },
-            {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
-            },
-            {
-              "id": 12,
-              "name": "Kelvin",
-              "image": "/heroes/12.webp"
-            },
-            {
-              "id": 14,
-              "name": "Holliday",
-              "image": "/heroes/14.webp"
-            },
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
             }
           ]
         }
@@ -2503,7 +2452,7 @@
         },
         {
           "name": "First Blood",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 15,
@@ -2743,7 +2692,7 @@
         },
         {
           "name": "First Blood",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 65,
@@ -2823,7 +2772,7 @@
         },
         {
           "name": "First Blood",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 25,
@@ -4387,7 +4336,7 @@
       "sides": [
         {
           "name": "First Blood",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 17,
@@ -4503,7 +4452,7 @@
         },
         {
           "name": "First Blood",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 69,
@@ -5783,7 +5732,7 @@
         },
         {
           "name": "First Blood",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 86,
@@ -5907,7 +5856,7 @@
       "sides": [
         {
           "name": "First Blood",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 15,

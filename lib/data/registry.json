@@ -14805,7 +14805,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 33154,
+      "revision": 33385,
       "matchId": "149171986",
       "patch": "2026-11-27",
       "vod": ""
@@ -14873,7 +14873,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 33154,
+      "revision": 33385,
       "matchId": "149192860",
       "patch": "2026-11-27",
       "vod": ""
@@ -14941,7 +14941,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 33154,
+      "revision": 33385,
       "matchId": "149228321",
       "patch": "2026-11-27",
       "vod": ""
@@ -15009,7 +15009,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/9",
-      "revision": 33154,
+      "revision": 33385,
       "matchId": "149255470",
       "patch": "2026-11-27",
       "vod": ""
@@ -17981,7 +17981,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33307,
+      "revision": 33384,
       "matchId": "153083997",
       "patch": "2026-12-10",
       "vod": ""
@@ -18049,7 +18049,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33307,
+      "revision": 33384,
       "matchId": "153108778",
       "patch": "2026-12-10",
       "vod": ""
@@ -18117,7 +18117,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33307,
+      "revision": 33384,
       "matchId": "153170701",
       "patch": "2026-12-10",
       "vod": "",
@@ -18188,7 +18188,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33307,
+      "revision": 33384,
       "matchId": "153204405",
       "patch": "2026-12-10",
       "vod": ""
@@ -18706,6 +18706,73 @@
             86,
             77,
             80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154198388",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-14",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "First Blood",
+      "Divine"
+    ],
+    "winnerName": "Divine",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M1:2026-12-14:First Blood:Divine",
+      "bestOf": 1,
+      "teams": [
+        "First Blood",
+        "Divine"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33392,
+      "patch": "2026-12-10",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "First Blood",
+          "side": "amber",
+          "picks": [
+            65,
+            72,
+            10,
+            79,
+            52,
+            27
+          ],
+          "bans": [
+            11,
+            86,
+            80
+          ]
+        },
+        {
+          "name": "Divine",
+          "side": "sapphire",
+          "picks": [
+            31,
+            63,
+            6,
+            19,
+            12,
+            14
+          ],
+          "bans": [
+            25,
+            15,
+            50
           ]
         }
       ]

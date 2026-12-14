@@ -1,45 +1,18 @@
 [
   {
-    "title": "1win tourney deadlock/06",
-    "name": "1win tourney deadlock 06",
-    "tier": "A",
+    "title": "EMD ONE/Cup/1",
+    "name": "EMD.ONE Cup #1",
+    "tier": "B",
     "weekly": false,
-    "start": "2026-12-08",
-    "end": "2026-12-13",
-    "prize": "$11,000",
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "prize": "$5,000",
     "locations": [
       "Europe",
       "CIS"
     ],
-    "participants": 27,
-    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06"
-  },
-  {
-    "title": "EGB Deadlock Cup/10",
-    "name": "EGB Deadlock Cup #10",
-    "tier": "C",
-    "weekly": false,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "prize": "$300",
-    "locations": [
-      "Europe"
-    ],
-    "url": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/10"
-  },
-  {
-    "title": "FreakFest/Winter Invitational",
-    "name": "FreakFest Winter Invitational",
-    "tier": "B",
-    "weekly": false,
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "prize": "$761",
-    "locations": [
-      "North America"
-    ],
-    "participants": 8,
-    "url": "https://liquipedia.net/deadlock/FreakFest/Winter_Invitational"
+    "participants": 16,
+    "url": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
   },
   {
     "title": "Deadlock Night Shift/69/EU",
