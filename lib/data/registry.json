@@ -21942,5 +21942,210 @@
         }
       ]
     }
+  },
+  {
+    "id": "154273620",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-14",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Riffraff",
+      "WASTED"
+    ],
+    "winnerName": "WASTED",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M5:2026-12-14:Riffraff:WASTED",
+      "bestOf": 1,
+      "teams": [
+        "Riffraff",
+        "WASTED"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2958455138"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Riffraff",
+          "side": "sapphire",
+          "picks": [
+            63,
+            65,
+            84,
+            14,
+            81,
+            11
+          ],
+          "bans": [
+            31,
+            86,
+            10
+          ]
+        },
+        {
+          "name": "WASTED",
+          "side": "amber",
+          "picks": [
+            4,
+            17,
+            19,
+            67,
+            6,
+            15
+          ],
+          "bans": [
+            87,
+            25,
+            79
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154586812",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "NTMR",
+      "KIN Esports"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R2M5:2026-12-14:NTMR:KIN Esports",
+      "bestOf": 1,
+      "teams": [
+        "NTMR",
+        "KIN Esports"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154586812",
+      "patch": "",
+      "vod": "",
+      "discrepancies": [
+        "draft"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "sapphire",
+          "picks": [
+            15,
+            72,
+            25,
+            10,
+            67,
+            31
+          ],
+          "bans": [
+            86,
+            14,
+            52
+          ]
+        },
+        {
+          "name": "KIN Esports",
+          "side": "amber",
+          "picks": [
+            69,
+            63,
+            65,
+            6,
+            11,
+            4
+          ],
+          "bans": [
+            87,
+            19,
+            85
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155871062",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-17",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "WASTED",
+      "Echo Team"
+    ],
+    "winnerName": "WASTED",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M2:2026-12-17:WASTED:Echo Team",
+      "bestOf": 1,
+      "teams": [
+        "WASTED",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2961111248"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "WASTED",
+          "side": "amber",
+          "picks": [
+            31,
+            17,
+            6,
+            80,
+            79,
+            13
+          ],
+          "bans": [
+            60,
+            25,
+            11
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "sapphire",
+          "picks": [
+            65,
+            86,
+            10,
+            52,
+            19,
+            72
+          ],
+          "bans": [
+            4,
+            63,
+            69
+          ]
+        }
+      ]
+    }
   }
 ]

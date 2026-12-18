@@ -1350,6 +1350,10 @@
           "name": "1Worst"
         },
         {
+          "accountId": 1395432137,
+          "name": "acts"
+        },
+        {
           "accountId": 1049109681,
           "name": "Bacas"
         },
@@ -2781,7 +2785,7 @@
         },
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 10,
@@ -2861,7 +2865,7 @@
         },
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 65,
@@ -3225,7 +3229,7 @@
       "sides": [
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 31,
@@ -6105,7 +6109,7 @@
       "sides": [
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 65,
@@ -7181,7 +7185,7 @@
         },
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 65,
@@ -9391,7 +9395,7 @@
         },
         {
           "name": "NTMR",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 79,
