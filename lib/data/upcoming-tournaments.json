@@ -15,34 +15,6 @@
     "url": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
   },
   {
-    "title": "Deadlock Night Shift/69/EU",
-    "name": "Deadlock Night Shift #69 - Europe",
-    "tier": "B",
-    "weekly": true,
-    "start": "2026-12-16",
-    "end": "2026-12-16",
-    "prize": "$1,000",
-    "locations": [
-      "Europe"
-    ],
-    "participants": 4,
-    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/EU"
-  },
-  {
-    "title": "Deadlock Night Shift/69/NA",
-    "name": "Deadlock Night Shift #69 - North America",
-    "tier": "B",
-    "weekly": true,
-    "start": "2026-12-16",
-    "end": "2026-12-16",
-    "prize": "$1,000",
-    "locations": [
-      "North America"
-    ],
-    "participants": 4,
-    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA"
-  },
-  {
     "title": "EGB Deadlock Cup/11",
     "name": "EGB Deadlock Cup #11",
     "tier": "C",
@@ -68,34 +40,6 @@
       "CIS"
     ],
     "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07"
-  },
-  {
-    "title": "Deadlock Night Shift/70/EU",
-    "name": "Deadlock Night Shift #70 - Europe",
-    "tier": "B",
-    "weekly": true,
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "prize": "$1,000",
-    "locations": [
-      "Europe"
-    ],
-    "participants": 4,
-    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/70/EU"
-  },
-  {
-    "title": "Deadlock Night Shift/70/NA",
-    "name": "Deadlock Night Shift #70 - North America",
-    "tier": "B",
-    "weekly": true,
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "prize": "$1,000",
-    "locations": [
-      "North America"
-    ],
-    "participants": 4,
-    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/70/NA"
   },
   {
     "title": "1win tourney deadlock/08",
@@ -146,11 +90,270 @@
     "weekly": false,
     "start": "2027-02-23",
     "end": "2027-02-28",
-    "prize": "$11,000",
     "locations": [
       "Europe",
       "CIS"
     ],
     "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/11"
+  },
+  {
+    "title": "1win tourney deadlock/12",
+    "name": "1win tourney deadlock 12",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-03-16",
+    "end": "2027-03-21",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/12"
+  },
+  {
+    "title": "1win tourney deadlock/13",
+    "name": "1win tourney deadlock 13",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-03-30",
+    "end": "2027-04-04",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/13"
+  },
+  {
+    "title": "1win tourney deadlock/14",
+    "name": "1win tourney deadlock 14",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-04-13",
+    "end": "2027-04-18",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/14"
+  },
+  {
+    "title": "1win tourney deadlock/15",
+    "name": "1win tourney deadlock 15",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-04-27",
+    "end": "2027-05-02",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/15"
+  },
+  {
+    "title": "1win tourney deadlock/16",
+    "name": "1win tourney deadlock 16",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-05-11",
+    "end": "2027-05-16",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/16"
+  },
+  {
+    "title": "1win tourney deadlock/17",
+    "name": "1win tourney deadlock 17",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-05-25",
+    "end": "2027-05-30",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/17"
+  },
+  {
+    "title": "1win tourney deadlock/18",
+    "name": "1win tourney deadlock 18",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-06-08",
+    "end": "2027-06-13",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/18"
+  },
+  {
+    "title": "1win tourney deadlock/19",
+    "name": "1win tourney deadlock 19",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-06-22",
+    "end": "2027-06-27",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/19"
+  },
+  {
+    "title": "1win tourney deadlock/20",
+    "name": "1win tourney deadlock 20",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-07-05",
+    "end": "2027-07-11",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/20"
+  },
+  {
+    "title": "1win tourney deadlock/21",
+    "name": "1win tourney deadlock 21",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-07-20",
+    "end": "2027-07-25",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/21"
+  },
+  {
+    "title": "1win tourney deadlock/22",
+    "name": "1win tourney deadlock 22",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-08-10",
+    "end": "2027-08-15",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/22"
+  },
+  {
+    "title": "1win tourney deadlock/23",
+    "name": "1win tourney deadlock 23",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-08-24",
+    "end": "2027-08-29",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/23"
+  },
+  {
+    "title": "1win tourney deadlock/24",
+    "name": "1win tourney deadlock 24",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-09-07",
+    "end": "2027-09-12",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/24"
+  },
+  {
+    "title": "1win tourney deadlock/25",
+    "name": "1win tourney deadlock 25",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-09-21",
+    "end": "2027-09-26",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/25"
+  },
+  {
+    "title": "1win tourney deadlock/26",
+    "name": "1win tourney deadlock 26",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-10-05",
+    "end": "2027-10-10",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/26"
+  },
+  {
+    "title": "1win tourney deadlock/27",
+    "name": "1win tourney deadlock 27",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-10-19",
+    "end": "2027-10-24",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/27"
+  },
+  {
+    "title": "1win tourney deadlock/28",
+    "name": "1win tourney deadlock 28",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-11-02",
+    "end": "2027-11-07",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/28"
+  },
+  {
+    "title": "1win tourney deadlock/29",
+    "name": "1win tourney deadlock 29",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-11-16",
+    "end": "2027-11-21",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/29"
+  },
+  {
+    "title": "1win tourney deadlock/30",
+    "name": "1win tourney deadlock 30",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-11-30",
+    "end": "2027-12-05",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/30"
+  },
+  {
+    "title": "1win tourney deadlock/31",
+    "name": "1win tourney deadlock 31",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-12-21",
+    "end": "2027-12-26",
+    "locations": [
+      "Europe",
+      "CIS"
+    ],
+    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/31"
   }
 ]

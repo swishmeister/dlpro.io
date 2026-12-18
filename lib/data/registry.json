@@ -17981,7 +17981,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33384,
+      "revision": 33579,
       "matchId": "153083997",
       "patch": "2026-12-10",
       "vod": ""
@@ -18049,7 +18049,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33384,
+      "revision": 33579,
       "matchId": "153108778",
       "patch": "2026-12-10",
       "vod": ""
@@ -18117,7 +18117,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33384,
+      "revision": 33579,
       "matchId": "153170701",
       "patch": "2026-12-10",
       "vod": "",
@@ -18188,7 +18188,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/10",
-      "revision": 33384,
+      "revision": 33579,
       "matchId": "153204405",
       "patch": "2026-12-10",
       "vod": ""
@@ -18735,9 +18735,9 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1/Group Stage",
-      "revision": 33395,
+      "revision": 33595,
       "patch": "2026-12-10",
-      "vod": ""
+      "vod": "https://www.twitch.tv/videos/2958455138"
     },
     "draft": {
       "teams": [
@@ -18774,6 +18774,3171 @@
             15,
             50
           ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153579390",
+    "name": "1win tourney deadlock 06",
+    "date": "2026-12-13",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Buff Enjoyers",
+      "Kastalia"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06",
+    "series": {
+      "id": "1win tourney deadlock/06:R1M1:2026-12-13:Buff Enjoyers:Kastalia",
+      "bestOf": 3,
+      "teams": [
+        "Buff Enjoyers",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/06"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/06",
+      "revision": 33335,
+      "patch": "2026-11-27",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            4,
+            10,
+            65,
+            79,
+            15,
+            1
+          ],
+          "bans": [
+            63,
+            86,
+            11
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            6,
+            31,
+            17,
+            80,
+            25,
+            67
+          ],
+          "bans": [
+            50,
+            69,
+            85
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "153982009",
+    "name": "Night Shift #69",
+    "edition": 69,
+    "date": "2026-12-16",
+    "region": "NA",
+    "stage": "Qualifier",
+    "game": 1,
+    "teams": [
+      "New Legacy",
+      "FPS Lounge"
+    ],
+    "winnerName": "New Legacy",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA",
+    "series": {
+      "id": "Deadlock Night Shift/69/NA:R1M1:2026-12-14:New Legacy:FPS Lounge",
+      "bestOf": 3,
+      "teams": [
+        "New Legacy",
+        "FPS Lounge"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/69/NA",
+      "revision": 33596,
+      "matchId": "153982009",
+      "patch": "2026-12-10"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "New Legacy",
+          "side": "sapphire",
+          "picks": [
+            65,
+            4,
+            19,
+            63,
+            6,
+            79
+          ],
+          "bans": [
+            14,
+            52,
+            50
+          ],
+          "firstRoundBans": [
+            14,
+            52
+          ]
+        },
+        {
+          "name": "FPS Lounge",
+          "side": "amber",
+          "picks": [
+            25,
+            80,
+            15,
+            64,
+            67,
+            58
+          ],
+          "bans": [
+            10,
+            86,
+            77
+          ],
+          "firstRoundBans": [
+            10,
+            86
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154009325",
+    "name": "Night Shift #69",
+    "edition": 69,
+    "date": "2026-12-16",
+    "region": "NA",
+    "stage": "Qualifier",
+    "game": 2,
+    "teams": [
+      "New Legacy",
+      "FPS Lounge"
+    ],
+    "winnerName": "New Legacy",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA",
+    "series": {
+      "id": "Deadlock Night Shift/69/NA:R1M1:2026-12-14:New Legacy:FPS Lounge",
+      "bestOf": 3,
+      "teams": [
+        "New Legacy",
+        "FPS Lounge"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/69/NA",
+      "revision": 33596,
+      "matchId": "154009325",
+      "patch": "2026-12-10"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "New Legacy",
+          "side": "amber",
+          "picks": [
+            52,
+            4,
+            80,
+            85,
+            31,
+            84
+          ],
+          "bans": [
+            14,
+            10,
+            6
+          ],
+          "firstRoundBans": [
+            14,
+            10
+          ]
+        },
+        {
+          "name": "FPS Lounge",
+          "side": "sapphire",
+          "picks": [
+            25,
+            65,
+            15,
+            77,
+            72,
+            78
+          ],
+          "bans": [
+            86,
+            19,
+            63
+          ],
+          "firstRoundBans": [
+            86,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154338466",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-14",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "AI Agents",
+      "Rabbies Ronnie"
+    ],
+    "winnerName": "AI Agents",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M8:2026-12-14:Ai Agents:Rabbies Ronnie",
+      "bestOf": 1,
+      "teams": [
+        "AI Agents",
+        "Rabbies Ronnie"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2958455138"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "AI Agents",
+          "side": "amber",
+          "picks": [
+            6,
+            65,
+            4,
+            69,
+            10,
+            80
+          ],
+          "bans": [
+            86,
+            63,
+            72
+          ]
+        },
+        {
+          "name": "Rabbies Ronnie",
+          "side": "sapphire",
+          "picks": [
+            50,
+            67,
+            13,
+            27,
+            18,
+            81
+          ],
+          "bans": [
+            87,
+            76,
+            11
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154565162",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "tempers",
+      "Laika Esports"
+    ],
+    "winnerName": "tempers",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M13:2026-12-14:tempers:Laika Esports",
+      "bestOf": 1,
+      "teams": [
+        "tempers",
+        "Laika Esports"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154565162",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "tempers",
+          "side": "amber",
+          "picks": [
+            77,
+            31,
+            65,
+            52,
+            50,
+            6
+          ],
+          "bans": [
+            14,
+            25,
+            15
+          ]
+        },
+        {
+          "name": "Laika Esports",
+          "side": "sapphire",
+          "picks": [
+            19,
+            80,
+            67,
+            27,
+            66,
+            4
+          ],
+          "bans": [
+            85,
+            86,
+            87
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154565254",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "KIN Esports",
+      "meowlockers"
+    ],
+    "winnerName": "KIN Esports",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M10:2026-12-14:KIN Esports:meowlockers",
+      "bestOf": 1,
+      "teams": [
+        "KIN Esports",
+        "meowlockers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154565254",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "KIN Esports",
+          "side": "amber",
+          "picks": [
+            86,
+            6,
+            31,
+            8,
+            65,
+            60
+          ],
+          "bans": [
+            1,
+            15,
+            19
+          ]
+        },
+        {
+          "name": "meowlockers",
+          "side": "sapphire",
+          "picks": [
+            63,
+            2,
+            20,
+            14,
+            11,
+            52
+          ],
+          "bans": [
+            87,
+            25,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154565565",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Backstabber (Brazilian team)",
+      "Double M"
+    ],
+    "winnerName": "Backstabber (Brazilian team)",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M11:2026-12-14:Backstabber (Brazilian team):Double M",
+      "bestOf": 1,
+      "teams": [
+        "Backstabber (Brazilian team)",
+        "Double M"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154565565",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Backstabber (Brazilian team)",
+          "side": "sapphire",
+          "picks": [
+            4,
+            85,
+            31,
+            6,
+            64,
+            79
+          ],
+          "bans": [
+            63,
+            65,
+            2
+          ]
+        },
+        {
+          "name": "Double M",
+          "side": "amber",
+          "picks": [
+            10,
+            88,
+            67,
+            19,
+            72,
+            50
+          ],
+          "bans": [
+            25,
+            86,
+            80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154566694",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Love Bites",
+      "Marin Kitagawa"
+    ],
+    "winnerName": "Love Bites",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M14:2026-12-14:Love Bites:Marin Kitagawa",
+      "bestOf": 1,
+      "teams": [
+        "Love Bites",
+        "Marin Kitagawa"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154566694",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Love Bites",
+          "side": "sapphire",
+          "picks": [
+            65,
+            4,
+            77,
+            27,
+            6,
+            79
+          ],
+          "bans": null
+        },
+        {
+          "name": "Marin Kitagawa",
+          "side": "amber",
+          "picks": [
+            14,
+            2,
+            15,
+            72,
+            87,
+            17
+          ],
+          "bans": [
+            52,
+            25,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154567211",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Extinction",
+      "Hall Monitors"
+    ],
+    "winnerName": "Extinction",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M3:2026-12-14:Extinction:Hall Monitors",
+      "bestOf": 1,
+      "teams": [
+        "Extinction",
+        "Hall Monitors"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154567211",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Extinction",
+          "side": "sapphire",
+          "picks": [
+            15,
+            8,
+            85,
+            6,
+            19,
+            4
+          ],
+          "bans": [
+            86,
+            25,
+            14
+          ]
+        },
+        {
+          "name": "Hall Monitors",
+          "side": "amber",
+          "picks": [
+            65,
+            11,
+            17,
+            84,
+            69,
+            66
+          ],
+          "bans": [
+            63,
+            10,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154567394",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Vanguard Gaming Lightning",
+      "The Hungry Chuds"
+    ],
+    "winnerName": "Vanguard Gaming Lightning",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M4:2026-12-14:Vanguard Gaming Lightning:The Hungry Chuds",
+      "bestOf": 1,
+      "teams": [
+        "Vanguard Gaming Lightning",
+        "The Hungry Chuds"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154567394",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Vanguard Gaming Lightning",
+          "side": "sapphire",
+          "picks": [
+            25,
+            79,
+            19,
+            16,
+            4,
+            19
+          ],
+          "bans": [
+            86,
+            14,
+            72
+          ]
+        },
+        {
+          "name": "The Hungry Chuds",
+          "side": "amber",
+          "picks": [
+            65,
+            31,
+            18,
+            63,
+            15,
+            50
+          ],
+          "bans": [
+            27,
+            77,
+            87
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154568603",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "The Hermanos",
+      "Sharks"
+    ],
+    "winnerName": "The Hermanos",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M5:2026-12-14:The Hermanos:Sharks",
+      "bestOf": 1,
+      "teams": [
+        "The Hermanos",
+        "Sharks"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154568603",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "The Hermanos",
+          "side": "amber",
+          "picks": [
+            25,
+            86,
+            19,
+            14,
+            84,
+            11
+          ],
+          "bans": [
+            85,
+            65,
+            31
+          ]
+        },
+        {
+          "name": "Sharks",
+          "side": "sapphire",
+          "picks": [
+            72,
+            27,
+            10,
+            81,
+            20,
+            8
+          ],
+          "bans": [
+            77,
+            87,
+            15
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154569340",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Bag Droppas",
+      "Constantia"
+    ],
+    "winnerName": "Bag Droppas",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M7:2026-12-14:Bag Droppas:Constantia",
+      "bestOf": 1,
+      "teams": [
+        "Bag Droppas",
+        "Constantia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154569340",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Bag Droppas",
+          "side": "amber",
+          "picks": [
+            63,
+            6,
+            64,
+            31,
+            2,
+            12
+          ],
+          "bans": [
+            86,
+            67,
+            10
+          ]
+        },
+        {
+          "name": "Constantia",
+          "side": "sapphire",
+          "picks": [
+            15,
+            25,
+            19,
+            1,
+            35,
+            60
+          ],
+          "bans": [
+            4,
+            14,
+            65
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154570696",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "MONKEY BUSINESS",
+      "Evolution"
+    ],
+    "winnerName": "MONKEY BUSINESS",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M6:2026-12-14:MONKEY BUSINESS:Evolution",
+      "bestOf": 1,
+      "teams": [
+        "MONKEY BUSINESS",
+        "Evolution"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154570696",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "MONKEY BUSINESS",
+          "side": "amber",
+          "picks": [
+            25,
+            67,
+            88,
+            69,
+            19,
+            81
+          ],
+          "bans": [
+            86,
+            31,
+            6
+          ]
+        },
+        {
+          "name": "Evolution",
+          "side": "sapphire",
+          "picks": [
+            50,
+            10,
+            77,
+            2,
+            85,
+            65
+          ],
+          "bans": [
+            63,
+            4,
+            14
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154570912",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "HyperTeam",
+      "Amiguitos"
+    ],
+    "winnerName": "HyperTeam",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R1M2:2026-12-14:HyperTeam:Amiguitos",
+      "bestOf": 1,
+      "teams": [
+        "HyperTeam",
+        "Amiguitos"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154570912",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "HyperTeam",
+          "side": "amber",
+          "picks": [
+            25,
+            67,
+            31,
+            76,
+            4,
+            15
+          ],
+          "bans": [
+            63,
+            72,
+            14
+          ]
+        },
+        {
+          "name": "Amiguitos",
+          "side": "sapphire",
+          "picks": [
+            6,
+            65,
+            79,
+            1,
+            77,
+            10
+          ],
+          "bans": [
+            52,
+            18,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154592335",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "tempers",
+      "Love Bites"
+    ],
+    "winnerName": "Love Bites",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R2M7:2026-12-14:tempers:Love Bites",
+      "bestOf": 1,
+      "teams": [
+        "tempers",
+        "Love Bites"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154592335",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "tempers",
+          "side": "amber",
+          "picks": [
+            65,
+            86,
+            77,
+            72,
+            31,
+            80
+          ],
+          "bans": [
+            14,
+            15,
+            27
+          ]
+        },
+        {
+          "name": "Love Bites",
+          "side": "sapphire",
+          "picks": [
+            4,
+            25,
+            52,
+            79,
+            10,
+            64
+          ],
+          "bans": [
+            63,
+            50,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154600089",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "HyperTeam"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R2M1:2026-12-14:Cloud9:HyperTeam",
+      "bestOf": 1,
+      "teams": [
+        "Cloud9",
+        "HyperTeam"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154600089",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            14,
+            65,
+            19,
+            79,
+            87,
+            11
+          ],
+          "bans": [
+            76,
+            31,
+            77
+          ]
+        },
+        {
+          "name": "HyperTeam",
+          "side": "sapphire",
+          "picks": [
+            6,
+            67,
+            86,
+            18,
+            58,
+            4
+          ],
+          "bans": [
+            25,
+            2,
+            50
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154600889",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Rebuild",
+      "YFP"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R2M8:2026-12-14:Rebuild:YFP",
+      "bestOf": 1,
+      "teams": [
+        "Rebuild",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154600889",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Rebuild",
+          "side": "amber",
+          "picks": [
+            19,
+            6,
+            87,
+            80,
+            27,
+            8
+          ],
+          "bans": [
+            15,
+            85,
+            72
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            14,
+            25,
+            65,
+            2,
+            77,
+            11
+          ],
+          "bans": [
+            58,
+            86,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154601379",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-14",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "The Hermanos",
+      "MONKEY BUSINESS"
+    ],
+    "winnerName": "The Hermanos",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R2M3:2026-12-14:The Hermanos:MONKEY BUSINESS",
+      "bestOf": 1,
+      "teams": [
+        "The Hermanos",
+        "MONKEY BUSINESS"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "154601379",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "The Hermanos",
+          "side": "amber",
+          "picks": [
+            25,
+            19,
+            31,
+            27,
+            15,
+            69
+          ],
+          "bans": [
+            85,
+            65,
+            6
+          ]
+        },
+        {
+          "name": "MONKEY BUSINESS",
+          "side": "sapphire",
+          "picks": [
+            10,
+            87,
+            4,
+            72,
+            88,
+            81
+          ],
+          "bans": [
+            14,
+            86,
+            80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154763347",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-15",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Divine",
+      "Echo Team"
+    ],
+    "winnerName": "Echo Team",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M1:2026-12-15:Divine:Echo Team",
+      "bestOf": 1,
+      "teams": [
+        "Divine",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2959350371"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Divine",
+          "side": "sapphire",
+          "picks": [
+            6,
+            25,
+            10,
+            16,
+            12,
+            19
+          ],
+          "bans": [
+            60,
+            72,
+            18
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            31,
+            86,
+            4,
+            11,
+            27,
+            13
+          ],
+          "bans": [
+            65,
+            63,
+            79
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154835880",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-15",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "First Blood",
+      "Ravage"
+    ],
+    "winnerName": "First Blood",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M1:2026-12-15:First Blood:Ravage",
+      "bestOf": 1,
+      "teams": [
+        "First Blood",
+        "Ravage"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2959350371"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "First Blood",
+          "side": "sapphire",
+          "picks": [
+            65,
+            87,
+            6,
+            8,
+            17,
+            78
+          ],
+          "bans": [
+            63,
+            86,
+            50
+          ]
+        },
+        {
+          "name": "Ravage",
+          "side": "amber",
+          "picks": [
+            10,
+            25,
+            72,
+            19,
+            67,
+            16
+          ],
+          "bans": [
+            4,
+            15,
+            14
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "154883754",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-15",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Riffraff",
+      "The Sopranos"
+    ],
+    "winnerName": "Riffraff",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M3:2026-12-15:Riffraff:The Sopranos",
+      "bestOf": 1,
+      "teams": [
+        "Riffraff",
+        "The Sopranos"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2959350371"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Riffraff",
+          "side": "amber",
+          "picks": [
+            86,
+            31,
+            84,
+            87,
+            2,
+            1
+          ],
+          "bans": [
+            65,
+            72,
+            4
+          ]
+        },
+        {
+          "name": "The Sopranos",
+          "side": "sapphire",
+          "picks": [
+            19,
+            69,
+            67,
+            25,
+            14,
+            50
+          ],
+          "bans": [
+            6,
+            63,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155043822",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "Vanguard Gaming Lightning"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R3M1:2026-12-15:Cloud9:Vanguard Gaming Lightning",
+      "bestOf": 1,
+      "teams": [
+        "Cloud9",
+        "Vanguard Gaming Lightning"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155043822",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            19,
+            4,
+            2,
+            11,
+            15,
+            52
+          ],
+          "bans": [
+            86,
+            10,
+            31
+          ]
+        },
+        {
+          "name": "Vanguard Gaming Lightning",
+          "side": "sapphire",
+          "picks": [
+            65,
+            77,
+            27,
+            67,
+            50,
+            69
+          ],
+          "bans": [
+            14,
+            25,
+            87
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155046200",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "NTMR",
+      "FPS Lounge"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R3M3:2026-12-15:NTMR:FPS Lounge",
+      "bestOf": 1,
+      "teams": [
+        "NTMR",
+        "FPS Lounge"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155046200",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            15,
+            6,
+            2,
+            87,
+            31,
+            52
+          ],
+          "bans": [
+            14,
+            85,
+            80
+          ]
+        },
+        {
+          "name": "FPS Lounge",
+          "side": "sapphire",
+          "picks": [
+            25,
+            65,
+            77,
+            19,
+            79,
+            50
+          ],
+          "bans": [
+            10,
+            86,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155048110",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Love Bites",
+      "YFP"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R3M4:2026-12-15:Love Bites:yfp",
+      "bestOf": 1,
+      "teams": [
+        "Love Bites",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155048110",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Love Bites",
+          "side": "amber",
+          "picks": [
+            63,
+            65,
+            6,
+            69,
+            31,
+            64
+          ],
+          "bans": [
+            86,
+            15,
+            79
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            25,
+            77,
+            80,
+            19,
+            4,
+            11
+          ],
+          "bans": [
+            14,
+            10,
+            52
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155072775",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "NTMR",
+      "YFP"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R4M2:2026-12-15:NTMR:yfp",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155072775",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            86,
+            15,
+            2,
+            31,
+            63,
+            72
+          ],
+          "bans": [
+            85,
+            14,
+            79
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            25,
+            6,
+            10,
+            52,
+            4,
+            11
+          ],
+          "bans": [
+            87,
+            65,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155075015",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "New Legacy"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R4M1:2026-12-15:Cloud9:New Legacy",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155075015",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            25,
+            4,
+            77,
+            6,
+            11,
+            15
+          ],
+          "bans": [
+            86,
+            19,
+            2
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "sapphire",
+          "picks": [
+            14,
+            65,
+            85,
+            31,
+            80,
+            84
+          ],
+          "bans": [
+            10,
+            52,
+            87
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155100159",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "New Legacy"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R4M1:2026-12-15:Cloud9:New Legacy",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155100159",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            25,
+            14,
+            6,
+            31,
+            11,
+            2
+          ],
+          "bans": [
+            86,
+            19,
+            85
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "sapphire",
+          "picks": [
+            4,
+            65,
+            10,
+            87,
+            63,
+            80
+          ],
+          "bans": [
+            52,
+            77,
+            15
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155103108",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "NTMR",
+      "YFP"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R4M2:2026-12-15:NTMR:yfp",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155103108",
+      "patch": "",
+      "vod": "",
+      "discrepancies": [
+        "length"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            65,
+            2,
+            15,
+            52,
+            81,
+            79
+          ],
+          "bans": [
+            85,
+            14,
+            4
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            25,
+            10,
+            6,
+            31,
+            77,
+            67
+          ],
+          "bans": [
+            87,
+            86,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155127146",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 3,
+    "teams": [
+      "NTMR",
+      "YFP"
+    ],
+    "winnerName": "YFP",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R4M2:2026-12-15:NTMR:yfp",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155127146",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            65,
+            15,
+            52,
+            6,
+            79,
+            81
+          ],
+          "bans": [
+            14,
+            85,
+            19
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            25,
+            2,
+            10,
+            31,
+            80,
+            77
+          ],
+          "bans": [
+            87,
+            86,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155163785",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "YFP"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R5M1:2026-12-15:Cloud9:yfp",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155163785",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            77,
+            65,
+            4,
+            31,
+            11,
+            85
+          ],
+          "bans": [
+            86,
+            10,
+            52
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            15,
+            2,
+            6,
+            87,
+            16,
+            13
+          ],
+          "bans": [
+            25,
+            14,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155192309",
+    "name": "FunhaverGG Deadlock Open",
+    "date": "2026-12-15",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "YFP"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open",
+    "series": {
+      "id": "FunhaverGG/Deadlock Open:R5M1:2026-12-15:Cloud9:yfp",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "YFP"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/FunhaverGG/Deadlock_Open"
+    },
+    "liquipedia": {
+      "title": "FunhaverGG/Deadlock Open",
+      "revision": 33620,
+      "matchId": "155192309",
+      "patch": "",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            14,
+            4,
+            11,
+            15,
+            85,
+            52
+          ],
+          "bans": [
+            86,
+            10,
+            87
+          ]
+        },
+        {
+          "name": "YFP",
+          "side": "sapphire",
+          "picks": [
+            77,
+            65,
+            6,
+            2,
+            35,
+            60
+          ],
+          "bans": [
+            25,
+            19,
+            31
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155322254",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-16",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Echo Team",
+      "Leviathan"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M1:2026-12-16:Echo Team:Leviathan",
+      "bestOf": 1,
+      "teams": [
+        "Echo Team",
+        "Leviathan"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "matchId": "155322254",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2960249148"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            25,
+            52,
+            31,
+            19,
+            11,
+            18
+          ],
+          "bans": [
+            63,
+            50,
+            14
+          ]
+        },
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            4,
+            69,
+            65,
+            10,
+            6,
+            1
+          ],
+          "bans": [
+            86,
+            60,
+            85
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155419678",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-16",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "AI Agents",
+      "First Blood"
+    ],
+    "winnerName": "First Blood",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M4:2026-12-16:Ai Agents:First Blood",
+      "bestOf": 1,
+      "teams": [
+        "AI Agents",
+        "First Blood"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2960351853"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "AI Agents",
+          "side": "sapphire",
+          "picks": [
+            6,
+            25,
+            14,
+            50,
+            79,
+            52
+          ],
+          "bans": [
+            4,
+            10,
+            72
+          ]
+        },
+        {
+          "name": "First Blood",
+          "side": "amber",
+          "picks": [
+            65,
+            15,
+            87,
+            18,
+            27,
+            8
+          ],
+          "bans": [
+            69,
+            86,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155443155",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-16",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Ravage",
+      "MOIRAI"
+    ],
+    "winnerName": "MOIRAI",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M1:2026-12-16:Ravage:MOIRAI",
+      "bestOf": 1,
+      "teams": [
+        "Ravage",
+        "MOIRAI"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2960351853"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Ravage",
+          "side": "amber",
+          "picks": [
+            63,
+            19,
+            72,
+            64,
+            1,
+            79
+          ],
+          "bans": [
+            88,
+            14,
+            6
+          ]
+        },
+        {
+          "name": "MOIRAI",
+          "side": "sapphire",
+          "picks": [
+            65,
+            31,
+            10,
+            69,
+            17,
+            18
+          ],
+          "bans": [
+            86,
+            25,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155550974",
+    "name": "Night Shift #69",
+    "edition": 69,
+    "date": "2026-12-16",
+    "region": "EU",
+    "stage": "Challenger",
+    "game": 1,
+    "teams": [
+      "Buff Enjoyers",
+      "Kastalia"
+    ],
+    "winnerName": "Buff Enjoyers",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/EU",
+    "series": {
+      "id": "Deadlock Night Shift/69/EU:R1M1:2026-12-16:Buff Enjoyers:Kastalia",
+      "bestOf": 1,
+      "teams": [
+        "Buff Enjoyers",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/69/EU",
+      "revision": 33597,
+      "matchId": "155550974",
+      "patch": "2026-12-10",
+      "vod": "https://youtu.be/L8stfUpT9Ss?t=1424"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            63,
+            10,
+            18,
+            67,
+            25,
+            52
+          ],
+          "bans": [
+            31,
+            65,
+            79
+          ],
+          "firstRoundBans": [
+            31,
+            65
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            4,
+            6,
+            17,
+            80,
+            2,
+            11
+          ],
+          "bans": [
+            50,
+            69,
+            85
+          ],
+          "firstRoundBans": [
+            50,
+            69
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155582309",
+    "name": "Night Shift #69",
+    "edition": 69,
+    "date": "2026-12-16",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Leviathan",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/EU",
+    "series": {
+      "id": "Deadlock Night Shift/69/EU:R2M1:2026-12-16:Leviathan:Buff Enjoyers",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/69/EU",
+      "revision": 33597,
+      "matchId": "155582309",
+      "patch": "2026-12-10",
+      "vod": "https://youtu.be/JlfsrR4r6Lg?t=929"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "amber",
+          "picks": [
+            10,
+            4,
+            50,
+            86,
+            72,
+            79
+          ],
+          "bans": [
+            69,
+            85,
+            25
+          ],
+          "firstRoundBans": [
+            69,
+            85
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            63,
+            52,
+            18,
+            67,
+            14,
+            17
+          ],
+          "bans": [
+            31,
+            65,
+            6
+          ],
+          "firstRoundBans": [
+            31,
+            65
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155605424",
+    "name": "Night Shift #69",
+    "edition": 69,
+    "date": "2026-12-16",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Leviathan",
+      "Buff Enjoyers"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/EU",
+    "series": {
+      "id": "Deadlock Night Shift/69/EU:R2M1:2026-12-16:Leviathan:Buff Enjoyers",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Buff Enjoyers"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/EU"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/69/EU",
+      "revision": 33597,
+      "matchId": "155605424",
+      "patch": "2026-12-10",
+      "vod": "https://youtu.be/JlfsrR4r6Lg?t=3621"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "amber",
+          "picks": [
+            4,
+            10,
+            50,
+            86,
+            18,
+            80
+          ],
+          "bans": [
+            69,
+            85,
+            17
+          ],
+          "firstRoundBans": [
+            69,
+            85
+          ]
+        },
+        {
+          "name": "Buff Enjoyers",
+          "side": "sapphire",
+          "picks": [
+            63,
+            52,
+            6,
+            67,
+            25,
+            14
+          ],
+          "bans": [
+            31,
+            65,
+            79
+          ],
+          "firstRoundBans": [
+            31,
+            65
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155639809",
+    "name": "Night Shift #69",
+    "edition": 69,
+    "date": "2026-12-16",
+    "region": "NA",
+    "stage": "Challenger",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "New Legacy"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA",
+    "series": {
+      "id": "Deadlock Night Shift/69/NA:R2M1:2026-12-16:C9:New Legacy",
+      "bestOf": 1,
+      "teams": [
+        "Cloud9",
+        "New Legacy"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/69/NA",
+      "revision": 33596,
+      "matchId": "155639809",
+      "patch": "2026-12-10",
+      "vod": "https://youtu.be/rccymU_FxA4?t=1243"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "sapphire",
+          "picks": [
+            25,
+            77,
+            4,
+            85,
+            52,
+            18
+          ],
+          "bans": [
+            86,
+            19,
+            87
+          ],
+          "firstRoundBans": [
+            86,
+            19
+          ]
+        },
+        {
+          "name": "New Legacy",
+          "side": "amber",
+          "picks": [
+            15,
+            65,
+            50,
+            6,
+            31,
+            79
+          ],
+          "bans": [
+            10,
+            14,
+            11
+          ],
+          "firstRoundBans": [
+            10,
+            14
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155670384",
+    "name": "Night Shift #69",
+    "edition": 69,
+    "date": "2026-12-16",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "YFP",
+      "Cloud9"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA",
+    "series": {
+      "id": "Deadlock Night Shift/69/NA:R3M1:2026-12-16:YFP:C9",
+      "bestOf": 3,
+      "teams": [
+        "YFP",
+        "Cloud9"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/69/NA",
+      "revision": 33596,
+      "matchId": "155670384",
+      "patch": "2026-12-10",
+      "vod": "https://youtu.be/xtm7R74Z6iU?t=988"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "YFP",
+          "side": "amber",
+          "picks": [
+            4,
+            65,
+            52,
+            6,
+            10,
+            79
+          ],
+          "bans": [
+            11,
+            85,
+            19
+          ],
+          "firstRoundBans": [
+            11,
+            85
+          ]
+        },
+        {
+          "name": "Cloud9",
+          "side": "sapphire",
+          "picks": [
+            14,
+            77,
+            87,
+            19,
+            2,
+            50
+          ],
+          "bans": [
+            86,
+            25,
+            80
+          ],
+          "firstRoundBans": [
+            86,
+            25
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155691241",
+    "name": "Night Shift #69",
+    "edition": 69,
+    "date": "2026-12-16",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "YFP",
+      "Cloud9"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA",
+    "series": {
+      "id": "Deadlock Night Shift/69/NA:R3M1:2026-12-16:YFP:C9",
+      "bestOf": 3,
+      "teams": [
+        "YFP",
+        "Cloud9"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/69/NA"
+    },
+    "liquipedia": {
+      "title": "Deadlock Night Shift/69/NA",
+      "revision": 33596,
+      "matchId": "155691241",
+      "patch": "2026-12-10",
+      "vod": "https://youtu.be/xtm7R74Z6iU?t=2900"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "YFP",
+          "side": "amber",
+          "picks": [
+            4,
+            65,
+            52,
+            6,
+            10,
+            79
+          ],
+          "bans": [
+            11,
+            85,
+            19
+          ],
+          "firstRoundBans": [
+            11,
+            85
+          ]
+        },
+        {
+          "name": "Cloud9",
+          "side": "sapphire",
+          "picks": [
+            14,
+            77,
+            87,
+            2,
+            31,
+            18
+          ],
+          "bans": [
+            86,
+            25,
+            80
+          ],
+          "firstRoundBans": [
+            86,
+            25
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155924020",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-17",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Riffraff",
+      "MOIRAI"
+    ],
+    "winnerName": "Riffraff",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M2:2026-12-17:Riffraff:MOIRAI",
+      "bestOf": 1,
+      "teams": [
+        "Riffraff",
+        "MOIRAI"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2961111248"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Riffraff",
+          "side": "amber",
+          "picks": [
+            31,
+            63,
+            84,
+            69,
+            67,
+            2
+          ],
+          "bans": [
+            14,
+            88,
+            87
+          ]
+        },
+        {
+          "name": "MOIRAI",
+          "side": "sapphire",
+          "picks": [
+            10,
+            4,
+            6,
+            77,
+            79,
+            25
+          ],
+          "bans": [
+            86,
+            19,
+            15
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155945306",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-17",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Divine",
+      "AI Agents"
+    ],
+    "winnerName": "Divine",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M3:2026-12-17:Divine:Ai Agents",
+      "bestOf": 1,
+      "teams": [
+        "Divine",
+        "AI Agents"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2961111248"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Divine",
+          "side": "sapphire",
+          "picks": [
+            4,
+            31,
+            86,
+            15,
+            64,
+            11
+          ],
+          "bans": [
+            6,
+            69,
+            27
+          ]
+        },
+        {
+          "name": "AI Agents",
+          "side": "amber",
+          "picks": [
+            65,
+            50,
+            17,
+            84,
+            19,
+            12
+          ],
+          "bans": [
+            63,
+            72,
+            18
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155987863",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-17",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Echo Team",
+      "Riffraff"
+    ],
+    "winnerName": "Echo Team",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M2:2026-12-17:Echo Team:Riffraff",
+      "bestOf": 1,
+      "teams": [
+        "Echo Team",
+        "Riffraff"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2961111248"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            4,
+            25,
+            10,
+            6,
+            79,
+            77
+          ],
+          "bans": [
+            31,
+            63,
+            2
+          ]
+        },
+        {
+          "name": "Riffraff",
+          "side": "sapphire",
+          "picks": [
+            86,
+            14,
+            84,
+            67,
+            13,
+            1
+          ],
+          "bans": [
+            60,
+            65,
+            69
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "156459420",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-18",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Abrahams",
+      "WASTED"
+    ],
+    "winnerName": "Abrahams",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R1M2:2026-12-18:Abrahams:WASTED",
+      "bestOf": 3,
+      "teams": [
+        "Abrahams",
+        "WASTED"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33621,
+      "matchId": "156459420",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962014274"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Abrahams",
+          "side": "amber",
+          "picks": [
+            31,
+            50,
+            52,
+            69,
+            64,
+            72
+          ],
+          "bans": [
+            17,
+            4,
+            67
+          ]
+        },
+        {
+          "name": "WASTED",
+          "side": "sapphire",
+          "picks": [
+            65,
+            10,
+            6,
+            80,
+            35,
+            78
+          ],
+          "bans": [
+            86,
+            63,
+            79
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "156476635",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-18",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Abrahams",
+      "WASTED"
+    ],
+    "winnerName": "Abrahams",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R1M2:2026-12-18:Abrahams:WASTED",
+      "bestOf": 3,
+      "teams": [
+        "Abrahams",
+        "WASTED"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33621,
+      "matchId": "156476635",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962014274"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Abrahams",
+          "side": "amber",
+          "picks": [
+            65,
+            10,
+            52,
+            67,
+            72,
+            7
+          ],
+          "bans": [
+            4,
+            31,
+            79
+          ]
+        },
+        {
+          "name": "WASTED",
+          "side": "sapphire",
+          "picks": [
+            63,
+            25,
+            6,
+            15,
+            85,
+            3
+          ],
+          "bans": [
+            50,
+            86,
+            17
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "156499588",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-18",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Leviathan",
+      "Echo Team"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R1M3:2026-12-18:Leviathan:Echo Team",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33621,
+      "matchId": "156499588",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962014274"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "amber",
+          "picks": null,
+          "bans": null
+        },
+        {
+          "name": "Echo Team",
+          "side": "sapphire",
+          "picks": null,
+          "bans": null
         }
       ]
     }

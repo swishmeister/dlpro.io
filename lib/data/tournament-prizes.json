@@ -132,11 +132,11 @@
     "format": "online"
   },
   "Deadlock Night Shift/69/EU": {
-    "prizePoolUsd": 1000,
+    "prizePoolUsd": 1164,
     "format": "online"
   },
   "Deadlock Night Shift/69/NA": {
-    "prizePoolUsd": 1000,
+    "prizePoolUsd": 1164,
     "format": "online"
   },
   "Deadlock Night Shift/70/EU": {
@@ -201,6 +201,10 @@
   },
   "FreakFest/Winter Invitational": {
     "prizePoolUsd": 761,
+    "format": "online"
+  },
+  "FunhaverGG/Deadlock Open": {
+    "prizePoolUsd": 1000,
     "format": "online"
   },
   "JAMRAVE/1": {
