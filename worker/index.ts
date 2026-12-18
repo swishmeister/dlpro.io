@@ -1,9 +1,11 @@
 import handler from "vinext/server/fetch-handler";
+import tournaments from "../lib/data/upcoming-tournaments.json";
 
-/* Hourly data refreshes. GitHub only runs scheduled workflows on a best-effort basis and was skipping
+/* Data refreshes. GitHub only runs scheduled workflows on a best-effort basis and was skipping
    most of them, so Cloudflare Cron Triggers (see wrangler.jsonc) start the refresh workflows instead,
    exactly like pressing "Run workflow" on GitHub: ranked on the hour, pro matches and scrims at half past,
-   so the two never queue behind each other. */
+   so the two never queue behind each other. The crons fire hourly, but most hours are skipped
+   (shouldRefresh) to stay within the private repo's 2,000 free Actions minutes a month (~3 min a run). */
 type Env = {
   GITHUB_REPO?: string;
   GITHUB_WORKFLOW?: string;
@@ -19,8 +21,29 @@ const competitiveCron = "30 * * * *";
 /** Every minute: starts the stream watcher at a live series' Liquipedia start time (dispatchLiveWatch). */
 const liveCron = "* * * * *";
 
-async function dispatchRefresh(env: Env, cron: string) {
+/** Ranked refreshes every 4 hours (UTC). */
+const rankedEvery = 4;
+/** Pro matches and scrims refresh every 2 hours while a tournament is on, and every 6 hours otherwise. */
+const competitiveEvery = {matchDay: 2, quiet: 6};
+
+/** Whether a tournament is on today (UTC). A day past each end date is included, since evening series in
+   the Americas finish after midnight UTC. The list comes from the last deploy (each data refresh redeploys). */
+function matchDay(now: Date) {
+  const today = now.toISOString().slice(0, 10);
+  const dayAfter = (date: string) => new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+  return (tournaments as {start?: string; end?: string}[])
+    .some(({start, end}) => start && start <= today && today <= dayAfter(end ?? start));
+}
+
+function shouldRefresh(competitive: boolean, scheduledTime: number) {
+  const now = new Date(scheduledTime), hour = now.getUTCHours();
+  if (!competitive) return hour % rankedEvery === 0;
+  return hour % (matchDay(now) ? competitiveEvery.matchDay : competitiveEvery.quiet) === 0;
+}
+
+async function dispatchRefresh(env: Env, cron: string, scheduledTime: number) {
   const competitive = cron === competitiveCron;
+  if (!shouldRefresh(competitive, scheduledTime)) return;
   const repo = env.GITHUB_REPO, token = env.GITHUB_DISPATCH_TOKEN;
   const workflow = competitive ? env.GITHUB_COMPETITIVE_WORKFLOW : env.GITHUB_WORKFLOW;
   if (!repo || !workflow || !token) {
@@ -96,8 +119,8 @@ async function handleFetch(request: Request, env: Env, ctx: Context) {
 export default {
   fetch: handleFetch,
   scheduled(controller: ScheduledController, env: Env, ctx: Context) {
-    // The minute cron only checks for live series; the half-hourly ones start the data refreshes.
+    // The minute cron only checks for live series; the hourly ones start the data refreshes when due.
     if (controller.cron === liveCron) ctx.waitUntil(dispatchLiveWatch(env, ctx));
-    else ctx.waitUntil(dispatchRefresh(env, controller.cron));
+    else ctx.waitUntil(dispatchRefresh(env, controller.cron, controller.scheduledTime));
   },
 };

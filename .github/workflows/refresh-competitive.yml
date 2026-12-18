@@ -1,10 +1,10 @@
 name: Refresh DLPRO pro matches and scrims
 
 on:
-  # The Cloudflare Worker (worker/index.ts) dispatches this every hour at :30, because GitHub skips many
-  # scheduled runs. This schedule stays as a fallback.
+  # The Cloudflare Worker (worker/index.ts) dispatches this at :30 every 2 hours on tournament days and
+  # every 6 hours otherwise, because GitHub skips many scheduled runs. This schedule stays as a fallback.
   schedule:
-    - cron: '47 2,14 * * *'
+    - cron: '47 14 * * *'
   workflow_dispatch:
     inputs:
       backfill:

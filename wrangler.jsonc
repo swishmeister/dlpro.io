@@ -7,8 +7,9 @@
   // The static files (dist/client), readable from server code as env.ASSETS: ranked builds are read from there
   // one profile at a time instead of being bundled into the Worker (lib/ranked-snapshot.ts).
   "assets": {"binding": "ASSETS"},
-  // Hourly data refreshes: the Worker's scheduled handler starts the GitHub workflows, ranked on the hour
-  // and pro matches and scrims at half past (keep "30 * * * *" in step with competitiveCron in worker/index.ts).
+  // Data refreshes: the Worker's scheduled handler starts the GitHub workflows, ranked on the hour and pro
+  // matches and scrims at half past (keep "30 * * * *" in step with competitiveCron in worker/index.ts).
+  // Both fire hourly; the Worker skips most hours to save Actions minutes (shouldRefresh in worker/index.ts).
   // The GitHub token is the GITHUB_DISPATCH_TOKEN secret (wrangler secret put GITHUB_DISPATCH_TOKEN).
   // "* * * * *" (liveCron) checks each minute whether a Night Shift series has reached its start time, and
   // starts the stream watcher workflow if so (dispatchLiveWatch).

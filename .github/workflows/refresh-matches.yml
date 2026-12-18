@@ -1,8 +1,10 @@
 name: Refresh DLPRO ranked matches
 
 on:
+  # The Cloudflare Worker (worker/index.ts) dispatches this every 4 hours. This schedule stays as a
+  # once-a-day fallback; keep it sparse, since each run costs ~3 of the repo's Actions minutes.
   schedule:
-    - cron: '0 * * * *'
+    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:
