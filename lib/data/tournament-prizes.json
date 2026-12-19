@@ -147,6 +147,14 @@
     "prizePoolUsd": 1000,
     "format": "online"
   },
+  "Deadlock Night Shift/71/EU": {
+    "prizePoolUsd": 1000,
+    "format": "online"
+  },
+  "Deadlock Night Shift/71/NA": {
+    "prizePoolUsd": 1000,
+    "format": "online"
+  },
   "Deadlock Premier Copa America/1": {
     "prizePoolUsd": 400,
     "format": "online"
@@ -160,6 +168,10 @@
     "format": "online"
   },
   "EGB Deadlock Cup/11": {
+    "prizePoolUsd": 300,
+    "format": "online"
+  },
+  "EGB Deadlock Cup/12": {
     "prizePoolUsd": 300,
     "format": "online"
   },

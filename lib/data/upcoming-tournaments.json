@@ -42,6 +42,19 @@
     "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07"
   },
   {
+    "title": "EGB Deadlock Cup/12",
+    "name": "EGB Deadlock Cup #12",
+    "tier": "C",
+    "weekly": false,
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "prize": "$300",
+    "locations": [
+      "Europe"
+    ],
+    "url": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/12"
+  },
+  {
     "title": "1win tourney deadlock/08",
     "name": "1win tourney deadlock 08",
     "tier": "A",
