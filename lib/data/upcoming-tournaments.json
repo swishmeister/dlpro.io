@@ -28,20 +28,6 @@
     "url": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/11"
   },
   {
-    "title": "1win tourney deadlock/07",
-    "name": "1win tourney deadlock 07",
-    "tier": "A",
-    "weekly": false,
-    "start": "2026-12-22",
-    "end": "2026-12-27",
-    "prize": "$11,000",
-    "locations": [
-      "Europe",
-      "CIS"
-    ],
-    "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07"
-  },
-  {
     "title": "EGB Deadlock Cup/12",
     "name": "EGB Deadlock Cup #12",
     "tier": "C",
@@ -53,6 +39,34 @@
       "Europe"
     ],
     "url": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/12"
+  },
+  {
+    "title": "Deadlock Night Shift/70/EU",
+    "name": "Deadlock Night Shift #70 - Europe",
+    "tier": "B",
+    "weekly": true,
+    "start": "2027-01-06",
+    "end": "2027-01-06",
+    "prize": "$1,000",
+    "locations": [
+      "Europe"
+    ],
+    "participants": 4,
+    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/70/EU"
+  },
+  {
+    "title": "Deadlock Night Shift/70/NA",
+    "name": "Deadlock Night Shift #70 - North America",
+    "tier": "B",
+    "weekly": true,
+    "start": "2027-01-06",
+    "end": "2027-01-06",
+    "prize": "$1,000",
+    "locations": [
+      "North America"
+    ],
+    "participants": 4,
+    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/70/NA"
   },
   {
     "title": "1win tourney deadlock/08",
@@ -67,6 +81,34 @@
       "CIS"
     ],
     "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/08"
+  },
+  {
+    "title": "Deadlock Night Shift/71/EU",
+    "name": "Deadlock Night Shift #71 - Europe",
+    "tier": "B",
+    "weekly": true,
+    "start": "2027-01-13",
+    "end": "2027-01-13",
+    "prize": "$1,000",
+    "locations": [
+      "Europe"
+    ],
+    "participants": 4,
+    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/71/EU"
+  },
+  {
+    "title": "Deadlock Night Shift/71/NA",
+    "name": "Deadlock Night Shift #71 - North America",
+    "tier": "B",
+    "weekly": true,
+    "start": "2027-01-13",
+    "end": "2027-01-13",
+    "prize": "$1,000",
+    "locations": [
+      "North America"
+    ],
+    "participants": 4,
+    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/71/NA"
   },
   {
     "title": "1win tourney deadlock/09",
