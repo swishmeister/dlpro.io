@@ -21785,7 +21785,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33640,
+      "revision": 33650,
       "matchId": "156459420",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -21853,7 +21853,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33640,
+      "revision": 33650,
       "matchId": "156476635",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -21921,7 +21921,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33640,
+      "revision": 33650,
       "matchId": "156499588",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -22194,7 +22194,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33640,
+      "revision": 33650,
       "matchId": "156501976",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -22240,7 +22240,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33640,
+      "revision": 33650,
       "matchId": "156515145",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -22280,6 +22280,52 @@
             52,
             80
           ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157059857",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-19",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Echo Team",
+      "The Sopranos"
+    ],
+    "winnerName": "Echo Team",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R1M6:2026-12-19:Echo Team:The Sopranos",
+      "bestOf": 3,
+      "teams": [
+        "Echo Team",
+        "The Sopranos"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33650,
+      "matchId": "157059857",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962941918"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Echo Team",
+          "side": "sapphire",
+          "picks": null,
+          "bans": null
+        },
+        {
+          "name": "The Sopranos",
+          "side": "amber",
+          "picks": null,
+          "bans": null
         }
       ]
     }
