@@ -21785,7 +21785,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33650,
+      "revision": 33654,
       "matchId": "156459420",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -21853,7 +21853,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33650,
+      "revision": 33654,
       "matchId": "156476635",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -21921,7 +21921,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33650,
+      "revision": 33654,
       "matchId": "156499588",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -22194,7 +22194,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33650,
+      "revision": 33654,
       "matchId": "156501976",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -22240,7 +22240,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33650,
+      "revision": 33654,
       "matchId": "156515145",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962014274"
@@ -22308,7 +22308,7 @@
     },
     "liquipedia": {
       "title": "EMD ONE/Cup/1",
-      "revision": 33650,
+      "revision": 33654,
       "matchId": "157059857",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2962941918"
@@ -22323,6 +22323,98 @@
         },
         {
           "name": "The Sopranos",
+          "side": "amber",
+          "picks": null,
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "157123471",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-19",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Abrahams",
+      "Echo Team"
+    ],
+    "winnerName": "Abrahams",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R2M4:2026-12-19:Abrahams:Echo Team",
+      "bestOf": 3,
+      "teams": [
+        "Abrahams",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33654,
+      "matchId": "157123471",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962941918"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Abrahams",
+          "side": "sapphire",
+          "picks": null,
+          "bans": null
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": null,
+          "bans": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "157150594",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-19",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Abrahams",
+      "Echo Team"
+    ],
+    "winnerName": "Abrahams",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R2M4:2026-12-19:Abrahams:Echo Team",
+      "bestOf": 3,
+      "teams": [
+        "Abrahams",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33654,
+      "matchId": "157150594",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962941918"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Abrahams",
+          "side": "sapphire",
+          "picks": null,
+          "bans": null
+        },
+        {
+          "name": "Echo Team",
           "side": "amber",
           "picks": null,
           "bans": null
