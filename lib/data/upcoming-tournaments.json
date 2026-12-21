@@ -1,20 +1,5 @@
 [
   {
-    "title": "EMD ONE/Cup/1",
-    "name": "EMD.ONE Cup #1",
-    "tier": "B",
-    "weekly": false,
-    "start": "2026-12-14",
-    "end": "2026-12-20",
-    "prize": "$5,000",
-    "locations": [
-      "Europe",
-      "CIS"
-    ],
-    "participants": 16,
-    "url": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
-  },
-  {
     "title": "EGB Deadlock Cup/12",
     "name": "EGB Deadlock Cup #12",
     "tier": "C",
