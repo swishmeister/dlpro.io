@@ -1934,6 +1934,66 @@
   ],
   "matches": [
     {
+      "id": "157960249",
+      "startTime": 1797810974,
+      "duration": 778,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "Lil Bros",
+          "registeredPlayers": 3,
+          "heroes": [
+            {
+              "id": 35,
+              "name": "Viscous",
+              "image": "/heroes/35.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 84,
+              "name": "Rat King",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 76,
+              "name": "Graves",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/necro_card.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 16,
+              "name": "Calico",
+              "image": "/heroes/16.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "157860504",
       "startTime": 1797799528,
       "duration": 1239,
