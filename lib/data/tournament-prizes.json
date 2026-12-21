@@ -223,6 +223,10 @@
     "prizePoolUsd": 1632.36,
     "format": "online"
   },
+  "Polymarket Esports/Invitational": {
+    "prizePoolUsd": 5000,
+    "format": "online"
+  },
   "Polymarket Tournament #01": {
     "prizePoolUsd": 2000,
     "format": "online"

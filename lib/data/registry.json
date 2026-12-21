@@ -22715,5 +22715,753 @@
         }
       ]
     }
+  },
+  {
+    "id": "157113664",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-19",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "NTMR",
+      "KIN Esports"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:R1M3:2026-12-19:NTMR:KIN Esports",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "KIN Esports"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157113664",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2963131012"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "sapphire",
+          "picks": [
+            86,
+            25,
+            10,
+            6,
+            52,
+            81
+          ],
+          "bans": [
+            85,
+            14,
+            4
+          ]
+        },
+        {
+          "name": "KIN Esports",
+          "side": "amber",
+          "picks": [
+            15,
+            63,
+            31,
+            77,
+            69,
+            27
+          ],
+          "bans": [
+            65,
+            19,
+            80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157132187",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-19",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "NTMR",
+      "KIN Esports"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:R1M3:2026-12-19:NTMR:KIN Esports",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "KIN Esports"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157132187",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2963131012"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            10,
+            6,
+            80,
+            2,
+            87,
+            50
+          ],
+          "bans": [
+            85,
+            14,
+            4
+          ]
+        },
+        {
+          "name": "KIN Esports",
+          "side": "sapphire",
+          "picks": [
+            65,
+            63,
+            31,
+            52,
+            27,
+            11
+          ],
+          "bans": [
+            86,
+            15,
+            25
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157158079",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-19",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "NTMR",
+      "FPS Lounge"
+    ],
+    "winnerName": "NTMR",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:R2M2:2026-12-19:NTMR:FPS Lounge",
+      "bestOf": 3,
+      "teams": [
+        "NTMR",
+        "FPS Lounge"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157158079",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2963131012"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "NTMR",
+          "side": "sapphire",
+          "picks": [
+            25,
+            65,
+            6,
+            15,
+            81,
+            35
+          ],
+          "bans": [
+            85,
+            14,
+            19
+          ]
+        },
+        {
+          "name": "FPS Lounge",
+          "side": "amber",
+          "picks": [
+            31,
+            52,
+            79,
+            77,
+            18,
+            2
+          ],
+          "bans": [
+            10,
+            86,
+            87
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157185145",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-19",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "Team XOXO"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:R2M1:2026-12-19:C9:Team XOXO",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "Team XOXO"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157185145",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2963131012"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "sapphire",
+          "picks": [
+            25,
+            10,
+            31,
+            19,
+            52,
+            79
+          ],
+          "bans": [
+            14,
+            11,
+            15
+          ]
+        },
+        {
+          "name": "Team XOXO",
+          "side": "amber",
+          "picks": [
+            65,
+            77,
+            63,
+            67,
+            58,
+            27
+          ],
+          "bans": [
+            86,
+            87,
+            85
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157210409",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-19",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "Team XOXO"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:R2M1:2026-12-19:C9:Team XOXO",
+      "bestOf": 3,
+      "teams": [
+        "Cloud9",
+        "Team XOXO"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157210409",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2963131012"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "sapphire",
+          "picks": [
+            14,
+            25,
+            19,
+            27,
+            2,
+            79
+          ],
+          "bans": [
+            86,
+            11,
+            15
+          ]
+        },
+        {
+          "name": "Team XOXO",
+          "side": "amber",
+          "picks": [
+            10,
+            65,
+            77,
+            87,
+            80,
+            58
+          ],
+          "bans": [
+            85,
+            52,
+            31
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157722077",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-20",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Team XOXO",
+      "FPS Lounge"
+    ],
+    "winnerName": "FPS Lounge",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:RxMTP:2026-12-20:Team XOXO:FPS Lounge",
+      "bestOf": 3,
+      "teams": [
+        "Team XOXO",
+        "FPS Lounge"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157722077",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2964084991"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Team XOXO",
+          "side": "sapphire",
+          "picks": [
+            25,
+            52,
+            77,
+            80,
+            4,
+            87
+          ],
+          "bans": [
+            6,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "FPS Lounge",
+          "side": "amber",
+          "picks": [
+            31,
+            19,
+            86,
+            2,
+            67,
+            85
+          ],
+          "bans": [
+            10,
+            65,
+            58
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157743208",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-20",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Team XOXO",
+      "FPS Lounge"
+    ],
+    "winnerName": "Team XOXO",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:RxMTP:2026-12-20:Team XOXO:FPS Lounge",
+      "bestOf": 3,
+      "teams": [
+        "Team XOXO",
+        "FPS Lounge"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157743208",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2964084991"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Team XOXO",
+          "side": "amber",
+          "picks": [
+            31,
+            19,
+            58,
+            67,
+            80,
+            63
+          ],
+          "bans": [
+            6,
+            86,
+            72
+          ]
+        },
+        {
+          "name": "FPS Lounge",
+          "side": "sapphire",
+          "picks": [
+            65,
+            52,
+            25,
+            15,
+            50,
+            77
+          ],
+          "bans": [
+            10,
+            14,
+            11
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157766649",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-20",
+    "region": "NA",
+    "stage": "Playoffs",
+    "game": 3,
+    "teams": [
+      "Team XOXO",
+      "FPS Lounge"
+    ],
+    "winnerName": "FPS Lounge",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:RxMTP:2026-12-20:Team XOXO:FPS Lounge",
+      "bestOf": 3,
+      "teams": [
+        "Team XOXO",
+        "FPS Lounge"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157766649",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2964084991"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Team XOXO",
+          "side": "sapphire",
+          "picks": [
+            25,
+            77,
+            58,
+            11,
+            27,
+            81
+          ],
+          "bans": [
+            14,
+            31,
+            6
+          ]
+        },
+        {
+          "name": "FPS Lounge",
+          "side": "amber",
+          "picks": [
+            65,
+            52,
+            86,
+            67,
+            8,
+            2
+          ],
+          "bans": [
+            10,
+            19,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157803142",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-20",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Cloud9",
+      "NTMR"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:R3M1:2026-12-20:C9:NTMR",
+      "bestOf": 5,
+      "teams": [
+        "Cloud9",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157803142",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2964084991"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "sapphire",
+          "picks": [
+            25,
+            65,
+            19,
+            2,
+            11,
+            77
+          ],
+          "bans": [
+            87,
+            86,
+            18
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "amber",
+          "picks": [
+            10,
+            52,
+            31,
+            79,
+            6,
+            58
+          ],
+          "bans": [
+            14,
+            15,
+            85
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157835743",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-20",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Cloud9",
+      "NTMR"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:R3M1:2026-12-20:C9:NTMR",
+      "bestOf": 5,
+      "teams": [
+        "Cloud9",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157835743",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2964084991"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            25,
+            31,
+            19,
+            11,
+            69,
+            79
+          ],
+          "bans": [
+            87,
+            65,
+            84
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "sapphire",
+          "picks": [
+            52,
+            10,
+            15,
+            85,
+            50,
+            66
+          ],
+          "bans": [
+            86,
+            14,
+            77
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157860504",
+    "name": "Polymarket Esports Deadlock Invitational",
+    "date": "2026-12-20",
+    "region": "NA",
+    "stage": "Finals",
+    "game": 3,
+    "teams": [
+      "Cloud9",
+      "NTMR"
+    ],
+    "winnerName": "Cloud9",
+    "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational",
+    "series": {
+      "id": "Polymarket Esports/Invitational:R3M1:2026-12-20:C9:NTMR",
+      "bestOf": 5,
+      "teams": [
+        "Cloud9",
+        "NTMR"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/Polymarket_Esports/Invitational"
+    },
+    "liquipedia": {
+      "title": "Polymarket Esports/Invitational",
+      "revision": 33782,
+      "matchId": "157860504",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2964084991"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Cloud9",
+          "side": "amber",
+          "picks": [
+            25,
+            31,
+            19,
+            11,
+            6,
+            4
+          ],
+          "bans": [
+            87,
+            86,
+            84
+          ]
+        },
+        {
+          "name": "NTMR",
+          "side": "sapphire",
+          "picks": [
+            52,
+            10,
+            15,
+            77,
+            67,
+            1
+          ],
+          "bans": [
+            14,
+            65,
+            85
+          ]
+        }
+      ]
+    }
   }
 ]
