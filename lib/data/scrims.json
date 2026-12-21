@@ -217,10 +217,6 @@
         {
           "accountId": 344946432,
           "name": "stop"
-        },
-        {
-          "accountId": 35187362,
-          "name": "Zerggy"
         }
       ]
     },
@@ -809,6 +805,10 @@
         {
           "accountId": 1444662928,
           "name": "Tas"
+        },
+        {
+          "accountId": 35187362,
+          "name": "Zerggy"
         },
         {
           "accountId": 1186801441,
@@ -3151,86 +3151,6 @@
               "id": 10,
               "name": "Paradox",
               "image": "/heroes/10.webp"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "157674931",
-      "startTime": 1797776515,
-      "duration": 1483,
-      "winner": 0,
-      "sides": [
-        {
-          "name": "Kastalia",
-          "registeredPlayers": 5,
-          "heroes": [
-            {
-              "id": 4,
-              "name": "Lady Geist",
-              "image": "/heroes/4.webp"
-            },
-            {
-              "id": 52,
-              "name": "Mirage",
-              "image": "/heroes/52.webp"
-            },
-            {
-              "id": 14,
-              "name": "Holliday",
-              "image": "/heroes/14.webp"
-            },
-            {
-              "id": 80,
-              "name": "Silver",
-              "image": "/heroes/80.webp"
-            },
-            {
-              "id": 65,
-              "name": "Venator",
-              "image": "/heroes/65.webp"
-            },
-            {
-              "id": 18,
-              "name": "Mo & Krill",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
-            }
-          ]
-        },
-        {
-          "name": "Lost Whisper",
-          "registeredPlayers": 4,
-          "heroes": [
-            {
-              "id": 25,
-              "name": "Warden",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
-            },
-            {
-              "id": 79,
-              "name": "Rem",
-              "image": "/heroes/79.webp"
-            },
-            {
-              "id": 86,
-              "name": "Violet",
-              "image": "/heroes/86.webp"
-            },
-            {
-              "id": 69,
-              "name": "The Doorman",
-              "image": "/heroes/69.webp"
-            },
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
-              "id": 7,
-              "name": "Wraith",
-              "image": "/heroes/7.webp"
             }
           ]
         }
@@ -7887,19 +7807,14 @@
           "registeredPlayers": 0,
           "heroes": [
             {
-              "id": 25,
-              "name": "Warden",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
             },
             {
               "id": 6,
               "name": "Abrams",
               "image": "/heroes/6.webp"
-            },
-            {
-              "id": 17,
-              "name": "Grey Talon",
-              "image": "/heroes/17.webp"
             },
             {
               "id": 79,
@@ -7912,9 +7827,14 @@
               "image": "/heroes/4.webp"
             },
             {
-              "id": 18,
-              "name": "Mo & Krill",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
             }
           ]
         },
@@ -7923,19 +7843,14 @@
           "registeredPlayers": 5,
           "heroes": [
             {
-              "id": 65,
-              "name": "Venator",
-              "image": "/heroes/65.webp"
-            },
-            {
               "id": 78,
               "name": "Deadman Danny",
               "image": "/heroes/78.webp"
             },
             {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
             },
             {
               "id": 80,
@@ -7943,14 +7858,19 @@
               "image": "/heroes/80.webp"
             },
             {
-              "id": 67,
-              "name": "Paige",
-              "image": "/heroes/67.webp"
-            },
-            {
               "id": 77,
               "name": "Apollo",
               "image": "/heroes/77.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
             }
           ]
         }
@@ -8524,7 +8444,7 @@
       "sides": [
         {
           "name": "Buff Enjoyers",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 52,
@@ -8640,7 +8560,7 @@
         },
         {
           "name": "Buff Enjoyers",
-          "registeredPlayers": 6,
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 10,
