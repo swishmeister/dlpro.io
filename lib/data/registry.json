@@ -23463,5 +23463,139 @@
         }
       ]
     }
+  },
+  {
+    "id": "158794544",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-22",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Lost Whisper",
+      "Echo Team"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M1:2026-12-22:Lost Whisper:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "Lost Whisper",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33806,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lost Whisper",
+          "side": "amber",
+          "picks": [
+            4,
+            31,
+            69,
+            6,
+            67,
+            77
+          ],
+          "bans": [
+            88,
+            14,
+            65
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "sapphire",
+          "picks": [
+            10,
+            86,
+            63,
+            79,
+            25,
+            18
+          ],
+          "bans": [
+            50,
+            52,
+            80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "158808959",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-22",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Lost Whisper",
+      "Echo Team"
+    ],
+    "winnerName": "Lost Whisper",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M1:2026-12-22:Lost Whisper:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "Lost Whisper",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33806,
+      "patch": "2026-11-26",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Lost Whisper",
+          "side": "sapphire",
+          "picks": [
+            31,
+            4,
+            80,
+            79,
+            72,
+            64
+          ],
+          "bans": [
+            88,
+            14,
+            67
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            10,
+            86,
+            63,
+            6,
+            65,
+            60
+          ],
+          "bans": [
+            69,
+            52,
+            17
+          ]
+        }
+      ]
+    }
   }
 ]
