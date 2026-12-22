@@ -23488,7 +23488,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33817,
+      "revision": 33821,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -23555,7 +23555,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33817,
+      "revision": 33821,
       "patch": "2026-11-26",
       "vod": ""
     },
@@ -23593,6 +23593,142 @@
             69,
             52,
             17
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157003488",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-19",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Antares",
+      "The Sopranos"
+    ],
+    "winnerName": "Antares",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R1M4:2026-12-19:Antares:The Sopranos",
+      "bestOf": 3,
+      "teams": [
+        "Antares",
+        "The Sopranos"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33735,
+      "matchId": "157003488",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962941918"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Antares",
+          "side": "amber",
+          "picks": [
+            86,
+            65,
+            50,
+            79,
+            52,
+            6
+          ],
+          "bans": [
+            4,
+            63,
+            25
+          ]
+        },
+        {
+          "name": "The Sopranos",
+          "side": "sapphire",
+          "picks": [
+            72,
+            31,
+            19,
+            14,
+            11,
+            76
+          ],
+          "bans": [
+            69,
+            80,
+            67
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157093178",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-19",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 3,
+    "teams": [
+      "Kastalia",
+      "Abrahams"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R2M1:2026-12-19:Kastalia:Abrahams",
+      "bestOf": 3,
+      "teams": [
+        "Kastalia",
+        "Abrahams"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33735,
+      "matchId": "157093178",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962941918"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            63,
+            80,
+            14,
+            67,
+            79,
+            18
+          ],
+          "bans": [
+            10,
+            50,
+            86
+          ]
+        },
+        {
+          "name": "Abrahams",
+          "side": "sapphire",
+          "picks": [
+            31,
+            52,
+            25,
+            6,
+            69,
+            35
+          ],
+          "bans": [
+            17,
+            4,
+            11
           ]
         }
       ]
