@@ -108,6 +108,10 @@
       "name": "Antares",
       "players": [
         {
+          "accountId": 842141322,
+          "name": "IOIOIO"
+        },
+        {
           "accountId": 991044819,
           "name": "odyssey"
         },
@@ -2025,6 +2029,86 @@
               "id": 65,
               "name": "Venator",
               "image": "/heroes/65.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "158935860",
+      "startTime": 1797961924,
+      "duration": 1891,
+      "winner": 0,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            }
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 69,
+              "name": "The Doorman",
+              "image": "/heroes/69.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 60,
+              "name": "Sinclair",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 4,
+              "name": "Lady Geist",
+              "image": "/heroes/4.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
             }
           ]
         }
@@ -4958,7 +5042,7 @@
       "sides": [
         {
           "name": "Antares",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 50,

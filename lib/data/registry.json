@@ -22740,7 +22740,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157113664",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -22808,7 +22808,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157132187",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -22876,7 +22876,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157158079",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -22944,7 +22944,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157185145",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -23012,7 +23012,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157210409",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -23080,7 +23080,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157722077",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23148,7 +23148,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157743208",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23216,7 +23216,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157766649",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23284,7 +23284,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157803142",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23352,7 +23352,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157835743",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23420,7 +23420,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33782,
+      "revision": 33838,
       "matchId": "157860504",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23729,6 +23729,211 @@
             17,
             4,
             11
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "155857566",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-17",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Antares",
+      "First Blood"
+    ],
+    "winnerName": "Antares",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage",
+    "series": {
+      "id": "EMD ONE/Cup/1/Group Stage:M1:2026-12-17:Antares:First Blood",
+      "bestOf": 1,
+      "teams": [
+        "Antares",
+        "First Blood"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1/Group Stage",
+      "revision": 33595,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2961111248"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Antares",
+          "side": "sapphire",
+          "picks": [
+            31,
+            65,
+            50,
+            87,
+            72,
+            52
+          ],
+          "bans": [
+            86,
+            4,
+            79
+          ]
+        },
+        {
+          "name": "First Blood",
+          "side": "amber",
+          "picks": [
+            18,
+            15,
+            25,
+            67,
+            27,
+            13
+          ],
+          "bans": [
+            69,
+            63,
+            80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157017724",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-19",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Antares",
+      "The Sopranos"
+    ],
+    "winnerName": "Antares",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R1M4:2026-12-19:Antares:The Sopranos",
+      "bestOf": 3,
+      "teams": [
+        "Antares",
+        "The Sopranos"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33735,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962941918"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Antares",
+          "side": "sapphire",
+          "picks": [
+            65,
+            50,
+            10,
+            79,
+            52,
+            6
+          ],
+          "bans": [
+            86,
+            4,
+            67
+          ]
+        },
+        {
+          "name": "The Sopranos",
+          "side": "amber",
+          "picks": [
+            63,
+            25,
+            72,
+            14,
+            17,
+            18
+          ],
+          "bans": [
+            69,
+            31,
+            19
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157175752",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-19",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Antares",
+      "WASTED"
+    ],
+    "winnerName": "Antares",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R2M3:2026-12-19:Antares:WASTED",
+      "bestOf": 3,
+      "teams": [
+        "Antares",
+        "WASTED"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33735,
+      "matchId": "157175752",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2962941918",
+      "discrepancies": [
+        "draft"
+      ]
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Antares",
+          "side": "sapphire",
+          "picks": [
+            15,
+            25,
+            50,
+            52,
+            10,
+            79
+          ],
+          "bans": [
+            63,
+            86,
+            6
+          ]
+        },
+        {
+          "name": "WASTED",
+          "side": "amber",
+          "picks": [
+            14,
+            17,
+            6,
+            65,
+            31,
+            11
+          ],
+          "bans": [
+            31,
+            50,
+            67
           ]
         }
       ]
