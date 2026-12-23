@@ -249,10 +249,6 @@
       "name": "ChaosRising",
       "players": [
         {
-          "accountId": 409798429,
-          "name": "Force"
-        },
-        {
           "accountId": 123403438,
           "name": "xsax"
         },
@@ -763,6 +759,31 @@
         {
           "accountId": 1101627280,
           "name": "Santa Claus"
+        }
+      ]
+    },
+    {
+      "name": "headcrabs",
+      "players": [
+        {
+          "accountId": 1266338668,
+          "name": "^_^"
+        },
+        {
+          "accountId": 409798429,
+          "name": "Force"
+        },
+        {
+          "accountId": 223305242,
+          "name": "oskito"
+        },
+        {
+          "accountId": 1144439143,
+          "name": "Piggy"
+        },
+        {
+          "accountId": 1779852249,
+          "name": "Sigma"
         }
       ]
     },
@@ -1375,16 +1396,8 @@
       "name": "powada",
       "players": [
         {
-          "accountId": 1266338668,
-          "name": "^_^"
-        },
-        {
           "accountId": 1034605167,
           "name": "314"
-        },
-        {
-          "accountId": 223305242,
-          "name": "oskito"
         },
         {
           "accountId": 1175627898,
@@ -2340,86 +2353,6 @@
               "id": 65,
               "name": "Venator",
               "image": "/heroes/65.webp"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "158935860",
-      "startTime": 1797961924,
-      "duration": 1891,
-      "winner": 0,
-      "sides": [
-        {
-          "name": null,
-          "registeredPlayers": 0,
-          "heroes": [
-            {
-              "id": 64,
-              "name": "Drifter",
-              "image": "/heroes/64.webp"
-            },
-            {
-              "id": 17,
-              "name": "Grey Talon",
-              "image": "/heroes/17.webp"
-            },
-            {
-              "id": 14,
-              "name": "Holliday",
-              "image": "/heroes/14.webp"
-            },
-            {
-              "id": 6,
-              "name": "Abrams",
-              "image": "/heroes/6.webp"
-            },
-            {
-              "id": 18,
-              "name": "Mo & Krill",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
-            },
-            {
-              "id": 31,
-              "name": "Lash",
-              "image": "/heroes/31.webp"
-            }
-          ]
-        },
-        {
-          "name": "Kastalia",
-          "registeredPlayers": 6,
-          "heroes": [
-            {
-              "id": 69,
-              "name": "The Doorman",
-              "image": "/heroes/69.webp"
-            },
-            {
-              "id": 72,
-              "name": "Billy",
-              "image": "/heroes/72.webp"
-            },
-            {
-              "id": 60,
-              "name": "Sinclair",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
-            },
-            {
-              "id": 80,
-              "name": "Silver",
-              "image": "/heroes/80.webp"
-            },
-            {
-              "id": 4,
-              "name": "Lady Geist",
-              "image": "/heroes/4.webp"
-            },
-            {
-              "id": 10,
-              "name": "Paradox",
-              "image": "/heroes/10.webp"
             }
           ]
         }
@@ -4112,8 +4045,8 @@
       "winner": 0,
       "sides": [
         {
-          "name": null,
-          "registeredPlayers": 0,
+          "name": "headcrabs",
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 79,
@@ -5708,8 +5641,8 @@
           ]
         },
         {
-          "name": null,
-          "registeredPlayers": 0,
+          "name": "headcrabs",
+          "registeredPlayers": 5,
           "heroes": [
             {
               "id": 17,

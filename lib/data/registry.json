@@ -23488,7 +23488,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33863,
+      "revision": 33865,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2965732258"
     },
@@ -23555,7 +23555,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33863,
+      "revision": 33865,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2965732258"
     },
@@ -23963,7 +23963,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33863,
+      "revision": 33865,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24030,7 +24030,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33863,
+      "revision": 33865,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24097,7 +24097,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33863,
+      "revision": 33865,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24135,6 +24135,140 @@
             80,
             63,
             79
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "159501246",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-23",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "headcrabs",
+      "mischief"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M3:2026-12-23:Headcrabs:Mischief",
+      "bestOf": 2,
+      "teams": [
+        "headcrabs",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33865,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2966649432"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "headcrabs",
+          "side": "amber",
+          "picks": [
+            63,
+            6,
+            18,
+            60,
+            1,
+            58
+          ],
+          "bans": [
+            88,
+            4,
+            17
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            31,
+            10,
+            65,
+            64,
+            72,
+            67
+          ],
+          "bans": [
+            69,
+            14,
+            79
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "159523709",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-23",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "headcrabs",
+      "mischief"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M3:2026-12-23:Headcrabs:Mischief",
+      "bestOf": 2,
+      "teams": [
+        "headcrabs",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33865,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2966649432"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "headcrabs",
+          "side": "amber",
+          "picks": [
+            63,
+            6,
+            79,
+            27,
+            15,
+            50
+          ],
+          "bans": [
+            88,
+            4,
+            72
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            31,
+            10,
+            65,
+            64,
+            80,
+            67
+          ],
+          "bans": [
+            69,
+            14,
+            77
           ]
         }
       ]
