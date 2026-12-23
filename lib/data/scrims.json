@@ -416,19 +416,6 @@
       ]
     },
     {
-      "name": "Denizens",
-      "players": [
-        {
-          "accountId": 1118069185,
-          "name": "infinite hyperdeath"
-        },
-        {
-          "accountId": 1006766222,
-          "name": "rados"
-        }
-      ]
-    },
-    {
       "name": "Divine",
       "players": [
         {
@@ -904,27 +891,6 @@
       ]
     },
     {
-      "name": "lastpeak dynamo",
-      "players": [
-        {
-          "accountId": 1006949312,
-          "name": "asd"
-        },
-        {
-          "accountId": 482496173,
-          "name": "emo"
-        },
-        {
-          "accountId": 301269013,
-          "name": "I will kill your whole family"
-        },
-        {
-          "accountId": 877872101,
-          "name": "Olga"
-        }
-      ]
-    },
-    {
       "name": "Leviathan",
       "players": [
         {
@@ -1381,35 +1347,6 @@
         {
           "accountId": 1852114301,
           "name": "Strenngth"
-        }
-      ]
-    },
-    {
-      "name": "Papa200",
-      "players": [
-        {
-          "accountId": 1109277784,
-          "name": "Dashulya"
-        },
-        {
-          "accountId": 789494052,
-          "name": "disfutura"
-        },
-        {
-          "accountId": 1760824970,
-          "name": "empt1ness."
-        },
-        {
-          "accountId": 1253407459,
-          "name": "Milelind"
-        },
-        {
-          "accountId": 301528109,
-          "name": "Sedak"
-        },
-        {
-          "accountId": 1038196530,
-          "name": "sonaerchickk"
         }
       ]
     },
@@ -1954,6 +1891,86 @@
     }
   ],
   "matches": [
+    {
+      "id": "159505534",
+      "startTime": 1798039358,
+      "duration": 2169,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "Echo Team",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            },
+            {
+              "id": 84,
+              "name": "Rat King",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/ratking_card.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            }
+          ]
+        },
+        {
+          "name": "Antares",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "159201561",
       "startTime": 1797992445,
@@ -7171,8 +7188,8 @@
       "winner": 0,
       "sides": [
         {
-          "name": "Papa200",
-          "registeredPlayers": 5,
+          "name": null,
+          "registeredPlayers": 0,
           "heroes": [
             {
               "id": 6,
@@ -7367,8 +7384,8 @@
           ]
         },
         {
-          "name": "Papa200",
-          "registeredPlayers": 5,
+          "name": null,
+          "registeredPlayers": 0,
           "heroes": [
             {
               "id": 19,
@@ -7411,8 +7428,8 @@
       "winner": 0,
       "sides": [
         {
-          "name": "Papa200",
-          "registeredPlayers": 5,
+          "name": null,
+          "registeredPlayers": 0,
           "heroes": [
             {
               "id": 85,
