@@ -24273,5 +24273,73 @@
         }
       ]
     }
+  },
+  {
+    "id": "157142793",
+    "name": "EGB Deadlock Cup #11",
+    "date": "2026-12-19",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Riffraff",
+      "crabs"
+    ],
+    "winnerName": "crabs",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/11",
+    "series": {
+      "id": "EGB Deadlock Cup/11:R3M1:2026-12-19:Riffraff:crabs",
+      "bestOf": 1,
+      "teams": [
+        "Riffraff",
+        "crabs"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/11"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/11",
+      "revision": 33794,
+      "matchId": "157142793",
+      "patch": "2026-12-10",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Riffraff",
+          "side": "sapphire",
+          "picks": [
+            4,
+            10,
+            20,
+            76,
+            16,
+            11
+          ],
+          "bans": [
+            63,
+            65,
+            85
+          ]
+        },
+        {
+          "name": "crabs",
+          "side": "amber",
+          "picks": [
+            25,
+            50,
+            69,
+            79,
+            6,
+            60
+          ],
+          "bans": [
+            31,
+            86,
+            87
+          ]
+        }
+      ]
+    }
   }
 ]
