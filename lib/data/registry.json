@@ -22740,7 +22740,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157113664",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -22808,7 +22808,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157132187",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -22876,7 +22876,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157158079",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -22944,7 +22944,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157185145",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -23012,7 +23012,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157210409",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2963131012"
@@ -23080,7 +23080,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157722077",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23148,7 +23148,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157743208",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23216,7 +23216,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157766649",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23284,7 +23284,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157803142",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23352,7 +23352,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157835743",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23420,7 +23420,7 @@
     },
     "liquipedia": {
       "title": "Polymarket Esports/Invitational",
-      "revision": 33842,
+      "revision": 33862,
       "matchId": "157860504",
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2964084991"
@@ -23488,9 +23488,9 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33846,
+      "revision": 33863,
       "patch": "2026-12-10",
-      "vod": ""
+      "vod": "https://www.twitch.tv/videos/2965732258"
     },
     "draft": {
       "teams": [
@@ -23555,9 +23555,9 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33846,
+      "revision": 33863,
       "patch": "2026-12-10",
-      "vod": ""
+      "vod": "https://www.twitch.tv/videos/2965732258"
     },
     "draft": {
       "teams": [
@@ -23934,6 +23934,207 @@
             31,
             50,
             67
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "159460401",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-23",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Leviathan",
+      "Echo Team"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M2:2026-12-23:Leviathan:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "Leviathan",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33863,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2966649432"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            86,
+            63,
+            65,
+            18,
+            88,
+            11
+          ],
+          "bans": [
+            69,
+            60,
+            85
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            31,
+            10,
+            25,
+            79,
+            6,
+            77
+          ],
+          "bans": [
+            50,
+            4,
+            80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "159476056",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-23",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Leviathan",
+      "Echo Team"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M2:2026-12-23:Leviathan:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "Leviathan",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33863,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2966649432"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "amber",
+          "picks": [
+            50,
+            31,
+            84,
+            80,
+            25,
+            77
+          ],
+          "bans": [
+            69,
+            60,
+            85
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "sapphire",
+          "picks": [
+            86,
+            63,
+            65,
+            6,
+            15,
+            11
+          ],
+          "bans": [
+            10,
+            88,
+            52
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "159550551",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-23",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Kastalia",
+      "mischief"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M4:2026-12-23:Kastalia:Mischief",
+      "bestOf": 2,
+      "teams": [
+        "Kastalia",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33863,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2966649432"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "sapphire",
+          "picks": [
+            25,
+            10,
+            52,
+            6,
+            67,
+            17
+          ],
+          "bans": [
+            4,
+            31,
+            19
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "amber",
+          "picks": [
+            65,
+            88,
+            14,
+            85,
+            86,
+            66
+          ],
+          "bans": [
+            80,
+            63,
+            79
           ]
         }
       ]
