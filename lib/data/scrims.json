@@ -1919,11 +1919,6 @@
           "registeredPlayers": 3,
           "heroes": [
             {
-              "id": 3,
-              "name": "Vindicta",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
-            },
-            {
               "id": 81,
               "name": "Celeste",
               "image": "/heroes/81.webp"
@@ -1934,11 +1929,6 @@
               "image": "/heroes/80.webp"
             },
             {
-              "id": 58,
-              "name": "Vyper",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kali_card.webp"
-            },
-            {
               "id": 19,
               "name": "Shiv",
               "image": "/heroes/19.webp"
@@ -1947,6 +1937,16 @@
               "id": 64,
               "name": "Drifter",
               "image": "/heroes/64.webp"
+            },
+            {
+              "id": 3,
+              "name": "Vindicta",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
+            },
+            {
+              "id": 58,
+              "name": "Vyper",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kali_card.webp"
             }
           ]
         },
@@ -1960,9 +1960,14 @@
               "image": "/heroes/6.webp"
             },
             {
-              "id": 2,
-              "name": "Seven",
-              "image": "/heroes/2.webp"
+              "id": 60,
+              "name": "Sinclair",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
             },
             {
               "id": 13,
@@ -1970,19 +1975,14 @@
               "image": "/heroes/13.webp"
             },
             {
-              "id": 60,
-              "name": "Sinclair",
-              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
-            },
-            {
               "id": 15,
               "name": "Bebop",
               "image": "/heroes/15.webp"
             },
             {
-              "id": 10,
-              "name": "Paradox",
-              "image": "/heroes/10.webp"
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
             }
           ]
         }
@@ -2929,6 +2929,11 @@
           "registeredPlayers": 4,
           "heroes": [
             {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
               "id": 15,
               "name": "Bebop",
               "image": "/heroes/15.webp"
@@ -2939,19 +2944,14 @@
               "image": "/heroes/27.webp"
             },
             {
-              "id": 85,
-              "name": "Solomon",
-              "image": "/heroes/85.webp"
-            },
-            {
               "id": 7,
               "name": "Wraith",
               "image": "/heroes/7.webp"
             },
             {
-              "id": 65,
-              "name": "Venator",
-              "image": "/heroes/65.webp"
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
             },
             {
               "id": 72,
@@ -2965,9 +2965,19 @@
           "registeredPlayers": 6,
           "heroes": [
             {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
+            },
+            {
               "id": 11,
               "name": "Dynamo",
               "image": "/heroes/11.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
             },
             {
               "id": 2,
@@ -2983,16 +2993,6 @@
               "id": 19,
               "name": "Shiv",
               "image": "/heroes/19.webp"
-            },
-            {
-              "id": 77,
-              "name": "Apollo",
-              "image": "/heroes/77.webp"
-            },
-            {
-              "id": 52,
-              "name": "Mirage",
-              "image": "/heroes/52.webp"
             }
           ]
         }
