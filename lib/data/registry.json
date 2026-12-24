@@ -23488,7 +23488,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33865,
+      "revision": 33879,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2965732258"
     },
@@ -23555,7 +23555,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33865,
+      "revision": 33879,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2965732258"
     },
@@ -23963,7 +23963,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33865,
+      "revision": 33879,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24030,7 +24030,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33865,
+      "revision": 33879,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24097,7 +24097,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33865,
+      "revision": 33879,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24164,7 +24164,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33865,
+      "revision": 33879,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24231,7 +24231,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33865,
+      "revision": 33879,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24337,6 +24337,140 @@
             31,
             86,
             87
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "160030423",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-24",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "mischief",
+      "Echo Team"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M1:2026-12-24:Mischief:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "mischief",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33879,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2967571432"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            65,
+            4,
+            85,
+            6,
+            13,
+            19
+          ],
+          "bans": [
+            88,
+            69,
+            25
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            15,
+            31,
+            86,
+            18,
+            80,
+            63
+          ],
+          "bans": [
+            50,
+            10,
+            14
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "160044629",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-24",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "mischief",
+      "Echo Team"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M1:2026-12-24:Mischief:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "mischief",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33879,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2967571432"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            4,
+            65,
+            10,
+            72,
+            52,
+            14
+          ],
+          "bans": [
+            88,
+            69,
+            86
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            13,
+            15,
+            6,
+            79,
+            16,
+            77
+          ],
+          "bans": [
+            87,
+            85,
+            67
           ]
         }
       ]

@@ -539,6 +539,10 @@
           "name": "fendam"
         },
         {
+          "accountId": 934148390,
+          "name": "fufurka"
+        },
+        {
           "accountId": 997124152,
           "name": "hishbones!"
         },
@@ -565,6 +569,10 @@
         {
           "accountId": 379745391,
           "name": "Sabotage"
+        },
+        {
+          "accountId": 1175627898,
+          "name": "sam1kx ち"
         }
       ]
     },
@@ -1394,10 +1402,6 @@
         {
           "accountId": 1034605167,
           "name": "314"
-        },
-        {
-          "accountId": 1175627898,
-          "name": "sam1kx ち"
         }
       ]
     },
@@ -2606,7 +2610,7 @@
       "sides": [
         {
           "name": "Echo Team",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 69,
@@ -2722,7 +2726,7 @@
         },
         {
           "name": "Echo Team",
-          "registeredPlayers": 5,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 80,
