@@ -1909,6 +1909,86 @@
   ],
   "matches": [
     {
+      "id": "159717821",
+      "startTime": 1798065025,
+      "duration": 2427,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "Sharks",
+          "registeredPlayers": 3,
+          "heroes": [
+            {
+              "id": 3,
+              "name": "Vindicta",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/hornet_card.webp"
+            },
+            {
+              "id": 81,
+              "name": "Celeste",
+              "image": "/heroes/81.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 58,
+              "name": "Vyper",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kali_card.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 60,
+              "name": "Sinclair",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "159535007",
       "startTime": 1798043457,
       "duration": 1810,
@@ -2833,6 +2913,86 @@
               "id": 25,
               "name": "Warden",
               "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "158599425",
+      "startTime": 1797905706,
+      "duration": 1293,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "The Hermanos",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            },
+            {
+              "id": 85,
+              "name": "Solomon",
+              "image": "/heroes/85.webp"
+            },
+            {
+              "id": 7,
+              "name": "Wraith",
+              "image": "/heroes/7.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            }
+          ]
+        },
+        {
+          "name": "FPS Lounge",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 52,
+              "name": "Mirage",
+              "image": "/heroes/52.webp"
             }
           ]
         }
