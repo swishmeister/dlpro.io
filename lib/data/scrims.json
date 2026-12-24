@@ -1909,6 +1909,86 @@
   ],
   "matches": [
     {
+      "id": "160066026",
+      "startTime": 1798118637,
+      "duration": 2248,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "Antares",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 86,
+              "name": "Violet",
+              "image": "/heroes/86.webp"
+            }
+          ]
+        },
+        {
+          "name": "mischief",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 17,
+              "name": "Grey Talon",
+              "image": "/heroes/17.webp"
+            },
+            {
+              "id": 20,
+              "name": "Ivy",
+              "image": "/heroes/20.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "159717821",
       "startTime": 1798065025,
       "duration": 2427,
