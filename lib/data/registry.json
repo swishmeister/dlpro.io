@@ -24475,5 +24475,141 @@
         }
       ]
     }
+  },
+  {
+    "id": "157766477",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-20",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "Leviathan",
+      "Kastalia"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R5M1:2026-12-20:Leviathan:Kastalia",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33735,
+      "matchId": "157766477",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2963896086"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            31,
+            65,
+            86,
+            6,
+            85,
+            15
+          ],
+          "bans": [
+            4,
+            25,
+            18
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            63,
+            10,
+            80,
+            17,
+            72,
+            81
+          ],
+          "bans": [
+            50,
+            69,
+            52
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "157792276",
+    "name": "EMD.ONE Cup #1",
+    "date": "2026-12-20",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 2,
+    "teams": [
+      "Leviathan",
+      "Kastalia"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1",
+    "series": {
+      "id": "EMD ONE/Cup/1:R5M1:2026-12-20:Leviathan:Kastalia",
+      "bestOf": 3,
+      "teams": [
+        "Leviathan",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EMD_ONE/Cup/1"
+    },
+    "liquipedia": {
+      "title": "EMD ONE/Cup/1",
+      "revision": 33735,
+      "matchId": "157792276",
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2963896086"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            4,
+            10,
+            80,
+            86,
+            72,
+            20
+          ],
+          "bans": [
+            63,
+            69,
+            17
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            31,
+            65,
+            52,
+            6,
+            79,
+            14
+          ],
+          "bans": [
+            50,
+            25,
+            18
+          ]
+        }
+      ]
+    }
   }
 ]
