@@ -23488,7 +23488,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2965732258"
     },
@@ -23555,7 +23555,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2965732258"
     },
@@ -23963,7 +23963,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24030,7 +24030,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24097,7 +24097,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24164,7 +24164,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24231,7 +24231,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24366,7 +24366,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2967571432"
     },
@@ -24433,7 +24433,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33891,
+      "revision": 33896,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2967571432"
     },
@@ -24607,6 +24607,207 @@
             50,
             25,
             18
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "160552467",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-25",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Kastalia",
+      "Echo Team"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M1:2026-12-25:Kastalia:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "Kastalia",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33896,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2968349784"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            10,
+            25,
+            79,
+            6,
+            67,
+            52
+          ],
+          "bans": [
+            50,
+            14,
+            85
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "sapphire",
+          "picks": [
+            31,
+            86,
+            65,
+            69,
+            18,
+            17
+          ],
+          "bans": [
+            63,
+            4,
+            80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "160565667",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-25",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Kastalia",
+      "Echo Team"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M1:2026-12-25:Kastalia:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "Kastalia",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33896,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2968349784"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "sapphire",
+          "picks": [
+            31,
+            14,
+            67,
+            19,
+            18,
+            81
+          ],
+          "bans": [
+            50,
+            10,
+            85
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "amber",
+          "picks": [
+            4,
+            25,
+            86,
+            6,
+            11,
+            52
+          ],
+          "bans": [
+            63,
+            79,
+            80
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "160584287",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-25",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "mischief",
+      "Lost Whisper"
+    ],
+    "winnerName": "mischief",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M2:2026-12-25:Mischief:Lost Whisper",
+      "bestOf": 2,
+      "teams": [
+        "mischief",
+        "Lost Whisper"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33896,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2968349784"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            10,
+            31,
+            65,
+            67,
+            88,
+            3
+          ],
+          "bans": [
+            50,
+            52,
+            14
+          ]
+        },
+        {
+          "name": "Lost Whisper",
+          "side": "amber",
+          "picks": [
+            4,
+            63,
+            80,
+            69,
+            6,
+            79
+          ],
+          "bans": [
+            85,
+            86,
+            17
           ]
         }
       ]
