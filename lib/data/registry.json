@@ -23488,7 +23488,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2965732258"
     },
@@ -23555,7 +23555,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2965732258"
     },
@@ -23963,7 +23963,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24030,7 +24030,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24097,7 +24097,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24164,7 +24164,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24231,7 +24231,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2966649432"
     },
@@ -24366,7 +24366,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2967571432"
     },
@@ -24433,7 +24433,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2967571432"
     },
@@ -24636,7 +24636,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2968349784"
     },
@@ -24703,7 +24703,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2968349784"
     },
@@ -24770,7 +24770,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2968349784"
     },
@@ -24837,7 +24837,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07/Group Stage",
-      "revision": 33913,
+      "revision": 33925,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2968349784"
     },
@@ -24875,6 +24875,141 @@
             69,
             50,
             65
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "161123083",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-26",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "headcrabs",
+      "Echo Team"
+    ],
+    "winnerName": "headcrabs",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M2:2026-12-26:Headcrabs:Echo Team",
+      "bestOf": 2,
+      "teams": [
+        "headcrabs",
+        "Echo Team"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33925,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2969190945"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "headcrabs",
+          "side": "amber",
+          "picks": [
+            14,
+            25,
+            72,
+            77,
+            50,
+            85
+          ],
+          "bans": [
+            31,
+            10,
+            6
+          ]
+        },
+        {
+          "name": "Echo Team",
+          "side": "sapphire",
+          "picks": [
+            86,
+            65,
+            79,
+            17,
+            18,
+            4
+          ],
+          "bans": [
+            69,
+            63,
+            60
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "161203128",
+    "name": "EGB Deadlock Cup #12",
+    "date": "2026-12-26",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "boss",
+      "ludomani"
+    ],
+    "winnerName": "boss",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/12",
+    "series": {
+      "id": "EGB Deadlock Cup/12:R1M1:2026-12-26:boss:ludomani",
+      "bestOf": 1,
+      "teams": [
+        "boss",
+        "ludomani"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/12"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/12",
+      "revision": 33924,
+      "matchId": "161203128",
+      "patch": "2026-12-22",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "boss",
+          "side": "amber",
+          "picks": [
+            25,
+            17,
+            65,
+            64,
+            79,
+            15
+          ],
+          "bans": [
+            88,
+            31,
+            11
+          ]
+        },
+        {
+          "name": "ludomani",
+          "side": "sapphire",
+          "picks": [
+            86,
+            63,
+            69,
+            80,
+            6,
+            84
+          ],
+          "bans": [
+            4,
+            10,
+            14
           ]
         }
       ]
