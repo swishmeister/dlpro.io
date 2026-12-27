@@ -25107,7 +25107,7 @@
     },
     "liquipedia": {
       "title": "1win tourney deadlock/07",
-      "revision": 33949,
+      "revision": 33958,
       "patch": "2026-12-10",
       "vod": "https://www.twitch.tv/videos/2970127221"
     },
@@ -25139,6 +25139,73 @@
             85,
             72,
             6,
+            20
+          ],
+          "bans": [
+            80,
+            79,
+            14
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "161706172",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-27",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 2,
+    "teams": [
+      "Kastalia",
+      "mischief"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07",
+    "series": {
+      "id": "1win tourney deadlock/07:R1M2:2026-12-27:Kastalia:Mischief",
+      "bestOf": 3,
+      "teams": [
+        "Kastalia",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07",
+      "revision": 33958,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2970127221"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            31,
+            25,
+            63,
+            6,
+            52,
+            15
+          ],
+          "bans": [
+            85,
+            88,
+            67
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            4,
+            10,
+            86,
+            17,
+            72,
             20
           ],
           "bans": [
