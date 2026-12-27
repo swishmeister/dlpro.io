@@ -215,16 +215,8 @@
           "name": "^_^"
         },
         {
-          "accountId": 1673876903,
-          "name": "apacycle"
-        },
-        {
           "accountId": 1557303666,
           "name": "Ayrien"
-        },
-        {
-          "accountId": 914913299,
-          "name": "Mayonese"
         },
         {
           "accountId": 451081582,
@@ -1117,10 +1109,6 @@
           "name": "daz"
         },
         {
-          "accountId": 969113214,
-          "name": "Dorian"
-        },
-        {
           "accountId": 1102298260,
           "name": "Inders"
         },
@@ -1204,12 +1192,24 @@
       "name": "mischief",
       "players": [
         {
+          "accountId": 1673876903,
+          "name": "apacycle"
+        },
+        {
+          "accountId": 969113214,
+          "name": "Dorian"
+        },
+        {
           "accountId": 1009703898,
           "name": "freemok"
         },
         {
           "accountId": 1710092569,
           "name": "lneaoaw"
+        },
+        {
+          "accountId": 914913299,
+          "name": "Mayonese"
         },
         {
           "accountId": 217021090,
@@ -2004,7 +2004,7 @@
       "sides": [
         {
           "name": "boss",
-          "registeredPlayers": 6,
+          "registeredPlayers": 4,
           "heroes": [
             {
               "id": 7,
@@ -2380,7 +2380,7 @@
         },
         {
           "name": "mischief",
-          "registeredPlayers": 3,
+          "registeredPlayers": 6,
           "heroes": [
             {
               "id": 25,

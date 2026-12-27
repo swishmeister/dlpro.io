@@ -24971,7 +24971,7 @@
     },
     "liquipedia": {
       "title": "EGB Deadlock Cup/12",
-      "revision": 33933,
+      "revision": 33936,
       "matchId": "161203128",
       "patch": "2026-12-22",
       "vod": ""
@@ -25009,6 +25009,141 @@
           "bans": [
             4,
             10,
+            14
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "161267022",
+    "name": "EGB Deadlock Cup #12",
+    "date": "2026-12-26",
+    "region": "EU",
+    "stage": "Finals",
+    "game": 1,
+    "teams": [
+      "boss",
+      "ludomani"
+    ],
+    "winnerName": "boss",
+    "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/12",
+    "series": {
+      "id": "EGB Deadlock Cup/12:R2M1:2026-12-26:boss:ludomani",
+      "bestOf": 1,
+      "teams": [
+        "boss",
+        "ludomani"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/EGB_Deadlock_Cup/12"
+    },
+    "liquipedia": {
+      "title": "EGB Deadlock Cup/12",
+      "revision": 33936,
+      "matchId": "161267022",
+      "patch": "2026-12-22",
+      "vod": ""
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "boss",
+          "side": "amber",
+          "picks": [
+            86,
+            25,
+            14,
+            72,
+            20,
+            35
+          ],
+          "bans": [
+            88,
+            69,
+            64
+          ]
+        },
+        {
+          "name": "ludomani",
+          "side": "sapphire",
+          "picks": [
+            10,
+            65,
+            50,
+            17,
+            79,
+            19
+          ],
+          "bans": [
+            4,
+            31,
+            63
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "161685966",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-27",
+    "region": "EU",
+    "stage": "Playoffs",
+    "game": 1,
+    "teams": [
+      "Kastalia",
+      "mischief"
+    ],
+    "winnerName": "Kastalia",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07",
+    "series": {
+      "id": "1win tourney deadlock/07:R1M2:2026-12-27:Kastalia:Mischief",
+      "bestOf": 3,
+      "teams": [
+        "Kastalia",
+        "mischief"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07",
+      "revision": 33949,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2970127221"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            63,
+            31,
+            25,
+            52,
+            18,
+            15
+          ],
+          "bans": [
+            10,
+            88,
+            17
+          ]
+        },
+        {
+          "name": "mischief",
+          "side": "sapphire",
+          "picks": [
+            4,
+            86,
+            85,
+            72,
+            6,
+            20
+          ],
+          "bans": [
+            80,
+            79,
             14
           ]
         }
