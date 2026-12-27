@@ -1917,6 +1917,86 @@
   ],
   "matches": [
     {
+      "id": "161823311",
+      "startTime": 1798398153,
+      "duration": 2373,
+      "winner": 0,
+      "sides": [
+        {
+          "name": "The Sopranos",
+          "registeredPlayers": 4,
+          "heroes": [
+            {
+              "id": 58,
+              "name": "Vyper",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/kali_card.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 80,
+              "name": "Silver",
+              "image": "/heroes/80.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 18,
+              "name": "Mo & Krill",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/digger_card.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 13,
+              "name": "Haze",
+              "image": "/heroes/13.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "161802176",
       "startTime": 1798395449,
       "duration": 1488,
