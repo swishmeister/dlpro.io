@@ -25216,5 +25216,139 @@
         }
       ]
     }
+  },
+  {
+    "id": "161222914",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-26",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 1,
+    "teams": [
+      "Leviathan",
+      "Kastalia"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M4:2026-12-26:Leviathan:Kastalia",
+      "bestOf": 2,
+      "teams": [
+        "Leviathan",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33931,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2969190945"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            65,
+            63,
+            69,
+            86,
+            88,
+            72
+          ],
+          "bans": [
+            85,
+            4,
+            79
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            25,
+            10,
+            18,
+            80,
+            67,
+            8
+          ],
+          "bans": [
+            50,
+            31,
+            6
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "161246271",
+    "name": "1win tourney deadlock 07",
+    "date": "2026-12-26",
+    "region": "EU",
+    "stage": "Group Stage",
+    "game": 2,
+    "teams": [
+      "Leviathan",
+      "Kastalia"
+    ],
+    "winnerName": "Leviathan",
+    "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage",
+    "series": {
+      "id": "1win tourney deadlock/07/Group Stage:M4:2026-12-26:Leviathan:Kastalia",
+      "bestOf": 2,
+      "teams": [
+        "Leviathan",
+        "Kastalia"
+      ],
+      "sourceUrl": "https://liquipedia.net/deadlock/1win_tourney_deadlock/07/Group_Stage"
+    },
+    "liquipedia": {
+      "title": "1win tourney deadlock/07/Group Stage",
+      "revision": 33931,
+      "patch": "2026-12-10",
+      "vod": "https://www.twitch.tv/videos/2969190945"
+    },
+    "draft": {
+      "teams": [
+        {
+          "name": "Leviathan",
+          "side": "sapphire",
+          "picks": [
+            10,
+            25,
+            65,
+            52,
+            88,
+            84
+          ],
+          "bans": [
+            85,
+            80,
+            17
+          ]
+        },
+        {
+          "name": "Kastalia",
+          "side": "amber",
+          "picks": [
+            31,
+            63,
+            4,
+            6,
+            15,
+            19
+          ],
+          "bans": [
+            50,
+            69,
+            86
+          ]
+        }
+      ]
+    }
   }
 ]
