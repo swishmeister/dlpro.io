@@ -1917,6 +1917,86 @@
   ],
   "matches": [
     {
+      "id": "162907945",
+      "startTime": 1798564843,
+      "duration": 1871,
+      "winner": 0,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 50,
+              "name": "Pocket",
+              "image": "/heroes/50.webp"
+            },
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            },
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 16,
+              "name": "Calico",
+              "image": "/heroes/16.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            }
+          ]
+        },
+        {
+          "name": "EVIL COMP",
+          "registeredPlayers": 3,
+          "heroes": [
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 35,
+              "name": "Viscous",
+              "image": "/heroes/35.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "162596261",
       "startTime": 1798510533,
       "duration": 2228,
