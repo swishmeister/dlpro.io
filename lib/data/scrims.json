@@ -1724,23 +1724,6 @@
       ]
     },
     {
-      "name": "Vanguard Gaming",
-      "players": [
-        {
-          "accountId": 1053706881,
-          "name": "Division"
-        },
-        {
-          "accountId": 236574534,
-          "name": "kaifs"
-        },
-        {
-          "accountId": 1742834852,
-          "name": "Shadovis"
-        }
-      ]
-    },
-    {
       "name": "Vanguard Gaming Lightning",
       "players": [
         {
@@ -1871,6 +1854,166 @@
     }
   ],
   "matches": [
+    {
+      "id": "164774028",
+      "startTime": 1798854976,
+      "duration": 1846,
+      "winner": 0,
+      "sides": [
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 11,
+              "name": "Dynamo",
+              "image": "/heroes/11.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            },
+            {
+              "id": 67,
+              "name": "Paige",
+              "image": "/heroes/67.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 27,
+              "name": "Yamato",
+              "image": "/heroes/27.webp"
+            }
+          ]
+        },
+        {
+          "name": "Laika Esports",
+          "registeredPlayers": 6,
+          "heroes": [
+            {
+              "id": 60,
+              "name": "Sinclair",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/magician_card.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 31,
+              "name": "Lash",
+              "image": "/heroes/31.webp"
+            },
+            {
+              "id": 19,
+              "name": "Shiv",
+              "image": "/heroes/19.webp"
+            },
+            {
+              "id": 77,
+              "name": "Apollo",
+              "image": "/heroes/77.webp"
+            },
+            {
+              "id": 10,
+              "name": "Paradox",
+              "image": "/heroes/10.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "164752502",
+      "startTime": 1798852403,
+      "duration": 1464,
+      "winner": 1,
+      "sides": [
+        {
+          "name": "Laika Esports",
+          "registeredPlayers": 5,
+          "heroes": [
+            {
+              "id": 14,
+              "name": "Holliday",
+              "image": "/heroes/14.webp"
+            },
+            {
+              "id": 79,
+              "name": "Rem",
+              "image": "/heroes/79.webp"
+            },
+            {
+              "id": 64,
+              "name": "Drifter",
+              "image": "/heroes/64.webp"
+            },
+            {
+              "id": 65,
+              "name": "Venator",
+              "image": "/heroes/65.webp"
+            },
+            {
+              "id": 25,
+              "name": "Warden",
+              "image": "https://assets-bucket.deadlock-api.com/assets-api-res/images/heroes/warden_card.webp"
+            },
+            {
+              "id": 72,
+              "name": "Billy",
+              "image": "/heroes/72.webp"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "registeredPlayers": 0,
+          "heroes": [
+            {
+              "id": 87,
+              "name": "Nurse Harrow",
+              "image": "/heroes/87.webp"
+            },
+            {
+              "id": 88,
+              "name": "Baba",
+              "image": "/heroes/88.webp"
+            },
+            {
+              "id": 2,
+              "name": "Seven",
+              "image": "/heroes/2.webp"
+            },
+            {
+              "id": 6,
+              "name": "Abrams",
+              "image": "/heroes/6.webp"
+            },
+            {
+              "id": 81,
+              "name": "Celeste",
+              "image": "/heroes/81.webp"
+            },
+            {
+              "id": 15,
+              "name": "Bebop",
+              "image": "/heroes/15.webp"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "163770657",
       "startTime": 1798689892,

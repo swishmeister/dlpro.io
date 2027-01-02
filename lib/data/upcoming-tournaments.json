@@ -14,20 +14,6 @@
     "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/70/EU"
   },
   {
-    "title": "Deadlock Night Shift/70/NA",
-    "name": "Deadlock Night Shift #70 - North America",
-    "tier": "B",
-    "weekly": true,
-    "start": "2027-01-06",
-    "end": "2027-01-06",
-    "prize": "$1,000",
-    "locations": [
-      "North America"
-    ],
-    "participants": 4,
-    "url": "https://liquipedia.net/deadlock/Deadlock_Night_Shift/70/NA"
-  },
-  {
     "title": "1win tourney deadlock/08",
     "name": "1win tourney deadlock 08",
     "tier": "A",
@@ -82,6 +68,34 @@
       "CIS"
     ],
     "url": "https://liquipedia.net/deadlock/1win_tourney_deadlock/09"
+  },
+  {
+    "title": "Death Slam Invitational/North America/4/Closed Qualifier",
+    "name": "Death Slam Invitational North America #4 Closed Qualifier",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-01-30",
+    "end": "2027-01-31",
+    "prize": "$5,000",
+    "locations": [
+      "North America"
+    ],
+    "participants": 16,
+    "url": "https://liquipedia.net/deadlock/Death_Slam_Invitational/North_America/4/Closed_Qualifier"
+  },
+  {
+    "title": "Death Slam Invitational/North America/4",
+    "name": "Death Slam Invitational North America #4",
+    "tier": "A",
+    "weekly": false,
+    "start": "2027-02-06",
+    "end": "2027-02-07",
+    "prize": "$5,000",
+    "locations": [
+      "North America"
+    ],
+    "participants": 8,
+    "url": "https://liquipedia.net/deadlock/Death_Slam_Invitational/North_America/4"
   },
   {
     "title": "1win tourney deadlock/10",

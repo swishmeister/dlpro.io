@@ -163,6 +163,10 @@
     "prizePoolUsd": 1000,
     "format": "online"
   },
+  "Death Slam Invitational/North America/4": {
+    "prizePoolUsd": 5000,
+    "format": "online"
+  },
   "EGB Deadlock Cup/10": {
     "prizePoolUsd": 300,
     "format": "online"
